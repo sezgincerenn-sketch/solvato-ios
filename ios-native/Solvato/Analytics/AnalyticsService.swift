@@ -21,6 +21,7 @@ final class AnalyticsService {
     /// Gerçek kullanım (UI testi değil, sunucu adresi var)
     @ObservationIgnored private var live = false
     @ObservationIgnored private var sending = false
+    @ObservationIgnored private var background = UIBackgroundTaskIdentifier.invalid
 
     private var context: AnalyticsContext {
         AnalyticsContext(
@@ -57,7 +58,8 @@ final class AnalyticsService {
 
     private func record(_ e: AnalyticsEvent) {
         guard live, let model else { return }
-        state.record(e, at: Date(), day: model.now.todayKey, context: context)
+        let now = model.now
+        state.record(e, at: Date(), day: now.clock.dayKey(now.date), context: context)
         if case let .onboardingEnd(end, _, _, _) = e {
             state.onboardingFinished(end)
             needsNotice = state.needsNotice
@@ -83,6 +85,8 @@ final class AnalyticsService {
     func showNotice() {
         guard live, needsNotice else { return }
         toast.show(AnalyticsText.notice)
+        // VoiceOver da duyursun: bildirim duyulmadan gönderim başlamasın
+        UIAccessibility.post(notification: .announcement, argument: AnalyticsText.notice)
         state.noticeShown()
         needsNotice = false
         save()
@@ -94,15 +98,29 @@ final class AnalyticsService {
     func flush() {
         guard live, !sending, state.batch != nil else { return }
         sending = true
-        let bg = UIApplication.shared.beginBackgroundTask(withName: "analytics")
-        Task {
-            while let batch = state.batch, let device = batch.first?["device"]?.string, let last = batch.last?["seq"]?.int {
+        // Arka planda süre biterse gönderim kesilir (sıra kalır, sonraki açılışta gider)
+        let task = Task {
+            while !Task.isCancelled, let batch = state.batch, let device = batch.first?["device"]?.string,
+                let last = batch.last?["seq"]?.int
+            {
                 guard await AnalyticsNetwork.send(AnalyticsState.body(batch)) == .done else { break }
                 state.acknowledge(through: last, device: device)
                 save()
             }
             sending = false
-            if bg != .invalid { UIApplication.shared.endBackgroundTask(bg) }
+            endBackground()
         }
+        background = UIApplication.shared.beginBackgroundTask(withName: "analytics") { [weak self] in
+            MainActor.assumeIsolated {
+                task.cancel()
+                self?.endBackground()
+            }
+        }
+    }
+
+    private func endBackground() {
+        guard background != .invalid else { return }
+        UIApplication.shared.endBackgroundTask(background)
+        background = .invalid
     }
 }

@@ -256,7 +256,11 @@ struct OnboardingScreen: View {
                         // Kullanım verisi (analitik.md): açık gelir
                         sectionTitle(AnalyticsText.cardTitle)
                         AppCard(padding: 0) {
-                            ToggleRow(title: AnalyticsText.toggle, sub: AnalyticsText.toggleSub, on: share) { share.toggle() }
+                            ToggleRow(title: AnalyticsText.toggle, sub: AnalyticsText.toggleSub, on: share) {
+                                // Hemen kaydedilir: kapatıp "Atla"ya basılsa da geçerli
+                                share.toggle()
+                                analytics.setEnabled(share)
+                            }
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -265,7 +269,6 @@ struct OnboardingScreen: View {
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 primary("Devam") {
-                    analytics.setEnabled(share)
                     model.settings.clef = clef
                     model.settings.level = Self.levels[level].level
                     model.settings.levelProgress = LevelProgress(n: 0, c: 0)
