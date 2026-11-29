@@ -166,7 +166,9 @@ ios-native/
   doğruda "Doğru! Bu nota Sol", yanlışta "Senin cevabın: Fa · Doğru cevap: Sol" ve açıklama, süre dolunca "Süre doldu ·
   Doğru cevap: Sol". İçerik `SolvatoCore/App/QuizMessage.swift` (`QuizRound.message`, `ChordRound.message`; VoiceOver
   duyurusu da buradan). "İpucu" düğmesi (`HintButton`) kartın sağ üstünde; akor turunda içerik formül. Süre çubuğu ve
-  "Sıradaki"nin yeri hep ayrılır: klavye ve şıklar kaymaz.
+  "Sıradaki"nin yeri hep ayrılır: klavye ve şıklar kaymaz. Dikey ekranda soru ve akor turu kaydırılmaz
+  (Ceren, 29 Kasım): kart kalan yere göre küçülür (`promptCard(fill:)`; kulak düğmesi dar kartta küçük, akor turunda
+  klavyeler ekran yüksekliğine göre); yalnız xLarge'dan büyük yazıda kaydırılabilir düzen.
 - **Öğren'de çalış (`kullanici-testi-revize-2.md` §1):** soru ya da akor turu %60'ın altında bitince sonuçta ikincil
   düğme; konu → ders tablosu `LessonTopic.lessonId`, kural `StudySuggestion` (`ResultContent.swift`); düğme
   `AppModel.studyFromResult` (Öğren sekmesinin üstünde ders).

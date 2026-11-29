@@ -31,6 +31,14 @@ struct ChordQuizScreen: View {
     }
 
     private var land: Bool { vClass == .compact }
+    @Environment(\.dynamicTypeSize) private var typeSize
+    /// Dikey ekranda her şey kaydırmadan sığar (çok büyük yazıda kaydırılır; Ceren, 29 Kasım)
+    private var fitsScreen: Bool { typeSize <= .xLarge }
+    /// Pencerenin yüksekliği: klavyeler küçük ekranda kısalır
+    @State private var screenH: Double = 844
+    /// Karttaki basılı klavye ("Tuşlardan bul") ve "Akoru bas" klavyesi
+    private var cardPianoHeight: Double { land ? Piano.multiHeight : min(Piano.multiHeight, (screenH * 0.16).rounded()) }
+    private var buildPianoHeight: Double { land ? Piano.multiHeight : min(Piano.multiHeight, (screenH * 0.19).rounded()) }
     private var tablet: Bool { hClass == .regular && vClass == .regular }
 
     private var elapsed: Int { Int(Date().timeIntervalSince(shownAt) * 1000) }
@@ -61,6 +69,16 @@ struct ChordQuizScreen: View {
                         }
                     }
                     .padding(.horizontal, 16)
+                } else if fitsScreen {
+                    // Kaydırmasız düzen: kartın çizimi kalan yere göre küçülür, mesaj alanı ve cevaplar sabit
+                    VStack(spacing: 0) {
+                        questionCard.padding(.bottom, Space.s2)
+                        messageArea.padding(.bottom, Space.s2)
+                        answers
+                        Spacer(minLength: 0)
+                    }
+                    .padding(.horizontal, 16)
+                    bottomBar
                 } else {
                     ScrollView {
                         VStack(spacing: 0) {
@@ -77,6 +95,7 @@ struct ChordQuizScreen: View {
             }
             if showExit { ExitConfirm(onStay: { showExit = false }, onExit: { model.back() }) }
         }
+        .onGeometryChange(for: Double.self) { $0.size.height } action: { screenH = $0 }
         .onChange(of: model.exitRequest) { _, _ in showExit.toggle() }
         // Cevap verildiyse ✕ ve kenardan kaydırma onay açar; yoksa sormadan çıkılır (tur-ekranlari.md)
         .onChange(of: round.hasAnswers, initial: true) { _, a in model.roundHasAnswers = a }
@@ -205,7 +224,7 @@ struct ChordQuizScreen: View {
                     .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.bg.color))
                     .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(ThemeColor.border.color, lineWidth: 1))
             case .keys:
-                MultiPianoView(keys: round.pianoKeys, disabled: true) { _ in }
+                MultiPianoView(keys: round.pianoKeys, disabled: true, height: cardPianoHeight) { _ in }
                     .padding(.top, 4)
                     .padding(.horizontal, 2)
                     .padding(.bottom, 10)
@@ -215,7 +234,7 @@ struct ChordQuizScreen: View {
                     Text(c.symbol).font(.mono(FontSize.lg, .bold)).foregroundStyle(ThemeColor.violetText.color)
                 }
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 18)
+                .padding(.vertical, 10)
                 .padding(.horizontal, 12)
                 .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.bg.color))
                 .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(ThemeColor.border.color, lineWidth: 1))
@@ -309,9 +328,9 @@ struct ChordQuizScreen: View {
             .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(ThemeColor.border.color, lineWidth: 1))
             // VoiceOver: "Seçilen: Do, Mi, Sol" tek öğe; Temizle düğmesi ayrı kalır
             .accessibilityElement(children: .combine)
-            MultiPianoView(keys: round.pianoKeys, disabled: !round.pending) { key in round.toggleKey(key.note) }
+            MultiPianoView(keys: round.pianoKeys, disabled: !round.pending, height: buildPianoHeight) { key in round.toggleKey(key.note) }
                 .padding(.horizontal, 2)
-                .padding(.bottom, 28)
+                .padding(.bottom, 8)
         }
         .id(round.index)
     }
@@ -341,7 +360,7 @@ struct ChordQuizScreen: View {
         }
         .padding(.top, 10)
         .padding(.horizontal, 16)
-        .padding(.bottom, 20)
+        .padding(.bottom, 12)
         .background(.ultraThinMaterial)
         .background(ThemeColor.overlay.color)
         .overlay(alignment: .top) { ThemeColor.border.color.frame(height: 1) }

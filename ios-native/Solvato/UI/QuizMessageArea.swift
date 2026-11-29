@@ -8,7 +8,7 @@ import SwiftUI
 struct QuizMessageArea: View {
     let message: QuizMessage
     /// Ayrılan yükseklik (büyük yazıda büyür)
-    @ScaledMetric(relativeTo: .body) private var height: Double = 104
+    @ScaledMetric(relativeTo: .body) private var height: Double = 92
 
     var body: some View {
         ScrollView {

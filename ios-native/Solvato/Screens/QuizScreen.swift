@@ -48,6 +48,11 @@ struct QuizScreen: View {
     private var land: Bool { vClass == .compact || (tablet && wide) }
     private var tablet: Bool { hClass == .regular && vClass == .regular }
     private var octaves: Int { land ? 3 : tablet ? 2 : 1 }
+    @Environment(\.dynamicTypeSize) private var typeSize
+    /// Dikey ekranda her şey kaydırmadan sığar (çok büyük yazıda kaydırılır)
+    private var fitsScreen: Bool { typeSize <= .xLarge }
+    /// Kartın o anki yüksekliği: kulak sorusunun düğmesi dar kartta küçülür
+    @State private var cardHeight: Double = 400
 
     var body: some View {
         GeometryReader { geo in
@@ -93,7 +98,18 @@ struct QuizScreen: View {
                         .padding(.horizontal, Space.s4)
                         // Web: klavye/şıklar ızgaranın altında, tam genişlikte
                         answerArea.padding(.top, 6)
+                    } else if fitsScreen {
+                        // Kaydırmasız düzen (Ceren, 29 Kasım): kart kalan yere göre küçülür; mesaj alanı, klavye/şıklar
+                        // ve "Sıradaki"nin yeri sabit, ekran kaymaz ve kaydırılmaz
+                        VStack(spacing: 0) {
+                            header.padding(.horizontal, Space.s4)
+                            promptCard(height: screenHeight, fill: true).padding(.horizontal, Space.s4).padding(.bottom, Space.s2)
+                            messageArea.padding(.horizontal, Space.s4)
+                            Spacer(minLength: 0)
+                            answerArea
+                        }
                     } else {
+                        // Çok büyük yazıda kaydırılabilir düzen
                         ScrollViewReader { proxy in
                             ScrollView {
                                 VStack(alignment: .leading, spacing: 0) {
@@ -240,7 +256,8 @@ struct QuizScreen: View {
     }
 
     // MARK: Soru kartı
-    private func promptCard(height: Double) -> some View {
+    /// `fill`: kaydırmasız düzende kart kalan yeri doldurur (en çok eski boyu kadar), içerik sığacak kadar küçülür
+    private func promptCard(height: Double, fill: Bool = false) -> some View {
         let q = round.question
         // Boy cevaptan ve ipucundan bağımsız (revize-2 §2): yalnız soru türüne ve ekrana göre
         let minH: Double =
@@ -249,13 +266,15 @@ struct QuizScreen: View {
             : round.isNote
                 ? (land ? 0 : min(400, max(240, height * 0.44)))
                 : land ? 140 : min(340, max(200, height * 0.38))
+        let flexible = fill && q.category != .writing
         return VStack(spacing: 0) {
             Spacer(minLength: 0)
             promptContent
             Spacer(minLength: 0)
         }
         .padding(q.category == .writing ? EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14) : EdgeInsets())
-        .frame(maxWidth: .infinity, minHeight: minH)
+        .frame(maxWidth: .infinity, minHeight: flexible ? 0 : minH, maxHeight: flexible ? minH : nil)
+        .onGeometryChange(for: Double.self) { $0.size.height } action: { cardHeight = $0 }
         .background(RoundedRectangle(cornerRadius: Radius.lg).fill(ThemeColor.paper.color))
         .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(ThemeColor.border.color, lineWidth: 1))
         .overlay(alignment: .topTrailing) {
@@ -274,7 +293,9 @@ struct QuizScreen: View {
         switch q.category {
         case .ear:
             if let ear = q.ear {
-                EarPromptView(prompt: ear, answerState: round.answerState, soundOn: model.settings.soundKeys) { model.settings.soundKeys = true }
+                EarPromptView(
+                    prompt: ear, answerState: round.answerState, soundOn: model.settings.soundKeys, compact: cardHeight < 190
+                ) { model.settings.soundKeys = true }
             }
         case .writing:
             Text("Dört yazımdan sadece biri doğru. Doğru olanı seç.")
@@ -300,7 +321,8 @@ struct QuizScreen: View {
                 Text(q.displayText ?? "")
                     .font(.ui(FontSize.xl, .bold))
                     .foregroundStyle(ThemeColor.notation.color)
-                    .frame(minHeight: 110)
+                    .minimumScaleFactor(0.6)
+                    .padding(.vertical, Space.s3)
             }
         case .musicalTerms:
             if let score = round.termScore {
@@ -316,7 +338,8 @@ struct QuizScreen: View {
                     .foregroundStyle(ThemeColor.termSymbol.color)
                     .multilineTextAlignment(.center)
                     .shadow(color: PaletteColor.violet500.opacity(0.4), radius: 12)
-                    .frame(minHeight: 128)
+                    .minimumScaleFactor(0.5)
+                    .padding(.vertical, Space.s3)
             }
         }
     }
@@ -330,9 +353,6 @@ struct QuizScreen: View {
     // MARK: Cevap alanı
     private var answerArea: some View {
         VStack(spacing: 0) {
-            if !land && !tablet && rotateHint && round.usesPiano {
-                RotateHintView { rotateHint = false }
-            }
             if round.usesPiano {
                 QuizPianoView(
                     keys: round.pianoKeys,
@@ -343,6 +363,13 @@ struct QuizScreen: View {
                 }
                 .padding(.horizontal, 10)
                 .padding(.bottom, 12)
+                // "Yan çevir" ipucu klavyenin üstünde, akışın dışında (kapanınca hiçbir şey kaymaz)
+                .overlay(alignment: .top) {
+                    if !land && !tablet && rotateHint {
+                        RotateHintView { rotateHint = false }
+                            .alignmentGuide(.top) { $0[.bottom] }
+                    }
+                }
             } else {
                 choices
             }
@@ -397,7 +424,7 @@ struct QuizScreen: View {
                                 }
                                 .padding(.vertical, 8)
                                 .padding(.horizontal, 6)
-                                .frame(maxWidth: .infinity, minHeight: 120)
+                                .frame(maxWidth: .infinity, minHeight: 100)
                         } else {
                             Text(opt)
                                 .font(.ui(FontSize.md, .semibold))
@@ -477,12 +504,14 @@ struct EarPromptView: View {
     let prompt: EarPrompt
     let answerState: AnswerState
     let soundOn: Bool
+    /// Dar kartta küçük düğme, yazısız (kaydırmasız düzen)
+    var compact = false
     let onEnableSound: () -> Void
     @State private var playing = 0
 
     var body: some View {
         let base = CategoryColor.ear.base
-        let size: Double = answerState == .pending ? 104 : 64
+        let size: Double = answerState == .pending && !compact ? 104 : 64
         if !soundOn {
             VStack(spacing: 0) {
                 Text("Ses kapalı").font(.ui(FontSize.md, .bold)).foregroundStyle(ThemeColor.text.color)
@@ -524,8 +553,10 @@ struct EarPromptView: View {
                 .font(.ui(FontSize.sm))
                 .foregroundStyle(ThemeColor.textMuted.color)
                 .multilineTextAlignment(.center)
+                .lineLimit(compact ? 1 : nil)
+                .minimumScaleFactor(0.8)
             }
-            .padding(.vertical, answerState == .pending ? 16 : 10)
+            .padding(.vertical, answerState == .pending && !compact ? 16 : 8)
             .padding(.horizontal, 16)
             .animation(.easeInOut(duration: 0.2), value: answerState)
             .animation(.easeInOut(duration: 0.2), value: playing > 0)
@@ -571,5 +602,5 @@ private struct EarPulse: View {
 
 private extension View {
     /// "Sıradaki" düğmesinin ve yer tutucusunun boşlukları
-    func nextPadding() -> some View { padding(.top, 8).padding(.horizontal, 16).padding(.bottom, 20) }
+    func nextPadding() -> some View { padding(.top, 8).padding(.horizontal, 16).padding(.bottom, 12) }
 }

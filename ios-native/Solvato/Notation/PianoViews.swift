@@ -127,6 +127,8 @@ struct QuizPianoView: View {
 struct MultiPianoView: View {
     let keys: [PianoKey]
     var disabled = false
+    /// Tuşların yüksekliği (akor turunda küçük ekranda kısalır; kaydırmasız düzen)
+    var height = Piano.multiHeight
     let onTap: (PianoKey) -> Void
 
     /// Tuşun sesi ve seçim (web MultiPiano onClick)
@@ -176,7 +178,7 @@ struct MultiPianoView: View {
                     }
                 }
             }
-            .frame(height: Piano.multiHeight)
+            .frame(height: height)
             HStack(spacing: 0) {
                 ForEach(Piano.octaveMarkers, id: \.self) { m in
                     Text(m)
