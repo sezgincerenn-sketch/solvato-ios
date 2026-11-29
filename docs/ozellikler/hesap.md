@@ -201,7 +201,7 @@ mağaza beyanının güncellenmesi.
 Sunucu kuruldu (`https://solvato.solfado.workers.dev`, D1 Doğu Avrupa), Google iOS istemcisi ve Apple anahtar kimlikleri
 girildi. Çalışma dalında: `Solvato.entitlements` (Apple ile giriş), `AccountConfig.serverBase` dolu (hesap açık),
 `PrivacyInfo.xcprivacy` toplanan veri türleri (User ID, Other User Content) ve güvenlik taramasındaki beklenen liste,
-`hukuk.json` gizlilik metni taslağı (yeni "Hesap" bölümü, Çocuklar, KVKK). **main'e gitmeden önce:** Ceren'in gizlilik
+`hukuk.json` gizlilik metni taslağı (yeni "Hesap" bölümü, Çocuklar, KVKK). App Store Connect gizlilik beyanı güncellendi (Ceren, 29 Kasım: User ID, Other User Content; bağlı, App Functionality, takip yok). Gizlilik metni onaylandı, KVKK veri sorumlusu eklendi, Apple .p8 yüklendi (`/health`: apple ok). **Önceden kalan not:** Ceren'in gizlilik
 metni onayı ve Apple .p8 anahtarının Cloudflare'e yüklenmesi; App Store Connect gizlilik beyanının güncellenmesi.
 
 ## Açmadan önce (ilk plan)
