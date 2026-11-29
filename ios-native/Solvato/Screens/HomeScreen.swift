@@ -47,7 +47,7 @@ struct HomeScreen: View {
                         .padding(.top, -4)
                         .padding(.bottom, 12)
                 }
-                LevelCardView(content: c) { model.selectTab(.profile) }.coachTarget("level").id("level").padding(.bottom, Space.s3)
+                LevelCardView(content: c) { model.openLevelSettings() }.coachTarget("level").id("level").padding(.bottom, Space.s3)
                 todayCard(c).padding(.bottom, Space.s4)
                 gamesCard(c).coachTarget("games").id("games").padding(.bottom, 20)
                 Text(c.sectionTitle.uppercased(with: Locale(identifier: "tr")))
@@ -309,7 +309,7 @@ private struct CategoryCard: View {
 }
 
 /// Seviye kartı (web LevelCard): Başlangıç / Orta / İleri ve bir sonraki seviyeye ilerleme. Basılabiliyorsa sağ üstte
-/// "›" (R17): Ana sayfada Profil'i, Profil'de Ayarlar'ı açar.
+/// "›" (R17): Ana sayfada Ayarlar'ı seviye penceresi açık olarak açar (kullanici-testi-revize-2.md §3).
 struct LevelCardView: View {
     let content: HomeContent
     var detailed = false
@@ -374,12 +374,6 @@ struct LevelCardView: View {
                 .font(.ui(FontSize.sm))
                 .foregroundStyle(ThemeColor.textMuted.color)
                 .padding(.top, Space.s2)
-            if detailed {
-                Text("Seviye, gelen soruların zorluğunu belirler. Ayarlar'dan elle de değiştirebilirsin.")
-                    .font(.ui(FontSize.sm))
-                    .foregroundStyle(ThemeColor.textSubtle.color)
-                    .padding(.top, Space.s2)
-            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Space.s4)

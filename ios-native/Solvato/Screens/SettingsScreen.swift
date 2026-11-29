@@ -30,7 +30,9 @@ struct SettingsScreen: View {
                     SettingsDivider()
                     ChoiceRow(
                         title: "Seviye", sub: SettingsText.levelSub(s), value: s.level,
-                        options: SettingsText.levelOptions.map { o -> (value: Int, label: String, sub: String?) in (o.value, o.label, nil) }
+                        options: SettingsText.levelOptions.map { o -> (value: Int, label: String, sub: String?) in (o.value, o.label, nil) },
+                        // Ana sayfadaki seviye kartından gelindiyse pencere açık gelir (kullanici-testi-revize-2.md §3)
+                        autoOpen: Binding(get: { model.levelPickerRequested }, set: { model.levelPickerRequested = $0 })
                     ) { l in
                         var next = model.settings
                         SettingsText.setLevel(l, in: &next)

@@ -40,6 +40,31 @@ final class AppModelTests: XCTestCase {
         XCTAssertNil(model().lastLesson)
     }
 
+    /// Tur sonucunda "Öğren'de çalış": ders Öğren sekmesinin üstünde açılır; geri gelince Öğren
+    func testStudyFromResult() async {
+        let m = model()
+        m.startQuiz(.bass)
+        m.completeQuiz(answer(m.sessionQuestions) { $0 < 3 })
+        XCTAssertEqual(m.nav.current, .result)
+        m.studyFromResult("notes-bass")
+        XCTAssertEqual(m.nav.current, .lesson)
+        XCTAssertEqual(m.lessonId, "notes-bass")
+        XCTAssertEqual(m.nav.rootTab, .study)
+        m.back()
+        XCTAssertEqual(m.nav.current, .study)
+    }
+
+    /// Ana sayfadaki seviye kartı Ayarlar'ı seviye penceresi istenmiş olarak açar; geri ile Ana sayfa
+    func testOpenLevelSettings() async {
+        let m = model()
+        XCTAssertFalse(m.levelPickerRequested)
+        m.openLevelSettings()
+        XCTAssertEqual(m.nav.current, .settings)
+        XCTAssertTrue(m.levelPickerRequested)
+        m.back()
+        XCTAssertEqual(m.nav.current, .home)
+    }
+
     func testFirstLaunch() async {
         let m = model()
         XCTAssertTrue(m.showOnboarding)

@@ -51,6 +51,49 @@ final class ResultContentTests: XCTestCase {
         XCTAssertEqual(tap.primaryTitle, "Yeni tur", "akor ve Ritmi Tut'ta hata tekrarı yok")
     }
 
+    /// kullanici-testi-revize-2.md §1: %60 altında "Öğren'de çalış: <ders>"
+    func testStudySuggestion() throws {
+        let bass = QuestionBank.all.filter { $0.category == .noteIdentification && $0.clef == .bass && $0.accidental == nil }.prefix(10)
+        func run(_ correct: Int, key: String, qs: [Question]) -> ResultContent {
+            let a = qs.enumerated().map { RoundAnswer(questionId: $0.element.id, correct: $0.offset < correct, timeMs: 1000) }
+            return ResultContent(answers: a, key: key, points: 0, stars: 0, previousBest: nil, totalXp: 0, questions: qs)
+        }
+        // Konu turu: 5/10 → düğme, 6/10 → yok
+        XCTAssertEqual(run(5, key: "bass", qs: Array(bass)).studyTitle, "Öğren'de çalış: Fa anahtarı notaları")
+        XCTAssertEqual(run(5, key: "bass", qs: Array(bass)).studyLesson?.id, "notes-bass")
+        XCTAssertNil(run(6, key: "bass", qs: Array(bass)).studyLesson)
+        // Karma: en çok yanlış yapılan konu (ritim 3, Sol anahtarı 2)
+        let treble = QuestionBank.all.filter { $0.category == .noteIdentification && $0.clef == .treble && $0.accidental == nil }.prefix(5)
+        let rhythm = QuestionBank.all.filter { $0.category == .rhythm }.prefix(5)
+        let mixed = Array(treble) + Array(rhythm)
+        var a = mixed.map { RoundAnswer(questionId: $0.id, correct: true, timeMs: 1) }
+        for i in [0, 1, 5, 6, 7] { a[i].correct = false }
+        for i in [2, 3] { a[i].correct = false }  // 7 yanlış: Sol 4, ritim 3
+        let m = ResultContent(answers: a, key: "all", points: 0, stars: 0, previousBest: nil, totalXp: 0, questions: mixed)
+        XCTAssertEqual(m.studyLesson?.id, "notes-treble")
+        for i in [2, 3] { a[i].correct = true }
+        a[8].correct = false  // Sol 2, ritim 4 → ritim
+        XCTAssertEqual(StudySuggestion.lesson(key: "all", pct: 40, answers: a, questions: mixed)?.id, "rhythm-values")
+        // Eşitlik: turdaki ilk konu
+        a = mixed.map { RoundAnswer(questionId: $0.id, correct: true, timeMs: 1) }
+        for i in [0, 1, 2, 5, 6, 7] { a[i].correct = false }
+        XCTAssertEqual(StudySuggestion.lesson(key: "all", pct: 40, answers: a, questions: mixed)?.id, "notes-treble")
+        // Akor turu: akor dersi; Ritmi Tut: yok
+        XCTAssertEqual(StudySuggestion.lesson(key: "chords", pct: 30, answers: [], questions: [])?.title, "Majör ve minör nasıl kurulur")
+        XCTAssertNil(StudySuggestion.lesson(key: "rhythmtap", pct: 0, answers: [], questions: []))
+    }
+
+    /// Her konunun dersi Öğren'de var
+    func testTopicLessonTable() {
+        for t in LessonTopic.allCases {
+            let id = try? XCTUnwrap(t.lessonId)
+            XCTAssertNotNil(id.flatMap(Lessons.byId), t.rawValue)
+        }
+        XCTAssertEqual(LessonTopic.terms.lessonId, "terms-Dinamikler")
+        XCTAssertEqual(LessonTopic.ear.lessonId, "chords-build")
+        XCTAssertEqual(LessonTopic.writing.lessonId, "rhythm-values")
+    }
+
     func testCelebrationRowsOrder() {
         var c = Celebration()
         c.rankUp = .init(rank: 5, label: "Porte Gezgini", nextLabel: "Ritim Tutan")

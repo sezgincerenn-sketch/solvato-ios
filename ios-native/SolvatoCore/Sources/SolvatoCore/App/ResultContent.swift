@@ -32,6 +32,79 @@ public enum ReminderOffer {
     public static func shouldOffer(_ s: Settings, streak: Int) -> Bool { !s.reminder && !s.reminderOffered && streak == 1 }
 }
 
+/// Sorunun konusu, ders önerisi için (kullanici-testi-revize-2.md §1)
+public enum LessonTopic: String, Sendable, CaseIterable {
+    case treble, bass, accidentals, rhythm, terms, writing, ear, chords
+
+    public init(_ q: Question) {
+        switch q.category {
+        case .noteIdentification: self = q.accidental != nil ? .accidentals : q.clef == .bass ? .bass : .treble
+        case .rhythm: self = .rhythm
+        case .musicalTerms: self = .terms
+        case .writing: self = .writing
+        case .ear: self = .ear
+        }
+    }
+
+    /// Konu → Öğren'deki ders: tek tablo. Nota yazımı (sap yönü, ölçü doldurma) → Nota değerleri; kulak (nota ve
+    /// majör/minör akor) → Majör ve minör nasıl kurulur; terimler → ilk terim grubu (Dinamikler). nil: dersi yok.
+    public var lessonId: String? {
+        switch self {
+        case .treble: "notes-treble"
+        case .bass: "notes-bass"
+        case .accidentals: "accidentals"
+        case .rhythm, .writing: "rhythm-values"
+        case .terms: Terms.groups.first.map { "terms-\($0.group)" }
+        case .ear, .chords: "chords-build"
+        }
+    }
+
+    /// Turun anahtarından konu (karma turda nil: yanlışlardan bulunur)
+    init?(key: String) {
+        switch key {
+        case "treble": self = .treble
+        case "bass": self = .bass
+        case "accidentals": self = .accidentals
+        case "rhythm": self = .rhythm
+        case "terms": self = .terms
+        case "writing": self = .writing
+        case "ear": self = .ear
+        case "chords": self = .chords
+        default: return nil
+        }
+    }
+}
+
+/// Tur sonucunda "Öğren'de çalış: <ders>" (kullanici-testi-revize-2.md §1): doğruluk %60'ın altındaysa. Konu turunda o
+/// konunun dersi; karma turda en çok yanlış yapılan konunun dersi (eşitse turdaki ilk konu). Ritmi Tut'ta yok.
+public enum StudySuggestion {
+    public static let threshold = 60
+
+    public static func lesson(key: String, pct: Int, answers: [RoundAnswer], questions: [Question]) -> Lesson? {
+        guard pct < threshold, key != "rhythmtap" else { return nil }
+        let topic: LessonTopic?
+        if let t = LessonTopic(key: key) {
+            topic = t
+        } else {
+            let byId = Dictionary(questions.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
+            var counts: [LessonTopic: Int] = [:]
+            var order: [LessonTopic] = []
+            for a in answers {
+                guard let q = byId[a.questionId] else { continue }
+                let t = LessonTopic(q)
+                if !order.contains(t) { order.append(t) }
+                if !a.correct { counts[t, default: 0] += 1 }
+            }
+            let most = counts.values.max() ?? 0
+            topic = most > 0 ? order.first { counts[$0] == most } : nil
+        }
+        return topic?.lessonId.flatMap(Lessons.byId)
+    }
+
+    /// Düğmenin yazısı: "Öğren'de çalış: Fa anahtarı notaları"
+    public static func title(_ l: Lesson) -> String { "Öğren'de çalış: \(l.title)" }
+}
+
 public struct ResultContent: Equatable, Sendable {
     public static let categoryLabels: [String: String] = [
         "all": "Karma Pratik", "treble": "Sol Anahtarı Pratiği", "bass": "Fa Anahtarı Pratiği", "rhythm": "Ritim Pratiği",
@@ -60,6 +133,9 @@ public struct ResultContent: Equatable, Sendable {
     public var rank: RankInfo
     public var totalXp: Int
     public var rankNote: String
+    /// Zayıf turda önerilen ders (%60 altı); yoksa düğme görünmez
+    public var studyLesson: Lesson?
+    public var studyTitle: String? { studyLesson.map(StudySuggestion.title) }
 
     /// key: FilterCategory ya da "chords" / "rhythmtap"
     public init(answers: [RoundAnswer], key: String, points: Int, stars: Int, previousBest: Int?, totalXp: Int, questions: [Question]) {
@@ -82,6 +158,7 @@ public struct ResultContent: Equatable, Sendable {
             timeValue = "\(trNumber(avg)) sn"
             timeLabel = "Ort. Süre"
         }
+        studyLesson = StudySuggestion.lesson(key: key, pct: pct, answers: answers, questions: questions)
         let ids = Set(questions.map(\.id))
         let wrong = answers.filter { !$0.correct && ids.contains($0.questionId) }.count
         hasWrong = wrong > 0

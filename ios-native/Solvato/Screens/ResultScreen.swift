@@ -1,5 +1,5 @@
 // Tur sonucu: yıldızlar, "Tur bitti · …", Solfie'nin ipucu ya da rekor haberi, doğruluk halkası, XP ve ortalama süre,
-// ünvan kartı, "Hatalarını tekrar et" / "Yeni tur" ve "Bitir". Web karşılığı src/screens/ResultScreen.tsx. Yazılar
+// ünvan kartı, zayıf turda (%60 altı) "Öğren'de çalış: <ders>", "Hatalarını tekrar et" / "Yeni tur" ve "Bitir". Web karşılığı src/screens/ResultScreen.tsx. Yazılar
 // SolvatoCore ResultContent'ten (testli). Kutlama penceresi (CelebrationView) aynı dosyada.
 import SolvatoCore
 import SwiftUI
@@ -57,6 +57,22 @@ struct ResultScreen: View {
                 .padding(.bottom, 16)
                 RankCardView(xp: c.totalXp, gained: c.points).padding(.bottom, 16)
                 VStack(spacing: 10) {
+                    // kullanici-testi-revize-2.md §1: zayıf turda ilgili ders, ikincil düğme
+                    if let l = c.studyLesson, let t = c.studyTitle {
+                        Button { model.studyFromResult(l.id) } label: {
+                            HStack(spacing: 8) {
+                                Icon(.bookOpen, size: 18)
+                                Text(t).font(.ui(FontSize.md, .bold)).multilineTextAlignment(.center)
+                            }
+                            .foregroundStyle(ThemeColor.violetText.color)
+                            .frame(maxWidth: .infinity)
+                            .padding(.horizontal, Space.s4)
+                            .frame(minHeight: 52)
+                            .background(RoundedRectangle(cornerRadius: Radius.lg).fill(PaletteColor.violet500.opacity(0.12)))
+                            .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(PaletteColor.violet500.opacity(0.35), lineWidth: 1))
+                        }
+                        .buttonStyle(.plain)
+                    }
                     Button { c.hasWrong ? model.retryWrong() : model.retry() } label: {
                         HStack(spacing: 8) {
                             PlayShape().fill(PaletteColor.violet100.color).frame(width: 16, height: 16)

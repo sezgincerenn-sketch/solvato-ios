@@ -229,6 +229,20 @@ public final class AppModel {
         go(.lesson)
     }
 
+    /// Ana sayfadaki seviye kartı: Ayarlar açılır, seviye seçim penceresi açık gelir (kullanici-testi-revize-2.md §3).
+    /// Ayarlar ekranı pencereyi açınca `levelPickerRequested` false yapılır.
+    public var levelPickerRequested = false
+    public func openLevelSettings() {
+        levelPickerRequested = true
+        go(.settings)
+    }
+
+    /// Tur sonucunda "Öğren'de çalış": Öğren sekmesi açılır, üstünde ders; dersten geri gelince Öğren
+    public func studyFromResult(_ id: String) {
+        go(.study)
+        openLesson(id)
+    }
+
     /// Çalışma › Kaldığın yer: son açılan ders (bilinmeyen kimlik yok sayılır)
     public var lastLesson: Lesson? { persistence.lastLesson().flatMap(Lessons.byId) }
     /// Bir kaplama (açılış, tanıtım, kutlama) açık mı: kenardan kaydırma çalışmaz

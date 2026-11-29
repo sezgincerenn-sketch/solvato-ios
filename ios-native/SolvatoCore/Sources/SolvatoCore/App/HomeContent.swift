@@ -100,7 +100,7 @@ public struct HomeContent: Equatable, Sendable {
         streakTip = HomeContent.streakTip(streak)
         self.rank = rank
         xpValue = "\(stats.totalPoints) XP"
-        xpLabel = "\(stats.totalPoints) XP, \(rank.rank). ünvan: \(rank.label). Profili aç"
+        xpLabel = "\(stats.totalPoints) XP, \(rank.rank). ünvan: \(rank.label). Ayarları aç"
         let trimmed = s.name.trimmingCharacters(in: .whitespacesAndNewlines)
         greeting = trimmed.isEmpty ? nil : "\(Self.greeting(hour: now.clock.calendar.component(.hour, from: now.date))), \(trimmed)"
 
@@ -194,7 +194,7 @@ public struct HomeContent: Equatable, Sendable {
     /// Ekranda görünen yazılar ve erişilebilirlik adları, web'deki sırayla (diğer konular kapalıyken)
     public var texts: (texts: [String], labels: [String]) {
         var t = ["Solf", "ado", String(streak), String(rank.rank), xpValue]
-        var l = ["Solfado", streakLabel, xpLabel, "Seviye: \(levelLabel). Profili aç", "3 seviyeden \(level).", goalLabel]
+        var l = ["Solfado", streakLabel, xpLabel, "Seviye: \(levelLabel). Ayarları aç", "3 seviyeden \(level).", goalLabel]
         if let greeting { t.append(greeting) }
         t += ["Seviye", levelLabel] + [1, 2, 3].map(QuestionLevel.label) + [levelNote]
         t += ["Bugün", dailyText, goalFooter, todayTitle, todaySub, "Oyunlar", "Meydan okuma ve düello", gamesBadge, sectionTitle]

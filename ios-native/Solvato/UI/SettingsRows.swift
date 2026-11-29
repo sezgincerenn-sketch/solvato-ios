@@ -82,6 +82,9 @@ struct ChoiceRow<Value: Hashable>: View {
     let value: Value
     /// Seçenekler: değer, satırda ve pencerede görünen ad, penceredeki açıklama
     let options: [(value: Value, label: String, sub: String?)]
+    /// true ise ekran açılınca pencere kendiliğinden açılır ve istek false yapılır (Ana sayfadaki seviye kartı;
+    /// kullanici-testi-revize-2.md §3)
+    var autoOpen: Binding<Bool>?
     let onChange: (Value) -> Void
     @State private var open = false
 
@@ -98,6 +101,14 @@ struct ChoiceRow<Value: Hashable>: View {
                     open = false
                     if v != value { onChange(v) }
                 }
+            }
+            .task(id: autoOpen?.wrappedValue ?? false) {
+                guard let autoOpen, autoOpen.wrappedValue else { return }
+                // Gezinme geçişi bitince açılır
+                try? await Task.sleep(for: .milliseconds(450))
+                // İstek her durumda tüketilir (ekrandan erken çıkılsa da sonra kendiliğinden açılmasın)
+                if !Task.isCancelled { open = true }
+                autoOpen.wrappedValue = false
             }
     }
 }

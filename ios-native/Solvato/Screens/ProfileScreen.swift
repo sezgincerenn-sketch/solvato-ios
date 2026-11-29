@@ -1,4 +1,4 @@
-// Profil sekmesi: ad ve profil resmi (hep mor, baş harf), ünvan ve "…'den beri", öğretmen kodu kartı, seviye kartı (açıklamalı), ünvan kartı
+// Profil sekmesi: ad ve profil resmi (hep mor, baş harf), ünvan ve "…'den beri", öğretmen kodu kartı, ünvan kartı
 // (liste), haftalık rapor (seri / tur / soru kutuları İlerleme'de). Başlık Apple'ın gezinme çubuğunda (büyük başlık);
 // Ayarlar yalnız sağ üstteki çubuk düğmesinden (dişli). "Tüm ilerleme" düğmesi yok: İlerleme alt menüde.
 // Web src/screens/profile/ProfileScreen.tsx; gezinme revizesi docs/ozellikler/gezinme.md (R5, R14, R20), gezinme-cubugu.md.
@@ -44,7 +44,6 @@ struct ProfileScreen: View {
                 .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(ThemeColor.border.color, lineWidth: 1))
 
                 TeacherCodeCard(model: model) { toast.show("Öğretmen kodu kaldırıldı") }
-                LevelCardView(content: home, detailed: true, actionLabel: "Ayarları aç") { model.go(.settings) }
                 RankCardView(xp: stats.totalPoints, detailed: true)
                 ShareTextLink(text: AppStoreLink.appended(to: WeeklyReport(stats: stats, settings: s, now: model.now).text)) {
                     HStack(spacing: Space.s2) {
