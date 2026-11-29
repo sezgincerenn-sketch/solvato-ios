@@ -138,20 +138,23 @@ final class SyncTests: XCTestCase {
         XCTAssertEqual(a.dailyAccuracy?.values.reduce(0) { $0 + $1.correct }, 10 + 5 + 7 + 9)
     }
 
-    /// Var olan hesaba, ilerlemesi olan bir Misafir telefonla giriş: ikisi toplanır (birleştirme)
-    func testGuestMergesIntoExistingAccount() async {
+    /// Var olan hesaba, ilerlemesi olan bir Misafir telefonla giriş: telefondaki silinir, yalnız hesaptaki gelir
+    /// (Ceren, 29 Kasım: birleştirilmez)
+    func testGuestProgressDiscardedOnExistingAccountSignIn() async {
         let pad = Device("pad", clock: clock)
         var server: SyncDocument?
         pad.playRound(correct: 10)
         pad.sync(&server)
         let phone = Device("phone", clock: clock)
         phone.playRound(correct: 6)
-        let guest = phone.model.stats.totalPoints
+        phone.model.persistence.saveDaily(DailyRecord(date: "2026-11-18", correct: 1, sec: 9, marks: "🟥"))
+        phone.model.discardGuestProgress()
         phone.sync(&server)
-        XCTAssertEqual(phone.model.stats.totalPoints, guest + pad.model.stats.totalPoints)
-        XCTAssertEqual(phone.model.stats.history?.count, 2)
+        assertSame(phone.model.stats, pad.model.stats)
+        XCTAssertEqual(phone.model.stats.history?.count, 1)
+        XCTAssertNil(phone.model.persistence.loadDaily()["2026-11-18"])
         pad.sync(&server)
-        assertSame(pad.model.stats, phone.model.stats)
+        XCTAssertEqual(pad.model.stats.totalSessions, 1)
     }
 
     /// Ayarlar alan alan: en son değiştirilen kazanır; farklı alanlardaki değişiklikler birlikte kalır

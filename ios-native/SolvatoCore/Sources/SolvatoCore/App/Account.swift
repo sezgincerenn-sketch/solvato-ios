@@ -173,7 +173,8 @@ public enum AccountText {
     public static let welcomeBody = "Hemen başla. İstediğin zaman hesap açarak ilerlemeni diğer cihazlarına taşıyabilirsin."
     public static let guest = "Misafir olarak devam et"
     public static let guestNote = "Girişsiz başlarsın; ilerlemen bu cihazda tutulur."
-    public static let mergeNote = "Google ya da Apple ile girersen bu cihazdaki ilerlemen hesabına eklenir."
+    public static let mergeNote =
+        "Yeni hesap açarsan bu cihazdaki ilerlemen hesaba taşınır. Var olan hesabına girersen hesabındaki ilerleme gelir."
     public static let privacyPolicy = "Gizlilik Politikası"
 
     // Hesap aç sayfası (Ayarlar › Hesap)
@@ -196,8 +197,6 @@ public enum AccountText {
     public static let tooYoung = "Hesap açmak için 13 yaşında olmalısın. İlerlemen bu telefonda saklanır."
     public static let tooYoungOk = "Tamam"
     public static func yearLabel(_ y: Int) -> String { "Doğum yılın, \(y)" }
-
-    public static let merged = "İlerlemen hesabına eklendi."
 
     // Ayarlar › Hesap
     public static let settingsGroup = "Hesap"
