@@ -146,7 +146,11 @@ ios-native/
   yok, ağ isteği yok. Kurallar `SolvatoCore`: `Logic/Sync.swift` (belge, cihaz paylarıyla birleştirme), `App/Account.swift`
   (yaş, istekler, metinler); uygulama `Solvato/Account/` (servis, Keychain, Apple/Google girişi, ekranlar). Ağ kodu
   yalnız `AccountNetwork.swift`'te (güvenlik taraması). Yeni kayıtlar `solvato_sync_v1`, `solvato_account_v1`;
-  `AppModel.onChange` eşitlenen veri değişince haber verir.
+  `AppModel.onChange` eşitlenen veri değişince haber verir. Revize 1: hesap açıkken uygulama karşılama ekranıyla açılır
+  (`AccountWelcome`, `AccountChoice(mode: .welcome)`; Misafir seçilince `Settings.welcomeDone`, eşitlenmez); hesap
+  Ayarlar › Hesap'ta (Profil'de kart yok). Yeni hesapta Apple/Google'ın ilk adı "Adın" kutusuna öneri
+  (`AccountName`; Apple'dan doğrudan, Google'da sunucu yanıtındaki `name`, saklanmaz). Google logosu
+  `Assets.xcassets/GoogleG`.
 - **Kullanım verisi (1.1, `docs/ozellikler/analitik.md`):** anonim olaylar kendi sunucumuza (`solvato-admin`
   `POST /v1/events`; panel aynı repoda). Olay listesi ve alanları tek yerde: `SolvatoCore/App/Analytics.swift`
   (`AnalyticsEvent`, sunucu şeması `AnalyticsEvent.schema` ile aynı; kayıt `AnalyticsState`, anahtar

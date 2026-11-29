@@ -27,7 +27,7 @@ paneli ve Android aynı hesabı kullanır.
 - `scripts/native-guvenlik.py`'deki "ağ isteği yok" kuralı değişir: ağ isteği yalnız hesap kodunda ve yalnız kendi
   sunucu adresimize; tarama bunu denetler.
 
-## Revize 1: karşılama ekranı (Ceren, 29 Kasım 2026 akşam; uygulanacak)
+## Revize 1: karşılama ekranı (Ceren, 29 Kasım 2026 akşam; uygulama tarafı yazıldı)
 
 Bu bölüm aşağıdaki 1, 2 ve 4. maddelerin yerini alır; diğerleri geçerli. Görünüm Solfado tasarım sistemiyle (örnek
 ekran görüntüsündeki uygulamanın görünümü kopyalanmaz; yalnız düzen fikri: ortada logo, başlık, alt alta üç seçenek).
@@ -83,6 +83,20 @@ ekran görüntüsündeki uygulamanın görünümü kopyalanmaz; yalnız düzen f
 - [ ] Var olan hesapla girilince tanıtım atlanıyor; yeni hesapta yaş sorusundan sonra tanıtım başlıyor ve "Adın" kutusu
       Apple/Google adıyla dolu geliyor; ad hiçbir sunucu kaydında yok (sunucu testi).
 - [ ] Profil'de hesap kartı yok; Ayarlar › Hesap'ta giriş türü ve eşitleme durumu görünüyor.
+
+### Revize 1 uygulama notları (29 Kasım 2026)
+
+- Karşılama kuralı `AccountWelcome.shows` (hesap açık, girişsiz, tanıtım bitmemiş, `welcomeDone` yok). `welcomeDone`
+  yeni ayar alanı (`pianote_settings_v1` içinde, eşitlenmez); Misafir, 13 yaş altı "Tamam" ya da yeni hesap açılınca
+  yazılır. Güncellemeyle gelen (tanıtımı bitmiş) kullanıcı karşılamayı görmez.
+- Tanıtım yine 6 adım (`OnboardingStep.account` kalktı; kullanım verisinde `account` adımı artık yok).
+- Hesap aç sayfasında (Ayarlar) düğme sırası değişmedi: Apple, Google, "‹ Geri"; Google düğmesinde de "G" logosu.
+- Ad: Apple'da istek `fullName` kapsamıyla, ad telefona doğrudan gelir. Google'da uygulama `openid profile` ister; adı
+  sunucu yeni kimliğin yanıtında `name` olarak döndürmeli (`hesap-api.md`). **Sunucu (`solvato-admin`) bu değişikliği
+  henüz almadı**: o gelene kadar Google'la açılan yeni hesapta "Adın" kutusu boş gelir; başka bir şey bozulmaz.
+- 13 yaş altında ad önerilmez (öneri yalnız hesap açılınca kullanılır).
+- Ekran görüntüleri: `testKarsilama` (karşılama, Gizlilik, Misafir → tanıtım); tanıtım senaryosu karşılamayı geçmiş
+  kayıtla açılır.
 
 ## Kullanıcı ne görür
 

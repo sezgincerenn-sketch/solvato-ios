@@ -34,12 +34,14 @@ Sunucu kimlik belgesini Apple'ın anahtarlarıyla doğrular (imza, `iss` = `http
 ```
 
 Sunucu kodu Google'da (`oauth2.googleapis.com/token`, iOS istemci kimliği, PKCE; istemci sırrı yok) kimlik belgesiyle
-değiştirir, belgeyi doğrular (`aud` = iOS istemci kimliği). Kapsam yalnız `openid`; e-posta ve ad istenmez.
+değiştirir, belgeyi doğrular (`aud` = iOS istemci kimliği). Kapsam `openid profile` (Revize 1); e-posta istenmez.
+Kimlik belgesindeki ilk ad (`given_name`) yalnız yeni kimliğin yanıtında (`ticket` ile birlikte `name`) uygulamaya
+iletilir; sunucu onu **saklamaz, bilete koymaz ve günlüğe yazmaz**. Var olan hesabın yanıtında ad yok.
 
 ### Yanıt (ikisi için de)
 
 - Bu kimlikle hesap **varsa**: `200 {"session": "…"}`.
-- **Yoksa**: `200 {"ticket": "…"}` — hiçbir şey saklanmaz. Bilet sunucunun imzaladığı, 10 dakika geçerli bir belge:
+- **Yoksa**: `200 {"ticket": "…"}` (Google'da ad varsa `{"ticket": "…", "name": "Ada"}`) — hiçbir şey saklanmaz. Bilet sunucunun imzaladığı, 10 dakika geçerli bir belge:
   sağlayıcı, `sub` ve (Apple'da) yenileme anahtarı şifreli olarak içinde. Uygulama bu arada yaş sorar; 13 yaşından
   küçükse bileti atar ve sunucuya başka istek göndermez.
 
