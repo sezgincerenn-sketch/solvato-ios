@@ -271,7 +271,8 @@ struct OnboardingScreen: View {
                 }
             }
         case .account:
-            AccountChoice(mode: .onboarding, onGuest: next) { _ in next() }
+            // Giriş yapılınca hesap adımı listeden düşer; doğrudan "Hazırsın"
+            AccountChoice(mode: .onboarding, onGuest: next) { _ in go(.done) }
         case .done:
             VStack(spacing: 0) {
                 Spacer()

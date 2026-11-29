@@ -144,13 +144,10 @@ final class AppleSignIn: NSObject, ASAuthorizationControllerDelegate, ASAuthoriz
         MainActor.assumeIsolated { keyWindow() }
     }
 
-    /// Kullanıcı Apple ayarlarından Solfado'nun Apple ile girişini kaldırdı mı (açılışta)
-    static func isRevoked(user: String) async -> Bool {
-        await withCheckedContinuation { cont in
-            ASAuthorizationAppleIDProvider().getCredentialState(forUserID: user) { state, _ in
-                cont.resume(returning: state == .revoked || state == .notFound)
-            }
-        }
+    /// Kullanıcı Apple ayarlarından Solfado'nun Apple ile girişini kaldırdı mı (açılışta). Yalnız kesin iptal sayılır;
+    /// hata (ör. çevrimdışı) ya da belirsiz durum oturumu kapatmaz.
+    nonisolated static func isRevoked(user: String) async -> Bool {
+        (try? await ASAuthorizationAppleIDProvider().credentialState(forUserID: user)) == .revoked
     }
 }
 

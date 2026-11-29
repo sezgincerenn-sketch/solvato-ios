@@ -145,7 +145,8 @@ public enum Sync {
                 let dates = [mine, theirs].compactMap { $0 }.filter { ($0.value.string ?? "") != "" }
                 win = dates.min { ($0.value.string ?? "") < ($1.value.string ?? "") } ?? mine ?? theirs
             } else if let mine, let theirs {
-                win = theirs.at > mine.at ? theirs : mine
+                // Eşitlikte hesaptaki kazanır (giriş yapan cihazın damgasız ayarları hesabı ezmesin)
+                win = theirs.at >= mine.at ? theirs : mine
             } else {
                 win = mine ?? theirs
             }
@@ -159,7 +160,7 @@ public enum Sync {
 
         // Tema
         var theme = local.theme
-        if let t = doc.theme, t.at > st.themeAt, let raw = t.value.string {
+        if let t = doc.theme, t.at >= st.themeAt, let raw = t.value.string {
             theme = ThemeMode(stored: raw)
             st.themeAt = t.at
         } else {

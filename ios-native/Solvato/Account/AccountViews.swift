@@ -268,7 +268,9 @@ struct SettingsAccountGroup: View {
             VStack(alignment: .leading, spacing: 0) { group }
                 .fullScreenCover(isPresented: $open) { AccountPage { open = false } }
                 .alert(AccountText.signOutConfirm, isPresented: $confirmSignOut) {
-                    Button(AccountText.signOut, role: .destructive) { Task { await account.signOut() } }
+                    Button(AccountText.signOut, role: .destructive) {
+                        Task { error = await account.signOut() ? nil : AccountText.signOutOffline }
+                    }
                     Button(AccountText.cancel, role: .cancel) {}
                 }
                 .alert(AccountText.deleteConfirm, isPresented: $confirmDelete) {

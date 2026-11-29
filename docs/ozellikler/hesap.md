@@ -189,6 +189,11 @@ mağaza beyanının güncellenmesi.
   başka istek gitmez. Doğum yılı hiçbir istekte yok (test: `SyncTests.testJSONRoundTrip`). Sözleşme `hesap-api.md`.
 - **Eşitlenmeyen ayar alanları:** hatırlatma ve saati, tanıtım ve ipuçlarının görülmesi, "Serini koru" teklifi,
   İlerleme'deki başlangıç listesi (`Sync.settingsKeys`).
+- **Eşitleme güvenliği** (inceleme sonrası): aynı anda tek eşitleme; gönderilirken telefonda değişiklik olursa sonuç
+  yazılmaz, yeniden birleştirilir. Çevrimdışıyken gönderilmemiş ilerleme varsa **Çıkış yap** yapılmaz ("Çıkış
+  yapılamadı…" mesajı). Kimlik iptali ya da 401'den sonra aynı hesaba dönülünce cihaz payı korunur (iki kez sayılmaz).
+  Açılıştaki Apple kontrolünde yalnız kesin iptal çıkış yaptırır. Tanınmayan yeni belge biçimi üzerine yazılmaz.
+- Bilinen sınır: her girişte belgeye yeni cihaz payı eklenir, eskiler silinmez (belge 512 KB'ye yaklaşırsa ele alınacak).
 - Google düğmesinde Google logosu yok (yalnız yazı); açmadan önce Google'ın düğme kuralına bakılacak.
 
 ## Açmadan önce (sırayla)

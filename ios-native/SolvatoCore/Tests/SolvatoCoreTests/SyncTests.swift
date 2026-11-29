@@ -184,6 +184,31 @@ final class SyncTests: XCTestCase {
         XCTAssertFalse(Sync.settingsKeys.contains("coachDone"))
     }
 
+    /// İkinci cihaz var olan hesaba girer, ayarları damgasız (0): hesaptakiler gelir, iPad'in varsayılanları hesabı ezmez
+    func testSignInDeviceTakesAccountSettings() async {
+        let phone = Device("phone", clock: clock)
+        phone.model.settings.name = "Ada"
+        phone.model.settings.dailyGoal = 30
+        phone.model.themeMode = .light
+        var server: SyncDocument?
+        phone.sync(&server)  // damgalar 0 (tanıtımda seçilen ayarlar)
+        let pad = Device("pad", clock: clock)
+        Sync.noteChanges(&pad.state, settings: pad.model.settings, theme: pad.model.themeMode, now: 0)
+        pad.sync(&server)
+        phone.sync(&server)
+        for d in [phone, pad] {
+            XCTAssertEqual(d.model.settings.name, "Ada")
+            XCTAssertEqual(d.model.settings.dailyGoal, 30)
+            XCTAssertEqual(d.model.themeMode, .light)
+        }
+    }
+
+    /// Tanınmayan yeni belge biçimi okunmaz (üzerine yazılmaz)
+    func testUnknownFormatNotOverwritten() async throws {
+        XCTAssertNil(AccountAPI.syncResponse(try JSON.parse(#"{"version":3,"doc":{"format":2}}"#)))
+        XCTAssertNotNil(AccountAPI.syncResponse(try JSON.parse(#"{"version":3,"doc":{"format":1}}"#)))
+    }
+
     /// Tema: son değiştirilen
     func testTheme() async {
         let phone = Device("phone", clock: clock)

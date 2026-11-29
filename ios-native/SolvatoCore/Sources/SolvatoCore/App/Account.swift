@@ -122,8 +122,10 @@ public enum AccountAPI {
     }
 
     /// `GET /sync` ve 409 yanıtı: sürüm ve belge (hesap boşsa belge yok)
+    /// Belge uygulamanın tanımadığı yeni bir biçimdeyse nil (üzerine yazılmaz; uygulama güncellenince eşitlenir)
     public static func syncResponse(_ j: JSON) -> (version: Int, doc: SyncDocument?)? {
         guard let v = j["version"]?.int else { return nil }
+        if let f = j["doc"]?["format"]?.int, f > SyncDocument.format { return nil }
         let doc = j["doc"].flatMap { $0 == .null ? nil : SyncDocument(json: $0) }
         return (v, doc)
     }
@@ -181,6 +183,8 @@ public enum AccountText {
     public static let deleteConfirm =
         "Hesabın ve sunucudaki bütün ilerlemen kalıcı olarak silinir. Bu telefondaki ilerleme kalır ve Misafir olarak devam edersin."
     public static let cancel = "Vazgeç"
+    public static let signOutOffline =
+        "Çıkış yapılamadı: bu telefonda henüz hesabına gönderilmemiş ilerleme var. İnternete bağlanıp yeniden dene."
     public static let deleteFailed = "Hesap silinemedi. İnternet bağlantını kontrol edip yeniden dene."
 
     /// İlerlemeyi sıfırla uyarısı (hesaplıysa ek cümleyle)

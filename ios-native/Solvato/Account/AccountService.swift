@@ -39,8 +39,11 @@ final class AccountService {
     var enabled: Bool { AccountConfig.enabled }
 
     @ObservationIgnored private var model: AppModel?
-    @ObservationIgnored private var syncTask: Task<Void, Never>?
     @ObservationIgnored private var debounce: Task<Void, Never>?
+    /// Eşitleme koşuyor / koşarken yeni istek geldi / gönderilirken telefonda değişiklik oldu
+    @ObservationIgnored private var syncing = false
+    @ObservationIgnored private var again = false
+    @ObservationIgnored private var dirty = false
     @ObservationIgnored private let apple = AppleSignIn()
     @ObservationIgnored private let google = GoogleSignIn()
 
@@ -56,7 +59,7 @@ final class AccountService {
         guard let r = record else { return }
         Task {
             if r.provider == .apple, !r.appleUser.isEmpty, await AppleSignIn.isRevoked(user: r.appleUser) {
-                endSession(wipe: false)
+                endSession(wipe: false, keepSync: true)
                 return
             }
             await sync()
@@ -133,21 +136,28 @@ final class AccountService {
         SessionKeychain.write(token)
         record = r
         model.persistence.save(r)
-        var st = SyncState(deviceId: UUID().uuidString)
-        Sync.noteChanges(&st, settings: model.settings, theme: model.themeMode, now: Self.nowMs)
-        // Telefondaki ayarlar hesaptakinden eski sayılır (giriş yapılan hesabın ayarları gelir)
-        for k in st.settingsAt.keys { st.settingsAt[k] = 0 }
-        model.persistence.save(st)
+        // Oturum kendiliğinden kapanmıştı (iptal, 401) ve aynı hesaba dönülüyor: cihaz kimliği ve taban korunur, yoksa
+        // telefondaki toplam yeni bir cihaz payı sayılıp ikinci kez eklenirdi
+        if !existing || model.persistence.loadSyncState() == nil {
+            var st = SyncState(deviceId: UUID().uuidString)
+            Sync.noteChanges(&st, settings: model.settings, theme: model.themeMode, now: Self.nowMs)
+            // Telefondaki ayarlar hesaptakinden eski sayılır (var olan hesabın ayarları gelir)
+            if existing { for k in st.settingsAt.keys { st.settingsAt[k] = 0 } }
+            model.persistence.save(st)
+        }
         let hadProgress = model.stats.totalSessions > 0 || model.stats.studySeconds > 0
         await sync()
         if existing && hadProgress && status == .synced { toast.show(AccountText.merged) }
     }
 
     // MARK: Çıkış ve silme
-    /// Ayarlar › Çıkış yap: önce son değişiklikler gönderilir, sonra telefon boşalır ve tanıtım baştan başlar
-    func signOut() async {
+    /// Ayarlar › Çıkış yap: önce son değişiklikler gönderilir, sonra telefon boşalır ve tanıtım baştan başlar.
+    /// Gönderilemeyen ilerleme varsa çıkış yapılmaz (false): "hesabındaki ilerleme korunur" sözü tutulsun.
+    func signOut() async -> Bool {
         await sync()
+        guard status == .synced, !(persistence?.loadSyncState()?.pending ?? false) else { return false }
         endSession(wipe: true)
+        return true
     }
 
     /// Ayarlar › Hesabı sil: sunucudaki her şey silinir (Apple bağlantısı da kaldırılır); telefon Misafir olarak kalır
@@ -162,13 +172,14 @@ final class AccountService {
         } catch {
             return false
         }
-        endSession(wipe: false)
+        // Yeni hesap açılırsa telefondaki her şey o hesaba taşınır (eşitleme kaydı silinir)
+        endSession(wipe: false, keepSync: false)
         return true
     }
 
     /// Oturum biter. `wipe`: telefondaki bütün kayıtlar silinir (çıkış); değilse ilerleme Misafir olarak kalır.
-    private func endSession(wipe: Bool) {
-        syncTask?.cancel()
+    /// `keepSync`: eşitleme kaydı (cihaz kimliği, taban) aynı hesaba dönüş için saklanır.
+    private func endSession(wipe: Bool, keepSync: Bool = false) {
         debounce?.cancel()
         SessionKeychain.write(nil)
         record = nil
@@ -176,7 +187,7 @@ final class AccountService {
         if wipe {
             model?.wipeForSignOut()
         } else {
-            persistence?.save(SyncState?.none)
+            if !keepSync { persistence?.save(SyncState?.none) }
             persistence?.save(AccountRecord?.none)
         }
     }
@@ -187,6 +198,7 @@ final class AccountService {
     /// Telefondaki veri değişti: değişiklik damgalanır, kısa bir beklemeden sonra eşitlenir
     private func changed(_ c: AppModel.Change) {
         guard isSignedIn, let model, var st = persistence?.loadSyncState() else { return }
+        dirty = true
         switch c {
         case .settings: Sync.noteChanges(&st, settings: model.settings, theme: model.themeMode, now: Self.nowMs)
         case .theme: Sync.noteThemeChange(&st, now: Self.nowMs)
@@ -214,39 +226,54 @@ final class AccountService {
         Task { await sync() }
     }
 
-    /// Hesaptaki belgeyi al, birleştir, telefona yaz, gönder (belge arada değiştiyse yeniden dene)
+    /// Hesaptaki belgeyi al, birleştir, telefona yaz, gönder. Aynı anda tek eşitleme koşar; koşarken yeni istek gelirse
+    /// bittiğinde bir tur daha yapılır.
     func sync() async {
-        if let t = syncTask {
-            await t.value
+        if syncing {
+            again = true
+            while syncing { try? await Task.sleep(for: .milliseconds(100)) }
+            return
         }
-        let t = Task { await runSync() }
-        syncTask = t
-        await t.value
+        syncing = true
+        defer { syncing = false }
+        repeat {
+            again = false
+            await runSync()
+        } while again && isSignedIn
     }
 
     private func runSync() async {
-        guard let server, let model, let token = SessionKeychain.read(), var st = persistence?.loadSyncState() else { return }
+        guard let server, let model, let token = SessionKeychain.read() else { return }
         do {
             var remote = try await AccountAPI.syncResponse(server.send("GET", AccountAPI.Path.sync, token: token))
-            for _ in 0..<3 {
-                guard let r = remote else { throw AccountError.failed }
-                let out = Sync.merge(local: model.syncLocal, state: st, remote: r.doc, now: Self.nowMs)
+            for _ in 0..<5 {
+                guard let r = remote, var st = persistence?.loadSyncState() else { throw AccountError.failed }
+                dirty = false
+                let local = model.syncLocal
+                let out = Sync.merge(local: local, state: st, remote: r.doc, now: Self.nowMs)
                 do {
                     _ = try await server.send("PUT", AccountAPI.Path.sync, body: AccountAPI.syncBody(version: r.version, doc: out.upload), token: token)
-                    model.applySynced(out.local)
-                    st = out.state
-                    persistence?.save(st)
-                    status = .synced
-                    return
                 } catch let AccountError.conflict(j) {
                     // Başka cihaz araya girdi: güncel belgeyle yeniden
                     remote = AccountAPI.syncResponse(j)
+                    continue
                 }
+                // Gönderilirken telefonda bir şey değiştiyse (tur, süre, ayar) sonuç yazılmaz: yeni belgeyle yeniden
+                // birleştirilir (telefondaki kayıt ve taban birbirine uygun kalır)
+                guard !dirty, model.syncLocal == local else {
+                    remote = (r.version + 1, out.upload)
+                    continue
+                }
+                model.applySynced(out.local)
+                st = out.state
+                persistence?.save(st)
+                status = .synced
+                return
             }
             status = .offline
         } catch AccountError.unauthorized {
-            // Hesap silinmiş ya da kimlik iptal edilmiş: telefon Misafir olarak kalır
-            endSession(wipe: false)
+            // Oturum geçersiz (kimlik iptali): telefon Misafir olarak kalır; aynı hesaba dönülürse cihaz payı korunur
+            endSession(wipe: false, keepSync: true)
         } catch {
             status = .offline
         }
