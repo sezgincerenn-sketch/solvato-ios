@@ -6,10 +6,11 @@ import Foundation
 /// Hesap özelliğinin ayarları. Sunucu adresi ve Google istemci kimliği girilene kadar hesap kapalı: hiçbir hesap ekranı
 /// görünmez, uygulama bugünkü gibi (Misafir) çalışır, ağ kodu çağrılmaz.
 public enum AccountConfig {
-    /// Kendi sunucumuz (Cloudflare Worker, solvato-admin). Güvenlik taraması yalnız `*.workers.dev` adresine izin verir.
+    /// Kendi sunucumuz (Cloudflare Worker, solvato-admin; kurulu: https://solvato.solfado.workers.dev). Güvenlik
+    /// taraması yalnız `*.workers.dev` adresine izin verir. Apple ile giriş yetkisi projeye eklenene kadar nil (hesap kapalı).
     public static let serverBase: String? = nil
     /// Google Cloud Console'daki iOS OAuth istemcisinin kimliği ("…apps.googleusercontent.com")
-    public static let googleClientId: String? = nil
+    public static let googleClientId: String? = "874226265896-9s7gfduaiv1bo0kbo25q0pd30hq1aqoe.apps.googleusercontent.com"
 
     public static var enabled: Bool { serverBase != nil && googleClientId != nil }
 

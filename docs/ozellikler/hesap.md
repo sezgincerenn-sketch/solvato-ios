@@ -198,7 +198,7 @@ mağaza beyanının güncellenmesi.
 
 ## Açmadan önce (sırayla)
 
-1. **Sunucu** `solvato-admin`'de, `hesap-api.md`'ye göre (bu oturumda o repoya erişim izni yoktu).
+1. ~~Sunucu~~ yazıldı ve kuruldu: `https://solvato.solfado.workers.dev` (29 Kasım). Google istemci kimliği girildi.
 2. Ceren: Cloudflare hesabı; Apple Developer'da App ID'ye "Sign in with Apple"; Google Cloud Console'da iOS OAuth
    istemcisi.
 3. `ios-native/Solvato/Solvato.entitlements` (`com.apple.developer.applesignin: [Default]`) ve `project.yml`'de
