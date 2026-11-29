@@ -27,6 +27,63 @@ paneli ve Android aynı hesabı kullanır.
 - `scripts/native-guvenlik.py`'deki "ağ isteği yok" kuralı değişir: ağ isteği yalnız hesap kodunda ve yalnız kendi
   sunucu adresimize; tarama bunu denetler.
 
+## Revize 1: karşılama ekranı (Ceren, 29 Kasım 2026 akşam; uygulanacak)
+
+Bu bölüm aşağıdaki 1, 2 ve 4. maddelerin yerini alır; diğerleri geçerli. Görünüm Solfado tasarım sistemiyle (örnek
+ekran görüntüsündeki uygulamanın görünümü kopyalanmaz; yalnız düzen fikri: ortada logo, başlık, alt alta üç seçenek).
+
+### Karşılama (uygulamanın ilk ekranı)
+
+- Açılış animasyonundan sonra, tanıtımdan önce. Hesap açıkken (`AccountConfig.enabled`) gösterilir; kapalıyken yok
+  (tanıtım bugünkü gibi giriş ekranıyla başlar).
+- Ortada Solfado logosu, başlık **"Solfado'ya hoş geldin"**, metin: "Hemen başla. İstediğin zaman hesap açarak
+  ilerlemeni diğer cihazlarına taşıyabilirsin."
+- Düğmeler (yukarıdan aşağı):
+  1. **"Misafir olarak devam et"** (ana mor düğme), altında küçük not: "Girişsiz başlarsın; ilerlemen bu cihazda
+     tutulur."
+  2. **"Google ile devam et"** (çerçeveli, solunda Google'ın renkli "G" logosu; Google'ın giriş düğmesi kuralına göre).
+  3. **"Apple ile devam et"** (Apple'ın standart düğmesi; açık temada siyah, koyu temada beyaz).
+  - Altında küçük not: "Google ya da Apple ile girersen bu cihazdaki ilerlemen hesabına eklenir."
+- En altta tek bağlantı: **"Gizlilik Politikası"** (Gizlilik metnini açar). Kullanım şartları yok.
+- Hesap duyurusu (gizlilik metninin "uygulamada duyurulur" sözü) bu ekranın metniyle karşılanır; bugünkü duyuru kutusu
+  Ayarlar › Hesap › Hesap aç sayfasında kalır.
+- Akış:
+  - **Misafir** → tanıtım (giriş ve ad, Do, Sol, öğretmen, Ayarların, Hazırsın). Tanıtımın sonundaki hesap adımı ve ilk
+    ekrandaki "Hesabın var mı? Giriş yap" **kalkar**.
+  - **Var olan hesap** → ilerleme ve ayarlar gelir, tanıtım atlanır, Ana sayfa açılır.
+  - **Yeni hesap** → yaş sorusu (bugünkü kural); 13+ ise hesap açılır ve tanıtım başlar; 13 altıysa "Hesap açmak için 13
+    yaşında olmalısın…" + Tamam → Misafir olarak tanıtım.
+  - Giriş iptal edilirse aynı ekranda kalınır; ağ yoksa bugünkü mesaj.
+- Bu ekran bir kez görünür (Misafir seçildikten sonra tekrar çıkmaz; Ayarlar › Tanıtımı tekrar göster de göstermez).
+  Çıkış yapınca telefon boşalır ve karşılama yeniden görünür.
+- iPad'de 680 pt sütunda ortalı; büyük yazıda kayar; VoiceOver: düğmeler adlarıyla, logo gizli.
+
+### Ad (yalnız telefonda)
+
+- Apple (yalnız ilk yetkilendirmede ad verir; istek "ad" kapsamıyla) ya da Google (kapsam `openid profile`) ile **yeni
+  hesap** açılınca gelen **ilk ad**, tanıtımdaki "Adın" kutusuna öneri olarak yazılır; kullanıcı değiştirebilir ya da
+  silebilir. Var olan hesaba girişte ad hesaptan gelir (eşitlenen ayar), Apple/Google adı kullanılmaz.
+- Ad **sunucuda saklanmaz**: Apple'da doğrudan telefona gelir; Google'da sunucu kimlik belgesindeki adı yalnız yanıtta
+  uygulamaya iletir, kaydetmez ve günlüğe yazmaz. Soyad ve fotoğraf hiç alınmaz (Apple fotoğraf vermiyor).
+- Gizlilik metnine (Hesap bölümü) eklenecek cümle: "Hesap açarken Apple ya da Google'ın verdiği adın, yalnız cihazında
+  ad kutusuna öneri olarak yazılır; sunucumuzda saklanmaz." Kullanıcının kabul ettiği ad, bugünkü gibi profil adı olarak
+  eşitlenir.
+
+### Hesap Profil'de değil, Ayarlar'da
+
+- Profil'deki "Hesap aç" / "Apple ile giriş yapıldı" kartı **kalkar**.
+- Ayarlar › Hesap kartı: Misafire "Hesap aç"; hesaplıya giriş türü ve eşitleme durumu satırı ("Apple ile giriş yapıldı ·
+  Az önce eşitlendi"), Çıkış yap, Hesabı sil.
+
+### Kabul ölçütleri (revize)
+
+- [ ] Hesap açıkken uygulama ilk açılışta karşılama ekranıyla açılıyor; Misafir → tanıtım; tanıtımda hesap adımı ve
+      "Hesabın var mı?" bağlantısı yok.
+- [ ] Google düğmesinde Google "G" logosu, Apple düğmesi Apple'ın standart düğmesi; koyu ve açık temada okunuyor.
+- [ ] Var olan hesapla girilince tanıtım atlanıyor; yeni hesapta yaş sorusundan sonra tanıtım başlıyor ve "Adın" kutusu
+      Apple/Google adıyla dolu geliyor; ad hiçbir sunucu kaydında yok (sunucu testi).
+- [ ] Profil'de hesap kartı yok; Ayarlar › Hesap'ta giriş türü ve eşitleme durumu görünüyor.
+
 ## Kullanıcı ne görür
 
 Görünüm Solfado tasarım sistemiyle (koyu/açık tema, Outfit, mevcut düğmeler). Apple düğmesi Apple'ın standart siyah
