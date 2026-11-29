@@ -141,9 +141,10 @@ ios-native/
 - **Ayarlar düzeni (yalnız native, `docs/ozellikler/ayarlar.md`):** dört kart (Çalışma · Sorular · Ses ve bildirim ·
   Diğer); satırda o anki değer, dokununca seçim penceresi (`UI/SettingsRows.swift`, değer yazıları `SettingsText`).
   Çalışılacak notalar ayrı ekran (`AppView.notes`). Hatırlatma saati Ayarlar'da satır ("19:00 ›"), tanıtımda büyük kutu.
-- **Hesap (1.0, `docs/ozellikler/hesap.md`; şimdilik kapalı):** Misafir / Apple / Google; ilerleme kendi sunucumuzda
-  (`solvato-admin`, sözleşme `hesap-api.md`). `AccountConfig` sunucu adresi girilene kadar hesabı kapalı tutar: ekran
-  yok, ağ isteği yok. Kurallar `SolvatoCore`: `Logic/Sync.swift` (belge, cihaz paylarıyla birleştirme), `App/Account.swift`
+- **Hesap (1.0, `docs/ozellikler/hesap.md`; açık):** Misafir / Apple / Google; ilerleme kendi sunucumuzda
+  (`solvato-admin`, `https://solvato.solfado.workers.dev`, sözleşme `hesap-api.md`). `AccountConfig.serverBase` nil
+  yapılırsa hesap kapanır: ekran yok, ağ isteği yok. Var olan hesaba girişte cihazdaki Misafir ilerlemesi silinir
+  (`AppModel.discardGuestProgress`). Kurallar `SolvatoCore`: `Logic/Sync.swift` (belge, cihaz paylarıyla birleştirme), `App/Account.swift`
   (yaş, istekler, metinler); uygulama `Solvato/Account/` (servis, Keychain, Apple/Google girişi, ekranlar). Ağ kodu
   yalnız `AccountNetwork.swift`'te (güvenlik taraması). Yeni kayıtlar `solvato_sync_v1`, `solvato_account_v1`;
   `AppModel.onChange` eşitlenen veri değişince haber verir. Revize 1: hesap açıkken uygulama karşılama ekranıyla açılır
