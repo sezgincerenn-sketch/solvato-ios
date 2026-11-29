@@ -4,12 +4,15 @@
 // Turlar (soru, akor, Ritmi Tut) ve tur sonucu sekmelerin üstünde tam ekran katman: sol kenardan (28 pt) sağa
 // kaydırınca katman parmakla kayar, altında turdan önceki ekran görünür (web utils/swipeBack.tsx, R34); cevap
 // verilmişse bırakınca yerine döner ve "Turdan çıkılsın mı?" onayı açılır, cevap yoksa geri dönülür.
-// Üstte kutlama, tanıtım, açılış ve Ana sayfa ipuçları. Telefonda yalnız soru ve akor turu yan döner (G-02).
+// Üstte kutlama, tanıtım, açılış ve Ana sayfa ipuçları. Hesap servisi (Account/AccountService) burada kurulur ve
+// ortamla ekranlara verilir. Telefonda yalnız soru ve akor turu yan döner (G-02).
 import SolvatoCore
 import SwiftUI
 
 struct AppRoot: View {
     let model: AppModel
+    /// Hesap ve eşitleme (hesap.md); hesap kapalıyken hiçbir şey yapmaz
+    @State private var account = AccountService()
     @State private var dragX: Double = 0
     /// Tam ekran katman parmakla kaydırılıyor
     @State private var sliding = false
@@ -90,6 +93,13 @@ struct AppRoot: View {
         // Toplam çalışma süresi: turlarda, oyunlarda ve derslerde, uygulama öndeyken sayılır
         .onChange(of: v, initial: true) { _, _ in model.updateStudyClock(active: scenePhase == .active, now: Date().timeIntervalSince1970) }
         .onChange(of: scenePhase) { _, p in model.updateStudyClock(active: p == .active, now: Date().timeIntervalSince1970) }
+        // Eşitleme: açılışta ve öne gelince; arka plana geçerken bekleyen değişiklik gönderilir
+        .task { account.attach(model) }
+        .onChange(of: scenePhase) { old, p in
+            if p == .background { account.flush() } else if p == .active && old == .background { Task { await account.sync() } }
+        }
+        .overlay { ToastView(model: account.toast) }
+        .environment(account)
         // Gezinme yolu: ileri / geri / sekme değişince yığın eşitlenir. Tam ekran katmanın altında (tura girerken,
         // turdan oyun sonucuna geçerken) geçiş canlandırılmaz.
         .onChange(of: model.nav, initial: true) { old, new in

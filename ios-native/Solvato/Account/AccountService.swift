@@ -1,0 +1,254 @@
+// Hesap servisi (docs/ozellikler/hesap.md): oturum durumu, giriş / hesap açma / çıkış / silme ve eşitleme. Kurallar
+// SolvatoCore'da (Sync, AccountAPI, AccountText); burası yalnız akışı yürütür. AppRoot kurar, ekranlar ortamdan okur.
+// Hesap kapalıyken (AccountConfig.enabled false) hiçbir şey yapmaz. Eşitleme: açılışta, tur ya da ders bitince, ayar
+// değişince (kısa beklemeyle) ve arka plana geçerken. Hata kullanıcıyı durdurmaz; durum "Çevrimdışı" olur.
+import Foundation
+import Observation
+import SolvatoCore
+
+@MainActor @Observable
+final class AccountService {
+    /// Giriş akışının sonucu (giriş sayfası buna göre ilerler)
+    enum Outcome: Equatable {
+        /// Var olan hesaba girildi
+        case signedIn
+        /// Yeni hesap açıldı
+        case created
+        /// Bu kimlikle hesap yok: yaş sorulur, sonra `create`
+        case needsAge(Pending)
+        case cancelled
+        case offline
+        case failed
+    }
+
+    /// Hesap açmak için bekleyen bilet (sunucu henüz hiçbir şey saklamadı)
+    struct Pending: Equatable {
+        let ticket: String
+        let provider: AccountProvider
+        let appleUser: String
+    }
+
+    private(set) var record: AccountRecord?
+    private(set) var status = SyncStatus.synced
+    /// Giriş sırasında Apple / Google penceresi ya da sunucu bekleniyor
+    private(set) var busy = false
+    /// Kısa bildirim ("İlerlemen hesabına eklendi.")
+    let toast = ToastModel()
+
+    var isSignedIn: Bool { record != nil }
+    var enabled: Bool { AccountConfig.enabled }
+
+    @ObservationIgnored private var model: AppModel?
+    @ObservationIgnored private var syncTask: Task<Void, Never>?
+    @ObservationIgnored private var debounce: Task<Void, Never>?
+    @ObservationIgnored private let apple = AppleSignIn()
+    @ObservationIgnored private let google = GoogleSignIn()
+
+    private var server: AccountServer? { AccountConfig.serverBase.map(AccountServer.init(base:)) }
+    private var persistence: Persistence? { model?.persistence }
+
+    /// Uygulama açıldı: kayıt okunur; hesaplıysa Apple kimliği iptal edilmiş mi bakılır, sonra eşitlenir
+    func attach(_ m: AppModel) {
+        guard model == nil, enabled else { return }
+        model = m
+        record = m.persistence.loadAccount()
+        m.onChange = { [weak self] c in self?.changed(c) }
+        guard let r = record else { return }
+        Task {
+            if r.provider == .apple, !r.appleUser.isEmpty, await AppleSignIn.isRevoked(user: r.appleUser) {
+                endSession(wipe: false)
+                return
+            }
+            await sync()
+        }
+    }
+
+    // MARK: Giriş
+    func signIn(_ p: AccountProvider) async -> Outcome {
+        guard let server, !busy else { return .failed }
+        busy = true
+        defer { busy = false }
+        do {
+            let body: JSON
+            let path: String
+            var appleUser = ""
+            switch p {
+            case .apple:
+                let c = try await apple.run()
+                body = AccountAPI.appleBody(identityToken: c.identityToken, authorizationCode: c.authorizationCode, nonce: c.nonce)
+                path = AccountAPI.Path.apple
+                appleUser = c.user
+            case .google:
+                guard let id = AccountConfig.googleClientId else { return .failed }
+                let c = try await google.run(clientId: id)
+                body = AccountAPI.googleBody(code: c.code, codeVerifier: c.verifier, redirectUri: c.redirectUri)
+                path = AccountAPI.Path.google
+            }
+            let res = try await server.send("POST", path, body: body)
+            switch AccountAPI.authResult(res) {
+            case let .session(token)?:
+                await begin(token: token, record: AccountRecord(provider: p, appleUser: appleUser), existing: true)
+                return .signedIn
+            case let .newAccount(ticket)?:
+                return .needsAge(Pending(ticket: ticket, provider: p, appleUser: appleUser))
+            case nil:
+                return .failed
+            }
+        } catch let e as AccountError {
+            return Self.outcome(e)
+        } catch {
+            return .failed
+        }
+    }
+
+    /// Yaş sorusu geçti: hesap açılır (doğum yılı gönderilmez)
+    func create(_ pending: Pending) async -> Outcome {
+        guard let server, !busy else { return .failed }
+        busy = true
+        defer { busy = false }
+        do {
+            let res = try await server.send("POST", AccountAPI.Path.account, body: AccountAPI.createBody(ticket: pending.ticket))
+            guard case let .session(token)? = AccountAPI.authResult(res) else { return .failed }
+            await begin(token: token, record: AccountRecord(provider: pending.provider, appleUser: pending.appleUser), existing: false)
+            return .created
+        } catch let e as AccountError {
+            return Self.outcome(e)
+        } catch {
+            return .failed
+        }
+    }
+
+    private static func outcome(_ e: AccountError) -> Outcome {
+        switch e {
+        case .cancelled: .cancelled
+        case .offline: .offline
+        default: .failed
+        }
+    }
+
+    /// Oturum açıldı: telefondaki ilerleme hesaba eklenir (yeni cihaz kimliğiyle), hesaptaki gelir. Var olan hesaba
+    /// girilirken telefonda da ilerleme varsa birleştirilir ve kısa bildirim çıkar.
+    private func begin(token: String, record r: AccountRecord, existing: Bool) async {
+        guard let model else { return }
+        SessionKeychain.write(token)
+        record = r
+        model.persistence.save(r)
+        var st = SyncState(deviceId: UUID().uuidString)
+        Sync.noteChanges(&st, settings: model.settings, theme: model.themeMode, now: Self.nowMs)
+        // Telefondaki ayarlar hesaptakinden eski sayılır (giriş yapılan hesabın ayarları gelir)
+        for k in st.settingsAt.keys { st.settingsAt[k] = 0 }
+        model.persistence.save(st)
+        let hadProgress = model.stats.totalSessions > 0 || model.stats.studySeconds > 0
+        await sync()
+        if existing && hadProgress && status == .synced { toast.show(AccountText.merged) }
+    }
+
+    // MARK: Çıkış ve silme
+    /// Ayarlar › Çıkış yap: önce son değişiklikler gönderilir, sonra telefon boşalır ve tanıtım baştan başlar
+    func signOut() async {
+        await sync()
+        endSession(wipe: true)
+    }
+
+    /// Ayarlar › Hesabı sil: sunucudaki her şey silinir (Apple bağlantısı da kaldırılır); telefon Misafir olarak kalır
+    func deleteAccount() async -> Bool {
+        guard let server, let token = SessionKeychain.read() else { return false }
+        busy = true
+        defer { busy = false }
+        do {
+            _ = try await server.send("DELETE", AccountAPI.Path.account, token: token)
+        } catch AccountError.unauthorized {
+            // Hesap zaten yok
+        } catch {
+            return false
+        }
+        endSession(wipe: false)
+        return true
+    }
+
+    /// Oturum biter. `wipe`: telefondaki bütün kayıtlar silinir (çıkış); değilse ilerleme Misafir olarak kalır.
+    private func endSession(wipe: Bool) {
+        syncTask?.cancel()
+        debounce?.cancel()
+        SessionKeychain.write(nil)
+        record = nil
+        status = .synced
+        if wipe {
+            model?.wipeForSignOut()
+        } else {
+            persistence?.save(SyncState?.none)
+            persistence?.save(AccountRecord?.none)
+        }
+    }
+
+    // MARK: Eşitleme
+    private static var nowMs: Int { epochMs(Date()) }
+
+    /// Telefondaki veri değişti: değişiklik damgalanır, kısa bir beklemeden sonra eşitlenir
+    private func changed(_ c: AppModel.Change) {
+        guard isSignedIn, let model, var st = persistence?.loadSyncState() else { return }
+        switch c {
+        case .settings: Sync.noteChanges(&st, settings: model.settings, theme: model.themeMode, now: Self.nowMs)
+        case .theme: Sync.noteThemeChange(&st, now: Self.nowMs)
+        case .stats: st.pending = true
+        case .reset:
+            // İlerlemeyi sıfırla: hesaptaki ilerleme de (yeni dönem)
+            st.epoch += 1
+            st.baseline = Sync.emptyStats
+            st.pending = true
+        }
+        persistence?.save(st)
+        debounce?.cancel()
+        let wait: Duration = c == .stats || c == .reset ? .milliseconds(300) : .seconds(2)
+        debounce = Task { [weak self] in
+            try? await Task.sleep(for: wait)
+            guard !Task.isCancelled else { return }
+            await self?.sync()
+        }
+    }
+
+    /// Arka plana geçerken bekleyen değişiklik hemen gönderilir
+    func flush() {
+        guard isSignedIn, persistence?.loadSyncState()?.pending ?? false else { return }
+        debounce?.cancel()
+        Task { await sync() }
+    }
+
+    /// Hesaptaki belgeyi al, birleştir, telefona yaz, gönder (belge arada değiştiyse yeniden dene)
+    func sync() async {
+        if let t = syncTask {
+            await t.value
+        }
+        let t = Task { await runSync() }
+        syncTask = t
+        await t.value
+    }
+
+    private func runSync() async {
+        guard let server, let model, let token = SessionKeychain.read(), var st = persistence?.loadSyncState() else { return }
+        do {
+            var remote = try await AccountAPI.syncResponse(server.send("GET", AccountAPI.Path.sync, token: token))
+            for _ in 0..<3 {
+                guard let r = remote else { throw AccountError.failed }
+                let out = Sync.merge(local: model.syncLocal, state: st, remote: r.doc, now: Self.nowMs)
+                do {
+                    _ = try await server.send("PUT", AccountAPI.Path.sync, body: AccountAPI.syncBody(version: r.version, doc: out.upload), token: token)
+                    model.applySynced(out.local)
+                    st = out.state
+                    persistence?.save(st)
+                    status = .synced
+                    return
+                } catch let AccountError.conflict(j) {
+                    // Başka cihaz araya girdi: güncel belgeyle yeniden
+                    remote = AccountAPI.syncResponse(j)
+                }
+            }
+            status = .offline
+        } catch AccountError.unauthorized {
+            // Hesap silinmiş ya da kimlik iptal edilmiş: telefon Misafir olarak kalır
+            endSession(wipe: false)
+        } catch {
+            status = .offline
+        }
+    }
+}

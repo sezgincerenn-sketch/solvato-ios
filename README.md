@@ -1,7 +1,8 @@
 # Solfado (kod adı Solvato)
 
 Piyano öğrencileri için nota okuma, ritim, akor ve müzik terimleri pratiği. iPhone ve iPad uygulaması: **Swift +
-SwiftUI** (`ios-native/`), yalnız Apple çatıları, üçüncü taraf kod yok. Sunucu yok, hesap yok; tüm ilerleme telefonda.
+SwiftUI** (`ios-native/`), yalnız Apple çatıları, üçüncü taraf kod yok. Sunucu yok, hesap yok; tüm ilerleme telefonda
+(isteğe bağlı hesap yazıldı ama kapalı, aşağıda "Hesap").
 
 Uygulama 21–27 Kasım 2026'da React + Capacitor sürümünden birebir native'e taşındı (`docs/PLAN.md` Paket 0,
 `docs/ozellikler/native-ios.md`). React kodu main'den silindi; son hâli **`web-arsiv`** dalında (Android işi başlayınca
@@ -140,6 +141,12 @@ ios-native/
 - **Ayarlar düzeni (yalnız native, `docs/ozellikler/ayarlar.md`):** dört kart (Çalışma · Sorular · Ses ve bildirim ·
   Diğer); satırda o anki değer, dokununca seçim penceresi (`UI/SettingsRows.swift`, değer yazıları `SettingsText`).
   Çalışılacak notalar ayrı ekran (`AppView.notes`). Hatırlatma saati Ayarlar'da satır ("19:00 ›"), tanıtımda büyük kutu.
+- **Hesap (1.0, `docs/ozellikler/hesap.md`; şimdilik kapalı):** Misafir / Apple / Google; ilerleme kendi sunucumuzda
+  (`solvato-admin`, sözleşme `hesap-api.md`). `AccountConfig` sunucu adresi girilene kadar hesabı kapalı tutar: ekran
+  yok, ağ isteği yok. Kurallar `SolvatoCore`: `Logic/Sync.swift` (belge, cihaz paylarıyla birleştirme), `App/Account.swift`
+  (yaş, istekler, metinler); uygulama `Solvato/Account/` (servis, Keychain, Apple/Google girişi, ekranlar). Ağ kodu
+  yalnız `AccountNetwork.swift`'te (güvenlik taraması). Yeni kayıtlar `solvato_sync_v1`, `solvato_account_v1`;
+  `AppModel.onChange` eşitlenen veri değişince haber verir.
 - **Turdan çıkış (yalnız native, `docs/ozellikler/tur-ekranlari.md`):** ✕ ve kenardan kaydırma `AppModel.exitRound`'u
   çağırır: turda cevap verildiyse (`roundHasAnswers`, ekran `hasAnswers`'tan bildirir) onay açılır, yoksa sormadan geri
   dönülür. Akor düellosunda da ✕.

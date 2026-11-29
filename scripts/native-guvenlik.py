@@ -3,9 +3,10 @@
 # .github/workflows/native-ekranlar.yml koşar; bir kural bozulursa hata koduyla biter (iş kırmızı olur).
 #   python3 scripts/native-guvenlik.py                 # kaynak: ağ API'leri, dış adresler, bağımlılıklar, gizlilik bildirimi
 #   python3 scripts/native-guvenlik.py --paket X.app   # derlenmiş paket: ATS gevşetmesi yok, gizlilik bildirimi pakette
-# Kurallar: uygulama hiçbir yere ağ isteği göndermez ("Data Not Collected"); App Store bağlantısı yalnız paylaşılan
-# metnin içinde (AppStoreLink.swift); üçüncü taraf kod yok (yalnız SolvatoCore); gizlilik bildirimi yalnız kullanılan
-# API'leri beyan eder.
+# Kurallar: ağ isteği yalnız hesap kodunda (Solvato/Account/AccountNetwork.swift) ve yalnız kendi sunucumuza
+# (AccountConfig.serverBase, `https://…workers.dev`; docs/ozellikler/hesap.md); Google'ın giriş sayfası yalnız sistemin
+# güvenli penceresinde açılır. Misafirde hiç istek yok. App Store bağlantısı yalnız paylaşılan metnin içinde
+# (AppStoreLink.swift); üçüncü taraf kod yok (yalnız SolvatoCore); gizlilik bildirimi yalnız kullanılan API'leri beyan eder.
 import plistlib
 import re
 import subprocess
@@ -28,8 +29,14 @@ FORBIDDEN = [
     (r"(?<![A-Za-z])Link\([^)]*destination:", "SwiftUI Link"),
     (r"\bData\(contentsOf:\s*URL\(string:", "uzak adresten veri"),
 ]
-# Dış adres yalnız burada (paylaşım metnine giren App Store bağlantısı)
-URL_ALLOWED = {"SolvatoCore/Sources/SolvatoCore/Logic/AppStoreLink.swift": "https://apps.apple.com/"}
+# Ağ isteği yapan API'lere yalnız bu dosyada izin var (hesap: kendi sunucumuz)
+NETWORK_ALLOWED = {"Solvato/Account/AccountNetwork.swift": {"URLSession"}}
+# Dış adres yalnız burada: paylaşım metnine giren App Store bağlantısı; hesapta kendi sunucumuz ve Google'ın giriş sayfası
+SERVER_URL = r"https://[a-z0-9-]+(\.[a-z0-9-]+)*\.workers\.dev"
+URL_ALLOWED = {
+    "SolvatoCore/Sources/SolvatoCore/Logic/AppStoreLink.swift": [r"https://apps\.apple\.com/"],
+    "SolvatoCore/Sources/SolvatoCore/App/Account.swift": [SERVER_URL + r"$", r"https://accounts\.google\.com/o/oauth2/v2/auth$"],
+}
 # Gizlilik bildirimindeki "required reason API" beyanları: tür → gerekçe
 PRIVACY_APIS = {
     "NSPrivacyAccessedAPICategoryUserDefaults": ["CA92.1"],
@@ -60,13 +67,18 @@ def check_sources() -> None:
         for n, raw in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
             line = strip_comment(raw)
             for pat, name in FORBIDDEN:
-                if re.search(pat, line):
+                if re.search(pat, line) and name not in NETWORK_ALLOWED.get(rel, set()):
                     errors.append(f"{rel}:{n}: {name} kullanılmamalı: {raw.strip()}")
             for url in re.findall(r"https?://[^\s\"\\)]+", line):
-                allowed = URL_ALLOWED.get(rel)
-                if not allowed or not url.startswith(allowed):
+                if not any(re.match(a, url) for a in URL_ALLOWED.get(rel, [])):
                     errors.append(f"{rel}:{n}: dış adres: {url}")
-    print(f"Kaynak taraması: {len(files)} Swift dosyası")
+    # Sunucu adresi girildiyse yalnız https ve workers.dev
+    acc = (NATIVE / "SolvatoCore/Sources/SolvatoCore/App/Account.swift").read_text(encoding="utf-8")
+    m = re.search(r"serverBase: String\? = (.+)$", acc, re.M)
+    base = m.group(1).strip() if m else "?"
+    if base != "nil" and not re.fullmatch('"' + SERVER_URL + '"', base):
+        errors.append(f"Account.swift: sunucu adresi yalnız https://…workers.dev olabilir: {base}")
+    print(f"Kaynak taraması: {len(files)} Swift dosyası · ağ isteği yalnız {sorted(NETWORK_ALLOWED)} · sunucu: {base}")
 
 
 def check_dependencies() -> None:

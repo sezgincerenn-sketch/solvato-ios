@@ -1,5 +1,6 @@
 // Ayarlar (docs/ozellikler/ayarlar.md, Taslak 1): dört kart — Çalışma (hedef, seviye, anahtar, çalışılacak notalar),
-// Sorular (cevap yöntemi, tuş isimleri, zaman yarışı), Ses ve bildirim (ses, titreşim, hatırlatma ve saati), Diğer (tema,
+// Sorular (cevap yöntemi, tuş isimleri, zaman yarışı), Ses ve bildirim (ses, titreşim, hatırlatma ve saati), Hesap
+// (hesap açıkken; hesap.md), Diğer (tema,
 // tanıtım, gizlilik, lisanslar); en altta İlerlemeyi sıfırla ve sürüm. Değerli satıra dokununca seçim penceresi açılır.
 // Parçalar UI/SettingsRows.swift; yazılar SolvatoCore SettingsText'te. Öğretmen kodu Profil'de (gezinme.md).
 import SolvatoCore
@@ -7,6 +8,7 @@ import SwiftUI
 
 struct SettingsScreen: View {
     let model: AppModel
+    @Environment(AccountService.self) private var account
     @State private var reminderMsg = ""
     @State private var confirmReset = false
 
@@ -75,6 +77,9 @@ struct SettingsScreen: View {
                         .padding(.top, 8)
                 }
 
+                // Hesap (hesap.md §6): Diğer'in üstünde; hesap kapalıyken yok
+                SettingsAccountGroup()
+
                 SettingsGroup(title: "Diğer") {
                     ChoiceRow(
                         title: "Tema", value: model.themeMode,
@@ -139,7 +144,7 @@ struct SettingsScreen: View {
             .buttonStyle(.plain)
         } else {
             VStack(alignment: .leading, spacing: 12) {
-                Text("XP, seri ve tüm istatistiklerin silinecek. Bu geri alınamaz.").font(.ui(FontSize.md)).foregroundStyle(ThemeColor.redText.color)
+                Text(AccountText.resetWarning(signedIn: account.isSignedIn)).font(.ui(FontSize.md)).foregroundStyle(ThemeColor.redText.color)
                 HStack(spacing: 10) {
                     Button { confirmReset = false } label: {
                         Text("Vazgeç").font(.ui(FontSize.sm, .bold)).foregroundStyle(ThemeColor.textSecondary.color)

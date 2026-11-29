@@ -1,6 +1,7 @@
 # Hesap ve cihazlar arası ilerleme
 
-Durum: **taslak, Ceren'in cevaplarıyla yeniden yazıldı (29 Kasım 2026)**. Sürüm **1.0** (Ceren, 25 Kasım: "çekilsin").
+Durum: **uygulama tarafı yazıldı, kapalı (29 Kasım 2026)**; sunucu ve Ceren'in hesap işleri bekliyor (aşağıda
+"Açmadan önce"). Sürüm **1.0** (Ceren, 25 Kasım: "çekilsin").
 Yalnız native iOS (`ios-native/`); sunucu `solvato-admin` reposunda (Cloudflare). Bitince `inceleyici` ajanının
 karşılaştıracağı ölçüttür. 22 Kasım taslağındaki e-posta ile giriş, şifre, şifre sıfırlama ve veli e-posta onayı
 kalktı.
@@ -170,6 +171,39 @@ Gönderilenler: Apple ya da Google kullanıcı kimliği, ilerleme ve ayarlar (ad
 Apple/Google'ın verdiği ad ve e-posta, cihaz bilgisi. Reklam, izleme ve üçüncü taraf analitik yok. Yayından önce
 gerekenler: gizlilik politikasının yeniden yazılması (KVKK aydınlatma metni dahil, "Çocuklar" bölümü 13 yaş kuralına göre),
 mağaza beyanının güncellenmesi.
+
+## Uygulama notları (29 Kasım 2026)
+
+- **Kapalı anahtar:** `AccountConfig` (`SolvatoCore/App/Account.swift`) sunucu adresi ve Google istemci kimliği girilene
+  kadar hesabı kapalı tutar. Kapalıyken hiçbir hesap ekranı ya da tanıtım adımı görünmez, ağ kodu çağrılmaz; uygulama
+  bugünkü gibi. TestFlight'ta görünmesi için aşağıdaki adımlar gerekir.
+- **Birleştirme cihaz paylarıyla:** belgede her cihazın kendi eklediği istatistik ayrı durur (yalnız o cihaz yazar);
+  hesaptaki toplam payların birleşimi. "Turlardan yeniden hesaplama" ile aynı sonucu verir: bir tur yalnız onu çözen
+  cihazın payında, bir kez sayılır; toplam süre, XP, günlük soru/doğru sayıları payların toplamı. Seri: en son oynanan
+  cihazınki (aynı günse uzunu); yıldız konu konu en yükseği. Kurallar `SolvatoCore/Logic/Sync.swift`, örnekler
+  `SyncTests` (iki cihaz, çevrimdışı turlar, Misafir birleştirme, ayarlar, sıfırlama, meydan okuma).
+- **Var olan hesaba girişte** hesaptaki ayarlar telefondakilerin önüne geçer (telefondaki ilerleme toplanır).
+- **Yaş:** yalnız yıl sorulduğu için temkinli: bu yıl doğum günü gelmemiş olsa da 13 olmalı (2026'da 2012 ve öncesi).
+- **Hesap var mı sorusu:** yaş, hesabın yeni olduğu anlaşılınca sorulur; bunun için Apple/Google kimliği bir kez
+  sunucuya gider, sunucu doğrular ama **hiçbir şey saklamaz** (hesap açma bileti döner). 13 yaş altında bilet atılır,
+  başka istek gitmez. Doğum yılı hiçbir istekte yok (test: `SyncTests.testJSONRoundTrip`). Sözleşme `hesap-api.md`.
+- **Eşitlenmeyen ayar alanları:** hatırlatma ve saati, tanıtım ve ipuçlarının görülmesi, "Serini koru" teklifi,
+  İlerleme'deki başlangıç listesi (`Sync.settingsKeys`).
+- Google düğmesinde Google logosu yok (yalnız yazı); açmadan önce Google'ın düğme kuralına bakılacak.
+
+## Açmadan önce (sırayla)
+
+1. **Sunucu** `solvato-admin`'de, `hesap-api.md`'ye göre (bu oturumda o repoya erişim izni yoktu).
+2. Ceren: Cloudflare hesabı; Apple Developer'da App ID'ye "Sign in with Apple"; Google Cloud Console'da iOS OAuth
+   istemcisi.
+3. `ios-native/Solvato/Solvato.entitlements` (`com.apple.developer.applesignin: [Default]`) ve `project.yml`'de
+   `CODE_SIGN_ENTITLEMENTS`. Apple'da yetenek açılmadan eklenirse TestFlight imzası bozulur; o yüzden henüz yok.
+4. `AccountConfig.serverBase` ve `googleClientId` doldurulur (güvenlik taraması yalnız `https://…workers.dev` kabul eder).
+5. Gizlilik: `PrivacyInfo.xcprivacy` `NSPrivacyCollectedDataTypes` (User ID, Other User Content; bağlı, App
+   Functionality, izleme yok) ve `scripts/native-guvenlik.py`'deki beklenen liste; `hukuk.json` `privacy` (KVKK
+   aydınlatma, "Çocuklar" bölümü 13 yaş kuralı); App Store Connect gizlilik beyanı; `docs/URUN.md`,
+   `docs/APP-STORE-KONTROL.md`.
+6. `ui-testleri.txt`: tanıtım, Profil ve Ayarlar görüntüleri (hesap açıkken); TestFlight'ta iki cihazla kabul ölçütleri.
 
 ## Ceren'in yapacakları (uygulama oturumundan önce)
 
