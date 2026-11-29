@@ -2,7 +2,9 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!--
   Solvato gizlilik bildirimi (Apple privacy manifest), native sürüm.
-  Uygulama veri toplamaz ve takip yapmaz. "Required reason API" kullanımları:
+  Misafir kullanımda veri toplanmaz. Hesap açan kullanıcı (13+, isteğe bağlı; docs/ozellikler/hesap.md) için Apple /
+  Google kullanıcı kimliği (User ID) ve ilerleme ile ayarlar (Other User Content) kendi sunucumuzda; kullanıcıya bağlı,
+  yalnız uygulamanın çalışması için, takip yok. "Required reason API" kullanımları:
   - UserDefaults: yalnızca bu uygulamanın kendi ayarları (UI testinde tema; CA92.1).
   - Sistem açılış saati (CACurrentMediaTime / ses birimi saati): Ritmi Tut'ta metronom ile dokunuş arasındaki süreyi
     uygulama içinde ölçmek için (35F9.1). Cihaz dışına çıkmaz.
@@ -14,7 +16,32 @@
 	<key>NSPrivacyTrackingDomains</key>
 	<array/>
 	<key>NSPrivacyCollectedDataTypes</key>
-	<array/>
+	<array>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeUserID</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeOtherUserContent</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSPrivacyAccessedAPITypes</key>
 	<array>
 		<dict>

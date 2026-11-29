@@ -399,7 +399,8 @@ final class SyncTests: XCTestCase {
         let empty = try XCTUnwrap(AccountAPI.syncResponse(try JSON.parse(#"{"version":0,"doc":null}"#)))
         XCTAssertEqual(empty.version, 0)
         XCTAssertNil(empty.doc)
-        XCTAssertFalse(AccountConfig.enabled, "sunucu adresi girilene kadar hesap kapalı")
+        XCTAssertTrue(AccountConfig.enabled)
+        XCTAssertEqual(AccountConfig.serverBase, "https://solvato.solfado.workers.dev")
     }
 
     func testTexts() async {

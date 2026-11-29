@@ -196,7 +196,15 @@ mağaza beyanının güncellenmesi.
 - Bilinen sınır: her girişte belgeye yeni cihaz payı eklenir, eskiler silinmez (belge 512 KB'ye yaklaşırsa ele alınacak).
 - Google düğmesinde Google logosu yok (yalnız yazı); açmadan önce Google'ın düğme kuralına bakılacak.
 
-## Açmadan önce (sırayla)
+## Açılış durumu (29 Kasım 2026)
+
+Sunucu kuruldu (`https://solvato.solfado.workers.dev`, D1 Doğu Avrupa), Google iOS istemcisi ve Apple anahtar kimlikleri
+girildi. Çalışma dalında: `Solvato.entitlements` (Apple ile giriş), `AccountConfig.serverBase` dolu (hesap açık),
+`PrivacyInfo.xcprivacy` toplanan veri türleri (User ID, Other User Content) ve güvenlik taramasındaki beklenen liste,
+`hukuk.json` gizlilik metni taslağı (yeni "Hesap" bölümü, Çocuklar, KVKK). **main'e gitmeden önce:** Ceren'in gizlilik
+metni onayı ve Apple .p8 anahtarının Cloudflare'e yüklenmesi; App Store Connect gizlilik beyanının güncellenmesi.
+
+## Açmadan önce (ilk plan)
 
 1. ~~Sunucu~~ yazıldı ve kuruldu: `https://solvato.solfado.workers.dev` (29 Kasım). Google istemci kimliği girildi.
 2. Ceren: Cloudflare hesabı; Apple Developer'da App ID'ye "Sign in with Apple"; Google Cloud Console'da iOS OAuth

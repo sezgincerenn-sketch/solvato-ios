@@ -43,6 +43,13 @@ PRIVACY_APIS = {
     "NSPrivacyAccessedAPICategorySystemBootTime": ["35F9.1"],
 }
 
+# Toplanan veri türleri (yalnız hesap açan kullanıcı; hesap.md): kimlik ve ilerleme, kullanıcıya bağlı, takip yok,
+# yalnız uygulamanın çalışması için
+COLLECTED = {
+    "NSPrivacyCollectedDataTypeUserID": ["NSPrivacyCollectedDataTypePurposeAppFunctionality"],
+    "NSPrivacyCollectedDataTypeOtherUserContent": ["NSPrivacyCollectedDataTypePurposeAppFunctionality"],
+}
+
 errors: list[str] = []
 
 
@@ -111,8 +118,14 @@ def check_privacy(data: bytes, where: str) -> None:
         errors.append(f"{where}: NSPrivacyTracking false olmalı")
     if p.get("NSPrivacyTrackingDomains"):
         errors.append(f"{where}: izleme alanı olmamalı")
-    if p.get("NSPrivacyCollectedDataTypes"):
-        errors.append(f"{where}: toplanan veri türü olmamalı")
+    collected = {}
+    for d in p.get("NSPrivacyCollectedDataTypes", []):
+        t = d.get("NSPrivacyCollectedDataType")
+        collected[t] = d.get("NSPrivacyCollectedDataTypePurposes")
+        if d.get("NSPrivacyCollectedDataTypeTracking") is not False:
+            errors.append(f"{where}: {t} takip için kullanılmamalı")
+    if collected != COLLECTED:
+        errors.append(f"{where}: toplanan veri türleri {collected}, beklenen {COLLECTED}")
     apis = {a.get("NSPrivacyAccessedAPIType"): a.get("NSPrivacyAccessedAPITypeReasons") for a in p.get("NSPrivacyAccessedAPITypes", [])}
     if apis != PRIVACY_APIS:
         errors.append(f"{where}: beyan edilen API'ler {apis}, beklenen {PRIVACY_APIS}")

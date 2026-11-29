@@ -37,6 +37,7 @@ targets:
         PRODUCT_NAME: Solvato
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: Solvato/Solvato.entitlements # Apple ile giriş (hesap.md)
     info:
       path: Solvato/Info.plist
       properties:

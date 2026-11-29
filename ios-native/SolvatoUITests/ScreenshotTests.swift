@@ -57,6 +57,13 @@ final class ScreenshotTests: XCTestCase {
         try runTanitim(steps)
     }
 
+    /// Hesap (hesap.md): ilk ekrandaki "Hesabın var mı? Giriş yap" sayfası
+    @MainActor
+    func testTanitimHesap() throws {
+        continueAfterFailure = false
+        try runTanitim([("tanitim-0-giris-yap", ["Hesabın var mı? Giriş yap"])])
+    }
+
     /// Tanıtımın ikinci yarısı (10 dakikalık test sınırına sığsın diye ayrı): Ayarların (üst, alt, saat çarkı), geri, hazır
     @MainActor
     func testTanitimDevam() throws {
@@ -67,7 +74,9 @@ final class ScreenshotTests: XCTestCase {
             ("tanitim-4-ayarlar-alt", base + ["^"]),
             ("tanitim-4-saat", base + ["^", "Hatırlatma saati"]),
             ("tanitim-4-geri", base + ["Geri"]),
-            ("tanitim-5-hazir", base + ["^", "⏻Günlük hatırlatma", "Devam"]),
+            // Hesap adımı (hesap.md): Ayarların'dan sonra; Misafir → Hazırsın
+            ("tanitim-5-hesap", base + ["^", "⏻Günlük hatırlatma", "Devam"]),
+            ("tanitim-6-hazir", base + ["^", "⏻Günlük hatırlatma", "Devam", "Misafir olarak devam et"]),
         ]
         try runTanitim(steps)
     }
