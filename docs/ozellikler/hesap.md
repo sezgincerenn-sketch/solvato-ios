@@ -135,7 +135,7 @@ Tanıtımda "Ayarların" adımından sonra, "Hazırsın"dan önce yeni bir adım
 
 ### 6. Ayarlar › Hesap
 
-Ayarlar'da yeni kart **Hesap** (Diğer'in üstünde):
+Ayarlar'da yeni kart **Hesap** (en üstte, Çalışma'nın üstünde; Ceren, 29 Kasım akşam):
 
 - Misafirse: tek satır **"Hesap aç"** (Profil'deki kartla aynı sayfa).
 - Hesaplıysa:

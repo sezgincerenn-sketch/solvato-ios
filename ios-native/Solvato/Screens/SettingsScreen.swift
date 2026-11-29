@@ -1,6 +1,6 @@
-// Ayarlar (docs/ozellikler/ayarlar.md, Taslak 1): dört kart — Çalışma (hedef, seviye, anahtar, çalışılacak notalar),
-// Sorular (cevap yöntemi, tuş isimleri, zaman yarışı), Ses ve bildirim (ses, titreşim, hatırlatma ve saati), Hesap
-// (hesap açıkken; hesap.md), Diğer (tema, kullanım verisi (analitik.md),
+// Ayarlar (docs/ozellikler/ayarlar.md, Taslak 1): en üstte Hesap (hesap açıkken; hesap.md), sonra Çalışma (hedef,
+// seviye, anahtar, çalışılacak notalar), Sorular (cevap yöntemi, tuş isimleri, zaman yarışı), Ses ve bildirim (ses,
+// titreşim, hatırlatma ve saati), Diğer (tema, kullanım verisi (analitik.md),
 // tanıtım, gizlilik, lisanslar); en altta İlerlemeyi sıfırla ve sürüm. Değerli satıra dokununca seçim penceresi açılır.
 // Parçalar UI/SettingsRows.swift; yazılar SolvatoCore SettingsText'te. Öğretmen kodu Profil'de (gezinme.md).
 import SolvatoCore
@@ -17,6 +17,9 @@ struct SettingsScreen: View {
         let s = model.settings
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
+                // Hesap (hesap.md §6): en üstte (Ceren, 29 Kasım); hesap kapalıyken yok
+                SettingsAccountGroup()
+
                 SettingsGroup(title: "Çalışma") {
                     ChoiceRow(
                         title: "Günlük hedef", value: s.dailyGoal,
@@ -77,9 +80,6 @@ struct SettingsScreen: View {
                         .padding(.horizontal, 4)
                         .padding(.top, 8)
                 }
-
-                // Hesap (hesap.md §6): Diğer'in üstünde; hesap kapalıyken yok
-                SettingsAccountGroup()
 
                 SettingsGroup(title: "Diğer") {
                     ChoiceRow(
