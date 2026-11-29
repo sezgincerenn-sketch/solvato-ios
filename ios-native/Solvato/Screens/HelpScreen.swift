@@ -1,13 +1,12 @@
 // Ayarlar › Yardım ve destek: kısa sık sorulan sorular, açılır-kapanır satırlar (kullanici-testi-revize.md madde 10).
-// Başlık ve "‹ Ayarlar" geri düğmesi Apple'ın gezinme çubuğunda. En altta "Bize yaz": e-posta penceresini destek
-// adresiyle açar (UI/MailSupport), e-posta hesabı yoksa adresi kopyalar. Metinler SolvatoCore HelpContent'te.
+// Başlık ve "‹ Ayarlar" geri düğmesi Apple'ın gezinme çubuğunda. En altta "Bize yaz": uygulama içindeki mesaj formunu
+// açar (ContactScreen; adres görünmez, kullanici-testi-revize-2.md §4). Metinler SolvatoCore HelpContent'te.
 import SolvatoCore
 import SwiftUI
 
 struct HelpScreen: View {
     let model: AppModel
     @State private var open: Set<Int> = []
-    @State private var toast = ToastModel()
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -37,23 +36,16 @@ struct HelpScreen: View {
         }
         .scrollIndicators(.hidden)
         .background(ThemeColor.bg.color)
-        .overlay { ToastView(model: toast) }
     }
 
-    /// Bize yaz: kısa not, adres ve düğme
+    /// Bize yaz: kısa not ve formu açan düğme
     private var contact: some View {
         VStack(alignment: .leading, spacing: Space.s3) {
-            Text(HelpContent.mailNote)
+            Text(HelpContent.contactNote)
                 .font(.ui(FontSize.sm))
                 .foregroundStyle(ThemeColor.textMuted.color)
                 .fixedSize(horizontal: false, vertical: true)
-            Text(verbatim: HelpContent.supportEmail)
-                .font(.ui(FontSize.md, .semibold))
-                .foregroundStyle(ThemeColor.text.color)
-                .textSelection(.enabled)
-            AppButton(HelpContent.mailTitle, block: true) {
-                if !MailSupport.compose() { toast.show(HelpContent.copied) }
-            }
+            AppButton(HelpContent.contactTitle, block: true) { model.go(.contact) }
         }
         .padding(.horizontal, 4)
     }

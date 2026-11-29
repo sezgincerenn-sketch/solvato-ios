@@ -14,6 +14,8 @@ public enum AppView: String, Sendable, CaseIterable {
     case help
     /// Ayarlar › Çalışılacak notalar (ayarlar.md)
     case notes
+    /// Ayarlar › Yardım ve destek › Bize yaz (kullanici-testi-revize-2.md §4)
+    case contact
 
     public var isTab: Bool { self == .home || self == .dashboard || self == .study || self == .profile }
 
@@ -33,7 +35,7 @@ public enum AppView: String, Sendable, CaseIterable {
     /// parmakla kayar ama geri dönülmez; bırakınca turun çıkış onayı açılır (R34).
     public var swipesBack: Bool {
         switch self {
-        case .settings, .notes, .result, .games, .gameDaily, .gameChallenge, .gameresult, .lesson, .teacher, .privacy, .licenses, .help: true
+        case .settings, .notes, .result, .games, .gameDaily, .gameChallenge, .gameresult, .lesson, .teacher, .privacy, .licenses, .help, .contact: true
         default: false
         }
     }
@@ -67,6 +69,7 @@ public enum AppView: String, Sendable, CaseIterable {
         case .privacy: "Gizlilik"
         case .licenses: "Lisanslar"
         case .help: HelpContent.title
+        case .contact: SupportContent.title
         }
     }
 

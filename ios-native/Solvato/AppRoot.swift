@@ -246,6 +246,7 @@ struct AppRoot: View {
         case .privacy: TabletColumn { LegalScreen(model: model, page: .privacy) }
         case .licenses: TabletColumn { LegalScreen(model: model, page: .licenses) }
         case .help: TabletColumn { HelpScreen(model: model) }
+        case .contact: TabletColumn { ContactScreen(model: model) }
         }
     }
 

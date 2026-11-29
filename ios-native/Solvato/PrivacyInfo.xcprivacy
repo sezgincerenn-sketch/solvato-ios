@@ -6,7 +6,9 @@
   Google kullanıcı kimliği (User ID) ve ilerleme ile ayarlar (Other User Content) kendi sunucumuzda; kullanıcıya bağlı,
   yalnız uygulamanın çalışması için, takip yok. Anonim kullanım verisi (docs/ozellikler/analitik.md; Ayarlar'dan
   kapatılabilir): kullanım olayları (Product Interaction) ve rastgele cihaz kimliği (Device ID), kullanıcıya bağlı değil,
-  yalnız analitik, takip yok. "Required reason API" kullanımları:
+  yalnız analitik, takip yok. Bize yaz formu (kullanici-testi-revize-2.md §4): kullanıcının yazdığı mesaj (Customer
+  Support) ve isteğe bağlı e-posta adresi (Email Address), yalnız cevap vermek için, takip yok; e-posta kişiyi tanıttığı
+  için bağlı sayılır. "Required reason API" kullanımları:
   - UserDefaults: yalnızca bu uygulamanın kendi ayarları (UI testinde tema; CA92.1).
   - Sistem açılış saati (CACurrentMediaTime / ses birimi saati): Ritmi Tut'ta metronom ile dokunuş arasındaki süreyi
     uygulama içinde ölçmek için (35F9.1). Cihaz dışına çıkmaz.
@@ -65,6 +67,30 @@
 			<key>NSPrivacyCollectedDataTypePurposes</key>
 			<array>
 				<string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeEmailAddress</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeCustomerSupport</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<true/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
 			</array>
 		</dict>
 	</array>

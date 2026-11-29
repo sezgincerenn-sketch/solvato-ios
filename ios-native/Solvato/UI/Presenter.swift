@@ -1,4 +1,4 @@
-// UIKit penceresi açmak için en üstteki ekran (paylaşım menüsü, e-posta penceresi). Kullananlar: ShareTextLink, MailSupport.
+// UIKit penceresi açmak için en üstteki ekran (paylaşım menüsü). Kullananlar: ShareTextLink.
 import UIKit
 
 @MainActor

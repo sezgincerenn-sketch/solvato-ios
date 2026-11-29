@@ -3,8 +3,9 @@
 # .github/workflows/native-ekranlar.yml koşar; bir kural bozulursa hata koduyla biter (iş kırmızı olur).
 #   python3 scripts/native-guvenlik.py                 # kaynak: ağ API'leri, dış adresler, bağımlılıklar, gizlilik bildirimi
 #   python3 scripts/native-guvenlik.py --paket X.app   # derlenmiş paket: ATS gevşetmesi yok, gizlilik bildirimi pakette
-# Kurallar: ağ isteği yalnız hesap kodunda (Solvato/Account/AccountNetwork.swift) ve anonim kullanım verisinde
-# (Solvato/Analytics/AnalyticsNetwork.swift), yalnız kendi sunucumuza (AccountConfig.serverBase,
+# Kurallar: ağ isteği yalnız hesap kodunda (Solvato/Account/AccountNetwork.swift), anonim kullanım verisinde
+# (Solvato/Analytics/AnalyticsNetwork.swift) ve Bize yaz formunda (Solvato/Support/SupportNetwork.swift; adresi
+# AnalyticsConfig.serverBase'den alır, kullanici-testi-revize-2.md §4), yalnız kendi sunucumuza (AccountConfig.serverBase,
 # AnalyticsConfig.serverBase: `https://…workers.dev`; docs/ozellikler/hesap.md, analitik.md); Google'ın giriş sayfası yalnız sistemin
 # güvenli penceresinde açılır. Misafirde hiç istek yok. App Store bağlantısı yalnız paylaşılan metnin içinde
 # (AppStoreLink.swift); üçüncü taraf kod yok (yalnız SolvatoCore); gizlilik bildirimi yalnız kullanılan API'leri beyan eder.
@@ -34,6 +35,7 @@ FORBIDDEN = [
 NETWORK_ALLOWED = {
     "Solvato/Account/AccountNetwork.swift": {"URLSession"},
     "Solvato/Analytics/AnalyticsNetwork.swift": {"URLSession"},
+    "Solvato/Support/SupportNetwork.swift": {"URLSession"},
 }
 # Dış adres yalnız burada: paylaşım metnine giren App Store bağlantısı; hesapta kendi sunucumuz ve Google'ın giriş sayfası
 SERVER_URL = r"https://[a-z0-9-]+(\.[a-z0-9-]+)*\.workers\.dev"
@@ -50,12 +52,15 @@ PRIVACY_APIS = {
 
 # Toplanan veri türleri → (amaçlar, kullanıcıya bağlı mı). Hesap (hesap.md): kimlik ve ilerleme, bağlı, yalnız
 # uygulamanın çalışması için. Kullanım verisi (analitik.md): olaylar ve rastgele cihaz kimliği, bağlı değil, analitik.
-# Hiçbiri takip için değil.
+# Bize yaz (kullanici-testi-revize-2.md §4): mesaj (Customer Support) ve isteğe bağlı e-posta (Email Address), e-posta
+# kişiyi tanıttığı için bağlı sayılır, yalnız cevap vermek için (App Functionality). Hiçbiri takip için değil.
 COLLECTED = {
     "NSPrivacyCollectedDataTypeUserID": (["NSPrivacyCollectedDataTypePurposeAppFunctionality"], True),
     "NSPrivacyCollectedDataTypeOtherUserContent": (["NSPrivacyCollectedDataTypePurposeAppFunctionality"], True),
     "NSPrivacyCollectedDataTypeProductInteraction": (["NSPrivacyCollectedDataTypePurposeAnalytics"], False),
     "NSPrivacyCollectedDataTypeDeviceID": (["NSPrivacyCollectedDataTypePurposeAnalytics"], False),
+    "NSPrivacyCollectedDataTypeEmailAddress": (["NSPrivacyCollectedDataTypePurposeAppFunctionality"], True),
+    "NSPrivacyCollectedDataTypeCustomerSupport": (["NSPrivacyCollectedDataTypePurposeAppFunctionality"], True),
 }
 
 errors: list[str] = []
