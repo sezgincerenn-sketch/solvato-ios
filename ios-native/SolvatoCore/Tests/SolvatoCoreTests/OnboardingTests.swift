@@ -138,7 +138,7 @@ final class OnboardingTests: XCTestCase {
 
         m.showTutorial()
         m.settings.teacherRole = .teacher
-        m.finishOnboarding(openTeacher: true)
+        m.finishOnboarding(.teacher)
         XCTAssertEqual(m.nav.current, .teacher)
         m.back()
         XCTAssertEqual(m.nav.current, .profile)

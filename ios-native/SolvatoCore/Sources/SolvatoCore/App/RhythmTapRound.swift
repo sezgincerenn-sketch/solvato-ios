@@ -39,6 +39,8 @@ public struct RhythmTapRound: Sendable {
     /// "Tekrar dene" sonucu silse de ritim denenmiş sayılır (tur-ekranlari.md: bir ritim denendiyse onay sorulur)
     public var hasAnswers: Bool { !answers.isEmpty || result != nil || tried }
     private var tried = false
+    /// Biten ritim (yarıda çıkış olayı)
+    public var answeredCount: Int { answers.count }
     public var busy: Bool { phase == .countin || phase == .play || phase == .listen }
     public var isLast: Bool { index + 1 >= patterns.count }
 

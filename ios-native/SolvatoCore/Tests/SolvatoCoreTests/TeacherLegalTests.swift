@@ -78,7 +78,7 @@ final class TeacherLegalTests: XCTestCase {
     }
 
     func testLegalTexts() {
-        XCTAssertEqual(Legal.privacy.map(\.title), ["Özet", "Cihazında tutulan bilgiler", "Hesap", "İzinler", "Paylaşım", "Çocuklar", "KVKK", "Değişiklikler"])
+        XCTAssertEqual(Legal.privacy.map(\.title), ["Özet", "Cihazında tutulan bilgiler", "Hesap", "Kullanım verisi", "İzinler", "Paylaşım", "Çocuklar", "KVKK", "Değişiklikler"])
         XCTAssertEqual(Legal.licenses.map(\.name), ["Bravura", "Outfit", "JetBrains Mono"])
         XCTAssertTrue(Legal.licenses.allSatisfy { ($0.text ?? "").count > 500 })
     }

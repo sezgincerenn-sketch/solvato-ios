@@ -3,6 +3,7 @@
 // Her anahtar Application Support/Solvato altında bir dosya; dosyalar veri korumalı yazılır (telefon kilitliyken
 // şifreli, açılmadan okunamaz). Son açılan ders iCloud yedeğine girmeyen alt klasörde. Hesap açıksa eşitleme kaydı
 // (`solvato_sync_v1`) ve hesap kaydı (`solvato_account_v1`) da burada; oturum anahtarı Keychain'de (hesap.md).
+// Analitik kaydı `solvato_analytics_v1` (analitik.md).
 import Foundation
 
 /// Anahtar → metin deposu (web localStorage gibi)
@@ -154,7 +155,13 @@ public struct Persistence: Sendable {
     }
     public func save(_ a: AccountRecord?) { store.write(AccountRecord.storageKey, a?.json.serialized) }
 
-    /// Uygulamanın bütün kayıtları (çıkışta silinir)
+    // MARK: Analitik (solvato_analytics_v1; analitik.md). Çıkışta silinmez: anahtar ve cihaz kimliği hesaptan bağımsız
+    public func loadAnalytics() -> AnalyticsState? {
+        store.read(AnalyticsState.storageKey).flatMap { try? JSON.parse($0) }.map(AnalyticsState.init(json:))
+    }
+    public func save(_ a: AnalyticsState) { store.write(AnalyticsState.storageKey, a.json.serialized) }
+
+    /// Uygulamanın bütün kayıtları (çıkışta silinir; analitik kaydı hariç)
     public static let allKeys = [
         Settings.storageKey, AppStats.storageKey, ThemeMode.storageKey, Games.dailyStorageKey, rotateHintKey, lastLessonKey,
         SyncState.storageKey, AccountRecord.storageKey,

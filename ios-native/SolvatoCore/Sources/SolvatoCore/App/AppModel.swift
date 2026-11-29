@@ -52,6 +52,7 @@ public final class AppModel {
         didSet {
             persistence.save(settings)
             changed(.settings)
+            if !applyingSync { trackSettings(from: oldValue) }
         }
     }
     public var themeMode: ThemeMode {
@@ -67,6 +68,16 @@ public final class AppModel {
     /// Eşitlemeden gelen veri yazılırken değişiklik bildirilmez
     @ObservationIgnored private var applyingSync = false
     private func changed(_ c: Change) { if !applyingSync { onChange?(c) } }
+
+    /// Kullanım olayı (analitik.md). Analitik servisi dinler; kapalıyken ya da UI testlerinde nil.
+    @ObservationIgnored public var onTrack: ((AnalyticsEvent) -> Void)?
+    public func track(_ e: AnalyticsEvent) { onTrack?(e) }
+
+    /// Öğretmen kodu ve hatırlatma değişti
+    private func trackSettings(from old: Settings) {
+        if old.teacherCode != settings.teacherCode { track(.teacherCode(applied: !settings.teacherCode.isEmpty)) }
+        if old.reminder != settings.reminder { track(.reminder(on: settings.reminder)) }
+    }
 
     public var celebrate: Celebration?
     public var showSplash = true
@@ -148,6 +159,8 @@ public final class AppModel {
 
     /// Açık turda en az bir cevap verildi mi; tur ekranı bildirir (tur-ekranlari.md). Yeni ekranda sıfırlanır.
     public var roundHasAnswers = false
+    /// Açık turda cevaplanan soru (yarıda çıkış olayı için); tur ekranı bildirir
+    @ObservationIgnored public var roundAnswered = 0
 
     /// Turdan çıkış (✕ ya da kenardan kaydırma bırakıldı): cevap verildiyse ekranın onayı istenir (true), yoksa sormadan
     /// önceki ekrana dönülür (false)
@@ -161,16 +174,39 @@ public final class AppModel {
         return false
     }
 
+    /// Turdan yarıda çıkıldı (✕, kenardan kaydırma, çıkış onayı). Düelloda yalnız oyun başlamışsa (kurulumdan geri değil).
+    private func trackExit() {
+        let v = nav.current
+        guard v.confirmsExit, v != .duel || roundHasAnswers else { return }
+        let kind: RoundKind
+        let topic: String
+        switch v {
+        case .chordquiz: (kind, topic) = (.chord, "chords")
+        case .rhythmtap: (kind, topic) = (.rhythm, "rhythm")
+        case .duel: (kind, topic) = (.duel, "chords")
+        default:
+            switch game {
+            case let .daily(_, c, _, _)?: (kind, topic) = (.daily, c.rawValue)
+            case let .challenge(c, _, _, _)?: (kind, topic) = (.challenge, c.rawValue)
+            case nil: (kind, topic) = (.topic, RoundAnalytics.topic(currentCategory, label: sessionLabel))
+            }
+        }
+        track(.roundExit(kind: kind, topic: topic, answered: roundAnswered))
+    }
+
     /// Kaydırma hafızası: geri dönülen ekran kalınan yerden açılır (gözlenmez; kaydırırken ekran yeniden çizilmez)
     @ObservationIgnored public let scroll = ScrollMemory()
 
     public func go(_ v: AppView) {
         roundHasAnswers = false
+        roundAnswered = 0
         scroll.willGo(from: nav.current, to: v)
         nav.go(v)
     }
     public func back() {
+        trackExit()
         roundHasAnswers = false
+        roundAnswered = 0
         scroll.didBack(to: nav.back())
     }
 
@@ -187,6 +223,7 @@ public final class AppModel {
 
     /// Çalışma'dan bir ders açar; son açılan ders "Kaldığın yer" için bu cihazda hatırlanır (yedeğe girmez)
     public func openLesson(_ id: String) {
+        track(.lessonOpen(id))
         persistence.setLastLesson(id)
         lessonId = id
         go(.lesson)
@@ -259,6 +296,16 @@ public final class AppModel {
         lastResults = results.map { RoundAnswer(questionId: $0.questionId, correct: $0.correct, timeMs: $0.timeMs) }
         lastSpecial = nil
         let now = clock()
+        let kind: RoundKind
+        switch game {
+        case .daily?: kind = .daily
+        case .challenge?: kind = .challenge
+        case nil: kind = .topic
+        }
+        trackRoundEnd(
+            kind: kind, topic: game.map { $0.category.rawValue } ?? RoundAnalytics.topic(currentCategory, label: sessionLabel),
+            correct: results.filter(\.correct).count, total: results.count, ms: results.map(\.timeMs),
+            wrong: RoundAnalytics.wrongNotes(results))
         var s = settings
         let out = Progress.completeQuiz(
             stats, settings: &s, results: results, category: currentCategory, label: sessionLabel, game: game?.category, now: now)
@@ -282,6 +329,9 @@ public final class AppModel {
 
     /// Akor turu ya da Ritmi Tut bitti (web handleSpecialComplete)
     public func completeSpecial(_ kind: SpecialRound, answers: [RoundAnswer]) {
+        trackRoundEnd(
+            kind: kind == .chords ? .chord : .rhythm, topic: kind == .chords ? "chords" : "rhythm",
+            correct: answers.filter(\.correct).count, total: answers.count, ms: answers.map(\.timeMs), wrong: [])
         let out = Progress.completeSpecial(stats, settings: settings, kind: kind, answers: answers.map(\.correct), now: clock())
         lastStars = (out.stars, out.previousBest)
         lastResults = answers
@@ -293,6 +343,22 @@ public final class AppModel {
         roundsCompleted += 1
         nav.replace(.result)
         roundHasAnswers = false
+    }
+
+    /// Tur bitti olayı (seviye turdan önceki; tur sonunda seviye atlanabilir)
+    private func trackRoundEnd(kind: RoundKind, topic: String, correct: Int, total: Int, ms: [Int], wrong: [String]) {
+        var level = kind == .chord ? settings.effectiveChordLevel : settings.level
+        switch (kind, game) {
+        case (.daily, _): level = 2
+        case let (.challenge, .challenge(_, l, _, _)?): level = l
+        default: break
+        }
+        track(.roundEnd(kind: kind, topic: topic, level: level, questions: total, correct: correct, seconds: RoundAnalytics.seconds(ms), wrongNotes: wrong))
+    }
+
+    /// Akor düellosu bitti (iki oyuncu; doğru sayısı ikisinin toplamı)
+    public func trackDuelEnd(level: Int, questions: Int, correct: Int) {
+        track(.roundEnd(kind: .duel, topic: "chords", level: level, questions: questions, correct: correct, seconds: 0, wrongNotes: []))
     }
 
     // MARK: Çalışma süresi
@@ -307,6 +373,7 @@ public final class AppModel {
         let s = Int(min(max(0, seconds), Self.studySegmentCap).rounded())
         guard s > 0 else { return }
         stats.studySeconds += s
+        track(.studyTime(seconds: s))
     }
 
     // MARK: Ayarlar
@@ -358,9 +425,11 @@ public final class AppModel {
     }
 
     /// Tanıtım bitti ya da atlandı: Ana sayfa en üstten açılır (R12). Öğretmen yolunda ("Ben öğretmenim") öğretmen
-    /// kodu ekranı açılır; oradan geri dönülünce Profil.
-    public func finishOnboarding(openTeacher: Bool = false) {
+    /// kodu ekranı açılır; oradan geri dönülünce Profil. Nasıl bittiği kullanım olayına girer.
+    public func finishOnboarding(_ end: OnboardingEnd = .done) {
+        let openTeacher = end == .teacher
         settings.onboarded = true
+        track(.onboardingEnd(end, level: settings.level, clef: settings.clef, goal: settings.dailyGoal))
         showOnboarding = false
         go(.home)
         scrollTopRequest += 1
