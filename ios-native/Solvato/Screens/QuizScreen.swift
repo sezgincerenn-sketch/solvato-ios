@@ -346,28 +346,28 @@ struct QuizScreen: View {
             } else {
                 choices
             }
-            // "Sıradaki"nin yeri hep ayrılır: yanlış cevapta klavye/şıklar yukarı kaymaz (revize-2 §2)
-            let showNext = round.answerState == .wrong
-            Button { next() } label: {
-                Text(round.nextTitle)
-                    .font(.ui(FontSize.md, .bold))
-                    .tracking(em: -0.01, size: FontSize.md)
-                    .foregroundStyle(Brand.onPrimary.color)
-                    .frame(maxWidth: .infinity)
-                    .padding(15)
-                    .background(CSSLinearGradient(.primaryFlat).clipShape(RoundedRectangle(cornerRadius: Radius.lg)))
-                    .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(PaletteColor.violet500.opacity(0.3), lineWidth: 1))
-                    .shadow(color: PaletteColor.violet600.opacity(0.45), radius: 10, y: 4)
+            // "Sıradaki"nin yeri hep ayrılır: yanlış cevapta klavye/şıklar yukarı kaymaz (revize-2 §2). Gizliyken düğme
+            // değil, aynı boyda görünmez yer tutucu (VoiceOver ve UI testleri düğmeyi görmesin)
+            if round.answerState == .wrong {
+                Button { next() } label: { nextLabel }.buttonStyle(.plain).nextPadding()
+            } else {
+                nextLabel.hidden().accessibilityHidden(true).nextPadding()
             }
-            .buttonStyle(.plain)
-            .padding(.top, 8)
-            .padding(.horizontal, 16)
-            .padding(.bottom, 20)
-            .opacity(showNext ? 1 : 0)
-            .allowsHitTesting(showNext)
-            .accessibilityHidden(!showNext)
         }
         .background(ThemeColor.bg.color)
+    }
+
+    /// "Sıradaki" / "Turu bitir" düğmesinin görünümü
+    private var nextLabel: some View {
+        Text(round.nextTitle)
+            .font(.ui(FontSize.md, .bold))
+            .tracking(em: -0.01, size: FontSize.md)
+            .foregroundStyle(Brand.onPrimary.color)
+            .frame(maxWidth: .infinity)
+            .padding(15)
+            .background(CSSLinearGradient(.primaryFlat).clipShape(RoundedRectangle(cornerRadius: Radius.lg)))
+            .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(PaletteColor.violet500.opacity(0.3), lineWidth: 1))
+            .shadow(color: PaletteColor.violet600.opacity(0.45), radius: 10, y: 4)
     }
 
     /// Web'deki vh: pencerenin tam yüksekliği. Telefonda ekranla aynı; iPad'de Split View / Stage Manager penceresi
@@ -567,4 +567,9 @@ private struct EarPulse: View {
             }
         }
     }
+}
+
+private extension View {
+    /// "Sıradaki" düğmesinin ve yer tutucusunun boşlukları
+    func nextPadding() -> some View { padding(.top, 8).padding(.horizontal, 16).padding(.bottom, 20) }
 }
