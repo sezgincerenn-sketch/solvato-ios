@@ -156,6 +156,11 @@ public enum AccountText {
     public static let signInTitle = "Giriş yap"
     public static let offline = "İnternet bağlantısı yok. Misafir olarak devam edip sonra Profil'den hesap açabilirsin."
     public static let failed = "Giriş yapılamadı. Biraz sonra yeniden dene."
+    /// Gizlilik duyurusu (hesap sayfasında; gizlilik metni "Değişiklikler": veri toplayan özellik uygulamada duyurulur)
+    public static let privacyNote =
+        "Yeni: isteğe bağlı hesap. Hesap açarsan ilerlemen ve ayarların sunucumuzda saklanır; e-posta adresin ve doğum yılın saklanmaz. Misafirken hiçbir şey gönderilmez."
+    public static let privacyLink = "Gizlilik politikası"
+    public static let close = "Kapat"
 
     // Yaş
     public static let ageTitle = "Doğum yılın"

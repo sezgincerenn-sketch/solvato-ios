@@ -405,6 +405,7 @@ final class SyncTests: XCTestCase {
 
     func testTexts() async {
         XCTAssertEqual(AccountText.signedIn(.apple), "Apple ile giriş yapıldı")
+        XCTAssertTrue(AccountText.privacyNote.contains("e-posta adresin ve doğum yılın saklanmaz"))
         XCTAssertEqual(AccountText.status(.offline), "Çevrimdışı · bağlanınca eşitlenecek")
         XCTAssertEqual(
             AccountText.resetWarning(signedIn: true),

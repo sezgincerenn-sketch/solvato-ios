@@ -25,6 +25,7 @@ struct AccountChoice: View {
     @State private var tooYoung = false
     @State private var message: String?
     @State private var year = AccountChoice.thisYear
+    @State private var showPrivacy = false
 
     private static var thisYear: Int { Calendar(identifier: .gregorian).component(.year, from: Date()) }
     private var currentYear: Int { Self.thisYear }
@@ -50,6 +51,7 @@ struct AccountChoice: View {
                 VStack(alignment: .leading, spacing: Space.s3) {
                     heading(AccountText.title)
                     paragraph(AccountText.body)
+                    privacyNotice
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.top, Space.s2)
@@ -82,6 +84,39 @@ struct AccountChoice: View {
                 }
             }
             .overlay { if account.busy { ProgressView().controlSize(.large) } }
+        }
+    }
+
+    /// Gizlilik duyurusu: ne saklandığı ve gizlilik politikasına bağlantı
+    private var privacyNotice: some View {
+        VStack(alignment: .leading, spacing: Space.s2) {
+            Text(AccountText.privacyNote)
+                .font(.ui(FontSize.sm))
+                .foregroundStyle(ThemeColor.textMuted.color)
+                .lineHeight(1.45, size: FontSize.sm)
+                .fixedSize(horizontal: false, vertical: true)
+            Button(AccountText.privacyLink + " ›") { showPrivacy = true }
+                .font(.ui(FontSize.sm, .semibold))
+                .foregroundStyle(ThemeColor.violetText.color)
+                .frame(minHeight: Touch.min)
+                .accessibilityLabel(AccountText.privacyLink)
+        }
+        .padding(Space.s3)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.fill.color))
+        .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(ThemeColor.border.color, lineWidth: 1))
+        .padding(.top, Space.s2)
+        .sheet(isPresented: $showPrivacy) {
+            NavigationStack {
+                Group {
+                    if let m = account.appModel { LegalScreen(model: m, page: .privacy) }
+                }
+                .navigationTitle("Gizlilik")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) { Button(AccountText.close) { showPrivacy = false } }
+                }
+            }
         }
     }
 

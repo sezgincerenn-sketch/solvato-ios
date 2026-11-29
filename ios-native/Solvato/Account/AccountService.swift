@@ -39,6 +39,8 @@ final class AccountService {
     var enabled: Bool { AccountConfig.enabled }
 
     @ObservationIgnored private var model: AppModel?
+    /// Hesap sayfasındaki Gizlilik penceresi için
+    var appModel: AppModel? { model }
     @ObservationIgnored private var debounce: Task<Void, Never>?
     /// Eşitleme koşuyor / koşarken yeni istek geldi / gönderilirken telefonda değişiklik oldu
     @ObservationIgnored private var syncing = false
