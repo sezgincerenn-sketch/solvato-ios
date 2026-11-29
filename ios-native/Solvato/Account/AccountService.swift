@@ -131,8 +131,8 @@ final class AccountService {
         }
     }
 
-    /// Oturum açıldı: telefondaki ilerleme hesaba eklenir (yeni cihaz kimliğiyle), hesaptaki gelir. Var olan hesaba
-    /// girilirken telefonda da ilerleme varsa birleştirilir ve kısa bildirim çıkar.
+    /// Oturum açıldı. Yeni hesap: telefondaki ilerleme hesaba taşınır. Var olan hesap: telefondaki Misafir ilerlemesi
+    /// silinir, hesaptaki gelir (Ceren, 29 Kasım: birleştirilmez; ortak cihazda başkasının turları karışmasın).
     private func begin(token: String, record r: AccountRecord, existing: Bool) async {
         guard let model else { return }
         SessionKeychain.write(token)
@@ -145,12 +145,13 @@ final class AccountService {
             var st = SyncState(deviceId: UUID().uuidString)
             Sync.noteChanges(&st, settings: model.settings, theme: model.themeMode, now: Self.nowMs)
             // Telefondaki ayarlar hesaptakinden eski sayılır (var olan hesabın ayarları gelir)
-            if existing { for k in st.settingsAt.keys { st.settingsAt[k] = 0 } }
+            if existing {
+                for k in st.settingsAt.keys { st.settingsAt[k] = 0 }
+                model.discardGuestProgress()
+            }
             model.persistence.save(st)
         }
-        let hadProgress = model.stats.totalSessions > 0 || model.stats.studySeconds > 0
         await sync()
-        if existing && hadProgress && status == .synced { toast.show(AccountText.merged) }
     }
 
     // MARK: Çıkış ve silme

@@ -43,7 +43,8 @@ ekran görüntüsündeki uygulamanın görünümü kopyalanmaz; yalnız düzen f
      tutulur."
   2. **"Google ile devam et"** (çerçeveli, solunda Google'ın renkli "G" logosu; Google'ın giriş düğmesi kuralına göre).
   3. **"Apple ile devam et"** (Apple'ın standart düğmesi; açık temada siyah, koyu temada beyaz).
-  - Altında küçük not: "Google ya da Apple ile girersen bu cihazdaki ilerlemen hesabına eklenir."
+  - Altında küçük not: "Yeni hesap açarsan bu cihazdaki ilerlemen hesaba taşınır. Var olan hesabına girersen
+    hesabındaki ilerleme gelir."
 - En altta tek bağlantı: **"Gizlilik Politikası"** (Gizlilik metnini açar). Kullanım şartları yok.
 - Hesap duyurusu (gizlilik metninin "uygulamada duyurulur" sözü) bu ekranın metniyle karşılanır; bugünkü duyuru kutusu
   Ayarlar › Hesap › Hesap aç sayfasında kalır.
@@ -127,8 +128,10 @@ Tanıtımda "Ayarların" adımından sonra, "Hazırsın"dan önce yeni bir adım
 ### 5. Hesaba ilk bağlanma (telefondaki ilerleme)
 
 - Misafirken hesap açılınca telefondaki ilerleme hesaba taşınır.
-- Var olan hesaba giriş yapılırken telefonda da ilerleme varsa **birleştirilir** (kurallar aşağıda); kullanıcıya bir
-  şey sorulmaz. Sonunda kısa bildirim: "İlerlemen hesabına eklendi."
+- ~~Var olan hesaba giriş yapılırken telefonda da ilerleme varsa birleştirilir.~~ **Değişti (Ceren, 29 Kasım akşam):**
+  var olan hesaba girince cihazdaki Misafir ilerlemesi (istatistikler, meydan okuma kayıtları) **silinir**, yalnız
+  hesaptaki gelir; soru sorulmaz, bildirim yok. Ayarlar hesaptakiyle değişir. Yeni hesap açarken cihazdaki ilerleme
+  hesaba taşınır (değişmedi). Sebep: ortak cihazda başkasının ya da deneme turları hesaba karışmasın.
 
 ### 6. Ayarlar › Hesap
 

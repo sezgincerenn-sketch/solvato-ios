@@ -397,6 +397,15 @@ public final class AppModel {
         persistence.saveAllDaily(l.daily)
     }
 
+    /// Var olan hesaba girildi: telefondaki Misafir ilerlemesi (istatistikler, meydan okuma kayıtları) silinir; hesaptaki
+    /// eşitlemeyle gelir. Ayarlar kalır (hesaptakiler eşitlemede öne geçer). Değişiklik bildirilmez.
+    public func discardGuestProgress() {
+        applyingSync = true
+        defer { applyingSync = false }
+        stats = Sync.emptyStats
+        persistence.saveAllDaily([:])
+    }
+
     /// Eşitlenecek veriler (telefondaki)
     public var syncLocal: SyncLocal {
         SyncLocal(stats: stats, settings: settings, theme: themeMode, daily: persistence.loadDaily())

@@ -179,7 +179,6 @@ public enum AccountText {
     public static func status(_ s: SyncStatus) -> String {
         s == .synced ? "Az önce eşitlendi" : "Çevrimdışı · bağlanınca eşitlenecek"
     }
-    public static let merged = "İlerlemen hesabına eklendi."
 
     // Ayarlar › Hesap
     public static let settingsGroup = "Hesap"
