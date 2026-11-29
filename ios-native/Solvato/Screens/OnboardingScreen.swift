@@ -2,8 +2,8 @@
 // (Do, Sol; doğru tuştan 1 sn sonra kendiliğinden ilerler) → öğretmen sorusu → Ayarların (anahtar, seviye, günlük hedef,
 // hatırlatma tek ekranda) → hazırsın. Üstte geri oku (ikinci adımdan itibaren), adım noktaları ve "Atla". "Ben öğretmenim"
 // seçilirse sorudan sonra biter ve öğretmen kodu ekranı açılır. Adım sırası ve giriş metinleri SolvatoCore OnboardingFlow'da.
-// Hesap açıkken (hesap.md): Ayarların'dan sonra "İlerlemen kaybolmasın" adımı; ilk ekranda "Hesabın var mı? Giriş yap"
-// (var olan hesaba girilince tanıtım atlanır; yeni hesap açılırsa tanıtım sürer).
+// Hesap açıkken (hesap.md Revize 1) tanıtımdan önce karşılama ekranı (Misafir / Google / Apple; AccountWelcome): Misafir
+// → tanıtım; var olan hesap → tanıtım atlanır; yeni hesap → yaş sorusu, sonra tanıtım ("Adın" Apple/Google adıyla dolu).
 // Kullanım verisi (analitik.md): Ayarların'ın en altında Gizlilik kartı ("Uygulamayı geliştirmemize yardım et", açık
 // gelir); her adım ve tanıtımın nasıl bittiği kullanım olayı olur.
 import SolvatoCore
@@ -24,15 +24,12 @@ struct OnboardingScreen: View {
     @State private var name = ""
     @State private var clef = ClefChoice.treble
     @State private var role: TeacherRole
-    /// İlk ekrandaki "Giriş yap" sayfası açık
-    @State private var signInOpen = false
+    /// Karşılama ekranı açık (ilk görünüşte AccountWelcome'a göre; seçim yapılınca kapanır)
+    @State private var welcome: Bool?
     @Environment(AccountService.self) private var account
     @Environment(AnalyticsService.self) private var analytics
     /// Gizlilik kartındaki anahtar (Ayarların'da "Devam"la kaydedilir)
     @State private var share = true
-
-    /// Hesap adımı var mı (hesap açık ve henüz giriş yapılmadı)
-    private var accounts: Bool { account.enabled && !account.isSignedIn }
 
     init(model: AppModel, onDone: @escaping (OnboardingEnd) -> Void) {
         self.model = model
@@ -59,23 +56,22 @@ struct OnboardingScreen: View {
 
     /// Sonraki adım; öğretmen yolunda sorudan sonra tanıtım biter
     private func next() {
-        if let n = OnboardingFlow.next(after: step, role: role, accounts: accounts) { go(n) } else { onDone(role == .teacher ? .teacher : .done) }
+        if let n = OnboardingFlow.next(after: step, role: role) { go(n) } else { onDone(role == .teacher ? .teacher : .done) }
     }
 
     var body: some View {
-        if signInOpen {
-            // "Hesabın var mı? Giriş yap": ayrı sayfa, Misafir yerine "‹ Geri"
-            AccountChoice(mode: .page, onGuest: { signInOpen = false }) { out in
-                signInOpen = false
+        if welcome ?? showsWelcome {
+            AccountChoice(mode: .welcome, onGuest: closeWelcome) { out in
                 if out == .signedIn {
                     // Var olan hesap: ilerleme ve ayarlar geldi, tanıtım atlanır
                     onDone(.done)
                 } else {
-                    // Yeni hesap açıldı: tanıtım kaldığı yerden sürer
-                    model.settings.name = name.trimmingCharacters(in: .whitespacesAndNewlines)
-                    next()
+                    // Yeni hesap açıldı: tanıtım başlar; "Adın" kutusunda Apple/Google'ın verdiği ad (değiştirilebilir)
+                    if let n = account.takeSuggestedName() { name = n }
+                    closeWelcome()
                 }
             }
+            .onAppear { if welcome == nil { welcome = showsWelcome } }
             .padding(.top, 20)
             .padding(.horizontal, 20)
             .padding(.bottom, 24)
@@ -84,6 +80,7 @@ struct OnboardingScreen: View {
             .background(ThemeColor.bg.color.ignoresSafeArea())
             .accessibilityElement(children: .contain)
             .accessibilityAddTraits(.isModal)
+            .accessibilityLabel(AccountText.welcomeTitle)
         } else {
             steps
                 // Huni: her gösterilen adım (analitik.md)
@@ -92,18 +89,29 @@ struct OnboardingScreen: View {
         }
     }
 
+    /// Karşılama gösterilmeli mi (hesap açık, girişsiz, tanıtım ve karşılama daha önce bitmemiş)
+    private var showsWelcome: Bool {
+        AccountWelcome.shows(enabled: account.enabled, signedIn: account.isSignedIn, settings: model.settings)
+    }
+
+    /// Misafir seçildi, 13 yaş altı "Tamam" ya da hesap açıldı: karşılama bir daha çıkmaz, tanıtım başlar
+    private func closeWelcome() {
+        model.settings.welcomeDone = true
+        if reduceMotion { welcome = false } else { withAnimation(.easeOut(duration: 0.2)) { welcome = false } }
+    }
+
     private var steps: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 0) {
                 // Geri (R28): ilk adımda görünmez ama yeri boş kalır, noktalar kaymaz
                 let showsBack = OnboardingFlow.showsBack(step)
-                BackButton { go(OnboardingFlow.back(from: step, accounts: accounts)) }
+                BackButton { go(OnboardingFlow.back(from: step)) }
                     .opacity(showsBack ? 1 : 0)
                     .disabled(!showsBack)
                     .accessibilityHidden(!showsBack)
                 Spacer(minLength: 8)
                 HStack(spacing: 6) {
-                    ForEach(OnboardingFlow.steps(accounts: accounts), id: \.self) { k in
+                    ForEach(OnboardingFlow.steps, id: \.self) { k in
                         Capsule()
                             .fill(k.rawValue <= step.rawValue ? PaletteColor.violet500.color : ThemeColor.fillStronger.color)
                             .frame(width: k == step ? 18 : 6, height: 6)
@@ -193,13 +201,6 @@ struct OnboardingScreen: View {
                     model.settings.name = name.trimmingCharacters(in: .whitespacesAndNewlines)
                     next()
                 }
-                if accounts {
-                    Button(AccountText.haveAccount) { signInOpen = true }
-                        .font(.ui(FontSize.md, .semibold))
-                        .foregroundStyle(ThemeColor.violetText.color)
-                        .frame(maxWidth: .infinity, minHeight: Touch.min)
-                        .padding(.top, Space.s2)
-                }
             }
         case .teacher:
             VStack(alignment: .leading, spacing: 12) {
@@ -287,9 +288,6 @@ struct OnboardingScreen: View {
                     }
                 }
             }
-        case .account:
-            // Giriş yapılınca hesap adımı listeden düşer; doğrudan "Hazırsın"
-            AccountChoice(mode: .onboarding, onGuest: next) { _ in go(.done) }
         case .done:
             VStack(spacing: 0) {
                 Spacer()

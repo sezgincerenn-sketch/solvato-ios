@@ -181,6 +181,20 @@ struct LinkRow: View {
     }
 }
 
+/// Dokunulmayan bilgi satırı (Ayarlar › Hesap: "Apple ile giriş yapıldı · Az önce eşitlendi")
+struct InfoRow: View {
+    let title: String
+    var sub: String?
+
+    var body: some View {
+        RowTitle(title: title, sub: sub)
+            .padding(.vertical, 12)
+            .padding(.horizontal, 14)
+            .frame(minHeight: 50)
+            .accessibilityElement(children: .combine)
+    }
+}
+
 /// Açma/kapama anahtarlı satır
 struct ToggleRow: View {
     let title: String

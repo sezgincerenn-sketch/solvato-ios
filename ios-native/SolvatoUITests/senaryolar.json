@@ -11,9 +11,18 @@
    "eylem": false,
    "cihazlar": null
   },
-  "tanitim-1-merhaba": {
+  "karsilama": {
    "store": {
     "pianote_settings_v1": "{}",
+    "notalik_rotate_hint_v1": "99"
+   },
+   "splash": false,
+   "eylem": false,
+   "cihazlar": null
+  },
+  "tanitim-1-merhaba": {
+   "store": {
+    "pianote_settings_v1": "{\"welcomeDone\":true}",
     "notalik_rotate_hint_v1": "99"
    },
    "splash": false,

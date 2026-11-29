@@ -21,11 +21,12 @@ final class AccountService {
         case failed
     }
 
-    /// Hesap açmak için bekleyen bilet (sunucu henüz hiçbir şey saklamadı)
+    /// Hesap açmak için bekleyen bilet (sunucu henüz hiçbir şey saklamadı) ve Apple/Google'ın verdiği ilk ad (öneri)
     struct Pending: Equatable {
         let ticket: String
         let provider: AccountProvider
         let appleUser: String
+        let name: String?
     }
 
     private(set) var record: AccountRecord?
@@ -34,6 +35,14 @@ final class AccountService {
     private(set) var busy = false
     /// Kısa bildirim ("İlerlemen hesabına eklendi.")
     let toast = ToastModel()
+    /// Yeni hesap açılınca Apple/Google'dan gelen ilk ad: tanıtımdaki "Adın" kutusuna bir kez önerilir (yalnız bellekte)
+    @ObservationIgnored private var suggestedName: String?
+
+    /// Öneriyi al ve unut
+    func takeSuggestedName() -> String? {
+        defer { suggestedName = nil }
+        return suggestedName
+    }
 
     var isSignedIn: Bool { record != nil }
     var enabled: Bool { AccountConfig.enabled }
@@ -77,12 +86,14 @@ final class AccountService {
             let body: JSON
             let path: String
             var appleUser = ""
+            var given: String?
             switch p {
             case .apple:
                 let c = try await apple.run()
                 body = AccountAPI.appleBody(identityToken: c.identityToken, authorizationCode: c.authorizationCode, nonce: c.nonce)
                 path = AccountAPI.Path.apple
                 appleUser = c.user
+                given = AccountName.suggestion(c.givenName)
             case .google:
                 guard let id = AccountConfig.googleClientId else { return .failed }
                 let c = try await google.run(clientId: id)
@@ -94,8 +105,9 @@ final class AccountService {
             case let .session(token)?:
                 await begin(token: token, record: AccountRecord(provider: p, appleUser: appleUser), existing: true)
                 return .signedIn
-            case let .newAccount(ticket)?:
-                return .needsAge(Pending(ticket: ticket, provider: p, appleUser: appleUser))
+            case let .newAccount(ticket, name)?:
+                // Apple adı telefona doğrudan gelir; Google adı sunucunun yanıtında (saklanmadan)
+                return .needsAge(Pending(ticket: ticket, provider: p, appleUser: appleUser, name: given ?? name))
             case nil:
                 return .failed
             }
@@ -114,6 +126,7 @@ final class AccountService {
         do {
             let res = try await server.send("POST", AccountAPI.Path.account, body: AccountAPI.createBody(ticket: pending.ticket))
             guard case let .session(token)? = AccountAPI.authResult(res) else { return .failed }
+            suggestedName = pending.name
             await begin(token: token, record: AccountRecord(provider: pending.provider, appleUser: pending.appleUser), existing: false)
             return .created
         } catch let e as AccountError {

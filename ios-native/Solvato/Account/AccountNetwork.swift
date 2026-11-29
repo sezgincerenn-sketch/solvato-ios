@@ -95,6 +95,8 @@ struct AppleCredential {
     let authorizationCode: String
     let nonce: String
     let user: String
+    /// İlk ad: Apple yalnız ilk yetkilendirmede verir; yalnız telefonda öneri olarak kullanılır, sunucuya gönderilmez
+    let givenName: String?
 }
 
 @MainActor
@@ -102,11 +104,11 @@ final class AppleSignIn: NSObject, ASAuthorizationControllerDelegate, ASAuthoriz
     private var continuation: CheckedContinuation<AppleCredential, Error>?
     private var nonce = ""
 
-    /// Apple penceresi; ad ve e-posta istenmez (scope yok)
+    /// Apple penceresi; yalnız ad istenir (yeni hesapta "Adın" kutusuna öneri), e-posta istenmez
     func run() async throws -> AppleCredential {
         nonce = Pkce.random()
         let req = ASAuthorizationAppleIDProvider().createRequest()
-        req.requestedScopes = []
+        req.requestedScopes = [.fullName]
         req.nonce = Pkce.sha256(nonce)
         let c = ASAuthorizationController(authorizationRequests: [req])
         c.delegate = self
@@ -122,9 +124,11 @@ final class AppleSignIn: NSObject, ASAuthorizationControllerDelegate, ASAuthoriz
         let token = cred?.identityToken.flatMap { String(data: $0, encoding: .utf8) }
         let code = cred?.authorizationCode.flatMap { String(data: $0, encoding: .utf8) }
         let user = cred?.user
+        let given = cred?.fullName?.givenName
         MainActor.assumeIsolated {
             if let token, let code, let user {
-                continuation?.resume(returning: AppleCredential(identityToken: token, authorizationCode: code, nonce: nonce, user: user))
+                continuation?.resume(
+                    returning: AppleCredential(identityToken: token, authorizationCode: code, nonce: nonce, user: user, givenName: given))
             } else {
                 continuation?.resume(throwing: AccountError.failed)
             }

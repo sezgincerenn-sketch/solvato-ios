@@ -57,11 +57,26 @@ final class ScreenshotTests: XCTestCase {
         try runTanitim(steps)
     }
 
-    /// Hesap (hesap.md): ilk ekrandaki "Hesabın var mı? Giriş yap" sayfası
+    /// Karşılama (hesap.md Revize 1): ilk ekran (Misafir / Google / Apple), Gizlilik Politikası ve Misafir → tanıtım
     @MainActor
-    func testTanitimHesap() throws {
+    func testKarsilama() throws {
         continueAfterFailure = false
-        try runTanitim([("tanitim-0-giris-yap", ["Hesabın var mı? Giriş yap"])])
+        let shots: [(String, String?)] = [
+            ("karsilama", nil), ("karsilama-gizlilik", "Gizlilik Politikası"), ("karsilama-misafir", "Misafir olarak devam et"),
+        ]
+        for (name, tap) in shots {
+            for (theme, tr) in [("dark", "koyu"), ("light", "acik")] {
+                let app = try launch(theme: theme, scenario: "karsilama")
+                let guest = app.buttons["Misafir olarak devam et"]
+                try must(app, guest, "\(name): karşılama açılmadı", shot: "\(name)-hata-\(tr)")
+                if let tap {
+                    app.buttons[tap].tap()
+                    Thread.sleep(forTimeInterval: 0.8)
+                }
+                snap("\(name)-\(tr)")
+                app.terminate()
+            }
+        }
     }
 
     /// Tanıtımın ikinci yarısı (10 dakikalık test sınırına sığsın diye ayrı): Ayarların (üst, alt, saat çarkı), geri, hazır
@@ -74,9 +89,7 @@ final class ScreenshotTests: XCTestCase {
             ("tanitim-4-ayarlar-alt", base + ["^"]),
             ("tanitim-4-saat", base + ["^", "Hatırlatma saati"]),
             ("tanitim-4-geri", base + ["Geri"]),
-            // Hesap adımı (hesap.md): Ayarların'dan sonra; Misafir → Hazırsın
-            ("tanitim-5-hesap", base + ["^", "⏻Günlük hatırlatma", "Devam"]),
-            ("tanitim-6-hazir", base + ["^", "⏻Günlük hatırlatma", "Devam", "Misafir olarak devam et"]),
+            ("tanitim-5-hazir", base + ["^", "⏻Günlük hatırlatma", "Devam"]),
         ]
         try runTanitim(steps)
     }

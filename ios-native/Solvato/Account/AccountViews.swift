@@ -1,6 +1,6 @@
-// Hesap ekranları (docs/ozellikler/hesap.md): "İlerlemen kaybolmasın" sayfası (tanıtım adımı, tanıtımın ilk ekranındaki
-// "Giriş yap" ve Profil / Ayarlar'daki "Hesap aç" aynı görünümü kullanır), yaş sorusu, Profil'deki hesap kartı ve
-// Ayarlar › Hesap. Yazılar SolvatoCore AccountText'te; akış AccountService'te. Hesap kapalıyken hiçbiri görünmez.
+// Hesap ekranları (docs/ozellikler/hesap.md, Revize 1): uygulamanın ilk ekranı olan karşılama (Misafir / Google / Apple),
+// Ayarlar › Hesap › "Hesap aç" sayfası ("İlerlemen kaybolmasın"), ikisinin ortak yaş sorusu ve Ayarlar › Hesap kartı.
+// Yazılar SolvatoCore AccountText'te; akış AccountService'te. Hesap kapalıyken hiçbiri görünmez.
 import AuthenticationServices
 import SolvatoCore
 import SwiftUI
@@ -8,9 +8,9 @@ import SwiftUI
 /// Apple / Google düğmeleri, Misafir ya da Geri, yaş sorusu
 struct AccountChoice: View {
     enum Mode {
-        /// Tanıtımın adımı: altta "Misafir olarak devam et"
-        case onboarding
-        /// Tanıtımın ilk ekranından ya da Profil / Ayarlar'dan: altta "‹ Geri"
+        /// Karşılama (ilk ekran): ortada logo, "Misafir olarak devam et" ana düğme, sonra Google ve Apple
+        case welcome
+        /// Ayarlar › Hesap aç: duyuru kutusu, Apple ve Google, altta "‹ Geri"
         case page
     }
 
@@ -36,12 +36,79 @@ struct AccountChoice: View {
                 tooYoungView
             } else if pending != nil {
                 ageView
+            } else if mode == .welcome {
+                welcomeView
             } else {
                 chooseView
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .disabled(account.busy)
+        .sheet(isPresented: $showPrivacy) { privacySheet }
+    }
+
+    // MARK: Karşılama
+    /// Kısa ekranda ve büyük yazıda kayar; yer varsa içerik ekranı doldurur (logo ortada, bağlantı en altta)
+    private var welcomeView: some View {
+        GeometryReader { g in
+            ScrollView {
+                VStack(spacing: Space.s3) {
+                    Spacer(minLength: Space.s5)
+                    LogoMark(size: 72)
+                        .accessibilityHidden(true)
+                        .padding(.bottom, Space.s2)
+                    Text(AccountText.welcomeTitle)
+                        .font(.ui(FontSize.xxl, .heavy))
+                        .tracking(em: -0.03, size: FontSize.xxl)
+                        .foregroundStyle(ThemeColor.text.color)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityAddTraits(.isHeader)
+                    Text(AccountText.welcomeBody)
+                        .font(.ui(FontSize.md))
+                        .foregroundStyle(ThemeColor.textMuted.color)
+                        .lineHeight(1.5, size: FontSize.md)
+                        .multilineTextAlignment(.center)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: Space.s6)
+                    AppButton(AccountText.guest, size: .lg, block: true, action: onGuest)
+                    note(AccountText.guestNote).padding(.bottom, Space.s3)
+                    errorText
+                    GoogleButton { run(.google) }
+                    AppleButton { run(.apple) }
+                        .frame(height: 56)
+                    note(AccountText.mergeNote)
+                    Spacer(minLength: Space.s4)
+                    Button(AccountText.privacyPolicy) { showPrivacy = true }
+                        .font(.ui(FontSize.sm, .semibold))
+                        .foregroundStyle(ThemeColor.violetText.color)
+                        .frame(minHeight: Touch.min)
+                }
+                .frame(maxWidth: .infinity, minHeight: g.size.height)
+                .overlay { if account.busy { ProgressView().controlSize(.large) } }
+            }
+            .scrollBounceBehavior(.basedOnSize)
+        }
+    }
+
+    private func note(_ s: String) -> some View {
+        Text(s)
+            .font(.ui(FontSize.sm))
+            .foregroundStyle(ThemeColor.textMuted.color)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity)
+    }
+
+    @ViewBuilder
+    private var errorText: some View {
+        if let message {
+            Text(message)
+                .font(.ui(FontSize.sm))
+                .foregroundStyle(ThemeColor.redText.color)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
     }
 
     // MARK: Apple / Google
@@ -59,29 +126,12 @@ struct AccountChoice: View {
             }
             .scrollBounceBehavior(.basedOnSize)
             VStack(spacing: Space.s3) {
-                if let message {
-                    Text(message)
-                        .font(.ui(FontSize.sm))
-                        .foregroundStyle(ThemeColor.redText.color)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
+                errorText
                 AppleButton { run(.apple) }
-                    .frame(height: 52)
-                AppButton(AccountText.google, variant: .secondary, size: .lg, block: true) { run(.google) }
-                switch mode {
-                case .onboarding:
-                    AppButton(AccountText.guest, variant: .ghost, size: .lg, block: true, action: onGuest)
-                    Text(AccountText.guestNote)
-                        .font(.ui(FontSize.sm))
-                        .foregroundStyle(ThemeColor.textMuted.color)
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity)
-                case .page:
-                    AppButton("‹ Geri", variant: .ghost, size: .lg, block: true, action: onGuest)
-                        .accessibilityLabel("Geri")
-                }
+                    .frame(height: 56)
+                GoogleButton { run(.google) }
+                AppButton("‹ Geri", variant: .ghost, size: .lg, block: true, action: onGuest)
+                    .accessibilityLabel("Geri")
             }
             .overlay { if account.busy { ProgressView().controlSize(.large) } }
         }
@@ -106,16 +156,18 @@ struct AccountChoice: View {
         .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.fill.color))
         .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(ThemeColor.border.color, lineWidth: 1))
         .padding(.top, Space.s2)
-        .sheet(isPresented: $showPrivacy) {
-            NavigationStack {
-                Group {
-                    if let m = account.appModel { LegalScreen(model: m, page: .privacy) }
-                }
-                .navigationTitle("Gizlilik")
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar {
-                    ToolbarItem(placement: .topBarTrailing) { Button(AccountText.close) { showPrivacy = false } }
-                }
+    }
+
+    /// Gizlilik metni (karşılamadaki bağlantı ve Hesap aç sayfasındaki duyuru)
+    private var privacySheet: some View {
+        NavigationStack {
+            Group {
+                if let m = account.appModel { LegalScreen(model: m, page: .privacy) }
+            }
+            .navigationTitle("Gizlilik")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) { Button(AccountText.close) { showPrivacy = false } }
             }
         }
     }
@@ -196,6 +248,22 @@ struct AccountChoice: View {
     }
 }
 
+/// "Google ile devam et": çerçeveli düğme, solunda Google'ın renkli "G" logosu (Assets GoogleG; Google'ın giriş düğmesi
+/// kuralı: logo değiştirilmez, yalnız beyaz/koyu zeminde)
+private struct GoogleButton: View {
+    let action: () -> Void
+
+    var body: some View {
+        AppButton(AccountText.google, variant: .secondary, size: .lg, block: true, action: action) {
+            Image("GoogleG")
+                .resizable()
+                .frame(width: 20, height: 20)
+                .accessibilityHidden(true)
+        }
+        .accessibilityLabel(AccountText.google)
+    }
+}
+
 /// Apple'ın standart "Apple ile devam et" düğmesi: açık temada siyah, koyu temada beyaz
 private struct AppleButton: View {
     let action: () -> Void
@@ -230,7 +298,7 @@ private struct AppleButtonRepresentable: UIViewRepresentable {
     }
 }
 
-/// Profil ve Ayarlar'dan açılan "Hesap aç" sayfası (tam ekran; iPad'de 680 pt sütun)
+/// Ayarlar › Hesap'tan açılan "Hesap aç" sayfası (tam ekran; iPad'de 680 pt sütun)
 struct AccountPage: View {
     let onClose: () -> Void
 
@@ -245,52 +313,8 @@ struct AccountPage: View {
     }
 }
 
-/// Profil kartının altındaki hesap kartı: Misafire "Hesap aç", hesaplıya giriş türü ve eşitleme durumu
-struct ProfileAccountCard: View {
-    @Environment(AccountService.self) private var account
-    @State private var open = false
-
-    var body: some View {
-        if account.enabled {
-            let shape = RoundedRectangle(cornerRadius: Radius.lg)
-            Group {
-                if let r = account.record {
-                    row(title: AccountText.signedIn(r.provider), sub: AccountText.status(account.status), chevron: false)
-                        .accessibilityElement(children: .combine)
-                } else {
-                    Button { open = true } label: { row(title: AccountText.openTitle, sub: AccountText.openSub, chevron: true) }
-                        .buttonStyle(.plain)
-                        .accessibilityElement(children: .combine)
-                }
-            }
-            .padding(Space.s4)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(ThemeColor.fill.color, in: shape)
-            .overlay(shape.strokeBorder(ThemeColor.border.color, lineWidth: 1))
-            .fullScreenCover(isPresented: $open) { AccountPage { open = false } }
-        }
-    }
-
-    private func row(title: String, sub: String, chevron: Bool) -> some View {
-        HStack(spacing: Space.s3) {
-            Icon(.users, size: 18)
-                .foregroundStyle(ThemeColor.violetText.color)
-                .frame(width: 36, height: 36)
-                .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.fillStrong.color))
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: 0) {
-                Text(title).font(.ui(FontSize.md, .bold)).foregroundStyle(ThemeColor.text.color)
-                Text(sub).font(.ui(FontSize.sm)).foregroundStyle(ThemeColor.textMuted.color)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            if chevron { Text("›").foregroundStyle(ThemeColor.textMuted.color).accessibilityHidden(true) }
-        }
-        .contentShape(Rectangle())
-    }
-}
-
-/// Ayarlar › Hesap (Diğer'in üstünde): Misafire "Hesap aç"; hesaplıya Çıkış yap ve Hesabı sil (onaylı)
+/// Ayarlar › Hesap (Diğer'in üstünde): Misafire "Hesap aç"; hesaplıya giriş türü ve eşitleme durumu, Çıkış yap ve
+/// Hesabı sil (onaylı)
 struct SettingsAccountGroup: View {
     @Environment(AccountService.self) private var account
     @State private var open = false
@@ -320,7 +344,9 @@ struct SettingsAccountGroup: View {
     @ViewBuilder
     private var group: some View {
             SettingsGroup(title: AccountText.settingsGroup) {
-                if account.isSignedIn {
+                if let r = account.record {
+                    InfoRow(title: AccountText.statusLine(r.provider, account.status))
+                    SettingsDivider()
                     LinkRow(title: AccountText.signOut) { confirmSignOut = true }
                     SettingsDivider()
                     Button { confirmDelete = true } label: {
