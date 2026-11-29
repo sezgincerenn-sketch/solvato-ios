@@ -134,6 +134,7 @@ struct QuizScreen: View {
         .onChange(of: model.exitRequest) { _, _ in showExit.toggle() }
         // Cevap verildiyse ✕ ve kenardan kaydırma onay açar; yoksa sormadan çıkılır (tur-ekranlari.md)
         .onChange(of: round.hasAnswers, initial: true) { _, a in model.roundHasAnswers = a }
+        .onChange(of: round.answeredCount, initial: true) { _, n in model.roundAnswered = n }
     }
 
     private var elapsed: Int { Int(Date().timeIntervalSince(startedAt) * 1000) }

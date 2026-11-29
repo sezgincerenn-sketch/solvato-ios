@@ -93,6 +93,7 @@ struct ChordQuizScreen: View {
         .onChange(of: model.exitRequest) { _, _ in showExit.toggle() }
         // Cevap verildiyse ✕ ve kenardan kaydırma onay açar; yoksa sormadan çıkılır (tur-ekranlari.md)
         .onChange(of: round.hasAnswers, initial: true) { _, a in model.roundHasAnswers = a }
+        .onChange(of: round.answeredCount, initial: true) { _, n in model.roundAnswered = n }
         .onChange(of: land, initial: true) { _, l in
             guard l else { return }
             model.persistence.bumpRotateHint(done: true)

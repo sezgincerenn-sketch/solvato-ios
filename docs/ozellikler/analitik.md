@@ -1,6 +1,7 @@
 # Anonim kullanım analitiği ve admin paneli
 
-Durum: **taslak (29 Kasım 2026), Ceren'in cevaplarıyla.** Sürüm **1.1** (`docs/PLAN.md` Paket 4, `docs/URUN.md` "Veri
+Durum: **uygulandı (29 Kasım 2026)**; panel girişi için Cloudflare Zero Trust kurulumu bekliyor ("Ceren'in
+yapacakları"). Sürüm **1.1** (`docs/PLAN.md` Paket 4, `docs/URUN.md` "Veri
 (1.1)"). Uygulama tarafı `ios-native/`, sunucu ve panel `solvato-admin` (hesap sunucusuyla aynı Worker ve D1). Bitince
 `inceleyici` ajanının karşılaştıracağı ölçüttür.
 
@@ -146,3 +147,13 @@ geliştirilmesi; hukuki sebep: meşru menfaat; anahtar kapatılınca işleme dur
 - Cloudflare **Zero Trust** (ücretsiz) açılması ve Access uygulamasının solfado.destek@gmail.com ile kurulması
   (adımlar uygulama oturumunda).
 - App Store Connect gizlilik beyanının güncellenmesi (1.1 gönderiminden önce).
+
+## Uygulama notları (29 Kasım 2026)
+
+- Anahtar `Settings`'te değil ayrı kayıtta (`solvato_analytics_v1`): hesapla eşitlenmesin ve çıkışta (telefon
+  boşalınca) kapalı seçim kaybolmasın.
+- Tur türleri: konu turu, akor turu, Ritmi Tut, günün meydan okuması, kodla meydan okuma, akor düellosu (oyun). Huni'deki
+  "ilk tur başladı" = bitirilen ya da yarıda bırakılan tur (ayrı "başladı" olayı yok).
+- `study_time` gün bitince (ertesi açılışta) o günün toplamıyla gider; zamanı o gün son sayılan an.
+- Güncellemeyle gelen kullanıcı tanıtımı yeniden açıp "Atla"rsa bildirim yine Ana sayfada gösterilir.
+- Panel ayrı Worker (`panel`), hesap/olay sunucusuyla aynı veritabanını okur; `solvato-admin` README "Kurulum".

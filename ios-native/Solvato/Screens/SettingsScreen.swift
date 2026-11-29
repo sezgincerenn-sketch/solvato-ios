@@ -1,6 +1,6 @@
 // Ayarlar (docs/ozellikler/ayarlar.md, Taslak 1): dört kart — Çalışma (hedef, seviye, anahtar, çalışılacak notalar),
 // Sorular (cevap yöntemi, tuş isimleri, zaman yarışı), Ses ve bildirim (ses, titreşim, hatırlatma ve saati), Hesap
-// (hesap açıkken; hesap.md), Diğer (tema,
+// (hesap açıkken; hesap.md), Diğer (tema, kullanım verisi (analitik.md),
 // tanıtım, gizlilik, lisanslar); en altta İlerlemeyi sıfırla ve sürüm. Değerli satıra dokununca seçim penceresi açılır.
 // Parçalar UI/SettingsRows.swift; yazılar SolvatoCore SettingsText'te. Öğretmen kodu Profil'de (gezinme.md).
 import SolvatoCore
@@ -9,6 +9,7 @@ import SwiftUI
 struct SettingsScreen: View {
     let model: AppModel
     @Environment(AccountService.self) private var account
+    @Environment(AnalyticsService.self) private var analytics
     @State private var reminderMsg = ""
     @State private var confirmReset = false
 
@@ -85,6 +86,11 @@ struct SettingsScreen: View {
                         title: "Tema", value: model.themeMode,
                         options: SettingsText.themeOptions.map { o -> (value: ThemeMode, label: String, sub: String?) in (o.value, o.label, nil) }
                     ) { model.themeMode = $0 }
+                    SettingsDivider()
+                    // Kapatınca bekleyen olaylar ve cihaz kimliği silinir; açınca yeni kimlik (analitik.md)
+                    ToggleRow(title: AnalyticsText.settingsRow, sub: AnalyticsText.settingsSub, on: analytics.enabled) {
+                        analytics.setEnabled(!analytics.enabled)
+                    }
                     SettingsDivider()
                     LinkRow(title: "Tanıtımı tekrar göster") { model.showTutorial() }
                     SettingsDivider()

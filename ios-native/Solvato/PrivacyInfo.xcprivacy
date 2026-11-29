@@ -4,7 +4,9 @@
   Solvato gizlilik bildirimi (Apple privacy manifest), native sürüm.
   Misafir kullanımda veri toplanmaz. Hesap açan kullanıcı (13+, isteğe bağlı; docs/ozellikler/hesap.md) için Apple /
   Google kullanıcı kimliği (User ID) ve ilerleme ile ayarlar (Other User Content) kendi sunucumuzda; kullanıcıya bağlı,
-  yalnız uygulamanın çalışması için, takip yok. "Required reason API" kullanımları:
+  yalnız uygulamanın çalışması için, takip yok. Anonim kullanım verisi (docs/ozellikler/analitik.md; Ayarlar'dan
+  kapatılabilir): kullanım olayları (Product Interaction) ve rastgele cihaz kimliği (Device ID), kullanıcıya bağlı değil,
+  yalnız analitik, takip yok. "Required reason API" kullanımları:
   - UserDefaults: yalnızca bu uygulamanın kendi ayarları (UI testinde tema; CA92.1).
   - Sistem açılış saati (CACurrentMediaTime / ses birimi saati): Ritmi Tut'ta metronom ile dokunuş arasındaki süreyi
     uygulama içinde ölçmek için (35F9.1). Cihaz dışına çıkmaz.
@@ -39,6 +41,30 @@
 			<key>NSPrivacyCollectedDataTypePurposes</key>
 			<array>
 				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeProductInteraction</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypeDeviceID</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAnalytics</string>
 			</array>
 		</dict>
 	</array>

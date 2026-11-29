@@ -36,6 +36,11 @@ struct ChordDuelScreen: View {
         .toolbar(game == nil ? .visible : .hidden, for: .navigationBar)
         .navigationBarBackButtonHidden(game != nil)
         .onChange(of: game?.hasAnswers ?? false, initial: true) { _, a in model.roundHasAnswers = a }
+        .onChange(of: game?.index ?? 0, initial: true) { _, n in model.roundAnswered = n }
+        // Düello bitti: kullanım olayı (analitik.md)
+        .onChange(of: game?.finished ?? false) { _, done in
+            if done, let g = game { model.trackDuelEnd(level: level, questions: g.questions.count, correct: g.scores.reduce(0, +)) }
+        }
         .onChange(of: model.exitRequest) { _, _ in
             if confirmExit {
                 confirmExit = false

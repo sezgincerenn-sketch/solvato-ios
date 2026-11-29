@@ -3,8 +3,9 @@
 # .github/workflows/native-ekranlar.yml koşar; bir kural bozulursa hata koduyla biter (iş kırmızı olur).
 #   python3 scripts/native-guvenlik.py                 # kaynak: ağ API'leri, dış adresler, bağımlılıklar, gizlilik bildirimi
 #   python3 scripts/native-guvenlik.py --paket X.app   # derlenmiş paket: ATS gevşetmesi yok, gizlilik bildirimi pakette
-# Kurallar: ağ isteği yalnız hesap kodunda (Solvato/Account/AccountNetwork.swift) ve yalnız kendi sunucumuza
-# (AccountConfig.serverBase, `https://…workers.dev`; docs/ozellikler/hesap.md); Google'ın giriş sayfası yalnız sistemin
+# Kurallar: ağ isteği yalnız hesap kodunda (Solvato/Account/AccountNetwork.swift) ve anonim kullanım verisinde
+# (Solvato/Analytics/AnalyticsNetwork.swift), yalnız kendi sunucumuza (AccountConfig.serverBase,
+# AnalyticsConfig.serverBase: `https://…workers.dev`; docs/ozellikler/hesap.md, analitik.md); Google'ın giriş sayfası yalnız sistemin
 # güvenli penceresinde açılır. Misafirde hiç istek yok. App Store bağlantısı yalnız paylaşılan metnin içinde
 # (AppStoreLink.swift); üçüncü taraf kod yok (yalnız SolvatoCore); gizlilik bildirimi yalnız kullanılan API'leri beyan eder.
 import plistlib
@@ -29,13 +30,17 @@ FORBIDDEN = [
     (r"(?<![A-Za-z])Link\([^)]*destination:", "SwiftUI Link"),
     (r"\bData\(contentsOf:\s*URL\(string:", "uzak adresten veri"),
 ]
-# Ağ isteği yapan API'lere yalnız bu dosyada izin var (hesap: kendi sunucumuz)
-NETWORK_ALLOWED = {"Solvato/Account/AccountNetwork.swift": {"URLSession"}}
+# Ağ isteği yapan API'lere yalnız bu dosyalarda izin var (hesap ve kullanım verisi: kendi sunucumuz)
+NETWORK_ALLOWED = {
+    "Solvato/Account/AccountNetwork.swift": {"URLSession"},
+    "Solvato/Analytics/AnalyticsNetwork.swift": {"URLSession"},
+}
 # Dış adres yalnız burada: paylaşım metnine giren App Store bağlantısı; hesapta kendi sunucumuz ve Google'ın giriş sayfası
 SERVER_URL = r"https://[a-z0-9-]+(\.[a-z0-9-]+)*\.workers\.dev"
 URL_ALLOWED = {
     "SolvatoCore/Sources/SolvatoCore/Logic/AppStoreLink.swift": [r"https://apps\.apple\.com/"],
     "SolvatoCore/Sources/SolvatoCore/App/Account.swift": [SERVER_URL + r"$", r"https://accounts\.google\.com/o/oauth2/v2/auth$"],
+    "SolvatoCore/Sources/SolvatoCore/App/Analytics.swift": [SERVER_URL + r"$"],
 }
 # Gizlilik bildirimindeki "required reason API" beyanları: tür → gerekçe
 PRIVACY_APIS = {
@@ -43,11 +48,14 @@ PRIVACY_APIS = {
     "NSPrivacyAccessedAPICategorySystemBootTime": ["35F9.1"],
 }
 
-# Toplanan veri türleri (yalnız hesap açan kullanıcı; hesap.md): kimlik ve ilerleme, kullanıcıya bağlı, takip yok,
-# yalnız uygulamanın çalışması için
+# Toplanan veri türleri → (amaçlar, kullanıcıya bağlı mı). Hesap (hesap.md): kimlik ve ilerleme, bağlı, yalnız
+# uygulamanın çalışması için. Kullanım verisi (analitik.md): olaylar ve rastgele cihaz kimliği, bağlı değil, analitik.
+# Hiçbiri takip için değil.
 COLLECTED = {
-    "NSPrivacyCollectedDataTypeUserID": ["NSPrivacyCollectedDataTypePurposeAppFunctionality"],
-    "NSPrivacyCollectedDataTypeOtherUserContent": ["NSPrivacyCollectedDataTypePurposeAppFunctionality"],
+    "NSPrivacyCollectedDataTypeUserID": (["NSPrivacyCollectedDataTypePurposeAppFunctionality"], True),
+    "NSPrivacyCollectedDataTypeOtherUserContent": (["NSPrivacyCollectedDataTypePurposeAppFunctionality"], True),
+    "NSPrivacyCollectedDataTypeProductInteraction": (["NSPrivacyCollectedDataTypePurposeAnalytics"], False),
+    "NSPrivacyCollectedDataTypeDeviceID": (["NSPrivacyCollectedDataTypePurposeAnalytics"], False),
 }
 
 errors: list[str] = []
@@ -80,12 +88,15 @@ def check_sources() -> None:
                 if not any(re.match(a, url) for a in URL_ALLOWED.get(rel, [])):
                     errors.append(f"{rel}:{n}: dış adres: {url}")
     # Sunucu adresi girildiyse yalnız https ve workers.dev
-    acc = (NATIVE / "SolvatoCore/Sources/SolvatoCore/App/Account.swift").read_text(encoding="utf-8")
-    m = re.search(r"serverBase: String\? = (.+)$", acc, re.M)
-    base = m.group(1).strip() if m else "?"
-    if base != "nil" and not re.fullmatch('"' + SERVER_URL + '"', base):
-        errors.append(f"Account.swift: sunucu adresi yalnız https://…workers.dev olabilir: {base}")
-    print(f"Kaynak taraması: {len(files)} Swift dosyası · ağ isteği yalnız {sorted(NETWORK_ALLOWED)} · sunucu: {base}")
+    bases = []
+    for name in ["Account.swift", "Analytics.swift"]:
+        src = (NATIVE / "SolvatoCore/Sources/SolvatoCore/App" / name).read_text(encoding="utf-8")
+        m = re.search(r"serverBase: String\? = (.+)$", src, re.M)
+        base = m.group(1).strip() if m else "?"
+        if base != "nil" and not re.fullmatch('"' + SERVER_URL + '"', base):
+            errors.append(f"{name}: sunucu adresi yalnız https://…workers.dev olabilir: {base}")
+        bases.append(base)
+    print(f"Kaynak taraması: {len(files)} Swift dosyası · ağ isteği yalnız {sorted(NETWORK_ALLOWED)} · sunucu: {bases}")
 
 
 def check_dependencies() -> None:
@@ -121,7 +132,7 @@ def check_privacy(data: bytes, where: str) -> None:
     collected = {}
     for d in p.get("NSPrivacyCollectedDataTypes", []):
         t = d.get("NSPrivacyCollectedDataType")
-        collected[t] = d.get("NSPrivacyCollectedDataTypePurposes")
+        collected[t] = (d.get("NSPrivacyCollectedDataTypePurposes"), d.get("NSPrivacyCollectedDataTypeLinked"))
         if d.get("NSPrivacyCollectedDataTypeTracking") is not False:
             errors.append(f"{where}: {t} takip için kullanılmamalı")
     if collected != COLLECTED:

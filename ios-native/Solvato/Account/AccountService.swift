@@ -136,6 +136,7 @@ final class AccountService {
     private func begin(token: String, record r: AccountRecord, existing: Bool) async {
         guard let model else { return }
         SessionKeychain.write(token)
+        model.track(.account(existing ? .signin : .created))
         record = r
         model.persistence.save(r)
         // Oturum kendiliğinden kapanmıştı (iptal, 401) ve aynı hesaba dönülüyor: cihaz kimliği ve taban korunur, yoksa
@@ -158,6 +159,7 @@ final class AccountService {
     func signOut() async -> Bool {
         await sync()
         guard status == .synced, !(persistence?.loadSyncState()?.pending ?? false) else { return false }
+        model?.track(.account(.signout))
         endSession(wipe: true)
         return true
     }
@@ -175,6 +177,7 @@ final class AccountService {
             return false
         }
         // Yeni hesap açılırsa telefondaki her şey o hesaba taşınır (eşitleme kaydı silinir)
+        model?.track(.account(.deleted))
         endSession(wipe: false, keepSync: false)
         return true
     }

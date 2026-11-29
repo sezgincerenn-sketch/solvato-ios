@@ -1,8 +1,8 @@
 # Solfado (kod adı Solvato)
 
 Piyano öğrencileri için nota okuma, ritim, akor ve müzik terimleri pratiği. iPhone ve iPad uygulaması: **Swift +
-SwiftUI** (`ios-native/`), yalnız Apple çatıları, üçüncü taraf kod yok. Sunucu yok, hesap yok; tüm ilerleme telefonda
-(isteğe bağlı hesap yazıldı ama kapalı, aşağıda "Hesap").
+SwiftUI** (`ios-native/`), yalnız Apple çatıları, üçüncü taraf kod yok. İlerleme telefonda; isteğe bağlı hesapla kendi
+sunucumuzda (aşağıda "Hesap"). Anonim kullanım verisi Ayarlar'dan kapatılabilir (aşağıda "Kullanım verisi").
 
 Uygulama 21–27 Kasım 2026'da React + Capacitor sürümünden birebir native'e taşındı (`docs/PLAN.md` Paket 0,
 `docs/ozellikler/native-ios.md`). React kodu main'den silindi; son hâli **`web-arsiv`** dalında (Android işi başlayınca
@@ -147,6 +147,15 @@ ios-native/
   (yaş, istekler, metinler); uygulama `Solvato/Account/` (servis, Keychain, Apple/Google girişi, ekranlar). Ağ kodu
   yalnız `AccountNetwork.swift`'te (güvenlik taraması). Yeni kayıtlar `solvato_sync_v1`, `solvato_account_v1`;
   `AppModel.onChange` eşitlenen veri değişince haber verir.
+- **Kullanım verisi (1.1, `docs/ozellikler/analitik.md`):** anonim olaylar kendi sunucumuza (`solvato-admin`
+  `POST /v1/events`; panel aynı repoda). Olay listesi ve alanları tek yerde: `SolvatoCore/App/Analytics.swift`
+  (`AnalyticsEvent`, sunucu şeması `AnalyticsEvent.schema` ile aynı; kayıt `AnalyticsState`, anahtar
+  `solvato_analytics_v1`: anahtar açık/kapalı, rastgele cihaz kimliği, sıra; hesapla eşitlenmez, çıkışta silinmez).
+  Olayları `AppModel.track` üretir (tur sonu ve yarıda çıkış, ders, tanıtım sonu, öğretmen kodu, hatırlatma, çalışma
+  süresi); tanıtım adımları ve hesap olayları ekranlardan/hesap servisinden. Uygulama `Solvato/Analytics/`
+  (`AnalyticsService`: açılışta ve arka plana geçerken en çok 200'lük partiler; ağ yalnız `AnalyticsNetwork.swift`'te).
+  Tanıtımda Ayarların'ın altında Gizlilik kartı, Ayarlar › Diğer'de "Kullanım verisi paylaş"; güncellemeyle gelen
+  kullanıcıya Ana sayfada bir kez bildirim, görünmeden hiçbir şey gitmez. UI test senaryolarında hiçbir şey kaydedilmez.
 - **Turdan çıkış (yalnız native, `docs/ozellikler/tur-ekranlari.md`):** ✕ ve kenardan kaydırma `AppModel.exitRound`'u
   çağırır: turda cevap verildiyse (`roundHasAnswers`, ekran `hasAnswers`'tan bildirir) onay açılır, yoksa sormadan geri
   dönülür. Akor düellosunda da ✕.

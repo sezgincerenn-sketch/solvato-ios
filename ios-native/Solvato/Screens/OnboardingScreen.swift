@@ -4,14 +4,16 @@
 // seçilirse sorudan sonra biter ve öğretmen kodu ekranı açılır. Adım sırası ve giriş metinleri SolvatoCore OnboardingFlow'da.
 // Hesap açıkken (hesap.md): Ayarların'dan sonra "İlerlemen kaybolmasın" adımı; ilk ekranda "Hesabın var mı? Giriş yap"
 // (var olan hesaba girilince tanıtım atlanır; yeni hesap açılırsa tanıtım sürer).
+// Kullanım verisi (analitik.md): Ayarların'ın en altında Gizlilik kartı ("Uygulamayı geliştirmemize yardım et", açık
+// gelir); her adım ve tanıtımın nasıl bittiği kullanım olayı olur.
 import SolvatoCore
 import SwiftUI
 import UIKit
 
 struct OnboardingScreen: View {
     let model: AppModel
-    /// Tanıtım bitti; true ise öğretmen kodu ekranı açılsın (öğretmen yolu)
-    let onDone: (_ openTeacher: Bool) -> Void
+    /// Tanıtım bitti: "Başlayalım", "Atla" ya da öğretmen yolu (öğretmen kodu ekranı açılır)
+    let onDone: (OnboardingEnd) -> Void
 
     @State private var step = OnboardingStep.intro
     @State private var level = 0
@@ -25,11 +27,14 @@ struct OnboardingScreen: View {
     /// İlk ekrandaki "Giriş yap" sayfası açık
     @State private var signInOpen = false
     @Environment(AccountService.self) private var account
+    @Environment(AnalyticsService.self) private var analytics
+    /// Gizlilik kartındaki anahtar (Ayarların'da "Devam"la kaydedilir)
+    @State private var share = true
 
     /// Hesap adımı var mı (hesap açık ve henüz giriş yapılmadı)
     private var accounts: Bool { account.enabled && !account.isSignedIn }
 
-    init(model: AppModel, onDone: @escaping (_ openTeacher: Bool) -> Void) {
+    init(model: AppModel, onDone: @escaping (OnboardingEnd) -> Void) {
         self.model = model
         self.onDone = onDone
         _role = State(initialValue: OnboardingFlow.initialRole(model.settings))
@@ -54,7 +59,7 @@ struct OnboardingScreen: View {
 
     /// Sonraki adım; öğretmen yolunda sorudan sonra tanıtım biter
     private func next() {
-        if let n = OnboardingFlow.next(after: step, role: role, accounts: accounts) { go(n) } else { onDone(role == .teacher) }
+        if let n = OnboardingFlow.next(after: step, role: role, accounts: accounts) { go(n) } else { onDone(role == .teacher ? .teacher : .done) }
     }
 
     var body: some View {
@@ -64,7 +69,7 @@ struct OnboardingScreen: View {
                 signInOpen = false
                 if out == .signedIn {
                     // Var olan hesap: ilerleme ve ayarlar geldi, tanıtım atlanır
-                    onDone(false)
+                    onDone(.done)
                 } else {
                     // Yeni hesap açıldı: tanıtım kaldığı yerden sürer
                     model.settings.name = name.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -81,6 +86,9 @@ struct OnboardingScreen: View {
             .accessibilityAddTraits(.isModal)
         } else {
             steps
+                // Huni: her gösterilen adım (analitik.md)
+                .onChange(of: step, initial: true) { _, s in model.track(.onboardingStep(s)) }
+                .onAppear { share = analytics.enabled }
         }
     }
 
@@ -104,7 +112,7 @@ struct OnboardingScreen: View {
                 .accessibilityHidden(true)
                 Spacer(minLength: 8)
                 if step != .done {
-                    Button("Atla") { onDone(false) }
+                    Button("Atla") { onDone(.skipped) }
                         .font(.ui(FontSize.md))
                         .foregroundStyle(ThemeColor.textMuted.color)
                         .padding(.vertical, 10)
@@ -245,6 +253,11 @@ struct OnboardingScreen: View {
                                 }
                             }
                         }
+                        // Kullanım verisi (analitik.md): açık gelir
+                        sectionTitle(AnalyticsText.cardTitle)
+                        AppCard(padding: 0) {
+                            ToggleRow(title: AnalyticsText.toggle, sub: AnalyticsText.toggleSub, on: share) { share.toggle() }
+                        }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.top, 8)
@@ -252,6 +265,7 @@ struct OnboardingScreen: View {
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 primary("Devam") {
+                    analytics.setEnabled(share)
                     model.settings.clef = clef
                     model.settings.level = Self.levels[level].level
                     model.settings.levelProgress = LevelProgress(n: 0, c: 0)
@@ -285,7 +299,7 @@ struct OnboardingScreen: View {
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: 300)
                 Spacer()
-                primary("Başlayalım") { onDone(false) }
+                primary("Başlayalım") { onDone(.done) }
             }
             .frame(maxWidth: .infinity)
         }

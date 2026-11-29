@@ -119,17 +119,21 @@ final class ToastModel {
 
 struct ToastView: View {
     let model: ToastModel
+    /// Uzun bildirim (ör. analitik duyurusu) iki-üç satıra kırılır
+    var multiline = false
     var body: some View {
         if let m = model.message {
             Text(m)
                 .font(.ui(FontSize.sm, .semibold))
                 .foregroundStyle(PaletteColor.violet100.color)
-                .lineLimit(1)
-                .fixedSize()
+                .lineLimit(multiline ? 3 : 1)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: !multiline, vertical: true)
                 .padding(.vertical, 10)
                 .padding(.horizontal, Space.s4)
                 .background(RoundedRectangle(cornerRadius: Radius.md).fill(PaletteColor.violet950.color))
                 .shadow(BoxShadow.raised)
+                .padding(.horizontal, multiline ? Space.s5 : 0)
                 .padding(.bottom, Space.s6)
                 .frame(maxHeight: .infinity, alignment: .bottom)
                 .accessibilityAddTraits(.updatesFrequently)

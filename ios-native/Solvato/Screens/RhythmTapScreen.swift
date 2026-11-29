@@ -54,6 +54,7 @@ struct RhythmTapScreen: View {
         .onChange(of: model.exitRequest) { _, _ in if showExit { showExit = false } else { askExit() } }
         // Denenmiş ritim varsa ✕ ve kenardan kaydırma onay açar; yoksa sormadan çıkılır (tur-ekranlari.md)
         .onChange(of: round.hasAnswers, initial: true) { _, a in model.roundHasAnswers = a }
+        .onChange(of: round.answeredCount, initial: true) { _, n in model.roundAnswered = n }
         // VoiceOver: sonuç başlığı ve ipucu duyurulur
         .onChange(of: round.phase == .result) { _, done in
             guard done, let s = round.summary else { return }
