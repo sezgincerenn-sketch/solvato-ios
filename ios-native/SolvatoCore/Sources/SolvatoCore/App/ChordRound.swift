@@ -1,6 +1,6 @@
 // Akor turu akışı (web src/screens/ChordQuizSession.tsx): 10 soru, üç tür (porteden tanı, tuşlardan bul, akoru bas).
 // Şık seç ya da tuşlara bas → "Kontrol Et ✓"; doğruda +10 XP ve 1,5 sn sonra geçiş; yanlışta ya da süre dolunca doğru
-// cevap ve "Sıradaki". Bütün yazılar burada; SwiftUI ekranı (Screens/ChordQuizScreen) yalnız çizer.
+// cevap ve "Sıradaki"; sonuç ve ipucu kartın altındaki mesaj alanında (QuizMessage). Bütün yazılar burada; SwiftUI ekranı (Screens/ChordQuizScreen) yalnız çizer.
 import Foundation
 
 public struct ChordRound: Equatable, Sendable {
@@ -17,6 +17,7 @@ public struct ChordRound: Equatable, Sendable {
     public private(set) var choice: String?
     public private(set) var score = 0
     private(set) var answers: [Int: RoundAnswer] = [:]
+    /// İpucu açık mı (akorun formülü mesaj alanında; kullanici-testi-revize-2.md §2)
     public var showFormula = false
 
     public static let length = 10
@@ -116,15 +117,7 @@ public struct ChordRound: Equatable, Sendable {
         return usesPiano ? "Tuşlara Bas..." : "Seçenek Seç..."
     }
 
-    /// Doğruda alttaki bildirim
-    public var successToast: String { "Harika! \(question.chord.label) (+\(Self.pointsPerCorrect) XP)" }
-    /// Yanlışta / süre dolunca kutunun başlığı: (önek, akor etiketi)
-    public var wrongTitle: (prefix: String, label: String) {
-        ((state == .timeout ? "Süre doldu. " : "") + "Doğru cevap: ", question.chord.label)
-    }
-
     public var notesLine: String { "Notalar: " + question.chord.noteNames.joined(separator: " – ") }
-    public var formulaTitle: String { showFormula ? "Gizle" : "Formülü Göster" }
     public var emptyKeysText: String { "\(question.chord.keys.count) tuşa bas…" }
 
     public enum OptionState: Sendable { case idle, chosen, correct, wrong, reveal }

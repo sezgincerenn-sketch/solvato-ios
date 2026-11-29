@@ -145,10 +145,11 @@ public struct QuizRound: Equatable, Sendable {
         return "Nota doğru, oktav yanlış: bu nota \(name) (\(t.octave). oktav)."
     }
 
-    /// Yanlış cevapta "Senin cevabın: Fa" (R1, Ceren 26 Kasım): yalnız nota sorularında; süre dolduysa ve oktav
-    /// yanlışsa (ayrı yazısı var) yok. Oktav rakamı atılır, "#" → "♯".
+    /// Yanlış cevapta "Senin cevabın: Fa" (R1, Ceren 26 Kasım; kullanici-testi-revize-2.md §2 ile bütün soru türlerinde):
+    /// süre dolduysa ve oktav yanlışsa (ayrı yazısı var) yok. Nota sorusunda oktav rakamı atılır, "#" → "♯".
     public var yourAnswer: String? {
-        guard isNote, answerState == .wrong, !wrongOctave, let s = selected, s != "__timeout__" else { return nil }
+        guard answerState == .wrong, !wrongOctave, let s = selected, s != "__timeout__" else { return nil }
+        guard isNote else { return s }
         return String(s.reversed().drop { $0.isNumber }.reversed()).replacingOccurrences(of: "#", with: "♯")
     }
 

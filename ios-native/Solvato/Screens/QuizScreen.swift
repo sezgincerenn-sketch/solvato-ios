@@ -1,6 +1,9 @@
 // Soru turu: üstte çıkış, adım noktaları ve doğru sayısı; soru kartı (porte, ritim, terim, yazım, kulak); altta
 // klavye ya da şıklar; yanlışta açıklama ve "Sıradaki". Web karşılığı src/screens/QuizSession.tsx. Akış ve bütün yazılar
 // SolvatoCore QuizRound'dan (testli); burada yalnızca çizim. iPad'de 2 oktav, yan ekranda 3 oktav ve iki sütun.
+// Kartın boyu cevaptan ve ipucundan bağımsız; ipucu, doğru/yanlış ve süre doldu kartın hemen altındaki sabit mesaj
+// alanında (UI/QuizMessageArea); süre çubuğu ve "Sıradaki"nin yeri hep ayrılır, klavye ve şıklar kaymaz
+// (kullanici-testi-revize-2.md §2).
 // Yan ekranda şıklı sorular (ritim, terim, yazım, kulak): solda soru, sağda şıklar; iki sütun ayrı kayar, ekran taşmaz
 // (kullanici-testi-revize.md madde 5). Klavyeli soruda klavye altta tam genişlikte.
 // Doğruda "ting" + başarı titreşimi + şıkta yeşil nabız + notanın zıplaması; yanlışta "dum" + hata titreşimi + sallanma.
@@ -52,9 +55,12 @@ struct QuizScreen: View {
                 ThemeColor.bg.color.ignoresSafeArea()
                 VStack(spacing: 0) {
                     topBar
-                    if let s = timerSeconds, round.answerState == .pending {
-                        TimerBar(seconds: round.seconds(base: s)) { finish(round.timeout(timeMs: elapsed)) }
-                            .id(round.index)
+                    if let s = timerSeconds {
+                        // Cevaptan sonra yeri boş kalır (soru alanı kaymasın)
+                        TimerBar(seconds: round.seconds(base: s), running: round.answerState == .pending) {
+                            finish(round.timeout(timeMs: elapsed))
+                        }
+                        .id(round.index)
                     }
                     if land && !round.usesPiano {
                         // Yan düzen, şıklı soru: solda soru başlığı ve kartı, sağda şıklar ve "Sıradaki"
@@ -63,7 +69,7 @@ struct QuizScreen: View {
                                 VStack(alignment: .leading, spacing: 0) {
                                     header
                                     promptCard(height: screenHeight)
-                                    if round.showExplanation { landExplanation }
+                                    messageArea.padding(.top, Space.s2)
                                 }
                                 .padding(.bottom, 12)
                             }
@@ -78,7 +84,7 @@ struct QuizScreen: View {
                             ScrollView {
                                 VStack(alignment: .leading, spacing: 0) {
                                     header
-                                    if round.showExplanation { landExplanation }
+                                    messageArea
                                 }
                             }
                             .frame(width: (geo.size.width - 32 - 14) * 0.4)
@@ -93,18 +99,18 @@ struct QuizScreen: View {
                                 VStack(alignment: .leading, spacing: 0) {
                                     header.padding(.horizontal, Space.s4)
                                     // Web clamp(…, 44vh, …): vh tam ekran yüksekliği
-                                    promptCard(height: screenHeight).padding(.horizontal, Space.s4).padding(.bottom, 12)
-                                    if round.showExplanation { explanation.id(Self.explanationID) }
+                                    promptCard(height: screenHeight).padding(.horizontal, Space.s4).padding(.bottom, Space.s2)
+                                    messageArea.id(Self.messageID).padding(.horizontal, Space.s4).padding(.bottom, Space.s2)
                                 }
                             }
                             .scrollBounceBehavior(.basedOnSize)
-                            // Yanlışta açıklama kartı klavyenin altında kalmasın (küçük telefon; Ceren, 26 Kasım):
-                            // soru alanı kartı gösterecek kadar kayar; sığıyorsa kaydırma olmaz
-                            .onChange(of: round.showExplanation) { _, shown in
-                                guard shown else { return }
+                            // Küçük telefonda mesaj alanı klavyenin altında kalmasın (Ceren, 26 Kasım): ipucu ya da sonuç
+                            // gelince soru alanı mesajı gösterecek kadar kayar; sığıyorsa kaydırma olmaz
+                            .onChange(of: round.message) { _, m in
+                                guard m != .none else { return }
                                 Task { @MainActor in
                                     try? await Task.sleep(for: .milliseconds(120))
-                                    withAnimation(.easeOut(duration: 0.25)) { proxy.scrollTo(Self.explanationID, anchor: .bottom) }
+                                    withAnimation(.easeOut(duration: 0.25)) { proxy.scrollTo(Self.messageID, anchor: .bottom) }
                                 }
                             }
                         }
@@ -236,47 +242,25 @@ struct QuizScreen: View {
     // MARK: Soru kartı
     private func promptCard(height: Double) -> some View {
         let q = round.question
-        let st = round.answerState
+        // Boy cevaptan ve ipucundan bağımsız (revize-2 §2): yalnız soru türüne ve ekrana göre
         let minH: Double =
             q.category == .writing
             ? 0
             : round.isNote
-                ? (land ? 0 : st == .wrong ? 170 : min(400, max(240, height * 0.44)))
-                : land ? 140 : (st == .wrong ? 120 : min(340, max(200, height * 0.38)))
+                ? (land ? 0 : min(400, max(240, height * 0.44)))
+                : land ? 140 : min(340, max(200, height * 0.38))
         return VStack(spacing: 0) {
             Spacer(minLength: 0)
             promptContent
             Spacer(minLength: 0)
-            if round.showHint && round.hintAvailable {
-                Text(round.hintText)
-                    .font(.ui(FontSize.sm, .medium))
-                    .foregroundStyle(ThemeColor.amberText.color)
-                    .padding(.vertical, 9)
-                    .padding(.horizontal, 14)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(RoundedRectangle(cornerRadius: Radius.md).fill(PaletteColor.amber500.opacity(0.1)))
-                    .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(PaletteColor.amber500.opacity(0.25), lineWidth: 1))
-                    .padding([.horizontal, .bottom], 12)
-                    .slideUpOnAppear()
-            }
         }
         .padding(q.category == .writing ? EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14) : EdgeInsets())
         .frame(maxWidth: .infinity, minHeight: minH)
         .background(RoundedRectangle(cornerRadius: Radius.lg).fill(ThemeColor.paper.color))
         .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(ThemeColor.border.color, lineWidth: 1))
-        .overlay(alignment: .topTrailing) { if round.hintAvailable { hintButton } }
-        .overlay(alignment: .bottom) {
-            if round.isNote && st == .correct {
-                Text(q.correctAnswer)
-                    .font(.ui(FontSize.xl, .heavy))
-                    .tracking(em: -0.01, size: FontSize.xl)
-                    .foregroundStyle(ThemeColor.greenText.color)
-                    .padding(.vertical, 6)
-                    .padding(.horizontal, 18)
-                    .background(Capsule().fill(PaletteColor.green400.opacity(0.16)))
-                    .overlay(Capsule().strokeBorder(PaletteColor.green400.opacity(0.45), lineWidth: 1))
-                    .padding(.bottom, 14)
-                    .popInOnAppear()
+        .overlay(alignment: .topTrailing) {
+            if round.hintAvailable {
+                HintButton(on: round.showHint) { round.showHint.toggle() }.padding(.top, 10).padding(.trailing, 12)
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: Radius.lg))
@@ -337,79 +321,11 @@ struct QuizScreen: View {
         }
     }
 
-    private var hintButton: some View {
-        let on = round.showHint
-        return Button { withAnimation(.easeOut(duration: 0.18)) { round.showHint.toggle() } } label: {
-            HStack(spacing: 4) {
-                Icon(.bulb, size: 14)
-                Text("İpucu")
-            }
-            .font(.ui(FontSize.sm, .semibold))
-            .foregroundStyle((on ? ThemeColor.amberText : ThemeColor.textMuted).color)
-            .padding(.vertical, 7)
-            .padding(.horizontal, 12)
-            .background(Capsule().fill(on ? PaletteColor.amber500.opacity(0.2) : ThemeColor.fillStrong.color))
-            .overlay(Capsule().strokeBorder(on ? PaletteColor.amber500.opacity(0.45) : ThemeColor.border.color, lineWidth: 1))
-        }
-        .buttonStyle(.plain)
-        .padding(.top, 10)
-        .padding(.trailing, 12)
-        .accessibilityValue(on ? "Açık" : "Kapalı")
-    }
+    // MARK: Mesaj alanı
+    private static let messageID = "message"
 
-    // MARK: Açıklama
-    private static let explanationID = "explanation"
-
-    /// "Senin cevabın: Fa · " (R1); yoksa boş
-    private func yourAnswer(_ size: Double) -> Text {
-        guard let a = round.yourAnswer else { return Text(verbatim: "") }
-        return Text("Senin cevabın: ").foregroundStyle(ThemeColor.textMuted.color).font(.ui(size, .semibold))
-            + Text(a).foregroundStyle(ThemeColor.redText.color).font(.ui(size, .bold))
-            + Text(verbatim: " · ").foregroundStyle(ThemeColor.textMuted.color).font(.ui(size))
-    }
-
-    private var explanation: some View {
-        HStack(alignment: .top, spacing: 10) {
-            Text("✕").font(.ui(FontSize.sm)).foregroundStyle(ThemeColor.redText.color).padding(.top, 1)
-            VStack(alignment: .leading, spacing: 2) {
-                // R1: nota sorusunda yanlışta önce öğrencinin cevabı
-                (yourAnswer(FontSize.md) + Text("Doğru cevap: ").foregroundStyle(ThemeColor.redText.color).font(.ui(FontSize.md, .semibold))
-                    + Text(round.question.correctAnswer).foregroundStyle(ThemeColor.greenText.color).font(.ui(FontSize.md, .bold)))
-                if let w = round.wrongOctaveText {
-                    Text(w).font(.ui(FontSize.sm, .semibold)).foregroundStyle(ThemeColor.amberText.color)
-                }
-                Text(round.question.explanation).font(.ui(FontSize.sm)).foregroundStyle(ThemeColor.textMuted.color)
-            }
-            .fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(.vertical, 10)
-        .padding(.horizontal, 14)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(RoundedRectangle(cornerRadius: Radius.md).fill(PaletteColor.red500.opacity(0.08)))
-        .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(PaletteColor.red500.opacity(0.22), lineWidth: 1))
-        .padding(.horizontal, 16)
-        .padding(.bottom, 10)
-        .slideUpOnAppear()
-    }
-
-    /// Yan ekranda açıklama sol sütunda, kısa
-    private var landExplanation: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            (yourAnswer(FontSize.sm) + Text("Doğru cevap: ").foregroundStyle(ThemeColor.redText.color).font(.ui(FontSize.sm, .semibold))
-                + Text(round.window.octaveMode && round.target != nil ? round.target!.key : round.question.correctAnswer)
-                .foregroundStyle(ThemeColor.greenText.color).font(.ui(FontSize.sm, .bold)))
-            if round.wrongOctave {
-                Text("Nota doğru, oktav yanlış.").font(.ui(FontSize.xs, .semibold)).foregroundStyle(ThemeColor.amberText.color)
-            }
-        }
-        .padding(.vertical, 8)
-        .padding(.horizontal, 12)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(RoundedRectangle(cornerRadius: Radius.md).fill(PaletteColor.red500.opacity(0.08)))
-        .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(PaletteColor.red500.opacity(0.22), lineWidth: 1))
-        .padding(.top, Space.s2)
-        .slideUpOnAppear()
-    }
+    /// Kartın altındaki sabit alan: ipucu, doğru, yanlış, süre doldu
+    private var messageArea: some View { QuizMessageArea(message: round.message) }
 
     // MARK: Cevap alanı
     private var answerArea: some View {
@@ -430,25 +346,26 @@ struct QuizScreen: View {
             } else {
                 choices
             }
-            if round.answerState == .wrong {
-                Button { next() } label: {
-                    Text(round.nextTitle)
-                        .font(.ui(FontSize.md, .bold))
-                        .tracking(em: -0.01, size: FontSize.md)
-                        .foregroundStyle(Brand.onPrimary.color)
-                        .frame(maxWidth: .infinity)
-                        .padding(15)
-                        .background(CSSLinearGradient(.primaryFlat).clipShape(RoundedRectangle(cornerRadius: Radius.lg)))
-                        .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(PaletteColor.violet500.opacity(0.3), lineWidth: 1))
-                        .shadow(color: PaletteColor.violet600.opacity(0.45), radius: 10, y: 4)
-                }
-                .buttonStyle(.plain)
-                .padding(.top, 8)
-                .padding(.horizontal, 16)
-                .padding(.bottom, 20)
-            } else {
-                Color.clear.frame(height: 16)
+            // "Sıradaki"nin yeri hep ayrılır: yanlış cevapta klavye/şıklar yukarı kaymaz (revize-2 §2)
+            let showNext = round.answerState == .wrong
+            Button { next() } label: {
+                Text(round.nextTitle)
+                    .font(.ui(FontSize.md, .bold))
+                    .tracking(em: -0.01, size: FontSize.md)
+                    .foregroundStyle(Brand.onPrimary.color)
+                    .frame(maxWidth: .infinity)
+                    .padding(15)
+                    .background(CSSLinearGradient(.primaryFlat).clipShape(RoundedRectangle(cornerRadius: Radius.lg)))
+                    .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(PaletteColor.violet500.opacity(0.3), lineWidth: 1))
+                    .shadow(color: PaletteColor.violet600.opacity(0.45), radius: 10, y: 4)
             }
+            .buttonStyle(.plain)
+            .padding(.top, 8)
+            .padding(.horizontal, 16)
+            .padding(.bottom, 20)
+            .opacity(showNext ? 1 : 0)
+            .allowsHitTesting(showNext)
+            .accessibilityHidden(!showNext)
         }
         .background(ThemeColor.bg.color)
     }
@@ -515,6 +432,8 @@ struct QuizScreen: View {
 /// Zaman yarışı çubuğu: kalan saniye ve daralan çizgi; süre dolunca onTimeout (web TimerBar)
 private struct TimerBar: View {
     let seconds: Int
+    /// Cevap verilince çubuk gizlenir ama yeri kalır
+    var running = true
     let onTimeout: () -> Void
     @State private var started = Date()
 
@@ -539,7 +458,10 @@ private struct TimerBar: View {
             .padding(.bottom, 8)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(AccessibilityText.timeLeft(left))
+            .opacity(running ? 1 : 0)
+            .accessibilityHidden(!running)
             .onChange(of: left) { _, l in
+                guard running else { return }
                 // VoiceOver: her saniye değil, yalnız son 3 saniye
                 if AccessibilityText.announcesTime(l) { Announce.post("\(l)") }
                 if l == 0 { onTimeout() }

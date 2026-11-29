@@ -21,11 +21,8 @@ public enum AccessibilityText {
     /// Kulak sorusunun çalma düğmesi (notanın adı okunmaz)
     public static let listen = "Dinle"
 
-    /// Cevaptan sonraki duyuru: "Doğru" / "Yanlış. Doğru cevap: Sol" / "Süre doldu. Doğru cevap: Sol"
-    public static func answerResult(correct: Bool, timedOut: Bool, correctAnswer: String) -> String {
-        if correct { return "Doğru" }
-        return (timedOut ? "Süre doldu." : "Yanlış.") + " Doğru cevap: " + correctAnswer
-    }
+    /// İpucu düğmesinin durumu: "açık" / "kapalı"
+    public static func hintState(_ on: Bool) -> String { on ? "açık" : "kapalı" }
 
     /// Süre çubuğu: "Kalan süre 5 saniye"
     public static func timeLeft(_ seconds: Int) -> String { "Kalan süre \(seconds) saniye" }
@@ -67,20 +64,13 @@ extension QuizRound {
         }
     }
 
-    /// Cevaptan sonra duyurulacak sonuç (yanlış kartındaki "Doğru cevap: …" ile aynı ad); cevap yoksa nil
-    public var answerAnnouncement: String? {
-        guard answerState != .pending else { return nil }
-        return AccessibilityText.answerResult(
-            correct: answerState == .correct, timedOut: selected == "__timeout__", correctAnswer: question.correctAnswer)
-    }
+    /// Cevaptan sonra duyurulacak sonuç: mesaj alanındaki yazı ("Doğru! Bu nota Sol"); cevap yoksa nil
+    public var answerAnnouncement: String? { message.announcement }
 }
 
 extension ChordRound {
-    /// Kontrolden ya da süre dolunca duyurulacak sonuç; bekliyorsa nil
-    public var answerAnnouncement: String? {
-        guard state != .pending else { return nil }
-        return AccessibilityText.answerResult(correct: state == .correct, timedOut: state == .timeout, correctAnswer: question.chord.label)
-    }
+    /// Kontrolden ya da süre dolunca duyurulacak sonuç (mesaj alanındaki yazı); bekliyorsa nil
+    public var answerAnnouncement: String? { message.announcement }
 }
 
 extension PianoKey {

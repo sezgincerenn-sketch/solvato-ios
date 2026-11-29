@@ -1,6 +1,7 @@
-// Akor turu: üstte çıkış, adım noktaları ve XP; soru kartı (tür etiketi, seviye, isteğe bağlı 15 sn halkası, soru,
-// "Dinle", porte / basılı klavye / akor adı, cevaptan sonra "Formülü Göster"); şıklar ya da akor klavyesi ve "Seçilen"
-// satırı; altta yanlış/süre kutusu ve ana düğme. Web src/screens/ChordQuizSession.tsx. Akış ve yazılar SolvatoCore
+// Akor turu: üstte çıkış, adım noktaları ve XP; soru kartı (tür etiketi, seviye, sağ üstte "İpucu", soru, isteğe bağlı
+// 15 sn halkası, "Dinle", porte / basılı klavye / akor adı); kartın altında sabit mesaj alanı (ipucu: akorun formülü;
+// doğru, yanlış, süre doldu; UI/QuizMessageArea, kullanici-testi-revize-2.md §2); şıklar ya da akor klavyesi ve
+// "Seçilen" satırı; altta ana düğme. Web src/screens/ChordQuizSession.tsx. Akış ve yazılar SolvatoCore
 // ChordRound'dan (testli). "Dinle" akoru arpej çalar; doğruda başarı, yanlışta ve süre dolunca hata titreşimi; şıklarda
 // nabız / sallanma. Akoru basarken telefonda ilk turlarda "yan çevir" ipucu (yan çevrilince bir daha çıkmaz).
 // Her soru açılınca akor bir kez çalınır (Ses kapalıysa çalmaz). Telefon yan çevrilince solda soru kartı, sağda şıklar ya
@@ -12,7 +13,6 @@ struct ChordQuizScreen: View {
     let model: AppModel
     @State private var round: ChordRound
     @State private var showExit = false
-    @State private var toast: String?
     @State private var shownAt = Date()
     @State private var playingChord = false
     /// "Yan çevir" ipucu (web: dokunmatik ekran + sayaç < 3; akor turunda sayaç artmaz, süre yok)
@@ -44,7 +44,10 @@ struct ChordQuizScreen: View {
                     // Yan düzen: solda soru, sağda cevaplar ve ana düğme; iki sütun ayrı kayar
                     HStack(alignment: .top, spacing: 14) {
                         ScrollView {
-                            questionCard.padding(.bottom, 8)
+                            VStack(spacing: 0) {
+                                questionCard.padding(.bottom, Space.s2)
+                                messageArea.padding(.bottom, 8)
+                            }
                         }
                         .scrollIndicators(.hidden)
                         .scrollBounceBehavior(.basedOnSize)
@@ -61,7 +64,8 @@ struct ChordQuizScreen: View {
                 } else {
                     ScrollView {
                         VStack(spacing: 0) {
-                            questionCard.padding(.bottom, 12)
+                            questionCard.padding(.bottom, Space.s2)
+                            messageArea.padding(.bottom, Space.s2)
                             answers
                         }
                         .padding(.horizontal, 16)
@@ -70,23 +74,6 @@ struct ChordQuizScreen: View {
                     .scrollIndicators(.hidden)
                     bottomBar
                 }
-            }
-            if let toast {
-                HStack(spacing: 10) {
-                    Icon(.check, size: 18, strokeWidth: 2.4)
-                    Text(toast).font(.ui(FontSize.sm, .bold))
-                }
-                .foregroundStyle(ThemeColor.greenText.color)
-                .padding(.vertical, 12)
-                .padding(.horizontal, 16)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(RoundedRectangle(cornerRadius: Radius.lg).fill(.ultraThinMaterial))
-                .background(RoundedRectangle(cornerRadius: Radius.lg).fill(PaletteColor.green500.opacity(0.15)))
-                .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(PaletteColor.green500.opacity(0.4), lineWidth: 1))
-                .padding(.horizontal, 16)
-                .padding(.bottom, 88)
-                .frame(maxHeight: .infinity, alignment: .bottom)
-                .slideUpOnAppear()
             }
             if showExit { ExitConfirm(onStay: { showExit = false }, onExit: { model.back() }) }
         }
@@ -167,17 +154,13 @@ struct ChordQuizScreen: View {
                     .padding(.horizontal, 10)
                     .background(Capsule().fill(PaletteColor.violet500.opacity(0.14)))
                     .overlay(Capsule().strokeBorder(PaletteColor.violet500.opacity(0.3), lineWidth: 1))
-                Spacer()
                 Text(round.levelLabel).font(.ui(FontSize.xs, .semibold)).foregroundStyle(ThemeColor.textMuted.color)
-                if timerOn {
-                    CountdownRing(seconds: ChordRound.timerSeconds, running: round.pending) {
-                        guard round.pending else { return }
-                        round.timeout(timeMs: elapsed)
-                        Haptics.error()
-                        if let a = round.answerAnnouncement { Announce.post(a, high: true) }
-                    }
-                        .id(round.index)
-                }
+                Spacer()
+                // Cevaptan sonra gizlenir ama yeri kalır (kart boyu değişmesin)
+                HintButton(on: round.showFormula) { round.showFormula.toggle() }
+                    .opacity(round.hintAvailable ? 1 : 0)
+                    .allowsHitTesting(round.hintAvailable)
+                    .accessibilityHidden(!round.hintAvailable)
             }
             .padding(.bottom, 10)
             HStack(alignment: .top, spacing: 8) {
@@ -187,6 +170,15 @@ struct ChordQuizScreen: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityFocused($questionFocused)
+                if timerOn {
+                    CountdownRing(seconds: ChordRound.timerSeconds, running: round.pending) {
+                        guard round.pending else { return }
+                        round.timeout(timeMs: elapsed)
+                        Haptics.error()
+                        if let a = round.answerAnnouncement { Announce.post(a, high: true) }
+                    }
+                    .id(round.index)
+                }
                 Button(action: listenChord) {
                     HStack(spacing: 6) {
                         Icon(.speaker, size: 16)
@@ -228,35 +220,6 @@ struct ChordQuizScreen: View {
                 .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.bg.color))
                 .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(ThemeColor.border.color, lineWidth: 1))
             }
-            if !round.pending {
-                VStack(alignment: .leading, spacing: 8) {
-                    Button { withAnimation(.easeOut(duration: 0.2)) { round.showFormula.toggle() } } label: {
-                        HStack(spacing: 4) {
-                            Icon(.bulb, size: 14)
-                            Text(round.formulaTitle)
-                        }
-                        .font(.ui(FontSize.sm, .semibold))
-                        .foregroundStyle(ThemeColor.amberText.color)
-                        .padding(.vertical, 4)
-                        .padding(.horizontal, 10)
-                        .background(Capsule().fill(PaletteColor.amber500.opacity(0.08)))
-                        .overlay(Capsule().strokeBorder(PaletteColor.amber500.opacity(0.25), lineWidth: 1))
-                    }
-                    .buttonStyle(.plain)
-                    if round.showFormula {
-                        (Text(c.label).bold() + Text(verbatim: " · \(c.noteNames.joined(separator: " – "))\n\(c.formula)"))
-                            .font(.ui(FontSize.sm))
-                            .foregroundStyle(ThemeColor.amberText.color)
-                            .padding(.vertical, 9)
-                            .padding(.horizontal, 12)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(RoundedRectangle(cornerRadius: Radius.md).fill(PaletteColor.amber500.opacity(0.06)))
-                            .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(PaletteColor.amber500.opacity(0.2), lineWidth: 1))
-                            .slideUpOnAppear()
-                    }
-                }
-                .padding(.top, 10)
-            }
         }
         .padding(.top, 14)
         .padding(.horizontal, 16)
@@ -264,6 +227,9 @@ struct ChordQuizScreen: View {
         .background(RoundedRectangle(cornerRadius: Radius.lg).fill(ThemeColor.surface.color))
         .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(ThemeColor.border.color, lineWidth: 1))
     }
+
+    /// Kartın altındaki sabit alan: ipucu (formül), doğru, yanlış, süre doldu
+    private var messageArea: some View { QuizMessageArea(message: round.message) }
 
     // MARK: Şıklar
     private var options: some View {
@@ -354,21 +320,6 @@ struct ChordQuizScreen: View {
     private var bottomBar: some View {
         let active = !round.pending || round.canCheck
         return VStack(spacing: 10) {
-            if round.state == .wrong || round.state == .timeout {
-                let t = round.wrongTitle
-                VStack(alignment: .leading, spacing: 2) {
-                    (Text(t.prefix) + Text(t.label).foregroundStyle(ThemeColor.greenText.color))
-                        .font(.ui(FontSize.md, .bold))
-                        .foregroundStyle(ThemeColor.redText.color)
-                    Text(round.notesLine).font(.ui(FontSize.sm)).foregroundStyle(ThemeColor.textMuted.color)
-                }
-                .padding(.vertical, 10)
-                .padding(.horizontal, 14)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .background(RoundedRectangle(cornerRadius: Radius.md).fill(PaletteColor.red500.opacity(0.08)))
-                .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(PaletteColor.red500.opacity(0.22), lineWidth: 1))
-                .slideUpOnAppear()
-            }
             Button { mainAction() } label: {
                 Text(round.buttonTitle)
                     .font(.ui(FontSize.md, .heavy))
@@ -402,7 +353,6 @@ struct ChordQuizScreen: View {
             if let a = round.answerAnnouncement { Announce.post(a, high: true) }
             if correct {
                 Haptics.success()
-                withAnimation(.easeOut(duration: 0.2)) { toast = round.successToast }
                 let at = round.index
                 Task { @MainActor in
                     try? await Task.sleep(for: .milliseconds(1500))
@@ -417,7 +367,6 @@ struct ChordQuizScreen: View {
     }
 
     private func advance() {
-        withAnimation(.easeOut(duration: 0.2)) { toast = nil }
         if let answers = round.advance() {
             model.completeSpecial(.chords, answers: answers)
         } else {

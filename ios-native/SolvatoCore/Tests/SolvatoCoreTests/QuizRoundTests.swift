@@ -103,7 +103,7 @@ final class QuizRoundTests: XCTestCase {
     }
 }
 
-/// R1: yanlış cevapta "Senin cevabın" yalnız nota sorularında
+/// R1: yanlış cevapta "Senin cevabın" (revize-2 ile bütün soru türlerinde)
 final class YourAnswerTests: XCTestCase {
     func testYourAnswer() throws {
         let note = try XCTUnwrap(QuestionBank.all.first { $0.category == .noteIdentification && $0.accidental == nil })
@@ -123,6 +123,53 @@ final class YourAnswerTests: XCTestCase {
         let term = try XCTUnwrap(QuestionBank.all.first { $0.category == .musicalTerms })
         var t = QuizRound(questions: [term])
         _ = t.answer("yanlış", timeMs: 300)
-        XCTAssertNil(t.yourAnswer, "terim sorusunda yok")
+        XCTAssertEqual(t.yourAnswer, "yanlış", "terim sorusunda da var")
+    }
+}
+
+/// Mesaj alanı (kullanici-testi-revize-2.md §2): ipucu, doğru, yanlış, süre doldu hep aynı yerde
+final class QuizMessageTests: XCTestCase {
+    func testNoteMessages() throws {
+        let note = try XCTUnwrap(QuestionBank.all.first { $0.category == .noteIdentification && $0.accidental == nil && $0.clef == .treble })
+        var r = QuizRound(questions: [note, note, note], prefersPiano: false)
+        XCTAssertEqual(r.message, .none)
+        r.showHint = true
+        XCTAssertEqual(r.message, .hint(r.hintText))
+        XCTAssertNil(r.message.announcement, "ipucu duyurulmaz")
+        _ = r.answer(note.correctAnswer, timeMs: 300)
+        XCTAssertEqual(r.message, .correct("Doğru! Bu nota \(note.correctAnswer)"))
+        XCTAssertEqual(r.answerAnnouncement, "Doğru! Bu nota \(note.correctAnswer)")
+        _ = r.advance()
+        XCTAssertEqual(r.message, .none, "sıradaki soruda ipucu kapalı")
+        let wrong = note.options.first { $0 != note.correctAnswer }!
+        _ = r.answer(wrong, timeMs: 300)
+        XCTAssertEqual(r.message.headline, "Senin cevabın: \(wrong) · Doğru cevap: \(note.correctAnswer)")
+        guard case let .wrong(_, _, octave, detail) = r.message else { return XCTFail() }
+        XCTAssertNil(octave)
+        XCTAssertEqual(detail, note.explanation)
+        _ = r.advance()
+        _ = r.timeout(timeMs: 5000)
+        XCTAssertEqual(r.message.headline, "Süre doldu · Doğru cevap: \(note.correctAnswer)")
+    }
+
+    func testOctaveMessage() throws {
+        let q = try XCTUnwrap(QuestionBank.all.first { $0.clef == .treble && $0.noteY == 90 && $0.accidental == nil })
+        var r = QuizRound(questions: [q], octaves: 2)
+        _ = r.answer("Do5", timeMs: 1)
+        XCTAssertEqual(r.message.headline, "Doğru cevap: Do4", "oktav yanlışta senin cevabın yok")
+        guard case let .wrong(_, _, octave, _) = r.message else { return XCTFail() }
+        XCTAssertEqual(octave, "Nota doğru, oktav yanlış: bu nota Do (4. oktav).")
+    }
+
+    func testOtherTypes() throws {
+        let term = try XCTUnwrap(QuestionBank.all.first { $0.category == .musicalTerms })
+        var t = QuizRound(questions: [term])
+        XCTAssertFalse(t.hintAvailable)
+        _ = t.answer(term.correctAnswer, timeMs: 1)
+        XCTAssertEqual(t.message, .correct("Doğru! \(term.correctAnswer)"))
+        let writing = try XCTUnwrap(QuestionBank.all.first { $0.category == .writing })
+        var w = QuizRound(questions: [writing])
+        _ = w.answer(writing.correctAnswer, timeMs: 1)
+        XCTAssertEqual(w.message, .correct("Doğru!"))
     }
 }

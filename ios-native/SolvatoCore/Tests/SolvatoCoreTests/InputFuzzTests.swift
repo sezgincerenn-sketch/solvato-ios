@@ -139,9 +139,8 @@ final class AccessibilityTextTests: XCTestCase {
         XCTAssertEqual(AccessibilityText.noteStaff(.treble), "Porte: Sol anahtarı, bir nota")
         XCTAssertEqual(AccessibilityText.noteStaff(.bass), "Porte: Fa anahtarı, bir nota")
         XCTAssertEqual(AccessibilityText.chordStaff(), "Porte: Sol anahtarı, bir akor")
-        XCTAssertEqual(AccessibilityText.answerResult(correct: true, timedOut: false, correctAnswer: "Sol"), "Doğru")
-        XCTAssertEqual(AccessibilityText.answerResult(correct: false, timedOut: false, correctAnswer: "Sol"), "Yanlış. Doğru cevap: Sol")
-        XCTAssertEqual(AccessibilityText.answerResult(correct: false, timedOut: true, correctAnswer: "Sol"), "Süre doldu. Doğru cevap: Sol")
+        XCTAssertEqual(AccessibilityText.hintState(true), "açık")
+        XCTAssertEqual(AccessibilityText.hintState(false), "kapalı")
         XCTAssertEqual(AccessibilityText.timeLeft(5), "Kalan süre 5 saniye")
         XCTAssertEqual((0...6).filter(AccessibilityText.announcesTime), [1, 2, 3])
         XCTAssertEqual(AccessibilityText.stars(2), "3 yıldızdan 2")
@@ -158,7 +157,7 @@ final class AccessibilityTextTests: XCTestCase {
             XCTAssertEqual(round.promptAccessibilityLabel, AccessibilityText.noteStaff(q.clef ?? .treble), "\(q.id)")
             // Cevaptan sonra duyuru doğru cevabı söyler
             _ = round.answer(q.correctAnswer, timeMs: 1000)
-            XCTAssertEqual(round.answerAnnouncement, "Doğru")
+            XCTAssertEqual(round.answerAnnouncement, "Doğru! Bu nota \(q.correctAnswer)")
         }
     }
 
@@ -168,10 +167,10 @@ final class AccessibilityTextTests: XCTestCase {
         var r = QuizRound(questions: [q], prefersPiano: false)
         XCTAssertNil(r.answerAnnouncement)
         _ = r.answer(wrong, timeMs: 500)
-        XCTAssertEqual(r.answerAnnouncement, "Yanlış. Doğru cevap: \(q.correctAnswer)")
+        XCTAssertEqual(r.answerAnnouncement, "Senin cevabın: \(wrong) · Doğru cevap: \(q.correctAnswer)")
         var t = QuizRound(questions: [q], prefersPiano: false)
         _ = t.timeout(timeMs: 5000)
-        XCTAssertEqual(t.answerAnnouncement, "Süre doldu. Doğru cevap: \(q.correctAnswer)")
+        XCTAssertEqual(t.answerAnnouncement, "Süre doldu · Doğru cevap: \(q.correctAnswer)")
         let rhythm = try XCTUnwrap(QuestionBank.all.first { $0.category == .rhythm })
         XCTAssertEqual(QuizRound(questions: [rhythm]).promptAccessibilityLabel, "Porte: bir ritim")
     }

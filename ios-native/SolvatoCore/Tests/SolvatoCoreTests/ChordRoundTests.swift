@@ -23,7 +23,7 @@ final class ChordRoundTests: XCTestCase {
             XCTAssertEqual(r.buttonTitle, "Kontrol Et ✓")
             if i == 9 {
                 r.timeout(timeMs: 15000)
-                XCTAssertEqual(r.wrongTitle.prefix, "Süre doldu. Doğru cevap: ")
+                XCTAssertEqual(r.message.headline, "Süre doldu · Doğru cevap: \(q.chord.label)")
             } else {
                 r.check(timeMs: 1000)
             }
@@ -48,14 +48,17 @@ final class ChordRoundTests: XCTestCase {
         let wrong = r.question.options.first { $0.id != c.id }!.id
         r.choose(wrong)
         XCTAssertEqual(r.optionState(wrong), .chosen)
+        XCTAssertEqual(r.message, .none)
+        r.showFormula = true
+        XCTAssertEqual(r.message, .hint(c.formula), "ipucu: formül")
         r.check(timeMs: 1)
         XCTAssertEqual(r.optionState(wrong), .wrong)
         XCTAssertEqual(r.optionState(c.id), .reveal)
-        XCTAssertEqual(r.wrongTitle.prefix, "Doğru cevap: ")
+        let wrongLabel = r.question.options.first { $0.id == wrong }!.label
+        XCTAssertEqual(r.message.headline, "Senin cevabın: \(wrongLabel) · Doğru cevap: \(c.label)")
+        XCTAssertEqual(r.answerAnnouncement, r.message.headline)
         XCTAssertEqual(r.notesLine, "Notalar: " + c.noteNames.joined(separator: " – "))
-        XCTAssertTrue(r.successToast.hasSuffix("(+10 XP)"))
-        r.showFormula = true
-        XCTAssertEqual(r.formulaTitle, "Gizle")
+        XCTAssertFalse(r.hintAvailable, "cevaptan sonra ipucu yok")
         r.toggleKey("Do")
         XCTAssertTrue(r.selectedKeys.isEmpty, "cevaptan sonra tuş seçilmez")
     }
@@ -65,6 +68,8 @@ final class ChordRoundTests: XCTestCase {
         var r = ChordRound(questions: [ChordQuestion(chord: c, type: .build, options: [c])], level: 3)
         for k in c.keys.shuffled() { r.toggleKey(k) }
         XCTAssertTrue(r.check(timeMs: 1))
+        XCTAssertEqual(r.message, .correct("Doğru! \(c.label) · +10 XP"))
+        XCTAssertEqual(r.message.headline, "Doğru! \(c.label) · +10 XP")
         XCTAssertEqual(r.pianoKeys.filter { $0.state == .correct }.map(\.note).count, c.keys.count * 2, "iki oktavda yeşil")
     }
 }
