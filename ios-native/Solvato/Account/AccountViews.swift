@@ -1,7 +1,6 @@
 // Hesap ekranları (docs/ozellikler/hesap.md, Revize 1): uygulamanın ilk ekranı olan karşılama (Misafir / Google / Apple),
 // Ayarlar › Hesap › "Hesap aç" sayfası ("İlerlemen kaybolmasın"), ikisinin ortak yaş sorusu ve Ayarlar › Hesap kartı.
 // Yazılar SolvatoCore AccountText'te; akış AccountService'te. Hesap kapalıyken hiçbiri görünmez.
-import AuthenticationServices
 import SolvatoCore
 import SwiftUI
 
@@ -76,7 +75,6 @@ struct AccountChoice: View {
                     errorText
                     GoogleButton { run(.google) }
                     AppleButton { run(.apple) }
-                        .frame(height: 56)
                     note(AccountText.mergeNote)
                     Spacer(minLength: Space.s4)
                     Button(AccountText.privacyPolicy) { showPrivacy = true }
@@ -128,7 +126,6 @@ struct AccountChoice: View {
             VStack(spacing: Space.s3) {
                 errorText
                 AppleButton { run(.apple) }
-                    .frame(height: 56)
                 GoogleButton { run(.google) }
                 AppButton("‹ Geri", variant: .ghost, size: .lg, block: true, action: onGuest)
                     .accessibilityLabel("Geri")
@@ -264,37 +261,29 @@ private struct GoogleButton: View {
     }
 }
 
-/// Apple'ın standart "Apple ile devam et" düğmesi: açık temada siyah, koyu temada beyaz
+/// "Apple ile devam et": diğer giriş düğmeleriyle aynı yükseklik, köşe ve yazı (AppButton .lg ölçüleri). Apple'ın giriş
+/// düğmesi kuralına uygun özel düğme: Apple logosu (SF Symbols) + metin; açık temada siyah, koyu temada beyaz.
 private struct AppleButton: View {
     let action: () -> Void
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
-        AppleButtonRepresentable(style: scheme == .dark ? .white : .black, action: action)
-            .id(scheme)
-            .accessibilityLabel(AccountText.apple)
-    }
-}
-
-private struct AppleButtonRepresentable: UIViewRepresentable {
-    let style: ASAuthorizationAppleIDButton.Style
-    let action: () -> Void
-
-    func makeCoordinator() -> Coordinator { Coordinator(action: action) }
-
-    func makeUIView(context: Context) -> ASAuthorizationAppleIDButton {
-        let b = ASAuthorizationAppleIDButton(authorizationButtonType: .continue, authorizationButtonStyle: style)
-        b.cornerRadius = Radius.lg
-        b.addTarget(context.coordinator, action: #selector(Coordinator.tap), for: .touchUpInside)
-        return b
-    }
-
-    func updateUIView(_ v: ASAuthorizationAppleIDButton, context: Context) { context.coordinator.action = action }
-
-    @MainActor final class Coordinator: NSObject {
-        var action: () -> Void
-        init(action: @escaping () -> Void) { self.action = action }
-        @objc func tap() { action() }
+        let dark = scheme == .dark
+        Button(action: action) {
+            HStack(spacing: Space.s2) {
+                Image(systemName: "apple.logo").accessibilityHidden(true)
+                Text(AccountText.apple)
+            }
+            .font(.ui(FontSize.md, .bold))
+            .foregroundStyle(dark ? PaletteColor.black.color : PaletteColor.white.color)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, Space.s4)
+            .padding(.horizontal, Space.s5)
+            .background(RoundedRectangle(cornerRadius: Radius.lg).fill(dark ? PaletteColor.white.color : PaletteColor.black.color))
+            .contentShape(RoundedRectangle(cornerRadius: Radius.lg))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(AccountText.apple)
     }
 }
 
