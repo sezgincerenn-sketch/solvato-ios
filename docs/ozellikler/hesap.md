@@ -183,7 +183,7 @@ mağaza beyanının güncellenmesi.
   cihazınki (aynı günse uzunu); yıldız konu konu en yükseği. Kurallar `SolvatoCore/Logic/Sync.swift`, örnekler
   `SyncTests` (iki cihaz, çevrimdışı turlar, Misafir birleştirme, ayarlar, sıfırlama, meydan okuma).
 - **Var olan hesaba girişte** hesaptaki ayarlar telefondakilerin önüne geçer (telefondaki ilerleme toplanır).
-- **Yaş:** yalnız yıl sorulduğu için temkinli: bu yıl doğum günü gelmemiş olsa da 13 olmalı (2026'da 2012 ve öncesi).
+- **Yaş:** yalnız yıl sorulduğu için temkinli: bu yıl doğum günü gelmemiş olsa da 13 olmalı (2026'da 2012 ve öncesi). Ceren, 29 Kasım: böyle kalsın.
 - **Hesap var mı sorusu:** yaş, hesabın yeni olduğu anlaşılınca sorulur; bunun için Apple/Google kimliği bir kez
   sunucuya gider, sunucu doğrular ama **hiçbir şey saklamaz** (hesap açma bileti döner). 13 yaş altında bilet atılır,
   başka istek gitmez. Doğum yılı hiçbir istekte yok (test: `SyncTests.testJSONRoundTrip`). Sözleşme `hesap-api.md`.
