@@ -42,9 +42,31 @@ public final class AppModel {
     public static let studySegmentCap = 30.0 * 60
 
     public private(set) var nav = ScreenStack()
-    public var stats: AppStats { didSet { persistence.save(stats) } }
-    public var settings: Settings { didSet { persistence.save(settings) } }
-    public var themeMode: ThemeMode { didSet { persistence.save(themeMode) } }
+    public var stats: AppStats {
+        didSet {
+            persistence.save(stats)
+            changed(.stats)
+        }
+    }
+    public var settings: Settings {
+        didSet {
+            persistence.save(settings)
+            changed(.settings)
+        }
+    }
+    public var themeMode: ThemeMode {
+        didSet {
+            persistence.save(themeMode)
+            changed(.theme)
+        }
+    }
+
+    /// Eşitlenen bir veri değişti (hesap.md: değişiklik sıraya alınır). Hesap servisi dinler; Misafirde nil.
+    public enum Change: Sendable { case stats, settings, theme, reset }
+    @ObservationIgnored public var onChange: ((Change) -> Void)?
+    /// Eşitlemeden gelen veri yazılırken değişiklik bildirilmez
+    @ObservationIgnored private var applyingSync = false
+    private func changed(_ c: Change) { if !applyingSync { onChange?(c) } }
 
     public var celebrate: Celebration?
     public var showSplash = true
@@ -288,13 +310,44 @@ public final class AppModel {
     }
 
     // MARK: Ayarlar
-    /// Ayarlar › İlerlemeyi sıfırla
+    /// Ayarlar › İlerlemeyi sıfırla (hesaplıysa hesaptaki ilerleme de: hesap servisi `.reset`i dinler)
     public func resetProgress() {
-        var s = AppStats()
-        s.history = []
-        s.dailyAccuracy = OrderedMap()
-        stats = s
+        applyingSync = true
+        stats = Sync.emptyStats
+        applyingSync = false
+        changed(.reset)
         go(.home)
+    }
+
+    // MARK: Hesap
+    /// Eşitlemenin sonucu telefona yazılır (değişiklik bildirilmez)
+    public func applySynced(_ l: SyncLocal) {
+        applyingSync = true
+        defer { applyingSync = false }
+        if l.stats != stats { stats = l.stats }
+        if l.settings != settings { settings = l.settings }
+        if l.theme != themeMode { themeMode = l.theme }
+        persistence.saveAllDaily(l.daily)
+    }
+
+    /// Eşitlenecek veriler (telefondaki)
+    public var syncLocal: SyncLocal {
+        SyncLocal(stats: stats, settings: settings, theme: themeMode, daily: persistence.loadDaily())
+    }
+
+    /// Çıkış yapıldı: bütün kayıtlar silinir, uygulama ilk kurulum gibi açılır ve tanıtım baştan başlar
+    public func wipeForSignOut() {
+        persistence.wipeAll()
+        applyingSync = true
+        defer { applyingSync = false }
+        stats = AppStats()
+        var s = Settings()
+        s.joinedAt = clock().todayKey
+        settings = s
+        themeMode = .system
+        lessonId = "notes-treble"
+        nav = ScreenStack()
+        showOnboarding = true
     }
 
     /// Ayarlar › Tanıtımı yeniden göster

@@ -15,10 +15,24 @@ final class OnboardingTests: XCTestCase {
             return out
         }
         XCTAssertEqual(walk(.student), [.intro, .try1, .try2, .teacher, .setup, .done])
-        XCTAssertEqual(OnboardingStep.allCases.count, 6)
-        XCTAssertEqual(walk(.solo), OnboardingStep.allCases)
+        XCTAssertEqual(OnboardingFlow.steps(accounts: false).count, 6)
+        XCTAssertEqual(walk(.solo), OnboardingFlow.steps(accounts: false))
         XCTAssertEqual(walk(.teacher), [.intro, .try1, .try2, .teacher])
         XCTAssertNil(OnboardingFlow.next(after: .done, role: .student))
+    }
+
+    /// Hesap açıkken (hesap.md): Ayarların'dan sonra "İlerlemen kaybolmasın", 7 adım; öğretmen yolunda yok
+    func testAccountStep() async {
+        func walk(_ role: TeacherRole) -> [OnboardingStep] {
+            var out: [OnboardingStep] = [.intro]
+            while let n = OnboardingFlow.next(after: out.last!, role: role, accounts: true) { out.append(n) }
+            return out
+        }
+        XCTAssertEqual(walk(.student), [.intro, .try1, .try2, .teacher, .setup, .account, .done])
+        XCTAssertEqual(OnboardingFlow.steps(accounts: true).count, 7)
+        XCTAssertEqual(walk(.teacher), [.intro, .try1, .try2, .teacher])
+        XCTAssertEqual(OnboardingFlow.back(from: .done, accounts: true), .account)
+        XCTAssertEqual(OnboardingFlow.back(from: .account, accounts: true), .setup)
     }
 
     func testBack() async {

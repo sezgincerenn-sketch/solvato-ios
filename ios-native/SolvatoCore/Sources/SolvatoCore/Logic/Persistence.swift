@@ -1,7 +1,8 @@
 // Kalıcı depolama: ayarlar, istatistikler, tema, günün meydan okuması kayıtları, "yan çevir" ipucu, son açılan ders.
 // Anahtar adları ve içerik biçimi web'deki localStorage ile aynı (README, CLAUDE.md: adlar değişmez).
 // Her anahtar Application Support/Solvato altında bir dosya; dosyalar veri korumalı yazılır (telefon kilitliyken
-// şifreli, açılmadan okunamaz). Son açılan ders iCloud yedeğine girmeyen alt klasörde. Ağ yok, hesap yok.
+// şifreli, açılmadan okunamaz). Son açılan ders iCloud yedeğine girmeyen alt klasörde. Hesap açıksa eşitleme kaydı
+// (`solvato_sync_v1`) ve hesap kaydı (`solvato_account_v1`) da burada; oturum anahtarı Keychain'de (hesap.md).
 import Foundation
 
 /// Anahtar → metin deposu (web localStorage gibi)
@@ -127,6 +128,12 @@ public struct Persistence: Sendable {
         store.write(Games.dailyStorageKey, JSON.object(o).serialized)
     }
 
+    /// Eşitlemeden gelen bütün meydan okuma kayıtları (gün sırasıyla)
+    public func saveAllDaily(_ records: [String: DailyRecord]) {
+        let o = OrderedMap(records.keys.sorted().map { k in (k, records[k]!.json) })
+        store.write(Games.dailyStorageKey, JSON.object(o).serialized)
+    }
+
     public func dailyStreak(now: Now) -> Int { Games.dailyStreak(Set(loadDaily().keys), now: now) }
 
     // MARK: "Yan çevir" ipucu (notalik_rotate_hint_v1): kaç kez gösterildi, 99 = bir daha gösterme
@@ -138,4 +145,21 @@ public struct Persistence: Sendable {
     // MARK: Çalışma'da son açılan ders (solvato_last_lesson_v1, yedeğe girmez)
     public func lastLesson() -> String? { store.read(Self.lastLessonKey) }
     public func setLastLesson(_ id: String) { store.write(Self.lastLessonKey, id) }
+
+    // MARK: Hesap
+    public func loadSyncState() -> SyncState? { store.read(SyncState.storageKey).flatMap { try? JSON.parse($0) }.flatMap(SyncState.init(json:)) }
+    public func save(_ s: SyncState?) { store.write(SyncState.storageKey, s?.json.serialized) }
+    public func loadAccount() -> AccountRecord? {
+        store.read(AccountRecord.storageKey).flatMap { try? JSON.parse($0) }.flatMap(AccountRecord.init(json:))
+    }
+    public func save(_ a: AccountRecord?) { store.write(AccountRecord.storageKey, a?.json.serialized) }
+
+    /// Uygulamanın bütün kayıtları (çıkışta silinir)
+    public static let allKeys = [
+        Settings.storageKey, AppStats.storageKey, ThemeMode.storageKey, Games.dailyStorageKey, rotateHintKey, lastLessonKey,
+        SyncState.storageKey, AccountRecord.storageKey,
+    ]
+
+    /// Ayarlar › Çıkış yap: telefon ilk kurulum gibi boşalır
+    public func wipeAll() { for k in Self.allKeys { store.write(k, nil) } }
 }
