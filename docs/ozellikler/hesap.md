@@ -1,147 +1,168 @@
 # Hesap ve cihazlar arası ilerleme
 
-Durum: taslak, Ceren'le kararlar alındı (22 Kasım 2026). Sürüm: ~~1.1~~ → **1.0** (Ceren, 25 Kasım: "çekilsin").
-
-> **25 Kasım değişikliği (doküman buna göre yeniden yazılacak):** hesap 1.0'a alındı. Giriş seçenekleri **Misafir,
-> Apple ve Google**; e-posta ile giriş yok. Misafir uygulamayı tam kullanır, ilerlemesi yalnız o cihazda kalır; bunu
-> giriş ekranında açıkça söyleriz ("kaydedilmez" değil, "yalnız bu telefonda saklanır"). Sunucunun (Cloudflare,
-> `solvato-admin`), gizlilik politikasının ve mağaza gizlilik beyanının yayından önce hazır olması gerekir.
-
-Önceki not: Native iOS'a yazılır
-(`ios-native/`); React sürümüne eklenmez. Sunucu `solvato-admin` reposunda (Paket 4'teki Cloudflare altyapısı).
+Durum: **taslak, Ceren'in cevaplarıyla yeniden yazıldı (29 Kasım 2026)**. Sürüm **1.0** (Ceren, 25 Kasım: "çekilsin").
+Yalnız native iOS (`ios-native/`); sunucu `solvato-admin` reposunda (Cloudflare). Bitince `inceleyici` ajanının
+karşılaştıracağı ölçüttür. 22 Kasım taslağındaki e-posta ile giriş, şifre, şifre sıfırlama ve veli e-posta onayı
+kalktı.
 
 ## Amaç
 
-Öğrenci telefonda çalışıp iPad'e (ya da yeni telefona) geçtiğinde ilerlemesine kaldığı yerden devam edebilsin.
-Hesap **isteğe bağlı**: uygulama hesapsız da bugünkü gibi tam çalışır. İleride öğretmen paneli ve Android aynı hesabı
-kullanır.
+Öğrenci telefonda çalışıp iPad'e ya da yeni telefona geçtiğinde ilerlemesine kaldığı yerden devam edebilsin. Hesap
+**isteğe bağlı**: Misafir uygulamayı bugünkü gibi tam kullanır, ilerlemesi yalnız o cihazda saklanır. İleride öğretmen
+paneli ve Android aynı hesabı kullanır.
 
 ## Değişen ürün kararları (`docs/URUN.md` güncellenecek)
 
-- "Sunucu ve hesap yok, veri toplanmıyor" → **hesap açan kullanıcı için** e-posta (ya da Apple/Google kimliği), doğum
-  yılı, ilerleme ve ayarlar sunucuda saklanır. Hesapsız kullanıcıdan hiçbir şey gönderilmez.
-- Mağaza gizlilik beyanı "Data Not Collected"tan çıkar: **Contact Info (e-posta)** ve **User Content / Other (ilerleme)**,
-  "Linked to you", amaç "App Functionality". İzleme (tracking) yok, reklam yok.
+- "Sunucu ve hesap yok, veri toplanmıyor" → **yalnız hesap açan kullanıcı için** Apple ya da Google kimliği, ilerleme ve
+  ayarlar kendi sunucumuzda (Cloudflare) saklanır. Misafirden hiçbir şey gönderilmez.
+- Giriş yalnız **Apple** ve **Google** ile; e-posta ve şifre yok. Bu yüzden e-posta gönderen bir hizmet ve alan adı
+  gerekmez (sunucu `*.workers.dev` adresinde çalışabilir).
+- **13 yaşından küçükler hesap açamaz**; Misafir devam eder. Çocuk verisi sunucuya hiç gitmez, veli onayı akışı yok.
+- Mağaza gizlilik beyanı "Data Not Collected"tan çıkar: **Identifiers › User ID** (Apple/Google kimliği) ve **User
+  Content › Other** (ilerleme, ayarlar); "Linked to you", amaç "App Functionality". İzleme (tracking) ve reklam yok.
+  Apple "e-postamı gizle" seçilmediyse gelen e-posta adresi **saklanmaz** (Contact Info beyanı gerekmez).
 - "Üçüncü taraf kod yok" korunur: Apple ile giriş Apple'ın kendi çerçevesiyle (AuthenticationServices); Google ile giriş
   Google kütüphanesi olmadan, sistemin güvenli tarayıcı penceresiyle (ASWebAuthenticationSession, OAuth + PKCE).
+- `scripts/native-guvenlik.py`'deki "ağ isteği yok" kuralı değişir: ağ isteği yalnız hesap kodunda ve yalnız kendi
+  sunucu adresimize; tarama bunu denetler.
 
 ## Kullanıcı ne görür
 
-Görünüm Solvato tasarım sistemiyle (koyu mor, Outfit, mevcut düğmeler); örnek gösterilen "bookinclub" ekranı yalnızca
-akış fikri içindir, renk ve logo alınmaz.
+Görünüm Solfado tasarım sistemiyle (koyu/açık tema, Outfit, mevcut düğmeler). Apple düğmesi Apple'ın standart siyah
+(açık temada) / beyaz (koyu temada) "Apple ile devam et" düğmesi.
 
-### 1. İlk açılış (tanıtımın sonunda)
+### 1. Tanıtımın sonunda: "İlerlemen kaybolmasın"
 
-Tanıtımın son adımından (günlük hatırlatma) sonra bir sayfa:
+Tanıtımda "Ayarların" adımından sonra, "Hazırsın"dan önce yeni bir adım (adım noktaları 6 → 7):
 
 - Başlık: **"İlerlemen kaybolmasın"**
 - Metin: "Hesap açarsan iPad'inde ya da yeni telefonunda kaldığın yerden devam edersin."
-- Düğmeler (yukarıdan aşağı): **"Apple ile devam et"** (Apple'ın standart siyah/beyaz düğmesi), **"Google ile devam et"**,
-  **"E-posta ile devam et"**, en altta metin düğmesi **"Şimdilik geç"**.
-- "Şimdilik geç" Pratik'e götürür; bir daha bu sayfa kendiliğinden çıkmaz.
+- Düğmeler (yukarıdan aşağı): **"Apple ile devam et"**, **"Google ile devam et"**, **"Misafir olarak devam et"**.
+- Misafir düğmesinin altında küçük not: "Misafir olarak ilerlemen yalnız bu telefonda saklanır."
+- Misafir → "Hazırsın". Bu adım bir daha kendiliğinden çıkmaz.
+- Öğretmen yolunda ("Ben öğretmenim") bu adım gösterilmez (tanıtım 4. adımda biter, bugünkü gibi).
+- "Atla" bu adımı da atlar (Misafir gibi).
 
-### 2. Profil
+### 2. Tanıtımın ilk ekranı: hesabı olan kullanıcı
 
-- Hesap yoksa Profil'in üstünde kart: **"Hesap aç"** + "İlerlemeni diğer cihazlarına taşı." → 1'deki seçenekler (ayrı ekran).
-- Hesap varsa aynı yerde: e-posta (Apple "e-postamı gizle" seçildiyse "Apple ile giriş yapıldı"), son eşitleme ("Az önce
-  eşitlendi" / "Çevrimdışı · bağlanınca eşitlenecek").
+- "Başla" düğmesinin altında metin düğmesi: **"Hesabın var mı? Giriş yap"**.
+- Dokununca 1'deki Apple / Google düğmeleri ayrı bir sayfada açılır (Misafir düğmesi yerine "‹ Geri").
+- Giriş yapılınca hesaptaki ilerleme ve ayarlar gelir, tanıtım atlanır, Ana sayfa açılır.
+- Hesap bulunamazsa (bu Apple/Google kimliğiyle daha önce hesap açılmamışsa) yeni hesap açılır ve tanıtım kaldığı
+  yerden sürer.
 
-### 3. E-posta ile
+### 3. Yaş sorusu (yalnız ilk kez hesap açılırken)
 
-- **Giriş** ekranı: E-posta, Şifre, **"Şifremi unuttum"**, **"Giriş yap"**; altta "Hesabın yok mu? **Kayıt ol**".
-- **Kayıt ol**: E-posta, Şifre (en az 8 karakter), Doğum yılı (seçici), **"Hesap oluştur"**. Gizlilik metnine bağlantı.
-- Kayıttan sonra e-postaya doğrulama bağlantısı gider; doğrulanana kadar Profil'de "E-postanı doğrula · Yeniden gönder".
-  Doğrulamadan da eşitleme çalışır (kullanıcıyı bekletmeyiz), ama şifre sıfırlama yalnız doğrulanmış e-postaya.
-- **Şifremi unuttum**: e-posta girilir → "Sıfırlama bağlantısını gönderdik." Bağlantı uygulamayı (ya da web sayfasını) açar,
-  yeni şifre belirlenir.
+- Apple / Google penceresinden dönünce, hesap yeni açılıyorsa: **"Doğum yılın"** (yıl seçici) + **"Devam"**.
+- 13 yaşından küçükse: "Hesap açmak için 13 yaşında olmalısın. İlerlemen bu telefonda saklanır." + **"Tamam"** →
+  Misafir devam eder, hesap açılmaz, sunucuya hiçbir şey gitmez.
+- Doğum yılı yalnız telefonda kontrol edilir; **sunucuya gönderilmez**.
+- Var olan hesaba giriş yapılırken yaş sorulmaz.
 
-### 4. Apple / Google ile
+### 4. Profil
 
-- Sistem penceresi açılır; dönüşte hesap yoksa oluşturulur, varsa giriş yapılır.
-- İlk kez hesap açılıyorsa **Doğum yılı** sorulur (Apple/Google yaşı vermez).
+- Misafirse Profil kartının altında kart: **"Hesap aç"** + "İlerlemeni diğer cihazlarına taşı." → 1'deki Apple / Google
+  düğmeleri ayrı sayfada. Kendiliğinden açılan pencere ya da Ana sayfa hatırlatması yok.
+- Hesaplıysa aynı yerde: "Apple ile giriş yapıldı" ya da "Google ile giriş yapıldı" ve eşitleme durumu: "Az önce
+  eşitlendi" / "Çevrimdışı · bağlanınca eşitlenecek".
 
-### 5. Yaş (13 altı)
+### 5. Hesaba ilk bağlanma (telefondaki ilerleme)
 
-- Doğum yılına göre 13 yaşından küçükse: "Hesabını açmak için ebeveyninin onayı gerekiyor." + **Ebeveyn e-postası** alanı +
-  **"Onay iste"**.
-- Ebeveyne giden e-postada ne saklandığı kısaca yazar ve **"Onaylıyorum"** bağlantısı vardır.
-- Onaylanana kadar Profil'de "Ebeveyn onayı bekleniyor · Yeniden gönder"; uygulama bu arada hesapsız gibi çalışır, hiçbir
-  ilerleme gönderilmez. Onay gelince eşitleme başlar. 14 gün içinde onaylanmazsa bekleyen hesap silinir.
+- Misafirken hesap açılınca telefondaki ilerleme hesaba taşınır.
+- Var olan hesaba giriş yapılırken telefonda da ilerleme varsa **birleştirilir** (kurallar aşağıda); kullanıcıya bir
+  şey sorulmaz. Sonunda kısa bildirim: "İlerlemen hesabına eklendi."
 
-### 6. Hesaba ilk bağlanma (cihazdaki ilerleme)
+### 6. Ayarlar › Hesap
 
-- Hesap açılınca/giriş yapılınca cihazdaki ilerleme hesaba taşınır. Hesapta zaten ilerleme varsa **birleştirilir**
-  (kurallar aşağıda); kullanıcıya bir şey sorulmaz. Sonunda kısa bildirim: "İlerlemen hesabına eklendi."
+Ayarlar'da yeni kart **Hesap** (Diğer'in üstünde):
 
-### 7. Ayarlar › Hesap
-
-- **Çıkış yap**: onay penceresi "Çıkış yapılsın mı? Bu cihazdaki ilerleme silinir; hesabındaki ilerleme korunur." →
-  **Çıkış yap** / **Vazgeç**. Çıkıştan sonra uygulama ilk kurulum gibi boş açılır (tanıtım gösterilmez).
-- **Hesabı sil** (Apple zorunlu tutuyor): "Hesabın ve sunucudaki bütün ilerlemen kalıcı olarak silinir. Bu cihazdaki ilerleme
-  kalır." → yazarak onay ("SİL") → silinir. Apple ile girişte Apple'daki bağlantı da kaldırılır.
+- Misafirse: tek satır **"Hesap aç"** (Profil'deki kartla aynı sayfa).
+- Hesaplıysa:
+  - **Çıkış yap**: onay "Çıkış yapılsın mı? Bu telefondaki ilerleme silinir; hesabındaki ilerleme korunur." →
+    **Çıkış yap** / **Vazgeç**. Çıkıştan sonra uygulama ilk kurulum gibi boş açılır ve tanıtım baştan başlar.
+  - **Hesabı sil** (Apple zorunlu tutuyor): "Hesabın ve sunucudaki bütün ilerlemen kalıcı olarak silinir. Bu telefondaki
+    ilerleme kalır ve Misafir olarak devam edersin." → **Hesabı sil** (kırmızı) / **Vazgeç**. Apple ile açılmış hesapta
+    Apple'daki bağlantı da kaldırılır (Apple'ın kimlik iptal isteği).
 
 ## Kurallar ve sınır durumları
 
-- **Ne eşitlenir:** istatistikler (`notausta_stats_v1`: XP, ünvan, seviye ilerlemesi, seri, yıldızlar, konu doğrulukları,
-  son turlar), ayarlar (`pianote_settings_v1`: ad, renk, seviye, günlük hedef, anahtar, notalar, cevap yöntemi, ses, titreşim,
-  öğretmen kodu ve konular), tema, günün meydan okuması kayıtları (`notalik-daily`).
-- **Ne eşitlenmez:** günlük hatırlatma (bildirim izni cihaza özgü), "yan çevir" ipucu sayacı, Çalışma'daki son ders,
-  ana sayfa ipuçlarının gösterilip gösterilmediği, tanıtımın görülmesi.
-- **Birleştirme** (iki cihaz aynı anda ya da çevrimdışı çalıştıysa): günlük soru ve doğru sayıları gün gün en büyük değer
-  (aynı tur iki kez sayılmasın diye toplama değil, her tur benzersiz kimlikle bir kez eklenir); XP ve ünvan turlardan yeniden
-  hesaplanır; seri ve yıldızlarda en iyisi; son turlar listesi tarih sırasıyla birleşir; ayarlarda en son değiştirilen kazanır.
-  Kurallar `SolvatoCore`'da, altın örneklerle testli.
-- **Çevrimdışı:** uygulama her zaman cihazdaki veriyle çalışır; değişiklikler sıraya alınır, bağlanınca gönderilir. Hata
-  kullanıcıyı durdurmaz; Profil'de "Çevrimdışı · bağlanınca eşitlenecek".
-- **Ne zaman eşitlenir:** uygulama açılınca, tur bitince, ayar değişince, arka plana geçerken.
-- **İlerlemeyi sıfırla** (Ayarlar): hesaplıysa "Bu, hesabındaki ilerlemeyi de sıfırlar." uyarısı.
-- **Telefon/tablet:** ekranlar iPad'de ortada en çok 480 pt genişlikte; koyu ve açık temada aynı.
-- **Ses/titreşim:** etkisi yok.
-- **Güvenlik:** oturum anahtarı Keychain'de; şifre yalnızca sunucuda tuzlu karmayla (bcrypt/argon2); bütün istekler HTTPS;
-  giriş denemelerine hız sınırı.
+- **Ne eşitlenir:** istatistikler (`notausta_stats_v1`: XP, ünvan, seri, yıldızlar, konu doğrulukları, son turlar,
+  toplam çalışma süresi), ayarlar (`pianote_settings_v1`: ad, seviye ve seviye ilerlemesi, günlük hedef, anahtar,
+  notalar, cevap yöntemi, ses, titreşim, tuş isimleri, zaman yarışı, öğretmen kodu ve konular), tema, günün meydan
+  okuması kayıtları (`notalik-daily`).
+- **Ne eşitlenmez:** günlük hatırlatma ve saati (bildirim izni cihaza özgü), "yan çevir" ipucu sayacı, Öğren'deki son
+  ders, ana sayfa ipuçlarının ve tanıtımın görülmesi, kaydırma konumları.
+- **Birleştirme** (iki cihaz çevrimdışı çalıştıysa ya da Misafir ilerlemesi hesaba ekleniyorsa): her tur benzersiz
+  kimlikle bir kez sayılır (aynı tur iki kez eklenmez); günlük soru ve doğru sayıları turlardan yeniden hesaplanır; XP ve
+  ünvan turlardan; seri ve yıldızlarda en iyisi; son turlar tarih sırasıyla birleşir (en çok 100); toplam çalışma süresi
+  iki cihazın süreleri toplanır (her cihaz kendi eklediği süreyi ayrı tutar); günün meydan okumasında her gün için ilk
+  oynanan kalır; ayarlarda en son değiştirilen kazanır. Kurallar `SolvatoCore`'da, örneklerle testli.
+- **Çevrimdışı:** uygulama her zaman telefondaki veriyle çalışır; değişiklikler sıraya alınır, bağlanınca gönderilir.
+  Hata kullanıcıyı durdurmaz; Profil'de "Çevrimdışı · bağlanınca eşitlenecek".
+- **Ne zaman eşitlenir:** uygulama açılınca, tur ya da ders bitince, ayar değişince, arka plana geçerken.
+- **Giriş iptal edilirse** (Apple / Google penceresi kapatılırsa): aynı sayfada kalınır, mesaj yok. Ağ yoksa: "İnternet
+  bağlantısı yok. Misafir olarak devam edip sonra Profil'den hesap açabilirsin."
+- **İlerlemeyi sıfırla** (Ayarlar): hesaplıysa uyarı metnine "Hesabındaki ilerleme de sıfırlanır." eklenir.
+- **Apple'da kimlik iptali:** kullanıcı Apple ayarlarından Solfado'nun Apple ile girişini kaldırırsa uygulama bir sonraki
+  açılışta çıkış yapar (telefondaki ilerleme kalır, Misafir olur).
+- **Ad:** Apple / Google'ın verdiği ad kullanılmaz ve saklanmaz; Profil'deki ad tanıtımda yazılan addır.
+- **Telefon/tablet:** yeni sayfalar iPad'de 680 pt sütunda; koyu ve açık temada okunur; büyük yazıda (xxxLarge) kayar.
+- **VoiceOver:** Apple / Google düğmeleri adlarıyla okunur; yaş seçici "Doğum yılın, 2012" gibi.
+- **Güvenlik:** oturum anahtarı Keychain'de (yalnız bu cihaz, yedeğe girmez); sunucu Apple / Google kimlik belgesini
+  kendisi doğrular; bütün istekler HTTPS; sunucuda istek sınırı.
 
 ## Kabul ölçütleri
 
-- [ ] Hesap açmadan uygulamanın her ekranı bugünkü gibi çalışıyor ve hiçbir ağ isteği gönderilmiyor.
-- [ ] Tanıtımın sonunda hesap sayfası çıkıyor; "Şimdilik geç" Pratik'e götürüyor ve sayfa bir daha kendiliğinden çıkmıyor.
-- [ ] Apple, Google ve e-posta ile hesap açılıyor ve giriş yapılıyor; Google girişi Google kütüphanesi olmadan çalışıyor.
-- [ ] Telefonda 10 soru çözülüp iPad'de aynı hesapla giriş yapılınca XP, seri, yıldızlar, ad ve ayarlar aynı görünüyor.
+- [ ] Misafir olarak uygulamanın her ekranı bugünkü gibi çalışıyor ve hiçbir ağ isteği gönderilmiyor (güvenlik taraması
+      ağ kodunu yalnız hesap dosyalarında ve yalnız kendi sunucu adresimizle kabul ediyor).
+- [ ] Tanıtımda "Ayarların"dan sonra "İlerlemen kaybolmasın" adımı var; "Misafir olarak devam et" "Hazırsın"a götürüyor;
+      öğretmen yolunda bu adım yok.
+- [ ] Tanıtımın ilk ekranındaki "Hesabın var mı? Giriş yap" ile var olan hesaba girilince tanıtım atlanıyor ve ilerleme
+      geliyor.
+- [ ] Apple ve Google ile hesap açılıyor ve giriş yapılıyor; Google girişi Google kütüphanesi olmadan çalışıyor.
+- [ ] 13 yaşından küçük doğum yılı seçilince hesap açılmıyor ve sunucuya hiçbir istek gitmiyor; doğum yılı hiçbir istekte
+      yok.
+- [ ] Telefonda bir tur çözülüp iPad'de aynı hesapla giriş yapılınca XP, seri, yıldızlar, toplam süre, ad ve ayarlar aynı
+      görünüyor.
 - [ ] İki cihazda çevrimdışı çözülen turlar bağlanınca kaybolmadan ve iki kez sayılmadan birleşiyor (çekirdek testleri).
-- [ ] 13 yaş altı kayıtta ebeveyn onayı istenmeden hiçbir veri sunucuya gitmiyor; onaydan sonra eşitleme başlıyor.
-- [ ] "Şifremi unuttum" e-postası geliyor ve yeni şifreyle giriş yapılabiliyor.
-- [ ] Hesabı sil sunucudaki bütün kayıtları siliyor; aynı e-postayla yeniden kayıt temiz başlıyor.
-- [ ] Çıkış yapınca cihaz boş açılıyor; tekrar giriş yapınca ilerleme geri geliyor.
-- [ ] Mağaza gizlilik beyanı ve uygulamadaki Gizlilik metni (`legal.ts` / `hukuk.json`) yeni duruma göre güncel;
-      `PrivacyInfo.xcprivacy` toplanan veri türlerini içeriyor.
+- [ ] Profil'de Misafire "Hesap aç" kartı, hesaplıya giriş türü ve eşitleme durumu görünüyor.
+- [ ] Çıkış yapınca telefon boş açılıyor ve tanıtım başlıyor; tekrar giriş yapınca ilerleme geri geliyor.
+- [ ] Hesabı sil sunucudaki bütün kayıtları siliyor; telefondaki ilerleme Misafir olarak kalıyor; aynı Apple/Google
+      kimliğiyle yeniden giriş temiz bir hesap açıyor.
+- [ ] Uygulamadaki Gizlilik metni ve site (`hukuk.json`), mağaza gizlilik beyanı ve `PrivacyInfo.xcprivacy` yeni duruma
+      göre güncel.
 
 ## Kapsam dışı
 
-- Öğretmen paneli ve öğretmen hesabı (Solvato Plus ile, ayrı doküman).
+- E-posta ve şifreyle giriş, şifre sıfırlama, e-posta doğrulama.
+- 13 yaş altı için veli onayı (13 altı hesap açamaz).
+- Öğretmen paneli ve öğretmen hesabı (Solfado Plus ile, ayrı doküman).
 - Android'de giriş (Android başlayınca; aynı sunucu).
 - Arkadaş ekleme, sıralama tablosu, sosyal özellikler.
-- Telefon numarasıyla giriş, şifresiz e-posta kodu.
 - Anonim analitik (Paket 4, ayrı; hesapla birleştirilmez).
 
 ## Etkilenen dosyalar (tahmini)
 
-- `solvato-admin` (yeni): Cloudflare Worker API (`/auth/apple`, `/auth/google`, `/auth/email`, `/auth/reset`,
-  `/account`, `/sync`), D1 tabloları (kullanıcı, kimlik, ilerleme belgesi, ebeveyn onayı), e-posta gönderimi
-  (doğrulama, şifre sıfırlama, ebeveyn onayı; Cloudflare uyumlu bir e-posta hizmeti, ör. Resend ya da MailChannels).
-- `ios-native/SolvatoCore`: `Account` (oturum durumu), `Sync` (birleştirme kuralları, değişiklik sırası) + testler.
-- `ios-native/Solvato`: `Screens/AccountScreens.swift` (giriş, kayıt, şifre sıfırlama, yaş/ebeveyn onayı), Profil kartı,
-  Ayarlar › Hesap, tanıtımın son sayfası; Keychain; `Solvato.entitlements` (Sign in with Apple, ilişkili alan adı).
-- `docs/URUN.md` (Veri kararı), `src/data/legal.ts` → `hukuk.json` (gizlilik metni), `PrivacyInfo.xcprivacy`,
-  `docs/APP-STORE-KONTROL.md`.
+- `solvato-admin`: Cloudflare Worker API (`/auth/apple`, `/auth/google`, `/account` (silme), `/sync`), D1 tabloları
+  (kullanıcı, kimlik, ilerleme belgesi, turlar), Apple ve Google kimlik belgesi doğrulaması, istek sınırı.
+- `ios-native/SolvatoCore`: `Account` (oturum durumu, yaş kontrolü), `Sync` (birleştirme kuralları, değişiklik sırası,
+  tur kimlikleri) + testler; `OnboardingFlow` (yeni adım), metinler.
+- `ios-native/Solvato`: hesap sayfaları (giriş, yaş), tanıtımın yeni adımı ve ilk ekrandaki bağlantı, Profil kartı,
+  Ayarlar › Hesap; Keychain; ağ istemcisi; `Solvato.entitlements` (Sign in with Apple); `project.yml`.
+- `scripts/native-guvenlik.py` (ağ kuralı), `PrivacyInfo.xcprivacy`, `hukuk.json` (gizlilik metni, KVKK aydınlatma),
+  `docs/URUN.md`, `docs/APP-STORE-KONTROL.md`, README.
 
 ## Gizlilik etkisi
 
-Uygulama ilk kez dışarıya veri gönderir — yalnız hesap açan kullanıcı için ve yalnız kendi sunucumuza. Gönderilenler:
-e-posta (ya da Apple/Google kimliği), doğum yılı, ebeveyn e-postası (13 altı), ilerleme ve ayarlar. Reklam, izleme ve
-üçüncü taraf analitik yok. Yayından önce gerekenler: gizlilik politikasının yeniden yazılması (KVKK aydınlatma metni dahil),
-mağaza beyanının güncellenmesi, Apple'da "Sign in with Apple" yeteneği, Google Cloud'da OAuth istemcisi (Ceren'in hesabıyla).
+Uygulama ilk kez dışarıya veri gönderir: yalnız hesap açan kullanıcı (13 yaş ve üstü) için ve yalnız kendi sunucumuza.
+Gönderilenler: Apple ya da Google kullanıcı kimliği, ilerleme ve ayarlar (ad dahil). Gönderilmeyenler: doğum yılı,
+Apple/Google'ın verdiği ad ve e-posta, cihaz bilgisi. Reklam, izleme ve üçüncü taraf analitik yok. Yayından önce
+gerekenler: gizlilik politikasının yeniden yazılması (KVKK aydınlatma metni dahil, "Çocuklar" bölümü 13 yaş kuralına göre),
+mağaza beyanının güncellenmesi.
 
 ## Ceren'in yapacakları (uygulama oturumundan önce)
 
-- Google Cloud Console'da proje ve iOS OAuth istemcisi (adımlar uygulama oturumunda verilecek).
-- Apple Developer'da App ID'ye "Sign in with Apple" yeteneği.
-- E-posta gönderimi için alan adı (ör. `solvato.app`): doğrulama e-postalarının spam'e düşmemesi için gerekli.
+- **Cloudflare hesabı** (ücretsiz): sunucu ve veritabanı burada çalışır. Hesap varsa oturumda adım adım bağlarız.
+- **Apple Developer**: App ID'ye "Sign in with Apple" yeteneği (adımlar uygulama oturumunda).
+- **Google Cloud Console**: proje ve iOS OAuth istemcisi (adımlar uygulama oturumunda).
+- Uygulama birden çok oturum sürer: önce sunucu (`solvato-admin`), sonra uygulama tarafı. İlk oturum sunucuyla başlar.
