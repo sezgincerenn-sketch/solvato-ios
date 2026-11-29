@@ -1,6 +1,7 @@
 // Hesap (docs/ozellikler/hesap.md): ayarlar (sunucu adresi), oturum durumu, yaş kontrolü, sunucu isteklerinin gövdeleri
-// ve yanıtları, kullanıcıya görünen metinler. Ağ ve Apple/Google pencereleri Solvato/Account/ altında; ekranlar
-// Solvato/Account/AccountViews.swift, tanıtım adımı OnboardingScreen. Sunucunun sözleşmesi docs/ozellikler/hesap-api.md.
+// ve yanıtları, karşılama ekranının kuralı, Apple/Google adından öneri, kullanıcıya görünen metinler. Ağ ve Apple/Google
+// pencereleri Solvato/Account/ altında; ekranlar Solvato/Account/AccountViews.swift (karşılama, Hesap aç, Ayarlar ›
+// Hesap). Sunucunun sözleşmesi docs/ozellikler/hesap-api.md.
 import Foundation
 
 /// Hesap özelliğinin ayarları. Sunucu adresi ve Google istemci kimliği girilene kadar hesap kapalı: hiçbir hesap ekranı
@@ -23,14 +24,15 @@ public enum AccountConfig {
         return (scheme, scheme + ":/oauth2redirect")
     }
 
-    /// Google giriş sayfasının adresi (OAuth + PKCE). Yalnız kimlik istenir (openid); ad ve e-posta istenmez.
+    /// Google giriş sayfasının adresi (OAuth + PKCE). Kimlik ve ad istenir (openid profile; ad yalnız yeni hesapta
+    /// telefona öneri olarak gelir, sunucuda saklanmaz); e-posta istenmez.
     public static func googleAuthURL(clientId: String, challenge: String, state: String) -> URL? {
         var c = URLComponents(string: googleAuthorize)
         c?.queryItems = [
             URLQueryItem(name: "client_id", value: clientId),
             URLQueryItem(name: "redirect_uri", value: googleRedirect(clientId: clientId).uri),
             URLQueryItem(name: "response_type", value: "code"),
-            URLQueryItem(name: "scope", value: "openid"),
+            URLQueryItem(name: "scope", value: "openid profile"),
             URLQueryItem(name: "code_challenge", value: challenge),
             URLQueryItem(name: "code_challenge_method", value: "S256"),
             URLQueryItem(name: "state", value: state),
@@ -73,6 +75,26 @@ public struct AccountRecord: Equatable, Sendable {
     }
 }
 
+/// Karşılama ekranı (hesap.md Revize 1): uygulamanın ilk ekranı, tanıtımdan önce. Hesap açıkken, giriş yapılmamışken,
+/// tanıtım bitmemişken ve Misafir henüz seçilmemişken. "Tanıtımı tekrar göster"de çıkmaz (tanıtım bitmiş); çıkış yapınca
+/// telefon boşalır, yeniden çıkar.
+public enum AccountWelcome {
+    public static func shows(enabled: Bool, signedIn: Bool, settings s: Settings) -> Bool {
+        enabled && !signedIn && !s.onboarded && !s.welcomeDone
+    }
+}
+
+/// Apple / Google'ın verdiği addan tanıtımdaki "Adın" kutusuna öneri: yalnız ilk ad, boşluklar kırpılır, kutunun
+/// sınırı kadar (24). Yalnız yeni hesapta; sunucuya gönderilmez, saklanmaz.
+public enum AccountName {
+    public static let limit = 24
+
+    public static func suggestion(_ given: String?) -> String? {
+        guard let t = given?.trimmingCharacters(in: .whitespacesAndNewlines), !t.isEmpty else { return nil }
+        return String(t.prefix(limit))
+    }
+}
+
 /// Yaş sorusu: yalnız doğum yılı, yalnız telefonda (sunucuya gönderilmez)
 public enum AccountAge {
     public static let minimum = 13
@@ -110,15 +132,16 @@ public enum AccountAPI {
 
     public static func createBody(ticket: String) -> JSON { .object(OrderedMap([("ticket", .string(ticket))])) }
 
-    /// Giriş yanıtı: var olan hesap → oturum; yeni kimlik → hesap açmak için bilet (sunucu henüz hiçbir şey saklamadı)
+    /// Giriş yanıtı: var olan hesap → oturum; yeni kimlik → hesap açmak için bilet (sunucu henüz hiçbir şey saklamadı).
+    /// Google'da yeni kimliğin yanıtında ilk ad da gelebilir (`name`; sunucu kimlik belgesinden okur, saklamaz).
     public enum AuthResult: Equatable, Sendable {
         case session(String)
-        case newAccount(ticket: String)
+        case newAccount(ticket: String, name: String?)
     }
 
     public static func authResult(_ j: JSON) -> AuthResult? {
         if let s = j["session"]?.string { return .session(s) }
-        if let t = j["ticket"]?.string { return .newAccount(ticket: t) }
+        if let t = j["ticket"]?.string { return .newAccount(ticket: t, name: AccountName.suggestion(j["name"]?.string)) }
         return nil
     }
 
@@ -137,7 +160,7 @@ public enum AccountAPI {
     }
 }
 
-/// Eşitleme durumu (Profil'deki satır)
+/// Eşitleme durumu (Ayarlar › Hesap'taki satır)
 public enum SyncStatus: Equatable, Sendable {
     case synced
     case offline
@@ -145,16 +168,20 @@ public enum SyncStatus: Equatable, Sendable {
 
 /// Hesap ekranlarının yazıları
 public enum AccountText {
-    // Tanıtım adımı ve giriş sayfası
+    // Karşılama (uygulamanın ilk ekranı, Revize 1)
+    public static let welcomeTitle = "Solfado'ya hoş geldin"
+    public static let welcomeBody = "Hemen başla. İstediğin zaman hesap açarak ilerlemeni diğer cihazlarına taşıyabilirsin."
+    public static let guest = "Misafir olarak devam et"
+    public static let guestNote = "Girişsiz başlarsın; ilerlemen bu cihazda tutulur."
+    public static let mergeNote = "Google ya da Apple ile girersen bu cihazdaki ilerlemen hesabına eklenir."
+    public static let privacyPolicy = "Gizlilik Politikası"
+
+    // Hesap aç sayfası (Ayarlar › Hesap)
     public static let title = "İlerlemen kaybolmasın"
     public static let body = "Hesap açarsan iPad'inde ya da yeni telefonunda kaldığın yerden devam edersin."
     public static let apple = "Apple ile devam et"
     public static let google = "Google ile devam et"
-    public static let guest = "Misafir olarak devam et"
-    public static let guestNote = "Misafir olarak ilerlemen yalnız bu telefonda saklanır."
-    public static let haveAccount = "Hesabın var mı? Giriş yap"
-    public static let signInTitle = "Giriş yap"
-    public static let offline = "İnternet bağlantısı yok. Misafir olarak devam edip sonra Profil'den hesap açabilirsin."
+    public static let offline = "İnternet bağlantısı yok. Misafir olarak devam edip sonra Ayarlar'dan hesap açabilirsin."
     public static let failed = "Giriş yapılamadı. Biraz sonra yeniden dene."
     /// Gizlilik duyurusu (hesap sayfasında; gizlilik metni "Değişiklikler": veri toplayan özellik uygulamada duyurulur)
     public static let privacyNote =
@@ -170,19 +197,19 @@ public enum AccountText {
     public static let tooYoungOk = "Tamam"
     public static func yearLabel(_ y: Int) -> String { "Doğum yılın, \(y)" }
 
-    // Profil
+    public static let merged = "İlerlemen hesabına eklendi."
+
+    // Ayarlar › Hesap
+    public static let settingsGroup = "Hesap"
     public static let openTitle = "Hesap aç"
-    public static let openSub = "İlerlemeni diğer cihazlarına taşı."
     public static func signedIn(_ p: AccountProvider) -> String {
         p == .apple ? "Apple ile giriş yapıldı" : "Google ile giriş yapıldı"
     }
     public static func status(_ s: SyncStatus) -> String {
         s == .synced ? "Az önce eşitlendi" : "Çevrimdışı · bağlanınca eşitlenecek"
     }
-    public static let merged = "İlerlemen hesabına eklendi."
-
-    // Ayarlar › Hesap
-    public static let settingsGroup = "Hesap"
+    /// Giriş türü ve eşitleme durumu tek satır: "Apple ile giriş yapıldı · Az önce eşitlendi"
+    public static func statusLine(_ p: AccountProvider, _ s: SyncStatus) -> String { signedIn(p) + " · " + status(s) }
     public static let signOut = "Çıkış yap"
     public static let signOutConfirm = "Çıkış yapılsın mı? Bu telefondaki ilerleme silinir; hesabındaki ilerleme korunur."
     public static let delete = "Hesabı sil"

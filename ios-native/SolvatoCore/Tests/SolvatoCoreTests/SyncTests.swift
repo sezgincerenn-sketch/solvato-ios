@@ -373,7 +373,7 @@ final class SyncTests: XCTestCase {
         XCTAssertEqual(AccountText.yearLabel(2012), "Doğum yılın, 2012")
     }
 
-    /// Google: istemci kimliğinden dönüş adresi, giriş adresi (yalnız openid, PKCE), dönüşte kod ve state kontrolü
+    /// Google: istemci kimliğinden dönüş adresi, giriş adresi (openid profile, PKCE; e-posta yok), dönüşte kod ve state kontrolü
     func testGoogleURLs() async throws {
         let id = "123-abc.apps.googleusercontent.com"
         let r = AccountConfig.googleRedirect(clientId: id)
@@ -382,7 +382,7 @@ final class SyncTests: XCTestCase {
         let url = try XCTUnwrap(AccountConfig.googleAuthURL(clientId: id, challenge: "CH", state: "ST"))
         let q = Dictionary(uniqueKeysWithValues: URLComponents(url: url, resolvingAgainstBaseURL: false)!.queryItems!.map { ($0.name, $0.value!) })
         XCTAssertEqual(url.host, "accounts.google.com")
-        XCTAssertEqual(q["scope"], "openid")
+        XCTAssertEqual(q["scope"], "openid profile")
         XCTAssertEqual(q["code_challenge"], "CH")
         XCTAssertEqual(q["code_challenge_method"], "S256")
         XCTAssertEqual(q["redirect_uri"], r.uri)
@@ -394,7 +394,10 @@ final class SyncTests: XCTestCase {
     /// Sunucu yanıtları
     func testAPIResponses() async throws {
         XCTAssertEqual(AccountAPI.authResult(try JSON.parse(#"{"session":"S1"}"#)), .session("S1"))
-        XCTAssertEqual(AccountAPI.authResult(try JSON.parse(#"{"ticket":"T1"}"#)), .newAccount(ticket: "T1"))
+        XCTAssertEqual(AccountAPI.authResult(try JSON.parse(#"{"ticket":"T1"}"#)), .newAccount(ticket: "T1", name: nil))
+        XCTAssertEqual(
+            AccountAPI.authResult(try JSON.parse(#"{"ticket":"T1","name":"  Ayşe Nur "}"#)), .newAccount(ticket: "T1", name: "Ayşe Nur"))
+        XCTAssertEqual(AccountAPI.authResult(try JSON.parse(#"{"ticket":"T1","name":" "}"#)), .newAccount(ticket: "T1", name: nil))
         XCTAssertNil(AccountAPI.authResult(try JSON.parse("{}")))
         let empty = try XCTUnwrap(AccountAPI.syncResponse(try JSON.parse(#"{"version":0,"doc":null}"#)))
         XCTAssertEqual(empty.version, 0)
@@ -403,8 +406,20 @@ final class SyncTests: XCTestCase {
         XCTAssertEqual(AccountConfig.serverBase, "https://solvato.solfado.workers.dev")
     }
 
+    /// Apple/Google adından öneri: ilk ad, kırpılmış, en çok 24 harf
+    func testNameSuggestion() async {
+        XCTAssertEqual(AccountName.suggestion(" Ada \n"), "Ada")
+        XCTAssertNil(AccountName.suggestion(nil))
+        XCTAssertNil(AccountName.suggestion("   "))
+        XCTAssertEqual(AccountName.suggestion(String(repeating: "a", count: 30))?.count, 24)
+    }
+
     func testTexts() async {
         XCTAssertEqual(AccountText.signedIn(.apple), "Apple ile giriş yapıldı")
+        XCTAssertEqual(AccountText.statusLine(.google, .synced), "Google ile giriş yapıldı · Az önce eşitlendi")
+        XCTAssertEqual(AccountText.welcomeTitle, "Solfado'ya hoş geldin")
+        XCTAssertEqual(AccountText.guestNote, "Girişsiz başlarsın; ilerlemen bu cihazda tutulur.")
+        XCTAssertTrue(AccountText.offline.contains("Ayarlar'dan"))
         XCTAssertTrue(AccountText.privacyNote.contains("e-posta adresin ve doğum yılın saklanmaz"))
         XCTAssertEqual(AccountText.status(.offline), "Çevrimdışı · bağlanınca eşitlenecek")
         XCTAssertEqual(

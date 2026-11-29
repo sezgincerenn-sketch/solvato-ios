@@ -15,24 +15,32 @@ final class OnboardingTests: XCTestCase {
             return out
         }
         XCTAssertEqual(walk(.student), [.intro, .try1, .try2, .teacher, .setup, .done])
-        XCTAssertEqual(OnboardingFlow.steps(accounts: false).count, 6)
-        XCTAssertEqual(walk(.solo), OnboardingFlow.steps(accounts: false))
+        XCTAssertEqual(OnboardingFlow.steps.count, 6)
+        XCTAssertEqual(walk(.solo), OnboardingFlow.steps)
         XCTAssertEqual(walk(.teacher), [.intro, .try1, .try2, .teacher])
         XCTAssertNil(OnboardingFlow.next(after: .done, role: .student))
     }
 
-    /// Hesap açıkken (hesap.md): Ayarların'dan sonra "İlerlemen kaybolmasın", 7 adım; öğretmen yolunda yok
-    func testAccountStep() async {
-        func walk(_ role: TeacherRole) -> [OnboardingStep] {
-            var out: [OnboardingStep] = [.intro]
-            while let n = OnboardingFlow.next(after: out.last!, role: role, accounts: true) { out.append(n) }
-            return out
-        }
-        XCTAssertEqual(walk(.student), [.intro, .try1, .try2, .teacher, .setup, .account, .done])
-        XCTAssertEqual(OnboardingFlow.steps(accounts: true).count, 7)
-        XCTAssertEqual(walk(.teacher), [.intro, .try1, .try2, .teacher])
-        XCTAssertEqual(OnboardingFlow.back(from: .done, accounts: true), .account)
-        XCTAssertEqual(OnboardingFlow.back(from: .account, accounts: true), .setup)
+    /// Karşılama (hesap.md Revize 1): hesap açık, girişsiz, tanıtım bitmemiş ve Misafir seçilmemişken; tanıtımda hesap
+    /// adımı yok
+    func testWelcome() async {
+        var s = Settings()
+        XCTAssertTrue(AccountWelcome.shows(enabled: true, signedIn: false, settings: s))
+        XCTAssertFalse(AccountWelcome.shows(enabled: false, signedIn: false, settings: s), "hesap kapalı")
+        XCTAssertFalse(AccountWelcome.shows(enabled: true, signedIn: true, settings: s), "giriş yapılmış")
+        s.welcomeDone = true
+        XCTAssertFalse(AccountWelcome.shows(enabled: true, signedIn: false, settings: s), "Misafir seçildi")
+        s.welcomeDone = false
+        s.onboarded = true
+        XCTAssertFalse(AccountWelcome.shows(enabled: true, signedIn: false, settings: s), "Tanıtımı tekrar göster")
+        XCTAssertFalse(OnboardingStep.allCases.map(\.analyticsName).contains("account"))
+        // Kayıtta yoksa false; kaydedilip geri okunur ve eşitlenmez
+        let old = try! JSONDecoder().decode(Settings.self, from: Data("{}".utf8))
+        XCTAssertFalse(old.welcomeDone)
+        s.welcomeDone = true
+        let back = try! JSONDecoder().decode(Settings.self, from: JSONEncoder().encode(s))
+        XCTAssertTrue(back.welcomeDone)
+        XCTAssertFalse(Sync.settingsKeys.contains("welcomeDone"))
     }
 
     func testBack() async {

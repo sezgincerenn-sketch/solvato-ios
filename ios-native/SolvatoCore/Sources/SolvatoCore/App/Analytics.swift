@@ -153,7 +153,6 @@ extension OnboardingStep {
         case .try2: "sol"
         case .teacher: "teacher"
         case .setup: "setup"
-        case .account: "account"
         case .done: "done"
         }
     }

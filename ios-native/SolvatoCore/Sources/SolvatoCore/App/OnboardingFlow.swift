@@ -1,31 +1,27 @@
 // Tanıtımın adım sırası, geri/ileri kuralları ve giriş metinleri (docs/ozellikler/tanitim.md, kullanici-testi-revize.md
 // madde 2). Ekran Solvato/Screens/OnboardingScreen.swift. Altı adım: giriş + ad → Do → Sol → öğretmen sorusu → Ayarların
 // (anahtar, seviye, hedef, hatırlatma) → hazırsın. "Ben öğretmenim" seçilirse öğretmen sorusundan sonra tanıtım biter
-// ve öğretmen kodu ekranı (öğrenci kodu hazırlama) açılır. Hesap açıkken (AccountConfig.enabled, hesap.md) Ayarların'dan
-// sonra "İlerlemen kaybolmasın" adımı (`account`) gelir; kapalıyken bu adım hiç yok.
+// ve öğretmen kodu ekranı (öğrenci kodu hazırlama) açılır. Hesap açıkken tanıtımdan önce karşılama ekranı gelir
+// (AccountWelcome, hesap.md Revize 1); tanıtımın kendisinde hesap adımı yok.
 import Foundation
 
 public enum OnboardingStep: Int, CaseIterable, Sendable {
-    case intro, try1, try2, teacher, setup, account, done
+    case intro, try1, try2, teacher, setup, done
 }
 
 public enum OnboardingFlow {
-    /// Tanıtımın adımları (adım noktaları); hesap kapalıysa hesap adımı yok
-    public static func steps(accounts: Bool) -> [OnboardingStep] {
-        OnboardingStep.allCases.filter { accounts || $0 != .account }
-    }
+    /// Tanıtımın adımları (adım noktaları)
+    public static let steps = OnboardingStep.allCases
 
     /// Sonraki adım; nil ise tanıtım biter (öğretmen yolu: soru cevaplandı, rol öğretmen)
-    public static func next(after step: OnboardingStep, role: TeacherRole, accounts: Bool = false) -> OnboardingStep? {
+    public static func next(after step: OnboardingStep, role: TeacherRole) -> OnboardingStep? {
         if step == .teacher && role == .teacher { return nil }
-        let list = steps(accounts: accounts)
-        return list.firstIndex(of: step).flatMap { $0 + 1 < list.count ? list[$0 + 1] : nil }
+        return OnboardingStep(rawValue: step.rawValue + 1)
     }
 
     /// Geri oku: bir önceki adım (ilk adımda yerinde kalır)
-    public static func back(from step: OnboardingStep, accounts: Bool = false) -> OnboardingStep {
-        let list = steps(accounts: accounts)
-        return list.firstIndex(of: step).map { list[max(0, $0 - 1)] } ?? .intro
+    public static func back(from step: OnboardingStep) -> OnboardingStep {
+        OnboardingStep(rawValue: max(0, step.rawValue - 1)) ?? .intro
     }
 
     /// Geri oku görünür mü (ilk adımda yeri boş kalır)
