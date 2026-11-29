@@ -161,6 +161,22 @@ ios-native/
   (`AnalyticsService`: açılışta ve arka plana geçerken en çok 200'lük partiler; ağ yalnız `AnalyticsNetwork.swift`'te).
   Tanıtımda Ayarların'ın altında Gizlilik kartı, Ayarlar › Diğer'de "Kullanım verisi paylaş"; güncellemeyle gelen
   kullanıcıya Ana sayfada bir kez bildirim, görünmeden hiçbir şey gitmez. UI test senaryolarında hiçbir şey kaydedilmez.
+- **Mesaj alanı (soru ve akor turu, `docs/ozellikler/kullanici-testi-revize-2.md` §2):** soru kartının boyu cevaptan
+  ve ipucundan bağımsız; kartın hemen altında yüksekliği ayrılmış tek alan (`UI/QuizMessageArea`): cevaptan önce ipucu,
+  doğruda "Doğru! Bu nota Sol", yanlışta "Senin cevabın: Fa · Doğru cevap: Sol" ve açıklama, süre dolunca "Süre doldu ·
+  Doğru cevap: Sol". İçerik `SolvatoCore/App/QuizMessage.swift` (`QuizRound.message`, `ChordRound.message`; VoiceOver
+  duyurusu da buradan). "İpucu" düğmesi (`HintButton`) kartın sağ üstünde; akor turunda içerik formül. Süre çubuğu ve
+  "Sıradaki"nin yeri hep ayrılır: klavye ve şıklar kaymaz.
+- **Öğren'de çalış (`kullanici-testi-revize-2.md` §1):** soru ya da akor turu %60'ın altında bitince sonuçta ikincil
+  düğme; konu → ders tablosu `LessonTopic.lessonId`, kural `StudySuggestion` (`ResultContent.swift`); düğme
+  `AppModel.studyFromResult` (Öğren sekmesinin üstünde ders).
+- **Seviye kartı:** Ana sayfada dokununca Ayarlar açılır ve seviye penceresi açık gelir
+  (`AppModel.openLevelSettings`, `levelPickerRequested`; `ChoiceRow(autoOpen:)`). Profil'de seviye kartı yok.
+- **Bize yaz (`kullanici-testi-revize-2.md` §4):** Ayarlar › Yardım ve destek › Bize yaz uygulama içi form
+  (`AppView.contact`, `Screens/ContactScreen.swift`); adresimiz görünmez. Metinler, e-posta denetimi ve giden gövde
+  (mesaj, isteğe bağlı e-posta, uygulama ve iOS sürümü, cihaz türü) `SolvatoCore/App/Support.swift`; gönderim
+  `Solvato/Support/SupportNetwork.swift` (`POST /v1/messages`, hesapla aynı sunucu; ağ yalnız bu dosyada). Sunucu
+  tarafı ve admin panelindeki Mesajlar bölümü `solvato-admin`'de.
 - **Turdan çıkış (yalnız native, `docs/ozellikler/tur-ekranlari.md`):** ✕ ve kenardan kaydırma `AppModel.exitRound`'u
   çağırır: turda cevap verildiyse (`roundHasAnswers`, ekran `hasAnswers`'tan bildirir) onay açılır, yoksa sormadan geri
   dönülür. Akor düellosunda da ✕.

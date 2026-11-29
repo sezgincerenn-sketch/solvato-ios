@@ -407,14 +407,16 @@ ekran için geçerli; aşağıda yalnızca kolay gözden kaçacak olanlar yazıl
 - Konu etiketi (konu renginde): SOL ANAHTARI, FA ANAHTARI, RİTİM & ÖLÇÜ, NOTA YAZIMI, KULAK, MÜZİK TERİMİ.
 - Soru alanı türüne göre: porte + nota (diyez/bemol, ek çizgiler), ritim partisyonu, terim partisyonda ya da yazı,
   nota yazımında açıklama, kulakta büyük çal düğmesi.
-- Nota sorusunda "İpucu" düğmesi (oyunlarda yok): anahtarın çizgi/aralık ezberi.
+- Nota sorusunda "İpucu" düğmesi kartın sağ üstünde (oyunlarda yok): anahtarın çizgi/aralık ezberi; metni kartın
+  altındaki mesaj alanında (revize-2 §2).
 - Cevap: nota sorularında ayara göre **Klavye** ya da **Şıklar**; diğerlerinde şıklar (yazım sorularında şıklar küçük
   partisyon çizimi, A–D).
 - Klavye: telefonda 1 oktav (tuş adları ayara göre); iPad dikeyde 2, yan ekranda 3 oktav ve cevap oktavıyla alınır
   ("Nota doğru, oktav yanlış"). Diyez/bemolde eş sesli siyah tuş doğru sayılır.
-- Doğru: yeşil, nabız, ting, başarı titreşimi, portede nota adı; 0,7 sn sonra sıradaki soru.
-- Yanlış: kırmızı sallanma, dum, hata titreşimi, doğru şık yeşil ✓, alttan açıklama kartı ("Doğru cevap: Sol" +
-  açıklama), "Sıradaki" / son soruda "Turu bitir".
+- Doğru: yeşil, nabız, ting, başarı titreşimi; mesaj alanında "Doğru! Bu nota Sol"; 0,7 sn sonra sıradaki soru.
+- Yanlış: kırmızı sallanma, dum, hata titreşimi, doğru şık yeşil ✓, mesaj alanında kırmızı kutu ("Senin cevabın: Fa ·
+  Doğru cevap: Sol" + açıklama), "Sıradaki" / son soruda "Turu bitir". Kartın boyu ve klavye/şıkların yeri değişmez
+  (bilinçli fark, `kullanici-testi-revize-2.md` §2).
 - "Telefonu yan çevir, klavye büyüsün" ipucu: telefonda, klavye modunda, ilk 3 turda, 6 sn; telefon yan çevrilince
   bir daha çıkmaz.
 - Kulak sorusunda ses kapalıysa "Ses kapalı" + "Sesi aç".
@@ -431,11 +433,13 @@ ekran için geçerli; aşağıda yalnızca kolay gözden kaçacak olanlar yazıl
 - Kaynak: `screens/ChordQuizSession.tsx`, `components/ChordStaffSvg.tsx`, `components/piano/MultiPiano.tsx`.
 - Üst çubuk: çıkış, noktalar, "3/10", XP. Etiket: AKOR TANIMA / TUŞLARDAN BUL / AKORU BAS + seviye adı; süre halkası.
 - Soru: "Portedeki akor hangisi?", "Klavyede basılı akor hangisi?", "Bu akorun tuşlarına bas" (akor adı ve sembolü).
-  Tek "Dinle" düğmesi (notalar 0,22 sn arayla, arpej); cevaptan sonra formül ipucu.
+  Tek "Dinle" düğmesi (notalar 0,22 sn arayla, arpej); kartın sağ üstünde "İpucu" (cevaptan önce; akorun formülü, kartın
+  altındaki mesaj alanında; revize-2 §2).
 - Şıklar: akor adı + sembol. Akoru bas: çok tuşlu klavye, "Seçilen" listesi, "✕ Temizle".
 - Alt düğme: "Seçenek Seç..." / "Tuşlara Bas..." / "Kontrol Et ✓" / "Sıradaki" / "Turu bitir".
-- Doğru: üstte bildirim "Harika! Do majör (+10 XP)", 1,5 sn sonra sıradaki. Yanlış/süre: "Süre doldu. Doğru cevap:
-  …" + "Notalar: Do – Mi – Sol".
+- Doğru: mesaj alanında "Doğru! Do majör · +10 XP" (alttan bildirim yok), 1,5 sn sonra sıradaki. Yanlış: "Senin
+  cevabın: Re minör · Doğru cevap: Do majör"; süre: "Süre doldu · Doğru cevap: …"; altında "Notalar: Do – Mi – Sol ·
+  <formül>".
 - Görüntü: `akor` (ilk soru; tohumla "Akoru bas" türü). Diğer türler ve yanlış durumu 0.5'te eklenir.
 
 ### E-07 Ritmi Tut
@@ -460,6 +464,7 @@ ekran için geçerli; aşağıda yalnızca kolay gözden kaçacak olanlar yazıl
   "Tekrarla, oturacak"; konu adı ("Sol Anahtarı Pratiği"…); Solfie balonu (yıldız ipucu ya da rekor).
 - Doğruluk halkası (%, "7/10 doğru"), +XP, ortalama süre ("2,4 sn"; Ritmi Tut'ta "Ort. Sapma 38 ms").
 - Ünvan kartı (kısa): "Bu turda +70 XP. Porte Gezgini ünvanına 230 XP kaldı."
+- Doğruluk %60'ın altındaysa (soru ve akor turu) ana düğmenin üstünde "Öğren'de çalış: <ders>" (revize-2 §1).
 - Ana düğme: "Hatalarını tekrar et · 3 soru" ya da "Yeni tur"; "Bitir".
 - Görüntü: `sonuc` (Ritmi Tut sonucu cihazda dokunuş gerektirdiği için elle karşılaştırılır).
 
@@ -488,8 +493,9 @@ ekran için geçerli; aşağıda yalnızca kolay gözden kaçacak olanlar yazıl
 - Kaynak: `screens/profile/ProfileScreen.tsx`, `RankCard.tsx`, `LevelCard.tsx`, `ui/Avatar.tsx`.
 - Sekme ekranı (gezinme revizesi, `docs/ozellikler/gezinme.md`, 26 Kasım): başlık (geri oku yok) + Ayarlar dişlisi. Öğretmen kodu kartı (E-13'e götürür; kod
   uygulanmışsa "Diğer konuları da göster" ve "Kodu kaldır"). Avatar, isim alanı (kesik çizgili), 6 renk seçimi, "… · 3 Kasım 2026'den beri".
-- Ünvan kartı (15 basamak), seviye kartı (açıklamalı), üç kutu (Seri, Tamamlanan tur, Çözülen soru), düğmeler:
-  Haftalık raporu öğretmenine gönder, Tüm ilerleme.
+- Ünvan kartı (15 basamak), üç kutu (Seri, Tamamlanan tur, Çözülen soru), düğmeler: Haftalık raporu öğretmenine
+  gönder, Tüm ilerleme. Seviye kartı Profil'de yok; Ana sayfadaki kart Ayarlar'ı seviye penceresi açık olarak açar
+  (revize-2 §3).
 - Görüntü: `profil`, `profil-alt`.
 
 ### E-12 Ayarlar
@@ -704,6 +710,11 @@ yazılır.
   okumasında "Yeni meydan okuma yarın"; telefonda yan çevrilmiş şıklı sorular ve akor turu iki sütun; akor turunda soru
   açılınca akor çalar; Ritmi Tut'ta "Başlamak için dokun"; İlerleme'de Toplam süre kutusu (Seri kutusu kalktı); profil
   rengi seçimi yok (hep mor); Ayarlar › Yardım ve destek; düello ad kutuları boş; paylaşımlar düz metin.
+- Kullanıcı testi revizeleri 2 (Ceren, 29 Kasım; `docs/ozellikler/kullanici-testi-revize-2.md`): %60 altı turda
+  "Öğren'de çalış: <ders>"; soru ve akor turunda kart boyu sabit, ipucu ve doğru/yanlış/süre mesajı kartın altındaki
+  sabit alanda (nota kartındaki yeşil etiket ve akor turundaki alttan bildirim yok; "Senin cevabın" bütün türlerde;
+  akorda "Formülü Göster" yerine cevaptan önce "İpucu"); seviye kartı Ana sayfada Ayarlar'ı seviye penceresi açık açar,
+  Profil'de yok; Bize yaz uygulama içi form (e-posta penceresi yok, adres görünmez).
 - Bilgisayara özgü davranışlar taşınmaz: fareyle üzerine gelme renkleri, boşluk tuşuyla Ritmi Tut, masaüstünde telefon
   çerçevesi, Android geri tuşu.
 

@@ -1,6 +1,6 @@
 # Kullanıcı testi revizeleri 2
 
-Durum: **taslak (29 Kasım 2026), Ceren'in cevaplarıyla.** Yalnız native iOS (`ios-native/`); "Bize yaz" için sunucu
+Durum: **uygulama tarafı yapıldı (29 Kasım 2026); sunucu (`solvato-admin`) bekliyor.** Yalnız native iOS (`ios-native/`); "Bize yaz" için sunucu
 `solvato-admin`. Kaynak: bir kişiyle yapılan kullanıcı testi. Bitince `inceleyici` ajanının karşılaştıracağı ölçüttür.
 
 ## Amaç
@@ -110,3 +110,40 @@ Bize yaz ile ilk kez kullanıcının yazdığı metin ve isteğe bağlı e-posta
 Functionality) eklenir; ikisi de takip için kullanılmaz. Gizlilik metninde yeni madde: ne gider, 12 ay saklanır,
 yalnız cevap vermek için kullanılır, 13 yaş altı için e-posta yazmama notu. KVKK bölümüne amaç (destek talebine cevap)
 eklenir.
+
+## Uygulama notları (29 Kasım)
+
+Dokümanın açık bıraktığı yerlerde verilen kararlar:
+
+- **Konu → ders tablosu** (`LessonTopic.lessonId`): Sol anahtarı → Sol anahtarı notaları; Fa anahtarı → Fa anahtarı
+  notaları; diyez/bemol → Diyez ve bemol; ritim ve nota yazımı (sap yönü, ölçü doldurma) → Nota değerleri; terimler →
+  ilk terim grubu (Dinamikler); kulak (Do'dan nota ve majör/minör akor) ve akor turu → Majör ve minör nasıl kurulur.
+  Her konunun dersi var; düğmesiz konu yok (Ritmi Tut hariç).
+- **"Hataları tekrar et" ve "Zayıf notalar" turları:** hataların tekrarı ilk turun konusunu taşır; zayıf notalar karma
+  sayılır (en çok yanlış yapılan konu).
+- **İpucu:** düğme yalnız ipucu olan sorularda (nota sorusu, akor turu); ritim, terim, kulak ve yazım sorularına yeni
+  ipucu metni yazılmadı (kapsam dışı: soru içerikleri). Akor turunda ipucu cevaptan önce (akorun formülü); cevaptan
+  sonra mesaj alanında sonuç ve altında "Notalar: … · formül".
+- **Doğru satırı:** nota sorusunda "Doğru! Bu nota Sol"; yazım sorusunda yalnız "Doğru!" (şıklar A–D); diğerlerinde
+  "Doğru! <cevap>" (ör. "Doğru! Hafif/sessiz"); akorda "Doğru! Do majör · +10 XP".
+- **Oktav yanlış:** amber satırda bugünkü uzun metin ("Nota doğru, oktav yanlış: bu nota Do (4. oktav).").
+- **Bize yaz sonuçları:** gönderildi ve internet yok metinleri dokümandaki gibi; ayrıca "Kısa sürede çok mesaj
+  gönderdin…" (429) ve "Mesaj şu an gönderilemedi…" (sunucu hatası); ikisinde de metin kalır.
+- Mağaza beyanı (manifest): Email Address ve Customer Support, bağlı (e-posta kişiyi tanıtır), App Functionality, takip
+  yok. App Store Connect formunu Ceren elle günceller.
+
+## Sunucu sözleşmesi (solvato-admin)
+
+`POST https://solvato.solfado.workers.dev/v1/messages`, `Content-Type: application/json`:
+
+```json
+{ "message": "Ses gelmiyor", "email": "veli@ornek.com", "app": "1.0 (2042)", "ios": "26.1", "form": "phone" }
+```
+
+- `message` zorunlu, kırpılmış, 1–1000 karakter; `email` isteğe bağlı, boş değilse `@` içeren, boşluksuz, en çok 254
+  karakter; `app`, `ios` kısa metin; `form` `phone` | `tablet`. Başka alan kabul edilmez.
+- Yanıt: `201` kaydedildi; `400` geçersiz; `429` aynı IP'den dakikada 3'ten fazla (IP yalnız bellekte ya da 60 sn ömürlü
+  özetle tutulur, D1'e yazılmaz); diğerleri sunucu hatası.
+- D1 tablosu `messages`: `id`, `created_at`, `message`, `email` (null olabilir), `app`, `ios`, `form`, `read` (0/1).
+  12 aydan eskiler zamanlanmış işle silinir.
+- Panel: "Mesajlar" bölümü (tarih, mesaj, e-posta, sürüm, cihaz türü; "Okundu" işareti, "Sil").

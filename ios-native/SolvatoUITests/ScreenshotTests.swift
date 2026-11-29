@@ -249,6 +249,22 @@ final class ScreenshotTests: XCTestCase {
     }
 
     /// Profil ve Ayarlar (web "profil", "profil-alt", "ayarlar", "ayarlar-alt")
+    /// Ana sayfadaki seviye kartı Ayarlar'ı seviye penceresi açık olarak açar (kullanici-testi-revize-2.md §3)
+    @MainActor
+    func testSeviyeKarti() throws {
+        continueAfterFailure = false
+        for (theme, tr) in [("dark", "koyu"), ("light", "acik")] {
+            let app = try launch(theme: theme, scenario: "ayarlar")
+            XCTAssertTrue(app.buttons["Profil"].waitForExistence(timeout: 10))
+            let card = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Seviye:'")).firstMatch
+            try must(app, card, "seviye kartı yok", shot: "seviye-karti-hata-\(tr)", timeout: 5)
+            card.tap()
+            Thread.sleep(forTimeInterval: 1.2)
+            snap("seviye-karti-\(tr)")
+            app.terminate()
+        }
+    }
+
     @MainActor
     func testProfilAyarlar() throws { try profileShots(["profil", "profil-alt", "ayarlar", "ayarlar-alt"]) }
 
@@ -295,6 +311,10 @@ final class ScreenshotTests: XCTestCase {
     @MainActor
     func testHukuk() throws { try teacherLegalShots(["gizlilik", "lisanslar", "yardim", "yardim-acik"]) }
 
+    /// Yardım ve destek › Bize yaz formu (kullanici-testi-revize-2.md §4): boş ve yazılmış hali (gönderilmez)
+    @MainActor
+    func testBizeYaz() throws { try teacherLegalShots(["bize-yaz", "bize-yaz-dolu"]) }
+
     @MainActor
     private func teacherLegalShots(_ names: [String]) throws {
         continueAfterFailure = false
@@ -314,7 +334,7 @@ final class ScreenshotTests: XCTestCase {
         for name in names {
             for (theme, tr) in [("dark", "koyu"), ("light", "acik")] {
                 // Yardım ekranları Gizlilik'in verisiyle açılır
-                let app = try launch(theme: theme, scenario: name.hasPrefix("yardim") ? "gizlilik" : name)
+                let app = try launch(theme: theme, scenario: name.hasPrefix("yardim") || name.hasPrefix("bize-yaz") ? "gizlilik" : name)
                 switch name {
                 case "gizlilik": open(app, "Gizlilik")
                 case "yardim": open(app, "Yardım ve destek")
@@ -323,6 +343,21 @@ final class ScreenshotTests: XCTestCase {
                     app.buttons["Seviyem nasıl yükselir?"].firstMatch.tap()
                     Thread.sleep(forTimeInterval: 0.4)
                 case "lisanslar": open(app, "Lisanslar")
+                case "bize-yaz", "bize-yaz-dolu":
+                    open(app, "Yardım ve destek")
+                    let b = app.buttons["Bize yaz"].firstMatch
+                    for _ in 0..<6 where !(b.exists && b.isHittable) { app.swipeUp() }
+                    b.tap()
+                    Thread.sleep(forTimeInterval: 0.6)
+                    if name == "bize-yaz-dolu" {
+                        let field = app.textViews["Mesaj"].exists ? app.textViews["Mesaj"] : app.textFields["Mesaj"]
+                        field.tap()
+                        field.typeText("Kulak sorularında ses bazen geç geliyor.")
+                        let mail = app.textFields["Cevap istersen e-postan (isteğe bağlı)"]
+                        mail.tap()
+                        mail.typeText("veli")
+                        Thread.sleep(forTimeInterval: 0.3)
+                    }
                 default:
                     open(app, "Öğretmen kodu")
                     let field = app.textFields["Öğretmen kodu"]
@@ -509,6 +544,17 @@ final class ScreenshotTests: XCTestCase {
             XCTAssertTrue(app.buttons["Turdan çık"].waitForExistence(timeout: 5), "akor turu açılmadı")
             Thread.sleep(forTimeInterval: 0.5)
             snap("akor-\(tr)")
+            // İpucu (formül) kartın altındaki mesaj alanında; sonra şıklı soruysa cevap (revize-2 §2)
+            app.buttons["İpucu"].firstMatch.tap()
+            Thread.sleep(forTimeInterval: 0.4)
+            snap("akor-ipucu-\(tr)")
+            let option = app.buttons.matching(NSPredicate(format: "label CONTAINS 'majör' OR label CONTAINS 'minör'")).firstMatch
+            if option.exists && option.isHittable {
+                option.tap()
+                app.buttons["Kontrol Et ✓"].firstMatch.tap()
+                Thread.sleep(forTimeInterval: 0.5)
+                snap("akor-cevap-\(tr)")
+            }
             app.terminate()
         }
     }
@@ -591,7 +637,8 @@ final class ScreenshotTests: XCTestCase {
             let key = app.buttons["Do tuşu"].firstMatch  // iPad klavyesinde iki Do tuşu var
             if key.exists { key.tap() } else { app.buttons.allElementsBoundByIndex.last { $0.isEnabled && $0.isHittable }?.tap() }
             Thread.sleep(forTimeInterval: 0.3)
-            let isWrong = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Doğru cevap:'")).firstMatch.exists
+            // Mesaj alanındaki kırmızı kutu: "Senin cevabın: Fa · Doğru cevap: Sol" (revize-2 §2)
+            let isWrong = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'Doğru cevap:'")).firstMatch.exists
             if isWrong == wrong { return }
             if isWrong { app.buttons.matching(NSPredicate(format: "label IN {'Sıradaki', 'Turu bitir'}")).firstMatch.tap() }
             Thread.sleep(forTimeInterval: 0.9)
