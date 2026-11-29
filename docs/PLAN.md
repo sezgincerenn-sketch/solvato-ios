@@ -1,7 +1,11 @@
 # Plan: native iOS, App Store yayını, test ortamı, analitik ve admin paneli
 
 Tarih: 21 Kasım 2026. Durum: **onaylandı** (kararlar en altta).
-Hedef yayın (URUN.md): 23 Aralık – 5 Ocak.
+Hedef yayın (URUN.md): Ocak sonu – Şubat ortası 2027.
+
+**29 Kasım güncellemesi:** hesap (Misafir / Apple / Google, `hesap.md`) ve anonim analitik + admin paneli
+(`analitik.md`) uygulandı ve **1.0'la birlikte** çıkıyor; sunucu `solvato-admin` (Cloudflare Worker + D1). Aşağıdaki
+"veri toplanmıyor" ve "1.1" ifadeleri yazıldığı günün planıdır.
 
 ## Önce bilinmesi gereken üç şey
 
@@ -272,21 +276,21 @@ Bu paket ürün kararı içerdiği için önce `ozellik` becerisiyle özellik do
 | 1    | Paket 3: Codemagic + TestFlight kurulumu (Ceren, rehberle)                             | Native sürümün her aşaması da TestFlight'a gidecek |
 | 2    | **Paket 0: native iOS** (aşama 0.1'den başlayarak)                                     | **1. öncelik**                                     |
 | 3    | Paket 2: gizlilik/destek sayfası, iPad görselleri, mağaza kontrolü (native sürüm için) | Gizlilik sayfası Paket 0'la paralel yapılabilir    |
-| 4    | App Store'a 1.0 gönderimi (native, veri toplamadan)                                    | Ocak sonu – Şubat ortası 2027                      |
-| 5    | Paket 4: analitik ve admin paneli (1.1)                                                | Native uygulamaya Swift ile eklenir                |
+| 4    | App Store'a 1.0 gönderimi (native; hesap ve analitikle, 29 Kasım)                      | Ocak sonu – Şubat ortası 2027                      |
+| 5    | ~~Paket 4: analitik ve admin paneli (1.1)~~                                            | Yapıldı (29 Kasım), 1.0'a girdi                    |
 | 6    | Android                                                                                | iOS yayından sonra                                 |
 
 Mevcut React sürümüne bundan sonra yeni özellik eklenmez; yalnızca TestFlight kurulumunu denemek için kullanılabilir.
 
 ## Kararlar
 
-| Konu                 | Karar                                                                                     |
-| -------------------- | ----------------------------------------------------------------------------------------- |
-| Veri modeli          | **Anonim analitik**: isim ve hesap yok, rastgele cihaz kimliği, Ayarlar'dan kapatılabilir |
-| Analitik zamanlaması | **1.1**: 1.0 veri toplamadan çıkar                                                        |
-| Web önizlemesi       | Silindi (27 Kasım); web kodu `web-arsiv` dalında                                          |
-| Apple Developer      | **Bireysel üyelik** (22 Kasım onaylandı); imzalama ve TestFlight kurulu                   |
-| Cihazlar             | iPhone + iPad                                                                             |
+| Konu                 | Karar                                                                              |
+| -------------------- | ---------------------------------------------------------------------------------- |
+| Veri modeli          | Anonim analitik (rastgele cihaz kimliği, kapatılabilir) + isteğe bağlı hesap (13+) |
+| Analitik zamanlaması | **1.0** (29 Kasım; önce 1.1'di)                                                    |
+| Web önizlemesi       | Silindi (27 Kasım); web kodu `web-arsiv` dalında                                   |
+| Apple Developer      | **Bireysel üyelik** (22 Kasım onaylandı); imzalama ve TestFlight kurulu            |
+| Cihazlar             | iPhone + iPad                                                                      |
 
 ## Hâlâ açık
 
