@@ -134,12 +134,23 @@ Ayarlar'da yeni kart **Hesap** (Diğer'in üstünde):
 
 ## Kapsam dışı
 
-- E-posta ve şifreyle giriş, şifre sıfırlama, e-posta doğrulama.
+- E-postayla giriş (bkz. "Sonra: e-postayla giriş"); şifre, şifre sıfırlama ve e-posta doğrulama hiç yok.
 - 13 yaş altı için veli onayı (13 altı hesap açamaz).
 - Öğretmen paneli ve öğretmen hesabı (Solfado Plus ile, ayrı doküman).
 - Android'de giriş (Android başlayınca; aynı sunucu).
 - Arkadaş ekleme, sıralama tablosu, sosyal özellikler.
 - Anonim analitik (Paket 4, ayrı; hesapla birleştirilmez).
+
+## Sonra: e-postayla giriş (alan adı alınınca)
+
+Ceren, 29 Kasım: e-postayla da kayıt olunabilsin, **şifresiz, e-postaya gelen kodla**. Kod e-postası için uygulamanın
+kendi alan adı (ör. `solfado.app`) gerekiyor; alan adı alınmadığı için 1.0'da yok, alan adı alınınca eklenir.
+
+- Giriş sayfalarında üçüncü düğme **"E-posta ile devam et"** → e-posta kutusu → **"Kod gönder"** → "E-postana gelen 6 haneli
+  kodu yaz" + kod kutusu + **"Giriş yap"** · "Kodu yeniden gönder" (60 sn sonra).
+- Kod 10 dakika geçerli, 5 yanlış denemeden sonra yeni kod gerekir. Yaş sorusu Apple/Google'daki gibi.
+- Sunucuya e-posta adresi gider: mağaza beyanına **Contact Info › Email** eklenir; gizlilik metni güncellenir.
+- Yapılınca bu bölüm "Kullanıcı ne görür"e taşınır.
 
 ## Etkilenen dosyalar (tahmini)
 
