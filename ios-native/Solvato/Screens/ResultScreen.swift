@@ -3,12 +3,16 @@
 // SolvatoCore ResultContent'ten (testli). Kutlama penceresi (CelebrationView) aynı dosyada.
 import SolvatoCore
 import SwiftUI
+import WidgetKit
 
 struct ResultScreen: View {
     let model: AppModel
     /// R8 "Serini koru" kartı bu ekranda görünüyor mu; izin verilmezse karttaki uyarı
     @State private var offer = false
     @State private var offerMsg = ""
+    /// Widget önerisi kartı (widget.md "Widget önerisi") ve "Nasıl eklenir?" penceresi
+    @State private var widgetOffer = false
+    @State private var widgetHowTo = false
 
     private var content: ResultContent {
         ResultContent(
@@ -40,6 +44,7 @@ struct ResultScreen: View {
                     .padding(.top, 4)
                     .padding(.bottom, 20)
                 if offer { reminderOffer.padding(.bottom, 20) }
+                if widgetOffer { widgetOfferCard.padding(.bottom, 20) }
                 ScoreRing(value: c.correct, max: c.total, label: "%\(c.pct)", caption: "Doğruluk", detail: "\(c.correct)/\(c.total) doğru")
                     .background {
                         // web: inset −10 daire, radial-gradient(circle, violet .4 0%, saydam 65%); yarıçap en uzak köşe 80·√2
@@ -118,6 +123,41 @@ struct ResultScreen: View {
             offer = true
             model.settings.reminderOffered = true
         }
+        // Widget önerisi: ekli widget yoksa, hatırlatma teklifiyle aynı turda değil; bir kez
+        .task {
+            guard !offer, !model.settings.widgetOffered else { return }
+            let installed = ((try? await WidgetCenter.shared.currentConfigurations()) ?? []).contains { $0.kind == WidgetContent.kind }
+            guard
+                WidgetOffer.shouldOffer(
+                    model.settings, streak: model.streak, solvedToday: model.dailySolved, widgetInstalled: installed, reminderOffer: offer)
+            else { return }
+            withAnimation { widgetOffer = true }
+            model.settings.widgetOffered = true
+        }
+        .sheet(isPresented: $widgetHowTo) { WidgetHowToSheet { widgetHowTo = false } }
+    }
+
+    /// "Serini ana ekranda gör": küçük widget resmi, açıklama, "Nasıl eklenir?" ve "Şimdi değil"
+    private var widgetOfferCard: some View {
+        AppCard(tone: .violet500) {
+            VStack(alignment: .leading, spacing: Space.s3) {
+                HStack(spacing: Space.s3) {
+                    WidgetThumbnail()
+                    VStack(alignment: .leading, spacing: Space.s1) {
+                        Text(WidgetOffer.title).font(.ui(FontSize.md, .bold)).foregroundStyle(ThemeColor.text.color)
+                        Text(WidgetOffer.text)
+                            .font(.ui(FontSize.sm))
+                            .foregroundStyle(ThemeColor.textMuted.color)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                HStack(spacing: Space.s2) {
+                    AppButton(WidgetOffer.decline, variant: .secondary, block: true) { withAnimation { widgetOffer = false } }
+                    AppButton(WidgetOffer.howTo, block: true) { widgetHowTo = true }
+                }
+            }
+        }
+        .transition(.opacity)
     }
 
     /// R8: hatırlatma kapalıyken ilk seri gününde "Serini koru" teklifi
@@ -176,6 +216,66 @@ struct ResultScreen: View {
         .padding(.horizontal, 10)
         .background(RoundedRectangle(cornerRadius: Radius.lg).fill(tint.opacity(0.08)))
         .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(tint.opacity(0.2), lineWidth: 1))
+    }
+}
+
+/// Widget önerisindeki küçük widget resmi: yüzey rengi kare, %60 dolu mor halka ve alev (resim, okunmaz)
+private struct WidgetThumbnail: View {
+    var body: some View {
+        VStack(spacing: 4) {
+            ZStack {
+                Circle().stroke(ThemeColor.fillStrong.color, lineWidth: 4)
+                Circle().trim(from: 0, to: 0.6).stroke(PaletteColor.violet500.color, style: StrokeStyle(lineWidth: 4, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                Text(verbatim: "12/20").font(.uiFixed(9, .heavy)).foregroundStyle(ThemeColor.text.color)
+            }
+            .frame(width: 34, height: 34)
+            Icon(.flame, size: 10, fill: true).foregroundStyle(ThemeColor.orangeText.color)
+        }
+        .frame(width: 56, height: 56)
+        .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.surface.color))
+        .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(ThemeColor.border.color, lineWidth: 1))
+        .accessibilityHidden(true)
+    }
+}
+
+/// "Nasıl eklenir?": üç adım (iOS widget'ı uygulamanın yerine ekleyemez) ve "Tamam"
+private struct WidgetHowToSheet: View {
+    let onDone: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Space.s4) {
+            HStack(spacing: Space.s3) {
+                WidgetThumbnail()
+                Text(WidgetOffer.sheetTitle)
+                    .font(.ui(FontSize.lg, .bold))
+                    .foregroundStyle(ThemeColor.text.color)
+                    .accessibilityAddTraits(.isHeader)
+            }
+            ForEach(Array(WidgetOffer.steps.enumerated()), id: \.offset) { i, step in
+                HStack(alignment: .firstTextBaseline, spacing: Space.s3) {
+                    Text(verbatim: "\(i + 1)")
+                        .font(.uiFixed(FontSize.sm, .bold))
+                        .foregroundStyle(Brand.onPrimary.color)
+                        .frame(width: 26, height: 26)
+                        .background(Circle().fill(PaletteColor.violet600.color))
+                        .accessibilityHidden(true)
+                    Text(step)
+                        .font(.ui(FontSize.md))
+                        .foregroundStyle(ThemeColor.textSecondary.color)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel("\(i + 1). \(step)")
+            }
+            Spacer(minLength: 0)
+            AppButton(WidgetOffer.done, block: true, action: onDone)
+        }
+        .padding(Space.s5)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(ThemeColor.bg.color.ignoresSafeArea())
+        .presentationDetents([.medium, .large])
+        .presentationDragIndicator(.visible)
     }
 }
 

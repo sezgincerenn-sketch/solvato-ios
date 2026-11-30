@@ -40,7 +40,7 @@ struct TodayProvider: TimelineProvider {
 @main
 struct SolvatoTodayWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "SolvatoToday", provider: TodayProvider()) { entry in
+        StaticConfiguration(kind: WidgetContent.kind, provider: TodayProvider()) { entry in
             TodayWidgetView(content: entry.content)
                 .containerBackground(for: .widget) { WidgetTheme.background(entry.content.mode) }
                 .widgetURL(URL(string: "solfado://home"))

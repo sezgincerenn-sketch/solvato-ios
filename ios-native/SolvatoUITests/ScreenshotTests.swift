@@ -608,7 +608,9 @@ final class ScreenshotTests: XCTestCase {
     @MainActor
     func testSonuc() throws {
         continueAfterFailure = false
-        for name in ["sonuc", "kutlama"] {
+        // widget-onerisi: bugünkü hedefe 5 soru kalmış, seri sürüyor; tur bitince kutlama kapanır, sonuçta widget önerisi
+        // ve "Nasıl eklenir?" penceresi (widget.md)
+        for name in ["sonuc", "kutlama", "widget-onerisi"] {
             for (theme, tr) in [("dark", "koyu"), ("light", "acik")] {
                 let app = try launch(theme: theme, scenario: name)
                 XCTAssertTrue(app.buttons["Profil"].waitForExistence(timeout: 10), "\(name): Pratik açılmadı")
@@ -623,8 +625,18 @@ final class ScreenshotTests: XCTestCase {
                     }
                     Thread.sleep(forTimeInterval: 0.9)
                 }
+                if name == "widget-onerisi" {
+                    let close = app.buttons["Devam"].firstMatch
+                    if close.waitForExistence(timeout: 3) { close.tap() }
+                    try must(app, app.buttons["Nasıl eklenir?"].firstMatch, "widget önerisi yok", shot: "widget-onerisi-hata-\(tr)", timeout: 5)
+                }
                 Thread.sleep(forTimeInterval: 0.6)
                 snap("\(name)-\(tr)")
+                if name == "widget-onerisi" {
+                    app.buttons["Nasıl eklenir?"].firstMatch.tap()
+                    Thread.sleep(forTimeInterval: 0.8)
+                    snap("widget-nasil-\(tr)")
+                }
                 app.terminate()
             }
         }

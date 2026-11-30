@@ -90,6 +90,8 @@ public struct WidgetContent: Equatable, Sendable {
         public var future: Bool
     }
 
+    /// Widget'ın kimliği (uygulama ekli widget'ları bununla tanır)
+    public static let kind = "solfado.today"
     public static let title = "Solfado · Bugün"
     public static let galleryText = "Günlük hedefin ve serin."
     public static let weekTitle = "Bu hafta"

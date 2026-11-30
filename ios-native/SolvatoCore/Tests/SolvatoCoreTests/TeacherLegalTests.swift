@@ -94,7 +94,8 @@ final class HelpContentTests: XCTestCase {
             HelpContent.items.map(\.question),
             [
                 "Günlük hedef ve seri nasıl işler?", "Seviyem nasıl yükselir?", "Öğretmen kodu nedir, nasıl kullanılır?",
-                "Haftalık raporu öğretmenime nasıl gönderirim?", "Ses gelmiyor, ne yapmalıyım?", "Verilerim nerede, silinir mi?",
+                "Haftalık raporu öğretmenime nasıl gönderirim?", "Ana ekrana widget nasıl eklenir?", "Ses gelmiyor, ne yapmalıyım?",
+                "Verilerim nerede, silinir mi?",
             ])
         XCTAssertTrue(HelpContent.items[1].answer.contains("son 50 sorunun en az %80'ini"))
         XCTAssertEqual(AccessibilityText.disclosure(expanded: true), "genişletilmiş")

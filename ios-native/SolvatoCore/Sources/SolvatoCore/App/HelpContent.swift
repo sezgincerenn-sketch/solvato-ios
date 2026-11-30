@@ -37,6 +37,11 @@ public enum HelpContent {
                 "Profil'in altındaki \"Haftalık raporu öğretmenine gönder\" düğmesine dokun (İlerleme'nin sağ üstündeki paylaş düğmesi de aynı raporu açar). Açılan menüden WhatsApp, Mesajlar ya da Mail'i seçip öğretmenine gönder."
         ),
         HelpItem(
+            question: "Ana ekrana widget nasıl eklenir?",
+            answer:
+                "Ana ekranda boş bir yere basılı tut, sol üstteki \"Düzenle\"ye, sonra \"Widget ekle\"ye dokun. Listeden \"Solfado\"yu seç ve küçük ya da orta boyu ekle. Widget bugünkü hedefini, serini ve bu haftayı gösterir; akşam hedefin eksikse seni uyarır."
+        ),
+        HelpItem(
             question: "Ses gelmiyor, ne yapmalıyım?",
             answer:
                 "Ayarlar › Ses açık mı, bak. Solfado telefonun sessiz anahtarı açıkken de çalar; ses yine gelmiyorsa telefonun ses düzeyini yükselt."

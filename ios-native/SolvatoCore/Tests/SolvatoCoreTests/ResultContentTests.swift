@@ -107,6 +107,25 @@ final class ResultContentTests: XCTestCase {
         XCTAssertEqual(c.rows.last?.sub, "Devam, bozma!")
     }
 
+    /// widget.md "Widget önerisi": ikinci seri gününde hedef tamamsa, bir kez, widget ekli değilse, hatırlatma teklifiyle
+    /// aynı turda değil
+    func testWidgetOffer() throws {
+        var s = Settings()
+        s.dailyGoal = 20
+        XCTAssertTrue(WidgetOffer.shouldOffer(s, streak: 2, solvedToday: 20, widgetInstalled: false, reminderOffer: false))
+        XCTAssertFalse(WidgetOffer.shouldOffer(s, streak: 1, solvedToday: 20, widgetInstalled: false, reminderOffer: false), "ilk seri günü değil")
+        XCTAssertFalse(WidgetOffer.shouldOffer(s, streak: 3, solvedToday: 12, widgetInstalled: false, reminderOffer: false), "hedef tamam değil")
+        XCTAssertFalse(WidgetOffer.shouldOffer(s, streak: 3, solvedToday: 25, widgetInstalled: true, reminderOffer: false), "widget ekli")
+        XCTAssertFalse(WidgetOffer.shouldOffer(s, streak: 3, solvedToday: 25, widgetInstalled: false, reminderOffer: true), "önce hatırlatma")
+        s.widgetOffered = true
+        XCTAssertFalse(WidgetOffer.shouldOffer(s, streak: 3, solvedToday: 25, widgetInstalled: false, reminderOffer: false), "bir kez")
+        XCTAssertEqual(WidgetOffer.steps.count, 3)
+        // Eşitlenmez (cihaza özel); eski kayıtta yok sayılır, kaydedilip okunur
+        XCTAssertFalse(Sync.settingsKeys.contains("widgetOffered"))
+        XCTAssertFalse(try JSONDecoder().decode(Settings.self, from: Data(#"{"reminder":false}"#.utf8)).widgetOffered)
+        XCTAssertTrue(try JSONDecoder().decode(Settings.self, from: JSONEncoder().encode(s)).widgetOffered)
+    }
+
     /// R8: hatırlatma kapalı, seri 1 ve daha önce sorulmadıysa bir kez
     func testReminderOffer() throws {
         var s = Settings()

@@ -181,7 +181,9 @@ ios-native/
   kayıt `Shared/WidgetStore.swift`: App Group yerine ortak anahtar zinciri grubu (`TAKIM.com.solvato.shared`,
   `SolvatoKeychainGroup`), varsayılan imza profilinde izinli, elle ayar yok. Uygulamanın kendi grubu entitlements'ta
   ilk sırada: hesap kayıtları orada kalır. Tema, yazı tipi, ikon ve Solfie uygulamadan paylaşılır. Dokununca
-  `solfado://home` (`AppModel.openFromWidget`; açık tur kaybolmaz).
+  `solfado://home` (`AppModel.openFromWidget`; açık tur kaybolmaz). Tur sonucunda bir kez widget önerisi
+  (`WidgetOffer`: seri ≥ 2 ve bugünkü hedef tamam, widget ekli değil; `Settings.widgetOffered`, eşitlenmez) ve "Nasıl
+  eklenir?" penceresi.
 - **Bize yaz (`kullanici-testi-revize-2.md` §4):** Ayarlar › Yardım ve destek › Bize yaz uygulama içi form
   (`AppView.contact`, `Screens/ContactScreen.swift`); adresimiz görünmez. Metinler, e-posta denetimi ve giden gövde
   (mesaj, isteğe bağlı e-posta, uygulama ve iOS sürümü, cihaz türü) `SolvatoCore/App/Support.swift`; gönderim

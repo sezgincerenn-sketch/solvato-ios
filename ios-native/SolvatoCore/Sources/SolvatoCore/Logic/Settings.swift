@@ -78,6 +78,8 @@ public struct Settings: Codable, Equatable, Sendable {
     public var startChecklistDone = false
     /// Tur sonucundaki "Serini koru" teklifi gösterildi (R8; bir kez)
     public var reminderOffered = false
+    /// Tur sonucundaki "Serini ana ekranda gör" widget önerisi gösterildi (widget.md; bir kez). Cihaza özel, eşitlenmez.
+    public var widgetOffered = false
     /// Karşılama ekranında Misafir seçildi ya da hesap açıldı (hesap.md Revize 1); bir daha gösterilmez. Eşitlenmez.
     public var welcomeDone = false
 
@@ -88,6 +90,7 @@ public struct Settings: Codable, Equatable, Sendable {
         case level, clef, levelProgress, name, avatarColor, joinedAt, coachDone, teacherCode, topics, showRestTopics, teacherRole
         case startChecklistDone
         case reminderOffered
+        case widgetOffered
         case welcomeDone
     }
 
@@ -119,6 +122,7 @@ public struct Settings: Codable, Equatable, Sendable {
         teacherRole = get(.teacherRole, d.teacherRole)
         startChecklistDone = get(.startChecklistDone, d.startChecklistDone)
         reminderOffered = get(.reminderOffered, d.reminderOffered)
+        widgetOffered = get(.widgetOffered, d.widgetOffered)
         welcomeDone = get(.welcomeDone, d.welcomeDone)
     }
 

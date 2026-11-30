@@ -105,6 +105,27 @@ public enum StudySuggestion {
     public static func title(_ l: Lesson) -> String { "Öğren'de çalış: \(l.title)" }
 }
 
+/// Tur sonucunda tek seferlik widget önerisi (widget.md "Widget önerisi"): öğrenci en az ikinci seri gününde günlük
+/// hedefini tamamlamışsa (seri ≥ 2, bugünkü hedef tamam), widget ekli değilse ve aynı anda "Serini koru" teklifi yoksa.
+/// iOS widget'ı uygulamanın yerine ekleyemediği için "Nasıl eklenir?" üç adımı gösterir. Bir kez gösterilir.
+public enum WidgetOffer {
+    public static let title = "Serini ana ekranda gör"
+    public static let text = "Telefonunun ana ekranına Solfado'yu ekle; bugünkü hedefini ve serini uygulamayı açmadan görürsün."
+    public static let howTo = "Nasıl eklenir?"
+    public static let decline = "Şimdi değil"
+    public static let sheetTitle = "Ana ekrana widget ekle"
+    public static let steps = [
+        "Ana ekranda boş bir yere basılı tut.",
+        "Sol üstteki \"Düzenle\"ye, sonra \"Widget ekle\"ye dokun.",
+        "Listeden \"Solfado\"yu seç, boyutu seç ve \"Widget ekle\"ye dokun.",
+    ]
+    public static let done = "Tamam"
+
+    public static func shouldOffer(_ s: Settings, streak: Int, solvedToday: Int, widgetInstalled: Bool, reminderOffer: Bool) -> Bool {
+        !s.widgetOffered && !widgetInstalled && !reminderOffer && streak >= 2 && solvedToday >= s.dailyGoal
+    }
+}
+
 public struct ResultContent: Equatable, Sendable {
     public static let categoryLabels: [String: String] = [
         "all": "Karma Pratik", "treble": "Sol Anahtarı Pratiği", "bass": "Fa Anahtarı Pratiği", "rhythm": "Ritim Pratiği",

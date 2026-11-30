@@ -55,6 +55,22 @@ Uygulama açılır ve **Ana sayfa** sekmesi görünür (bugünkü adıyla Pratik
 bir sekmede ya da bir turun içinde açık kaldıysa: tur açıksa olduğu yerde kalır (yarım tur kaybolmaz), değilse Ana
 sayfaya geçer.
 
+### Widget önerisi (Ceren, 30 Kasım)
+
+iOS widget'ı uygulamanın yerine ana ekrana ekleyemez; uygulama önerir ve nasıl ekleneceğini gösterir.
+
+- **Nerede:** tur sonucu ekranında, "Serini koru" kartının durduğu yerde, bir kart.
+- **Ne zaman:** öğrenci en az ikinci seri gününde günlük hedefini tamamladığında (seri ≥ 2 ve bugünkü hedef tamam).
+  **Bir kez** gösterilir. Widget zaten ekliyse gösterilmez. Aynı turda "Serini koru" teklifi çıkıyorsa önce o; widget
+  kartı bir sonraki uygun tura kalır. Cihaza özel (hesapla eşitlenmez).
+- **Kart:** küçük widget resmi, **"Serini ana ekranda gör"**, "Telefonunun ana ekranına Solfado'yu ekle; bugünkü
+  hedefini ve serini uygulamayı açmadan görürsün." Düğmeler: **"Şimdi değil"** ve **"Nasıl eklenir?"**.
+- **"Nasıl eklenir?"** alttan pencere, başlık "Ana ekrana widget ekle", üç adım: (1) Ana ekranda boş bir yere basılı
+  tut. (2) Sol üstteki "Düzenle"ye, sonra "Widget ekle"ye dokun. (3) Listeden "Solfado"yu seç, boyutu seç ve "Widget
+  ekle"ye dokun. Altta "Tamam".
+- **Yardım:** Ayarlar › Yardım ve destek'te "Ana ekrana widget nasıl eklenir?" maddesi.
+- Ekran görüntüleri: `widget-onerisi`, `widget-nasil`.
+
 ## Kurallar ve sınır durumları
 
 - **Sayılar uygulamadakiyle aynı** kurallardan gelir: bugünkü soru sayısı `dailyQuestions[bugün]`, hedef ayardaki
