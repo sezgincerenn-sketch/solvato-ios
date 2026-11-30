@@ -40,12 +40,12 @@ ayarlar, öğrenci haftalık raporunu paylaşım menüsüyle öğretmenine gönd
 
 Önce yapılacaklar:
 
-- [ ] **Hesap ve analitiği cihazda denemek**: iki cihazda hesap aç / gir / çık / sil, eşitleme; panelde sayılar.
+- [x] **Hesap ve analitiği cihazda denemek** (Ceren denedi, 30 Kasım): iki cihazda hesap aç / gir / çık / sil, eşitleme; panelde sayılar.
 - [ ] **Hukuki kontrol**: gizlilik metni ve KVKK (yurt dışında saklama, analitikte meşru menfaat).
 - [ ] **Mağaza**: ekran görüntüleri yeniden (karşılama ekranı, hesap), açıklamada "veri toplamaz" cümlesi kalmasın,
       inceleme notu (hesap isteğe bağlı, Apple ile giriş, hesap silme).
-- [ ] **Ritmi Tut gerçek telefonda**: dokunuş gecikmesi cihaza göre değişir; gerekirse `audioLatency`ye düzeltme.
-- [ ] Kapalı test: ses, bildirim, iPad, Ritmi Tut zamanlaması. Yüz yüze, yakın çevreyle; rehber `docs/KAPALI-TEST.md`.
+- [x] **Ritmi Tut gerçek telefonda** (Ceren denedi, iyi; 30 Kasım): dokunuş gecikmesi cihaza göre değişir; gerekirse `audioLatency`ye düzeltme.
+- [x] ~~Kapalı test~~: yapılmayacak; Ceren çevresiyle yüz yüze deniyor (30 Kasım).
 
 Yayın sonrası adaylar:
 

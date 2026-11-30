@@ -1,6 +1,6 @@
 # Kullanıcı testi revizeleri 2
 
-Durum: **uygulama tarafı yapıldı (29 Kasım 2026); sunucu (`solvato-admin`) bekliyor.** Yalnız native iOS (`ios-native/`); "Bize yaz" için sunucu
+Durum: **yapıldı (29 Kasım 2026); Bize yaz sunucuyla çalışıyor (Ceren denedi, 30 Kasım).** Yalnız native iOS (`ios-native/`); "Bize yaz" için sunucu
 `solvato-admin`. Kaynak: bir kişiyle yapılan kullanıcı testi. Bitince `inceleyici` ajanının karşılaştıracağı ölçüttür.
 
 ## Amaç
