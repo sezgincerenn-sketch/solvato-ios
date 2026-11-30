@@ -1,6 +1,6 @@
 # Ana ekran widget'ı
 
-Durum: **taslak, Ceren'le kararlar alındı (25 Kasım 2026)**. Yalnız native iOS'a yazılır (`ios-native/`); React sürümüne
+Durum: **uygulandı (30 Kasım 2026); cihazda denenecek**. Yalnız native iOS'a yazılır (`ios-native/`); React sürümüne
 eklenmez. Yapılacaklar sayfasında Ceren "bunu şimdi yapalım" dedi; yayın sonrası değil, 1.0'a girer.
 
 ## Amaç
@@ -11,7 +11,7 @@ hatırlatıcı olur.
 
 ## Kullanıcı ne görür
 
-Widget galerisinde ad: **"Solvato · Bugün"**, açıklama: **"Günlük hedefin ve serin."** İki boyut: Küçük ve Orta.
+Widget galerisinde ad: **"Solfado · Bugün"** (görünen ad değişince; önce "Solvato · Bugün"), açıklama: **"Günlük hedefin ve serin."** İki boyut: Küçük ve Orta.
 
 ### Küçük widget (kare)
 
@@ -84,7 +84,7 @@ sayfaya geçer.
 
 - [ ] Solfie'nin pozu: normal ve seri 0'da sakin, hedef tamamda kutlama, akşam uyarısında ve ilk kullanımda el
       sallıyor; çizim uygulamadakiyle aynı.
-- [ ] Widget galerisinde "Solvato · Bugün" adıyla Küçük ve Orta boyut çıkıyor.
+- [ ] Widget galerisinde "Solfado · Bugün" adıyla Küçük ve Orta boyut çıkıyor.
 - [ ] Bugün 12 soru çözülmüş, hedef 20 iken halkada "12/20" ve %60 dolu mor halka.
 - [ ] Hedef tamamlanınca halka yeşil ve tam dolu, altında "Hedef tamam"; bir tur bittikten sonra uygulamaya dönmeden
       ana ekranda güncel.
@@ -132,3 +132,15 @@ sayfaya geçer.
 Ağ isteği yok; veri telefondan çıkmaz. Widget için yazılan özet yalnız sayılar içerir ve uygulamayla widget'ın ortak
 klasöründe durur. Mağaza gizlilik beyanını değiştirmez. Widget uzantısının `PrivacyInfo.xcprivacy` dosyasında ortak
 klasör kullanımının nedeni beyan edilir.
+
+## Uygulama notları (30 Kasım)
+
+- **Ortak kayıt:** App Group yerine ortak **anahtar zinciri grubu** (`TAKIM.com.solvato.shared`). Apple'ın varsayılan
+  imza profilleri takımın bütün gruplarına izin verdiği için Apple Developer sitesinde elle App Group açmak gerekmedi;
+  TestFlight iş akışı widget'ın kimliğini ve profilini kendisi oluşturur. Kayıt telefon ilk açıldıktan sonra kilitliyken
+  de okunur, yalnız bu cihazda kalır. Uygulamanın hesap kayıtları kendi grubunda kalır, widget onları göremez.
+- **Ad:** uygulamanın görünen adı Solfado olduğu için galeride "Solfado · Bugün".
+- **Yeni gün ve uyarılar:** zaman çizelgesi sonraki 18:00, 22:00, 23:00 ve gece yarısı için (iki gün) önceden
+  hazırlanır; iOS'un yenileme kotasına bağlı değil. "N saat kaldı" 22:xx'te 2, 23:xx'te "1 saatten az".
+- **Hafta yazısı:** hiç çalışılmayan haftada "Henüz çalışmadın".
+- **Ekran görüntüsü:** UI testleri widget'ı çekemiyor; görünüm cihazda denenecek.

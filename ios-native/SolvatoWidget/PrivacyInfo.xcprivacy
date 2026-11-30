@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Solvato widget'ı gizlilik bildirimi (docs/ozellikler/widget.md). Widget hiçbir veri toplamaz ve ağ isteği yapmaz;
+  uygulamanın telefonda yazdığı sayı özetini (bugünkü soru, hedef, seri, son 14 gün) ortak anahtar zincirinden okur.
+  "Required reason API" kullanılmaz (anahtar zinciri bu listede değil).
+-->
+<plist version="1.0">
+<dict>
+	<key>NSPrivacyTracking</key>
+	<false/>
+	<key>NSPrivacyTrackingDomains</key>
+	<array/>
+	<key>NSPrivacyCollectedDataTypes</key>
+	<array/>
+	<key>NSPrivacyAccessedAPITypes</key>
+	<array/>
+</dict>
+</plist>

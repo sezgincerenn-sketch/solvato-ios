@@ -174,6 +174,14 @@ ios-native/
   `AppModel.studyFromResult` (Öğren sekmesinin üstünde ders).
 - **Seviye kartı:** Ana sayfada dokununca Ayarlar açılır ve seviye penceresi açık gelir
   (`AppModel.openLevelSettings`, `levelPickerRequested`; `ChoiceRow(autoOpen:)`). Profil'de seviye kartı yok.
+- **Ana ekran widget'ı (`docs/ozellikler/widget.md`):** "Solfado · Bugün", Küçük ve Orta; uzantı hedefi
+  `SolvatoWidget` (`com.solvato.app.widget`, `project.yml`). Ne gösterileceği (halka, seri, 18:00 ve 22:00 uyarıları,
+  hafta şeridi, Solfie'nin pozu, yenilenme saatleri) `SolvatoCore/App/WidgetSnapshot.swift`'te (testli). Uygulama özeti
+  (yalnız sayılar) `Solvato/Widget/WidgetBridge.swift` ile istatistik ya da hedef değişince ve arka plana geçerken yazar;
+  kayıt `Shared/WidgetStore.swift`: App Group yerine ortak anahtar zinciri grubu (`TAKIM.com.solvato.shared`,
+  `SolvatoKeychainGroup`), varsayılan imza profilinde izinli, elle ayar yok. Uygulamanın kendi grubu entitlements'ta
+  ilk sırada: hesap kayıtları orada kalır. Tema, yazı tipi, ikon ve Solfie uygulamadan paylaşılır. Dokununca
+  `solfado://home` (`AppModel.openFromWidget`; açık tur kaybolmaz).
 - **Bize yaz (`kullanici-testi-revize-2.md` §4):** Ayarlar › Yardım ve destek › Bize yaz uygulama içi form
   (`AppView.contact`, `Screens/ContactScreen.swift`); adresimiz görünmez. Metinler, e-posta denetimi ve giden gövde
   (mesaj, isteğe bağlı e-posta, uygulama ve iOS sürümü, cihaz türü) `SolvatoCore/App/Support.swift`; gönderim

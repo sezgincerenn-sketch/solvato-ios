@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Widget yalnız ortak anahtar zinciri grubunu görür (uygulamanın yazdığı sayı özeti; Shared/WidgetStore.swift).
+     Apple'ın varsayılan imza profili takımın bütün gruplarına izin verir; elle ayar gerekmez. -->
+<plist version="1.0">
+<dict>
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)com.solvato.shared</string>
+	</array>
+</dict>
+</plist>

@@ -69,6 +69,9 @@ jobs:
       - name: İmzalama (sertifika ve profil App Store Connect'ten)
         run: |
           keychain initialize
+          # Widget uzantısı (widget.md): kimliği ve profili yoksa oluşturulur. Ortak anahtar zinciri grubu varsayılan
+          # profilde zaten izinli (TAKIM.*), Apple Developer'da elle ayar gerekmez.
+          app-store-connect fetch-signing-files com.solvato.app.widget --type IOS_APP_STORE --create --strict-match-identifier
           app-store-connect fetch-signing-files com.solvato.app --type IOS_APP_STORE --create
           keychain add-certificates
           xcode-project use-profiles --project ios-native/Solvato.xcodeproj

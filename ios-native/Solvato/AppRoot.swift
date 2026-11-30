@@ -136,6 +136,7 @@ struct AppRoot: View {
         .onChange(of: model.roundsCompleted) { _, _ in if model.celebrate == nil { Sound.play(Sounds.sessionDone) } }
         // Açık sekmeye tekrar dokunuldu: o sayfanın kaydırma alanı en üste kayar (UI/ScrollMemoryProbe)
         .onChange(of: model.scrollTopRequest) { _, _ in NotificationCenter.default.post(name: .scrollToTop, object: model.nav.current.rawValue) }
+        .modifier(WidgetHooks(model: model))
     }
 
     // MARK: Sekmeler ve gezinme yığını
@@ -292,5 +293,22 @@ struct AppRoot: View {
                     withAnimation(settle) { dragX = 0 } completion: { sliding = false }
                 }
             }
+    }
+}
+
+
+/// Ana ekran widget'ı (widget.md): özet istatistik, günlük hedef ya da tanıtım değişince ve uygulama arka plana geçerken
+/// yazılır; widget'a dokununca (`solfado://home`) Ana sayfa açılır
+private struct WidgetHooks: ViewModifier {
+    let model: AppModel
+    @Environment(\.scenePhase) private var scenePhase
+
+    func body(content: Content) -> some View {
+        content
+            .onChange(of: model.stats, initial: true) { _, _ in WidgetBridge.update(model) }
+            .onChange(of: model.settings.dailyGoal) { _, _ in WidgetBridge.update(model) }
+            .onChange(of: model.settings.onboarded) { _, _ in WidgetBridge.update(model) }
+            .onChange(of: scenePhase) { _, p in if p == .background { WidgetBridge.update(model, force: true) } }
+            .onOpenURL { url in if url.scheme == "solfado" && url.host == "home" { model.openFromWidget() } }
     }
 }

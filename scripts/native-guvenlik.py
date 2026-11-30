@@ -17,7 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 NATIVE = ROOT / "ios-native"
-SOURCES = [NATIVE / "Solvato", NATIVE / "SolvatoCore" / "Sources"]
+# Widget uzantısı (widget.md) ve uygulamayla ortak dosyalar da taranır: ağ isteği yok
+SOURCES = [NATIVE / "Solvato", NATIVE / "SolvatoCore" / "Sources", NATIVE / "SolvatoWidget", NATIVE / "Shared"]
 
 # Ağ isteği yapabilen ya da dışarıyı açan API'ler
 FORBIDDEN = [
@@ -62,6 +63,9 @@ COLLECTED = {
     "NSPrivacyCollectedDataTypeEmailAddress": (["NSPrivacyCollectedDataTypePurposeAppFunctionality"], True),
     "NSPrivacyCollectedDataTypeCustomerSupport": (["NSPrivacyCollectedDataTypePurposeAppFunctionality"], True),
 }
+
+# Widget uzantısı (widget.md): veri toplamaz, required reason API kullanmaz
+WIDGET_APIS: dict = {}
 
 errors: list[str] = []
 
@@ -128,7 +132,7 @@ def check_dependencies() -> None:
     print(f"Bağımlılıklar: {pkgs}")
 
 
-def check_privacy(data: bytes, where: str) -> None:
+def check_privacy(data: bytes, where: str, expected_collected: dict | None = None) -> None:
     p = plistlib.loads(data)
     if p.get("NSPrivacyTracking") is not False:
         errors.append(f"{where}: NSPrivacyTracking false olmalı")
@@ -140,11 +144,13 @@ def check_privacy(data: bytes, where: str) -> None:
         collected[t] = (d.get("NSPrivacyCollectedDataTypePurposes"), d.get("NSPrivacyCollectedDataTypeLinked"))
         if d.get("NSPrivacyCollectedDataTypeTracking") is not False:
             errors.append(f"{where}: {t} takip için kullanılmamalı")
-    if collected != COLLECTED:
-        errors.append(f"{where}: toplanan veri türleri {collected}, beklenen {COLLECTED}")
+    expected = COLLECTED if expected_collected is None else expected_collected
+    if collected != expected:
+        errors.append(f"{where}: toplanan veri türleri {collected}, beklenen {expected}")
     apis = {a.get("NSPrivacyAccessedAPIType"): a.get("NSPrivacyAccessedAPITypeReasons") for a in p.get("NSPrivacyAccessedAPITypes", [])}
-    if apis != PRIVACY_APIS:
-        errors.append(f"{where}: beyan edilen API'ler {apis}, beklenen {PRIVACY_APIS}")
+    expected_apis = PRIVACY_APIS if expected_collected is None else WIDGET_APIS
+    if apis != expected_apis:
+        errors.append(f"{where}: beyan edilen API'ler {apis}, beklenen {expected_apis}")
     print(f"Gizlilik bildirimi ({where}): {sorted(apis)}")
 
 
@@ -168,6 +174,13 @@ def check_bundle(app: Path) -> None:
         errors.append(f"{app.name}: PrivacyInfo.xcprivacy pakette yok")
     else:
         check_privacy(plist_bytes(manifest), f"{app.name}/PrivacyInfo.xcprivacy")
+    # Widget uzantısı (PlugIns/*.appex): kendi gizlilik bildirimi, veri toplamaz
+    for appex in sorted((app / "PlugIns").glob("*.appex")) if (app / "PlugIns").exists() else []:
+        m = appex / "PrivacyInfo.xcprivacy"
+        if not m.exists():
+            errors.append(f"{appex.name}: PrivacyInfo.xcprivacy pakette yok")
+        else:
+            check_privacy(plist_bytes(m), f"{appex.name}/PrivacyInfo.xcprivacy", {})
     # Paketin içindeki çerçeveler: yalnız Swift çalışma kitaplıkları olabilir (üçüncü taraf çerçeve yok)
     fw = app / "Frameworks"
     extra = [f.name for f in fw.iterdir() if not f.name.startswith("libswift") and not f.name.startswith("libXCTest")] if fw.exists() else []
@@ -183,6 +196,7 @@ def main() -> int:
         check_sources()
         check_dependencies()
         check_privacy((NATIVE / "Solvato" / "PrivacyInfo.xcprivacy").read_bytes(), "Solvato/PrivacyInfo.xcprivacy")
+        check_privacy((NATIVE / "SolvatoWidget" / "PrivacyInfo.xcprivacy").read_bytes(), "SolvatoWidget/PrivacyInfo.xcprivacy", {})
     if errors:
         print("\nGÜVENLİK DENETİMİ BAŞARISIZ:")
         for e in errors:

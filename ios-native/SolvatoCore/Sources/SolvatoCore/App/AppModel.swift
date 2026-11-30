@@ -229,6 +229,12 @@ public final class AppModel {
         go(.lesson)
     }
 
+    /// Ana ekran widget'ına dokunuldu (widget.md): Ana sayfa açılır; bir tur açıksa olduğu yerde kalır (yarım tur kaybolmaz)
+    public func openFromWidget() {
+        guard !nav.current.confirmsExit else { return }
+        if nav.current != .home { go(.home) }
+    }
+
     /// Ana sayfadaki seviye kartı: Ayarlar açılır, seviye seçim penceresi açık gelir (kullanici-testi-revize-2.md §3).
     /// Ayarlar ekranı pencereyi açınca `levelPickerRequested` false yapılır.
     public var levelPickerRequested = false

@@ -65,6 +65,19 @@ final class AppModelTests: XCTestCase {
         XCTAssertEqual(m.nav.current, .home)
     }
 
+    /// Widget'a dokununca Ana sayfa; tur açıksa olduğu yerde kalır
+    func testOpenFromWidget() async {
+        let m = model()
+        m.go(.profile)
+        m.go(.settings)
+        m.openFromWidget()
+        XCTAssertEqual(m.nav.current, .home)
+        XCTAssertEqual(m.nav.stack, [])
+        m.startQuiz(.treble)
+        m.openFromWidget()
+        XCTAssertEqual(m.nav.current, .quiz, "yarım tur kaybolmaz")
+    }
+
     func testFirstLaunch() async {
         let m = model()
         XCTAssertTrue(m.showOnboarding)

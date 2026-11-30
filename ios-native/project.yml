@@ -29,15 +29,17 @@ targets:
     platform: iOS
     sources:
       - path: Solvato
+      - path: Shared
     dependencies:
       - package: SolvatoCore
+      - target: SolvatoWidget # ana ekran widget'ı (widget.md), uygulamaya gömülür
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.solvato.app
         PRODUCT_NAME: Solvato
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_STYLE: Automatic
-        CODE_SIGN_ENTITLEMENTS: Solvato/Solvato.entitlements # Apple ile giriş (hesap.md)
+        CODE_SIGN_ENTITLEMENTS: Solvato/Solvato.entitlements # Apple ile giriş (hesap.md), widget'la ortak anahtar zinciri
     info:
       path: Solvato/Info.plist
       properties:
@@ -48,6 +50,12 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
         LSRequiresIPhoneOS: true
+        # Widget'la ortak anahtar zinciri grubu (Shared/WidgetStore.swift)
+        SolvatoKeychainGroup: $(AppIdentifierPrefix)com.solvato.shared
+        # Widget'a dokununca solfado://home (Ana sayfa)
+        CFBundleURLTypes:
+          - CFBundleURLName: com.solvato.app.widget-link
+            CFBundleURLSchemes: [solfado]
         UIRequiredDeviceCapabilities: [arm64]
         UILaunchScreen:
           UIColorName: LaunchBackground
@@ -71,6 +79,50 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
+
+  # Ana ekran widget'ı "Solfado · Bugün" (docs/ozellikler/widget.md). Tasarım sistemi, ikon ve Solfie uygulamadan
+  # paylaşılır; özet Shared/WidgetStore.swift ile okunur.
+  SolvatoWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: SolvatoWidget
+      - path: Shared
+      - path: Solvato/Design/Theme.swift
+      - path: Solvato/Design/Typography.swift
+      - path: Solvato/UI/Icon.swift
+      - path: Solvato/UI/Vector.swift
+      - path: Solvato/UI/Solfie.swift
+      - path: Solvato/Resources/Fonts/Outfit_400Regular.ttf
+      - path: Solvato/Resources/Fonts/Outfit_500Medium.ttf
+      - path: Solvato/Resources/Fonts/Outfit_600SemiBold.ttf
+      - path: Solvato/Resources/Fonts/Outfit_700Bold.ttf
+      - path: Solvato/Resources/Fonts/Outfit_800ExtraBold.ttf
+    dependencies:
+      - package: SolvatoCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.solvato.app.widget
+        PRODUCT_NAME: SolvatoWidget
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: SolvatoWidget/SolvatoWidget.entitlements
+        SKIP_INSTALL: YES
+    info:
+      path: SolvatoWidget/Info.plist
+      properties:
+        CFBundleDevelopmentRegion: tr
+        CFBundleDisplayName: Solfado
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        SolvatoKeychainGroup: $(AppIdentifierPrefix)com.solvato.shared
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+        UIAppFonts:
+          - Outfit_400Regular.ttf
+          - Outfit_500Medium.ttf
+          - Outfit_600SemiBold.ttf
+          - Outfit_700Bold.ttf
+          - Outfit_800ExtraBold.ttf
 
   SolvatoUITests:
     type: bundle.ui-testing
