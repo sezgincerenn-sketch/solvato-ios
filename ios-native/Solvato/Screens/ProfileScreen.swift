@@ -14,7 +14,6 @@ struct ProfileScreen: View {
         let stats = model.stats
         let s = model.settings
         let rank = Ranks.from(xp: stats.totalPoints)
-        let home = HomeContent(stats: stats, settings: s, daily: nil, now: model.now)
         ScrollView {
             VStack(spacing: Space.s3) {
                 VStack(spacing: Space.s3) {

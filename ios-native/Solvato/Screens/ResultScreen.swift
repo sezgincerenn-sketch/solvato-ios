@@ -126,7 +126,12 @@ struct ResultScreen: View {
         // Widget önerisi: ekli widget yoksa, hatırlatma teklifiyle aynı turda değil; bir kez
         .task {
             guard !offer, !model.settings.widgetOffered else { return }
-            let installed = ((try? await WidgetCenter.shared.currentConfigurations()) ?? []).contains { $0.kind == WidgetContent.kind }
+            // iOS 17'de de çalışan geri çağrılı sürüm (kısa async yazım iOS 18'de)
+            let installed = await withCheckedContinuation { (c: CheckedContinuation<Bool, Never>) in
+                WidgetCenter.shared.getCurrentConfigurations { r in
+                    c.resume(returning: ((try? r.get()) ?? []).contains { $0.kind == WidgetContent.kind })
+                }
+            }
             guard
                 WidgetOffer.shouldOffer(
                     model.settings, streak: model.streak, solvedToday: model.dailySolved, widgetInstalled: installed, reminderOffer: offer)
