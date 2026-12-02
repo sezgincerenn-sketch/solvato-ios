@@ -1,0 +1,15 @@
+Copyright (c) 2026 Ceren Sezgin Kahraman. Tüm hakları saklıdır. All rights reserved.
+
+Bu depodaki kaynak kod, tasarım, metinler, görseller ve soru içerikleri (Solfado / Solvato) Ceren Sezgin Kahraman'a
+aittir. Depo herkese açık olsa da yazılı izin olmadan kopyalanamaz, değiştirilemez, dağıtılamaz, yayımlanamaz ya da
+başka bir uygulamada kullanılamaz. Depoyu görüntülemek bu haklardan herhangi birini vermez.
+
+The source code, design, texts, images and question content in this repository (Solfado / Solvato) are the property
+of Ceren Sezgin Kahraman. Although the repository is publicly visible, no part of it may be copied, modified,
+distributed, published or used in another application without prior written permission. Viewing the repository
+does not grant any of these rights.
+
+Üçüncü taraf parçalar kendi lisanslarıyla gelir (yazı tipleri Outfit ve JetBrains Mono: SIL Open Font License 1.1;
+Bravura: SIL Open Font License 1.1). Lisans metinleri:
+ios-native/SolvatoCore/Sources/SolvatoCore/Resources/hukuk.json ("licenses"), uygulamada Ayarlar › Lisanslar.
+Third-party components are covered by their own licenses, listed in the file above.

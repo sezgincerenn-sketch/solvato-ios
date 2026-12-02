@@ -234,4 +234,5 @@ Yazı rengi için `ThemeColor.*Text` (ör. `greenText`): koyu temada açık, aç
 
 ## Lisanslar
 
+Bu depo herkese açık ama kod ve içerik **tüm hakları saklı** (`LICENSE`): izinsiz kopyalanamaz, kullanılamaz.
 Müzik sembolleri: Bravura; yazı tipleri: Outfit, JetBrains Mono (hepsi SIL Open Font License). Metinler `hukuk.json`.
