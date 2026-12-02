@@ -1,7 +1,7 @@
 # Plan: native iOS, App Store yayını, test ortamı, analitik ve admin paneli
 
 Tarih: 21 Kasım 2026. Durum: **onaylandı** (kararlar en altta).
-Hedef yayın (URUN.md): Ocak sonu – Şubat ortası 2027.
+Hedef yayın (URUN.md): **Aralık 2026 ortası**, avukat dönüşüne bağlı (2 Aralık; önce Ocak sonu – Şubat ortası 2027).
 
 **29 Kasım güncellemesi:** hesap (Misafir / Apple / Google, `hesap.md`) ve anonim analitik + admin paneli
 (`analitik.md`) uygulandı ve **1.0'la birlikte** çıkıyor; sunucu `solvato-admin` (Cloudflare Worker + D1). Aşağıdaki
@@ -271,14 +271,14 @@ Bu paket ürün kararı içerdiği için önce `ozellik` becerisiyle özellik do
 
 ## Sıra (22 Kasım'da güncellendi)
 
-| Sıra | İş                                                                                     | Not                                                |
-| ---- | -------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| 1    | Paket 3: Codemagic + TestFlight kurulumu (Ceren, rehberle)                             | Native sürümün her aşaması da TestFlight'a gidecek |
-| 2    | **Paket 0: native iOS** (aşama 0.1'den başlayarak)                                     | **1. öncelik**                                     |
-| 3    | Paket 2: gizlilik/destek sayfası, iPad görselleri, mağaza kontrolü (native sürüm için) | Gizlilik sayfası Paket 0'la paralel yapılabilir    |
-| 4    | App Store'a 1.0 gönderimi (native; hesap ve analitikle, 29 Kasım)                      | Ocak sonu – Şubat ortası 2027                      |
-| 5    | ~~Paket 4: analitik ve admin paneli (1.1)~~                                            | Yapıldı (29 Kasım), 1.0'a girdi                    |
-| 6    | Android                                                                                | iOS yayından sonra                                 |
+| Sıra | İş                                                                                     | Not                                                  |
+| ---- | -------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| 1    | Paket 3: Codemagic + TestFlight kurulumu (Ceren, rehberle)                             | Native sürümün her aşaması da TestFlight'a gidecek   |
+| 2    | **Paket 0: native iOS** (aşama 0.1'den başlayarak)                                     | **1. öncelik**                                       |
+| 3    | Paket 2: gizlilik/destek sayfası, iPad görselleri, mağaza kontrolü (native sürüm için) | Gizlilik sayfası Paket 0'la paralel yapılabilir      |
+| 4    | App Store'a 1.0 gönderimi (native; hesap ve analitikle, 29 Kasım)                      | Aralık ortası 2026 (avukat dönüşüne bağlı; 2 Aralık) |
+| 5    | ~~Paket 4: analitik ve admin paneli (1.1)~~                                            | Yapıldı (29 Kasım), 1.0'a girdi                      |
+| 6    | Android                                                                                | iOS yayından sonra                                   |
 
 Mevcut React sürümüne bundan sonra yeni özellik eklenmez; yalnızca TestFlight kurulumunu denemek için kullanılabilir.
 

@@ -62,7 +62,10 @@ Kod borcu:
 
 ## Yayın planı
 
-- Hedef yayın: ~~23 Aralık – 5 Ocak~~ → **Ocak sonu – Şubat ortası 2027** (native iOS kararıyla kaydı).
+- Hedef yayın: ~~23 Aralık – 5 Ocak~~ → ~~Ocak sonu – Şubat ortası 2027~~ → **Aralık ortası 2026** (2 Aralık: native
+  sürüm erken bitti). Kalan: avukat dönüşü (KVKK, yurt dışına aktarım), mağaza görselleri, App Store Connect formları,
+  Apple incelemesi (1–3 gün). Yılbaşı döneminde Apple incelemeyi birkaç gün durdurabilir; olası bir ret ondan önce
+  bitsin.
 - Google Play kapalı testi: en az **12 test kullanıcısı, 14 gün**. Ankette 6 kişi test için e-posta bıraktı.
 - Mac yok: iOS derlemesi bulut servisiyle (Capawesome, Capgo ya da Codemagic; Ionic Appflow kapanıyor).
 - Mağaza ekran görüntüleri hazır (7 kare: ana sayfa, soru, tur sonucu, Ritmi Tut, arkadaşla yarış, öğretmen kodu,
