@@ -29,8 +29,7 @@ public enum Legal {
     }()
 
     public static var privacy: [LegalSection] { file.privacy }
-    /// Native sürüm yalnız yazı tiplerini kullanır: React ve Capacitor çıkar (özellik dokümanı E-14)
-    public static let nativeLicenses = ["Bravura", "Outfit", "JetBrains Mono"]
-    public static var licenses: [License] { file.licenses.filter { nativeLicenses.contains($0.name) } }
-    public static let licensesIntro = "Solfado aşağıdaki açık kaynaklı yazı tiplerini ve yazılımları kullanır. Teşekkürler!"
+    /// Native sürüm yalnız yazı tiplerini kullanır (React ve Capacitor web sürümündeydi, dosyadan çıktı; 2 Aralık)
+    public static var licenses: [License] { file.licenses }
+    public static let licensesIntro = "Solfado aşağıdaki açık kaynaklı yazı tiplerini kullanır. Teşekkürler!"
 }
