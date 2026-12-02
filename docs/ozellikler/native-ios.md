@@ -719,8 +719,8 @@ yazılır.
 - Ceren'in notları (2 Aralık): Bugün kartındaki hedef çubuğunda kutu sayısı hedef kadar (her kutu bir soru; önce hep
   10); İlerleme'deki "Başlangıç" listesi (R7) kaldırıldı; Ana sayfa ipuçlarında adım sayısı mor hapta, "Geri" düğmesi,
   son adımda "Atla" yok; Ritmi Tut alanında "Buraya dokun" / "Başlamak için buraya dokun"; mesaj alanında "Doğru cevap:"
-  etiketi gri (cevap yeşil); "yan çevir" ipucu boş mesaj alanında; akor düellosunda her oyuncunun yarısı kendi renginde
-  çok hafif zeminli.
+  etiketi gri (cevap yeşil); "yan çevir" ipucu boş mesaj alanında; akor düellosunda alttaki oyuncunun yarısı açık mor
+  zeminli, üstteki düz.
 - Bilgisayara özgü davranışlar taşınmaz: fareyle üzerine gelme renkleri, boşluk tuşuyla Ritmi Tut, masaüstünde telefon
   çerçevesi, Android geri tuşu.
 

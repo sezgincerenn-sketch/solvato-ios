@@ -658,7 +658,7 @@ final class ScreenshotTests: XCTestCase {
     }
 
     // MARK: Mağaza görselleri
-    /// App Store görselleri (Ceren, 2 Aralık): koyu tema, 8 kare, sıra mağazadaki sıra. Soru ve oyunlarda doğru cevap test
+    /// App Store görselleri (Ceren, 2 Aralık): koyu tema, 9 kare, sıra mağazadaki sıra. Soru ve oyunlarda doğru cevap test
     /// kancasıyla bulunur (TestScenario.answersKey). "magaza" (6,9 inç iPhone) ve "ipad" simülatörlerinde koşar.
     @MainActor
     func testMagaza() throws {
@@ -755,7 +755,23 @@ final class ScreenshotTests: XCTestCase {
         snap("magaza-7-meydan-oku-koyu")
         app.terminate()
 
-        // 8. Öğretmen kodu (Profil'deki karttan)
+        // 8. Akor düellosu: iki oyuncu, ekran ikiye bölünmüş
+        app = try launch(theme: "dark", scenario: "duello-oyun")
+        XCTAssertTrue(app.buttons["Profil"].waitForExistence(timeout: 10))
+        let duelGames = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Oyunlar'")).firstMatch
+        for _ in 0..<8 where !(duelGames.exists && duelGames.isHittable) { app.swipeUp() }
+        duelGames.tap()
+        Thread.sleep(forTimeInterval: 0.5)
+        for t in ["Akor düellosu", "Başlayalım"] {
+            let b = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", t)).firstMatch
+            if b.waitForExistence(timeout: 5) { b.tap() }
+            Thread.sleep(forTimeInterval: 0.6)
+        }
+        Thread.sleep(forTimeInterval: 0.6)
+        snap("magaza-8-duello-koyu")
+        app.terminate()
+
+        // 9. Öğretmen kodu (Profil'deki karttan)
         app = try launch(theme: "dark", scenario: "ogretmen-kodu")
         XCTAssertTrue(app.buttons["Profil"].waitForExistence(timeout: 10))
         tapTab(app, "Profil")
@@ -764,7 +780,7 @@ final class ScreenshotTests: XCTestCase {
         for _ in 0..<6 where !(teacher.exists && teacher.isHittable) { app.swipeUp() }
         teacher.tap()
         Thread.sleep(forTimeInterval: 0.8)
-        snap("magaza-8-ogretmen-kodu-koyu")
+        snap("magaza-9-ogretmen-kodu-koyu")
         app.terminate()
     }
 }
