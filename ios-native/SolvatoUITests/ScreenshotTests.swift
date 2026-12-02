@@ -606,11 +606,17 @@ final class ScreenshotTests: XCTestCase {
 
     /// Tur sonucu ve kutlama: Pratik'te "Devam et" ile karma tur açılır, sonuna kadar oynanır (web turuBitir)
     @MainActor
-    func testSonuc() throws {
+    func testSonuc() throws { try resultShots(["sonuc", "kutlama"]) }
+
+    /// Widget önerisi (widget.md): bugünkü hedefe 5 soru kalmış, seri sürüyor; tur bitince kutlama kapanır, sonuçta öneri
+    /// kartı ve "Nasıl eklenir?" penceresi. Ayrı test: 10 dakika sınırı
+    @MainActor
+    func testWidgetOnerisi() throws { try resultShots(["widget-onerisi"]) }
+
+    @MainActor
+    private func resultShots(_ names: [String]) throws {
         continueAfterFailure = false
-        // widget-onerisi: bugünkü hedefe 5 soru kalmış, seri sürüyor; tur bitince kutlama kapanır, sonuçta widget önerisi
-        // ve "Nasıl eklenir?" penceresi (widget.md)
-        for name in ["sonuc", "kutlama", "widget-onerisi"] {
+        for name in names {
             for (theme, tr) in [("dark", "koyu"), ("light", "acik")] {
                 let app = try launch(theme: theme, scenario: name)
                 XCTAssertTrue(app.buttons["Profil"].waitForExistence(timeout: 10), "\(name): Pratik açılmadı")
