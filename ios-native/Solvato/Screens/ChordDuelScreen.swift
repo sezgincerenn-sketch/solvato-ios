@@ -219,7 +219,7 @@ struct ChordDuelScreen: View {
     }
 }
 
-/// Bir oyuncunun yarısı: ad ve skor, akor (porte ya da basılı tuşlar), 2×2 şık
+/// Bir oyuncunun yarısı: oyuncunun renginde çok hafif zemin, ad ve skor, akor (porte ya da basılı tuşlar), 2×2 şık
 private struct DuelHalf: View {
     let q: DuelQuestion
     let name: String
@@ -260,6 +260,8 @@ private struct DuelHalf: View {
         }
         .padding(.vertical, 10)
         .padding(.horizontal, 14)
+        // İki oyuncunun alanı göz ucuyla ayrışsın: oyuncunun renginde çok hafif zemin (Ceren, 2 Aralık)
+        .background(color.opacity(0.07))
         .overlay(alignment: flipped ? .bottom : .top) { color.color.frame(height: 3) }
         .rotationEffect(.degrees(flipped ? 180 : 0))
         .frame(maxHeight: .infinity)

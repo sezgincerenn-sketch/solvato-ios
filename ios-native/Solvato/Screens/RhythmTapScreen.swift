@@ -175,7 +175,7 @@ struct RhythmTapScreen: View {
             // Tur başlamadan dokunmak turu başlatır (Başla gibi)
             .overlay(TouchDownPad { if enabled { tap() } })
             .accessibilityElement()
-            .accessibilityLabel(round.tapStarts ? round.tapLabel : "Dokun")
+            .accessibilityLabel(round.tapStarts ? round.tapLabel : "Buraya dokun")
             // VoiceOver açıkken de parmak değdiği an vuruş sayılır (çift dokunma gerekmez)
             .accessibilityAddTraits([.isButton, .allowsDirectInteraction])
             .accessibilityAction { tap() }

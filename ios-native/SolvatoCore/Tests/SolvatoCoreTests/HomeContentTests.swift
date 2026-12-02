@@ -28,13 +28,14 @@ final class HomeContentTests: XCTestCase {
         ])
     }
 
-    /// Bugün çubuğu: hedef 10/20/30/50 için dolu bölme `floor(min(çözülen, hedef) × 10 / hedef)`
+    /// Bugün çubuğu: bölme sayısı hedef kadar, her bölme bir soru (Ceren, 2 Aralık)
     func testGoalSegments() {
-        XCTAssertEqual([0, 1, 2, 3, 9, 10, 25].map { HomeContent.goalSegments(done: $0, goal: 10) }, [0, 1, 2, 3, 9, 10, 10])
-        XCTAssertEqual([1, 2, 3, 12, 19, 20].map { HomeContent.goalSegments(done: $0, goal: 20) }, [0, 1, 1, 6, 9, 10])
-        XCTAssertEqual([2, 3, 29, 30, 31].map { HomeContent.goalSegments(done: $0, goal: 30) }, [0, 1, 9, 10, 10])
-        XCTAssertEqual([4, 5, 49, 50, 99].map { HomeContent.goalSegments(done: $0, goal: 50) }, [0, 1, 9, 10, 10])
+        XCTAssertEqual([0, 1, 9, 10, 25].map { HomeContent.goalSegments(done: $0, goal: 10) }, [0, 1, 9, 10, 10])
+        XCTAssertEqual([1, 12, 19, 20, 31].map { HomeContent.goalSegments(done: $0, goal: 20) }, [1, 12, 19, 20, 20])
+        XCTAssertEqual([29, 30, 31].map { HomeContent.goalSegments(done: $0, goal: 30) }, [29, 30, 30])
+        XCTAssertEqual([4, 50, 99].map { HomeContent.goalSegments(done: $0, goal: 50) }, [4, 50, 50])
         XCTAssertEqual(HomeContent.goalSegments(done: 5, goal: 0), 0)
+        XCTAssertEqual([10, 20, 30, 50, 0].map(HomeContent.goalBoxes), [10, 20, 30, 50, 1])
     }
 
     /// Yüzde halkası: round(doğru / toplam × 100); toplam 0 ise boş. Diyez & Bemol nota konumlarından, Ritmi Tut
@@ -78,7 +79,8 @@ final class HomeContentTests: XCTestCase {
         var c = HomeContent(stats: stats, settings: s, daily: nil, now: now)
         XCTAssertEqual(c.todaySub, "Karma · 10 soru · ~3 dk")
         XCTAssertEqual(c.goalLabel, "20 soruluk hedefin 12 sorusu çözüldü")
-        XCTAssertEqual(c.goalSegments, 6)
+        XCTAssertEqual(c.goalSegments, 12)
+        XCTAssertEqual(c.goalBoxes, 20)
         s.topics = ["treble"]
         c = HomeContent(stats: stats, settings: s, daily: nil, now: now)
         XCTAssertEqual(c.todaySub, "Karma · 10 soru · ~3 dk · öğretmeninin konuları")

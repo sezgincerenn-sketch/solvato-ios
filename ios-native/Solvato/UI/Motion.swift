@@ -281,6 +281,8 @@ struct NoteMotion<Content: View>: View {
 /// "Telefonu yan çevir, klavye büyüsün" ipucu (web components/RotateHint.tsx): telefon simgesi 2,4 sn'de bir yana
 /// döner; dokununca kapanır.
 struct RotateHintView: View {
+    /// Dış boşluklar (eski yerinde, klavyenin üstünde); mesaj alanının içindeyken yok
+    var inset = true
     let onClose: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduce
 
@@ -315,8 +317,8 @@ struct RotateHintView: View {
             .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(PaletteColor.violet500.opacity(0.3), lineWidth: 1))
         }
         .buttonStyle(.plain)
-        .padding(.horizontal, 16)
-        .padding(.bottom, 10)
+        .padding(.horizontal, inset ? 16 : 0)
+        .padding(.bottom, inset ? 10 : 0)
         .accessibilityLabel("Telefonu yan çevirirsen klavye büyür. Kapatmak için dokun.")
         .slideUpOnAppear()
     }

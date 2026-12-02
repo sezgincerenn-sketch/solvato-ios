@@ -1,5 +1,6 @@
 // Ana sayfa ilk kullanım ipuçları (web src/ui/Coachmark.tsx + App.tsx COACH_STEPS): ekrandaki öğeleri sırayla
-// aydınlatır (çevresi kararır, mor çerçeve), altında ya da üstünde açıklama balonu; "Atla" / "Sıradaki" / "Anladım".
+// aydınlatır (çevresi kararır, mor çerçeve), altında ya da üstünde açıklama balonu; adım sayısı mor hapta; "Atla" (son
+// adımda yok) / "Geri" (ilk adımda yok) / "Sıradaki" / "Anladım".
 // Hedefler `.coachTarget("today")` ile işaretlenir; konumlar SwiftUI anchor tercihleriyle toplanır. Ana sayfa Apple'ın
 // gezinme yığınının içinde ve tercihler yığının dışına taşınmaz: konumlar `.coachFrames` ile ekran koordinatına
 // çevrilip AppRoot'a bildirilir (gezinme-cubugu.md).
@@ -60,6 +61,8 @@ struct CoachmarkView: View {
     let index: Int
     let rect: CGRect?
     let onNext: () -> Void
+    /// Bir önceki adım (ilk adımda yok)
+    var onBack: (() -> Void)?
     let onDone: () -> Void
     /// VoiceOver: balon açılınca ve her adımda odak balonun yazısına gelir
     @AccessibilityFocusState private var focused: Bool
@@ -111,11 +114,15 @@ struct CoachmarkView: View {
         VStack(alignment: .leading, spacing: 0) {
             // "1/5", başlık ve metin tek öğe; Atla / Sıradaki ayrı düğmeler
             VStack(alignment: .leading, spacing: 0) {
+                // Adım sayısı başlıktan ayrışsın: mor hap (Ceren, 2 Aralık)
                 Text(verbatim: "\(index + 1)/\(steps.count)")
-                    .font(.ui(FontSize.xs, .bold))
-                    .tracking(em: Tracking.label, size: FontSize.xs)
-                    .foregroundStyle(ThemeColor.textSubtle.color)
-                Text(step.title).font(.ui(FontSize.md, .bold)).foregroundStyle(ThemeColor.text.color).padding(.top, 2)
+                    .font(.mono(FontSize.xs, .bold))
+                    .foregroundStyle(ThemeColor.violetText.color)
+                    .padding(.vertical, 2)
+                    .padding(.horizontal, Space.s2)
+                    .background(Capsule().fill(PaletteColor.violet500.opacity(0.14)))
+                    .accessibilityLabel("\(steps.count) adımdan \(index + 1).")
+                Text(step.title).font(.ui(FontSize.md, .bold)).foregroundStyle(ThemeColor.text.color).padding(.top, Space.s2)
                 Text(step.text).font(.ui(FontSize.sm)).foregroundStyle(ThemeColor.textMuted.color).lineHeight(1.5, size: FontSize.sm).padding(.top, 4)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -127,10 +134,13 @@ struct CoachmarkView: View {
                     focused = true
                 }
             }
-            HStack {
-                AppButton("Atla", variant: .ghost, action: onDone)
+            // Son adımda "Atla" yok; ilk adım dışında "Geri"
+            let last = index == steps.count - 1
+            HStack(spacing: Space.s2) {
+                if !last { AppButton("Atla", variant: .ghost, action: onDone) }
                 Spacer()
-                AppButton(index == steps.count - 1 ? "Anladım" : "Sıradaki", action: index == steps.count - 1 ? onDone : onNext)
+                if index > 0, let onBack { AppButton("Geri", variant: .secondary, action: onBack) }
+                AppButton(last ? "Anladım" : "Sıradaki", action: last ? onDone : onNext)
             }
             .padding(.top, Space.s3)
         }

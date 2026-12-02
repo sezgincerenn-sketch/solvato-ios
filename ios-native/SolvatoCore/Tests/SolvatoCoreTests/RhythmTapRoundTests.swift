@@ -10,7 +10,7 @@ final class RhythmTapRoundTests: XCTestCase {
         XCTAssertEqual(r.patterns.count, RhythmTap.roundLength)
         XCTAssertEqual(r.header, "Ritmi Tut · 1/6")
         // Tur başlamadan alan "Başlamak için dokun" der ve dokununca başlar
-        XCTAssertEqual(r.tapLabel, "Başlamak için dokun")
+        XCTAssertEqual(r.tapLabel, "Başlamak için buraya dokun")
         XCTAssertTrue(r.tapStarts)
         let plan = r.start(.play, now: 10)
         XCTAssertFalse(r.tapStarts)

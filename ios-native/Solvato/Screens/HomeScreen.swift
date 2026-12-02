@@ -158,7 +158,7 @@ struct HomeScreen: View {
                 Text(c.dailyText).font(.mono(FontSize.sm, .bold)).foregroundStyle(ThemeColor.violetTextSoft.color)
             }
             .padding(.bottom, Space.s2)
-            GoalBar(filled: c.goalSegments, done: c.goalDone, label: c.goalLabel)
+            GoalBar(filled: c.goalSegments, total: c.goalBoxes, done: c.goalDone, label: c.goalLabel)
             HStack(spacing: 4) {
                 if c.goalDone { Icon(.flame, size: 13, fill: true).foregroundStyle(ThemeColor.orangeText.color) }
                 Text(c.goalFooter)

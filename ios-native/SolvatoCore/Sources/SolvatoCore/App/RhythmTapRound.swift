@@ -120,10 +120,11 @@ public struct RhythmTapRound: Sendable {
     }
     public var tapLabel: String {
         switch phase {
-        case .play: "Dokun"
+        // "Buraya": öğrenci notalara basmaya çalışıyordu (Ceren, 2 Aralık)
+        case .play: "Buraya dokun"
         case .countin: "Hazır…"
         case .listen: "Dinle…"
-        default: "Başlamak için dokun"
+        default: "Başlamak için buraya dokun"
         }
     }
 

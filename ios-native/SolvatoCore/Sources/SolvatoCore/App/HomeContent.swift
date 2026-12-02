@@ -63,8 +63,11 @@ public struct HomeContent: Equatable, Sendable {
     public var goalFooter: String
     public var dailySolved: Int
     public var dailyGoal: Int
-    /// Hedef çubuğunun dolu bölmesi (0–10)
+    /// Hedef çubuğunun dolu bölmesi (0…hedef)
     public var goalSegments: Int
+    /// Hedef çubuğundaki bölme sayısı: hedefin kendisi, her bölme bir soru (Ceren, 2 Aralık: hep 10 kutu, 20–30
+    /// hedefte kafa karıştırıyordu)
+    public var goalBoxes: Int { Self.goalBoxes(dailyGoal) }
     /// Hedef çubuğunun erişilebilirlik adı: "20 soruluk hedefin 12 sorusu çözüldü"
     public var goalLabel: String
     public var todayTitle: String
@@ -186,10 +189,13 @@ public struct HomeContent: Equatable, Sendable {
         self.groups = groups
     }
 
-    /// Bugün çubuğu: 10 bölme, her bölme hedefin onda biri; `floor(min(çözülen, hedef) × 10 / hedef)`
+    /// Bugün çubuğu: bölme sayısı hedef kadar (10, 20, 30, 50), her bölme bir soru; dolu bölme `min(çözülen, hedef)`
     public static func goalSegments(done: Int, goal: Int) -> Int {
-        goal > 0 ? min(10, min(done, goal) * 10 / goal) : 0
+        goal > 0 ? max(0, min(done, goal)) : 0
     }
+
+    /// Bölme sayısı (en az 1)
+    public static func goalBoxes(_ goal: Int) -> Int { max(1, goal) }
 
     /// Ekranda görünen yazılar ve erişilebilirlik adları, web'deki sırayla (diğer konular kapalıyken)
     public var texts: (texts: [String], labels: [String]) {

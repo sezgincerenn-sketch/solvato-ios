@@ -451,7 +451,7 @@ ekran için geçerli; aşağıda yalnızca kolay gözden kaçacak olanlar yazıl
 - Üst: çıkış (onay), 6 bölüm (geçilen yeşil, geçilmeyen amber, şimdiki mor), "76 BPM".
 - "Ritmi Tut · 2/6", başlık "Dört vuruş say, sonra ritmi dokunarak çal" / "Ritim yerinde!" / "Bir daha deneyelim".
 - Ölçü partisyonu, zaman çizgisi (mor çizgiler hedef anlar, noktalar dokunuşlar, çalarken ilerleyen çizgi).
-- 1–4 vuruş ışıkları; büyük dokunma alanı ("Dokunma alanı" / "Hazır…" / "Dinle…" / "Dokun"); Dinle ve Başla.
+- 1–4 vuruş ışıkları; büyük dokunma alanı ("Başlamak için buraya dokun" / "Hazır…" / "Dinle…" / "Buraya dokun"); Dinle ve Başla.
 - Sonuç: "5/6 vuruş yerinde · 1 fazla dokunuş · %72", yön ipucu; Tekrar dene, Sıradaki / Turu bitir.
 - Ses kapalıysa "Bu oyun metronomla oynanır; ses kapalı." + "Sesi aç".
 - Çalarken çıkış onayı açılırsa deneme durur; "Devam et" hazır durumuna döner, öğrenci Başla'ya yeniden basar.
@@ -716,6 +716,11 @@ yazılır.
   sabit alanda (nota kartındaki yeşil etiket ve akor turundaki alttan bildirim yok; "Senin cevabın" bütün türlerde;
   akorda "Formülü Göster" yerine cevaptan önce "İpucu"); seviye kartı Ana sayfada Ayarlar'ı seviye penceresi açık açar,
   Profil'de yok; Bize yaz uygulama içi form (e-posta penceresi yok, adres görünmez).
+- Ceren'in notları (2 Aralık): Bugün kartındaki hedef çubuğunda kutu sayısı hedef kadar (her kutu bir soru; önce hep
+  10); İlerleme'deki "Başlangıç" listesi (R7) kaldırıldı; Ana sayfa ipuçlarında adım sayısı mor hapta, "Geri" düğmesi,
+  son adımda "Atla" yok; Ritmi Tut alanında "Buraya dokun" / "Başlamak için buraya dokun"; mesaj alanında "Doğru cevap:"
+  etiketi gri (cevap yeşil); "yan çevir" ipucu boş mesaj alanında; akor düellosunda her oyuncunun yarısı kendi renginde
+  çok hafif zeminli.
 - Bilgisayara özgü davranışlar taşınmaz: fareyle üzerine gelme renkleri, boşluk tuşuyla Ritmi Tut, masaüstünde telefon
   çerçevesi, Android geri tuşu.
 

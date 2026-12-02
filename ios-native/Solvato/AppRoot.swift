@@ -79,6 +79,7 @@ struct AppRoot: View {
                             steps: CoachStep.home, index: coach,
                             rect: (homeTargets[target] ?? tabTargets[target]).map { $0.offsetBy(dx: -o.x, dy: -o.y) },
                             onNext: { withAnimation(.easeOut(duration: 0.2)) { coach += 1 } },
+                            onBack: { withAnimation(.easeOut(duration: 0.2)) { coach = max(0, coach - 1) } },
                             onDone: {
                                 model.settings.coachDone = true
                                 coach = 0

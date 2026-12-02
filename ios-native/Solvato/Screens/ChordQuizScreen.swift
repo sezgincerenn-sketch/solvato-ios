@@ -248,7 +248,15 @@ struct ChordQuizScreen: View {
     }
 
     /// Kartın altındaki sabit alan: ipucu (formül), doğru, yanlış, süre doldu
-    private var messageArea: some View { QuizMessageArea(message: round.message) }
+    private var messageArea: some View {
+        QuizMessageArea(message: round.message)
+            // "Yan çevir" ipucu cevaptan önce boş duran mesaj alanında (akışın dışında, hiçbir şey kaymaz)
+            .overlay(alignment: .top) {
+                if !land && !tablet && rotateHint && round.usesPiano && round.message == .none {
+                    RotateHintView(inset: false) { rotateHint = false }
+                }
+            }
+    }
 
     // MARK: Şıklar
     private var options: some View {
@@ -292,9 +300,6 @@ struct ChordQuizScreen: View {
     // MARK: Akoru bas
     private var pianoArea: some View {
         VStack(spacing: 10) {
-            if !land && !tablet && rotateHint {
-                RotateHintView { rotateHint = false }.padding(.bottom, -10)
-            }
             HStack(spacing: 8) {
                 Text("SEÇİLEN")
                     .font(.ui(FontSize.xs, .bold))

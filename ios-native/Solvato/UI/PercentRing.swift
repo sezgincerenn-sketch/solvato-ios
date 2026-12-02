@@ -40,13 +40,16 @@ struct PercentRing: View {
 struct GoalBar: View {
     /// Dolu bölme (HomeContent.goalSegments)
     let filled: Int
+    /// Bölme sayısı: hedef kadar, her bölme bir soru (HomeContent.goalBoxes)
+    let total: Int
     let done: Bool
     /// "20 soruluk hedefin 12 sorusu çözüldü"
     let label: String
 
     var body: some View {
-        HStack(spacing: 4) {
-            ForEach(0..<10, id: \.self) { i in
+        // Kutu sayısı arttıkça aralık daralır (10 → 4 pt, 50 → 1,5 pt)
+        HStack(spacing: total <= 10 ? 4 : total <= 20 ? 3 : total <= 30 ? 2 : 1.5) {
+            ForEach(0..<total, id: \.self) { i in
                 RoundedRectangle(cornerRadius: Radius.xs)
                     .fill(i < filled ? (done ? PaletteColor.green500 : PaletteColor.violet500).color : ThemeColor.fillStronger.color)
                     .frame(height: 10)

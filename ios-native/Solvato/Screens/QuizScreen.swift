@@ -348,7 +348,15 @@ struct QuizScreen: View {
     private static let messageID = "message"
 
     /// Kartın altındaki sabit alan: ipucu, doğru, yanlış, süre doldu
-    private var messageArea: some View { QuizMessageArea(message: round.message) }
+    private var messageArea: some View {
+        QuizMessageArea(message: round.message)
+            // "Yan çevir" ipucu cevaptan önce boş duran mesaj alanında (Ceren, 2 Aralık: klavyenin üstüne geliyordu)
+            .overlay(alignment: .top) {
+                if !land && !tablet && rotateHint && round.usesPiano && round.message == .none {
+                    RotateHintView(inset: false) { rotateHint = false }
+                }
+            }
+    }
 
     // MARK: Cevap alanı
     private var answerArea: some View {
@@ -363,13 +371,6 @@ struct QuizScreen: View {
                 }
                 .padding(.horizontal, 10)
                 .padding(.bottom, 12)
-                // "Yan çevir" ipucu klavyenin üstünde, akışın dışında (kapanınca hiçbir şey kaymaz)
-                .overlay(alignment: .top) {
-                    if !land && !tablet && rotateHint {
-                        RotateHintView { rotateHint = false }
-                            .alignmentGuide(.top) { $0[.bottom] }
-                    }
-                }
             } else {
                 choices
             }

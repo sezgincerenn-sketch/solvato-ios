@@ -70,7 +70,8 @@ struct QuizMessageArea: View {
                 + Text(y).foregroundStyle(ThemeColor.redText.color).font(.ui(size, .bold))
                 + Text(verbatim: " · ").foregroundStyle(ThemeColor.textMuted.color).font(.ui(size))
         }
-        return t + Text(QuizMessage.correctPrefix).foregroundStyle(ThemeColor.redText.color).font(.ui(size, .semibold))
+        // Etiketler gri, yanlış cevap kırmızı, doğru cevap yeşil (Ceren, 2 Aralık: kırmızı "Doğru cevap" kafa karıştırıyordu)
+        return t + Text(QuizMessage.correctPrefix).foregroundStyle(ThemeColor.textMuted.color).font(.ui(size, .semibold))
             + Text(correct).foregroundStyle(ThemeColor.greenText.color).font(.ui(size, .bold))
     }
 
