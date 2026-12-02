@@ -365,7 +365,8 @@ struct QuizScreen: View {
                 QuizPianoView(
                     keys: round.pianoKeys,
                     height: Piano.quizHeight(screenHeight: screenHeight, tall: land),
-                    disabled: round.answerState != .pending
+                    disabled: round.answerState != .pending,
+                    isCorrect: model.revealAnswers ? { [round] in round.isCorrectAnswer($0) } : nil
                 ) { key in
                     finish(round.answer(key.answer, timeMs: elapsed))
                 }
@@ -449,6 +450,8 @@ struct QuizScreen: View {
                 }
                 .buttonStyle(.plain)
                 .allowsHitTesting(round.answerState == .pending)
+                // Yalnız UI test senaryosunda (mağaza görselleri): doğru şık test kimliği alır, görünmez
+                .accessibilityIdentifier(model.revealAnswers && round.isCorrectAnswer(opt) ? "dogru-cevap" : "")
             }
         }
         .padding(.horizontal, 16)

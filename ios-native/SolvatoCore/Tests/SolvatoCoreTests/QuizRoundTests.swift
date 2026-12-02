@@ -127,6 +127,23 @@ final class YourAnswerTests: XCTestCase {
     }
 }
 
+/// Doğru cevap denetimi cevap vermeden (mağaza görsellerindeki test kancası da bunu kullanır)
+final class IsCorrectAnswerTests: XCTestCase {
+    func testMatchesAnswer() throws {
+        let q = try XCTUnwrap(QuestionBank.all.first { $0.clef == .treble && $0.noteY == 90 && $0.accidental == nil })
+        let one = QuizRound(questions: [q])
+        XCTAssertTrue(one.isCorrectAnswer(q.correctAnswer))
+        XCTAssertFalse(one.isCorrectAnswer("Re"))
+        let two = QuizRound(questions: [q], octaves: 2)
+        XCTAssertTrue(two.isCorrectAnswer("Do4"))
+        XCTAssertFalse(two.isCorrectAnswer("Do5"), "oktav da doğru olmalı")
+        XCTAssertNil(TestScenario(environment: [:]))
+        let sc = try XCTUnwrap(TestScenario(environment: [TestScenario.storeKey: "{}", TestScenario.answersKey: "1"]))
+        XCTAssertTrue(sc.revealAnswers)
+        XCTAssertFalse(try XCTUnwrap(TestScenario(environment: [TestScenario.storeKey: "{}"])).revealAnswers)
+    }
+}
+
 /// Mesaj alanı (kullanici-testi-revize-2.md §2): ipucu, doğru, yanlış, süre doldu hep aynı yerde
 final class QuizMessageTests: XCTestCase {
     func testNoteMessages() throws {

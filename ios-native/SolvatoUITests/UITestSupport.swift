@@ -5,7 +5,9 @@ import XCTest
 extension XCTestCase {
     /// Senaryo verisiyle (senaryolar.json) hazırlanmış ama açılmamış uygulama. `extraArgs`: ör. yazı boyutu
     @MainActor
-    func configuredApp(theme: String, scenario: String? = nil, designSystem: Bool = false, extraArgs: [String] = []) throws -> XCUIApplication {
+    func configuredApp(
+        theme: String, scenario: String? = nil, designSystem: Bool = false, extraArgs: [String] = [], answers: Bool = false
+    ) throws -> XCUIApplication {
         let app = XCUIApplication()
         // Ses motoru açılmaz: Codemagic simülatöründe ses servisi yanıt vermiyor (Audio.swift)
         app.launchArguments = ["-UITestTheme", theme, "-UITestNoAudio"] + (designSystem ? ["-UITestDesignSystem"] : []) + extraArgs
@@ -19,13 +21,17 @@ extension XCTestCase {
             app.launchEnvironment["SOLVATO_SENARYO_SIMDI"] = all["simdi"] as? String
             app.launchEnvironment["SOLVATO_SENARYO_TOHUM"] = String(describing: all["tohum"] ?? "")
             app.launchEnvironment["SOLVATO_SENARYO_ACILIS"] = (sc["splash"] as? Bool) == true ? "1" : "0"
+            // Mağaza görselleri: doğru tuş/şık "dogru-cevap" kimliğiyle işaretlenir
+            if answers { app.launchEnvironment["SOLVATO_SENARYO_CEVAP"] = "1" }
         }
         return app
     }
 
     @MainActor
-    func launch(theme: String, scenario: String? = nil, designSystem: Bool = false, extraArgs: [String] = []) throws -> XCUIApplication {
-        let app = try configuredApp(theme: theme, scenario: scenario, designSystem: designSystem, extraArgs: extraArgs)
+    func launch(
+        theme: String, scenario: String? = nil, designSystem: Bool = false, extraArgs: [String] = [], answers: Bool = false
+    ) throws -> XCUIApplication {
+        let app = try configuredApp(theme: theme, scenario: scenario, designSystem: designSystem, extraArgs: extraArgs, answers: answers)
         app.launch()
         return app
     }

@@ -656,4 +656,115 @@ final class ScreenshotTests: XCTestCase {
             Thread.sleep(forTimeInterval: 0.9)
         }
     }
+
+    // MARK: Mağaza görselleri
+    /// App Store görselleri (Ceren, 2 Aralık): koyu tema, 8 kare, sıra mağazadaki sıra. Soru ve oyunlarda doğru cevap test
+    /// kancasıyla bulunur (TestScenario.answersKey). "magaza" (6,9 inç iPhone) ve "ipad" simülatörlerinde koşar.
+    @MainActor
+    func testMagaza() throws {
+        continueAfterFailure = true
+        executionTimeAllowance = 1800
+
+        /// Turu doğru cevaplarla sonuna kadar oynar; kutlama açılırsa kapatır
+        func playCorrect(_ app: XCUIApplication, until done: () -> Bool) {
+            for _ in 0..<60 {
+                if done() { return }
+                if app.otherElements["Kutlama"].exists { app.buttons["Devam"].firstMatch.tap() }
+                let right = app.buttons["dogru-cevap"].firstMatch
+                if right.exists && right.isHittable { right.tap() }
+                Thread.sleep(forTimeInterval: 1.0)
+            }
+        }
+
+        // 1. Ana sayfa
+        var app = try launch(theme: "dark", scenario: "pratik")
+        XCTAssertTrue(app.buttons["Profil"].waitForExistence(timeout: 10))
+        Thread.sleep(forTimeInterval: 1.0)
+        snap("magaza-1-ana-sayfa-koyu")
+        app.terminate()
+
+        // 2. Nota sorusu, doğru cevap ("Doğru! Bu nota …")
+        app = try launch(theme: "dark", scenario: "soru-nota", answers: true)
+        XCTAssertTrue(app.buttons["Profil"].waitForExistence(timeout: 10))
+        let card = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Sol Anahtarı'")).firstMatch
+        for _ in 0..<6 where !(card.exists && card.isHittable) { app.swipeUp(velocity: .slow) }
+        card.tap()
+        try must(app, app.buttons["dogru-cevap"].firstMatch, "doğru tuş yok", shot: "magaza-2-hata", timeout: 5)
+        Thread.sleep(forTimeInterval: 0.6)
+        app.buttons["dogru-cevap"].firstMatch.tap()
+        // Doğru cevaptan 0,7 sn sonra sıradaki soru: hemen çekilir
+        snap("magaza-2-soru-koyu")
+        app.terminate()
+
+        // 3. Tur sonucu, hepsi doğru
+        app = try launch(theme: "dark", scenario: "sonuc", answers: true)
+        XCTAssertTrue(app.buttons["Profil"].waitForExistence(timeout: 10))
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Devam et' OR label BEGINSWITH 'Bugünün çalışması' OR label BEGINSWITH 'Bir tur daha'")).firstMatch.tap()
+        playCorrect(app) { app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Tur bitti'")).firstMatch.exists }
+        if app.buttons["Devam"].waitForExistence(timeout: 2) { app.buttons["Devam"].firstMatch.tap() }
+        Thread.sleep(forTimeInterval: 1.2)
+        snap("magaza-3-sonuc-koyu")
+        app.terminate()
+
+        // 4. Öğren: Sol anahtarı notaları dersi
+        app = try launch(theme: "dark", scenario: "ders-notes-treble")
+        XCTAssertTrue(app.buttons["Öğren"].waitForExistence(timeout: 10))
+        tapTab(app, "Öğren")
+        let lesson = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Sol anahtarı notaları'")).firstMatch
+        if lesson.waitForExistence(timeout: 5) {
+            for _ in 0..<8 where !lesson.isHittable { app.swipeUp() }
+            lesson.tap()
+        }
+        Thread.sleep(forTimeInterval: 0.8)
+        snap("magaza-4-ogren-koyu")
+        app.terminate()
+
+        // 5. İlerleme
+        app = try launch(theme: "dark", scenario: "ilerleme")
+        XCTAssertTrue(app.buttons["Profil"].waitForExistence(timeout: 10))
+        tapTab(app, "İlerleme")
+        Thread.sleep(forTimeInterval: 1.0)
+        snap("magaza-5-ilerleme-koyu")
+        app.terminate()
+
+        // 6. Ritmi Tut
+        app = try launch(theme: "dark", scenario: "ritmi-tut")
+        XCTAssertTrue(app.buttons["Profil"].waitForExistence(timeout: 10))
+        let rhythm = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Ritmi Tut'")).firstMatch
+        for _ in 0..<6 where !(rhythm.exists && rhythm.isHittable) { app.swipeUp(velocity: .slow) }
+        rhythm.tap()
+        _ = app.buttons["Turdan çık"].waitForExistence(timeout: 5)
+        Thread.sleep(forTimeInterval: 0.8)
+        snap("magaza-6-ritmi-tut-koyu")
+        app.terminate()
+
+        // 7. Arkadaşına meydan oku: kodla oyun, hepsi doğru, sonuç
+        app = try launch(theme: "dark", scenario: "oyun-sonucu-kod", answers: true)
+        XCTAssertTrue(app.buttons["Profil"].waitForExistence(timeout: 10))
+        let games = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Oyunlar'")).firstMatch
+        for _ in 0..<8 where !(games.exists && games.isHittable) { app.swipeUp() }
+        games.tap()
+        Thread.sleep(forTimeInterval: 0.5)
+        for t in ["Arkadaşına meydan oku", "Başla"] {
+            let b = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", t)).firstMatch
+            if b.waitForExistence(timeout: 5) { b.tap() }
+            Thread.sleep(forTimeInterval: 0.5)
+        }
+        playCorrect(app) { app.buttons["Kapat"].exists }
+        Thread.sleep(forTimeInterval: 1.0)
+        snap("magaza-7-meydan-oku-koyu")
+        app.terminate()
+
+        // 8. Öğretmen kodu (Profil'deki karttan)
+        app = try launch(theme: "dark", scenario: "ogretmen-kodu")
+        XCTAssertTrue(app.buttons["Profil"].waitForExistence(timeout: 10))
+        tapTab(app, "Profil")
+        Thread.sleep(forTimeInterval: 0.5)
+        let teacher = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Öğretmen kodu'")).firstMatch
+        for _ in 0..<6 where !(teacher.exists && teacher.isHittable) { app.swipeUp() }
+        teacher.tap()
+        Thread.sleep(forTimeInterval: 0.8)
+        snap("magaza-8-ogretmen-kodu-koyu")
+        app.terminate()
+    }
 }

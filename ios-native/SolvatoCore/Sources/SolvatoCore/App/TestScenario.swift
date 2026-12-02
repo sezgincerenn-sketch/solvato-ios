@@ -20,11 +20,14 @@ public struct TestScenario: Sendable {
     public static let nowKey = "SOLVATO_SENARYO_SIMDI"
     public static let seedKey = "SOLVATO_SENARYO_TOHUM"
     public static let splashKey = "SOLVATO_SENARYO_ACILIS"
+    /// "1": soru ekranında doğru tuş ve şık test kimliğiyle işaretlenir (mağaza görselleri; kullanıcıya görünmez)
+    public static let answersKey = "SOLVATO_SENARYO_CEVAP"
 
     public var store: [String: String]
     public var now: Date
     public var seed: UInt32
     public var splash: Bool
+    public var revealAnswers: Bool
 
     /// Ortamda senaryo yoksa nil (normal açılış)
     public init?(environment env: [String: String]) {
@@ -34,6 +37,7 @@ public struct TestScenario: Sendable {
         now = env[Self.nowKey].flatMap { f.date(from: $0) } ?? Date()
         seed = env[Self.seedKey].flatMap { UInt32($0) } ?? 20_261_118
         splash = env[Self.splashKey] == "1"
+        revealAnswers = env[Self.answersKey] == "1"
     }
 
     /// Senaryonun uygulama durumu: bellekte depo, İstanbul saatiyle sabit an, tohumlu rastgelelik
@@ -44,6 +48,7 @@ public struct TestScenario: Sendable {
         let m = AppModel(
             persistence: Persistence(store: MemoryStore(store)), random: seededRandom(seed), clock: { Now(now, clock: clock) })
         m.showSplash = splash
+        m.revealAnswers = revealAnswers
         return m
     }
 }

@@ -78,7 +78,11 @@ struct QuizPianoView: View {
     let keys: [PianoKey]
     let height: Double
     var disabled = false
+    /// Yalnız UI test senaryosunda: doğru tuş "dogru-cevap" test kimliği alır (görünmez, VoiceOver okumaz)
+    var isCorrect: ((String) -> Bool)?
     let onTap: (PianoKey) -> Void
+
+    private func testID(_ k: PianoKey) -> String { isCorrect?(k.answer) == true ? "dogru-cevap" : "" }
 
     var body: some View {
         let whites = keys.filter { !$0.isBlack }
@@ -96,6 +100,7 @@ struct QuizPianoView: View {
                         .buttonStyle(.plain)
                         .allowsHitTesting(!disabled)
                         .accessibilityLabel(k.accessibilityLabel ?? k.note)
+                        .accessibilityIdentifier(testID(k))
                     }
                 }
                 ForEach(Array(blacks.enumerated()), id: \.offset) { _, k in
@@ -106,6 +111,7 @@ struct QuizPianoView: View {
                     .buttonStyle(.plain)
                     .allowsHitTesting(!disabled)
                     .accessibilityLabel(k.accessibilityLabel ?? k.note)
+                    .accessibilityIdentifier(testID(k))
                     .frame(width: g.size.width * (k.widthPct ?? 0) / 100, height: g.size.height * 0.62)
                     .offset(x: g.size.width * (k.leftPct ?? 0) / 100)
                 }

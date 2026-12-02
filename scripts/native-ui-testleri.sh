@@ -43,8 +43,14 @@ python3 scripts/native-guvenlik.py --paket build/dd/Build/Products/Debug-iphones
 cat build/ekranlar/guvenlik-paket.txt
 while IFS='|' read -r SLUG TYPE RUNTIME; do
   if [ -n "$CIHAZLAR" ] && ! echo " $CIHAZLAR " | grep -q " $SLUG "; then continue; fi
+  # Mağaza simülatörü yalnız açıkça istenince
+  if [ "$SLUG" = magaza ] && ! echo " $CIHAZLAR " | grep -q " magaza "; then continue; fi
   UDID=$(xcrun simctl create "solvato-$SLUG" "$TYPE" "$RUNTIME")
   echo "$SLUG: $TYPE ($UDID)"
+  # Durum çubuğu sabit: 9:41, tam pil, tam çekim (mağaza görselleri ve karşılaştırma için)
+  xcrun simctl boot "$UDID" > /dev/null 2>&1 || true
+  xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 \
+    --cellularMode active --cellularBars 4 --wifiBars 3 > /dev/null 2>&1 || true
   # Tam çıktı dosyaya; ekrana önce düşen testler, sonra son satırlar. Takılan test 10 dakikada kesilir.
   xcodebuild test-without-building -project ios-native/Solvato.xcodeproj -scheme Solvato \
     -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath build/dd $SADECE \

@@ -70,12 +70,7 @@ public struct QuizRound: Equatable, Sendable {
     public mutating func answer(_ answer: String, timeMs: Int) -> Outcome {
         guard answerState == .pending else { return .ignored }
         let q = question
-        let correct: Bool
-        if usesPiano, window.octaveMode, let t = target {
-            correct = answer == t.key
-        } else {
-            correct = answer == q.correctAnswer || (q.keyName != nil && answer == q.keyName)
-        }
+        let correct = isCorrectAnswer(answer)
         selected = answer
         answerState = correct ? .correct : .wrong
         results.append(SessionResult(question: q, correct: correct, timeMs: timeMs))
@@ -85,6 +80,13 @@ public struct QuizRound: Equatable, Sendable {
         }
         correctStreak = 0
         return .wrong
+    }
+
+    /// Bu tuş ya da şık doğru mu (cevap vermeden; mağaza görselleri için UI test kancası da bunu kullanır)
+    public func isCorrectAnswer(_ answer: String) -> Bool {
+        let q = question
+        if usesPiano, window.octaveMode, let t = target { return answer == t.key }
+        return answer == q.correctAnswer || (q.keyName != nil && answer == q.keyName)
     }
 
     /// Süre doldu: yanlış sayılır

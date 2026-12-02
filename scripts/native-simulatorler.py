@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-# Native UI testleri için üç simülatör seçer: büyük iPhone, küçük iPhone, 13 inç iPad (en yeni iOS sürümüyle).
+# Native UI testleri için simülatör seçer: iPhone, küçük iPhone, 13 inç iPad ve mağaza görselleri için 6,9 inç iPhone
+# ("magaza"; en yeni iOS sürümüyle).
 # Simülatör adları Xcode sürümüyle değiştiği için sabit ad yerine kurulu cihaz türlerinden desenle seçer.
 # Çıktı satır satır "<kısa ad>|<cihaz türü>|<runtime kimliği>"; scripts/native-ui-testleri.sh kullanır.
 # Kullanım: python3 scripts/native-simulatorler.py <simctl runtimes -j çıktısı> <simctl devicetypes -j çıktısı>
@@ -11,6 +12,8 @@ SECIM = [
     ("iphone", [r"iPhone \d+ Pro", r"iPhone \d+"]),
     ("iphone-kucuk", [r"iPhone SE.*", r"iPhone \d+e"]),
     ("ipad", [r"iPad Pro 13.*", r"iPad Pro.*", r"iPad.*"]),
+    # Mağaza görselleri (6,9 inç iPhone); yalnız ui-testleri.txt "magaza" derse koşar
+    ("magaza", [r"iPhone \d+ Pro Max", r"iPhone \d+ Plus"]),
 ]
 
 

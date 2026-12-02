@@ -79,6 +79,9 @@ public final class AppModel {
         if old.reminder != settings.reminder { track(.reminder(on: settings.reminder)) }
     }
 
+    /// Yalnız UI test senaryosunda (TestScenario.answersKey): doğru tuş/şık test kimliğiyle işaretlenir
+    @ObservationIgnored public var revealAnswers = false
+
     public var celebrate: Celebration?
     public var showSplash = true
     public var showOnboarding: Bool
