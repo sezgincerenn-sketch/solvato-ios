@@ -80,24 +80,26 @@ struct QuizScreen: View {
                             }
                             .scrollBounceBehavior(.basedOnSize)
                             .frame(width: (geo.size.width - 32 - 14) * 0.5)
-                            ScrollView { answerArea }
+                            ScrollView { answerArea() }
                                 .scrollBounceBehavior(.basedOnSize)
                         }
                         .padding(.leading, Space.s4)
                     } else if land {
+                        // Yan düzen, klavyeli soru (Ceren, 2 Aralık: yanlış cevap kutusu sığmıyordu): solda soru, kalan
+                        // yüksekliği dolduran mesaj alanı ve "Sıradaki"; sağda kart; klavye altta tam genişlikte. Klavyenin
+                        // altında "Sıradaki" için yer ayrılmaz.
                         HStack(alignment: .top, spacing: 14) {
-                            ScrollView {
-                                VStack(alignment: .leading, spacing: 0) {
-                                    header
-                                    messageArea
-                                }
+                            VStack(alignment: .leading, spacing: Space.s2) {
+                                headerView(compact: true)
+                                QuizMessageArea(message: round.message, flexible: true)
+                                nextSlot.padding(.bottom, Space.s1)
                             }
-                            .frame(width: (geo.size.width - 32 - 14) * 0.4)
+                            .frame(width: (geo.size.width - 32 - 14) * 0.45)
                             promptCard(height: screenHeight).frame(maxHeight: .infinity)
                         }
                         .padding(.horizontal, Space.s4)
                         // Web: klavye/şıklar ızgaranın altında, tam genişlikte
-                        answerArea.padding(.top, 6)
+                        answerArea(withNext: false).padding(.top, 6)
                     } else if fitsScreen {
                         // Kaydırmasız düzen (Ceren, 29 Kasım): kart kalan yere göre küçülür; mesaj alanı, klavye/şıklar
                         // ve "Sıradaki"nin yeri sabit, ekran kaymaz ve kaydırılmaz
@@ -106,7 +108,7 @@ struct QuizScreen: View {
                             promptCard(height: screenHeight, fill: true).padding(.horizontal, Space.s4).padding(.bottom, Space.s2)
                             messageArea.padding(.horizontal, Space.s4)
                             Spacer(minLength: 0)
-                            answerArea
+                            answerArea()
                         }
                     } else {
                         // Çok büyük yazıda kaydırılabilir düzen
@@ -130,7 +132,7 @@ struct QuizScreen: View {
                                 }
                             }
                         }
-                        answerArea
+                        answerArea()
                     }
                 }
                 if showExit {
@@ -232,24 +234,30 @@ struct QuizScreen: View {
     }
 
     // MARK: Soru başlığı
-    private var header: some View {
+    private var header: some View { headerView(compact: false) }
+
+    /// `compact`: yan düzende klavyeli soruda konu etiketi yok, soru bir boy küçük (mesaj alanına yer kalsın)
+    private func headerView(compact: Bool) -> some View {
         let cc = round.categoryColor
+        let size = compact ? FontSize.md : FontSize.lg
         return VStack(alignment: .leading, spacing: 0) {
-            Text(round.categoryLabel)
-                .font(.ui(FontSize.xs, .bold))
-                .tracking(em: 0.1, size: FontSize.xs)
-                .foregroundStyle(cc.text.color)
-                .padding(.vertical, 4)
-                .padding(.horizontal, 10)
-                .background(Capsule().fill(cc.base.opacity(0.14)))
-                .overlay(Capsule().strokeBorder(cc.base.opacity(0.2), lineWidth: 1))
-                .padding(.bottom, Space.s2)
+            if !compact {
+                Text(round.categoryLabel)
+                    .font(.ui(FontSize.xs, .bold))
+                    .tracking(em: 0.1, size: FontSize.xs)
+                    .foregroundStyle(cc.text.color)
+                    .padding(.vertical, 4)
+                    .padding(.horizontal, 10)
+                    .background(Capsule().fill(cc.base.opacity(0.14)))
+                    .overlay(Capsule().strokeBorder(cc.base.opacity(0.2), lineWidth: 1))
+                    .padding(.bottom, Space.s2)
+            }
             Text(round.question.questionText)
-                .font(.ui(FontSize.lg, .bold))
-                .tracking(em: -0.02, size: FontSize.lg)
+                .font(.ui(size, .bold))
+                .tracking(em: -0.02, size: size)
                 .foregroundStyle(ThemeColor.text.color)
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(.bottom, 12)
+                .padding(.bottom, compact ? 0 : 12)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityFocused($questionFocused)
         }
@@ -359,7 +367,8 @@ struct QuizScreen: View {
     }
 
     // MARK: Cevap alanı
-    private var answerArea: some View {
+    /// `withNext`: "Sıradaki"nin yeri klavyenin/şıkların altında (yan düzende klavyeli soruda sol sütunda)
+    private func answerArea(withNext: Bool = true) -> some View {
         VStack(spacing: 0) {
             if round.usesPiano {
                 QuizPianoView(
@@ -375,15 +384,20 @@ struct QuizScreen: View {
             } else {
                 choices
             }
-            // "Sıradaki"nin yeri hep ayrılır: yanlış cevapta klavye/şıklar yukarı kaymaz (revize-2 §2). Gizliyken düğme
-            // değil, aynı boyda görünmez yer tutucu (VoiceOver ve UI testleri düğmeyi görmesin)
-            if round.answerState == .wrong {
-                Button { next() } label: { nextLabel }.buttonStyle(.plain).nextPadding()
-            } else {
-                nextLabel.hidden().accessibilityHidden(true).nextPadding()
-            }
+            if withNext { nextSlot.nextPadding() }
         }
         .background(ThemeColor.bg.color)
+    }
+
+    /// "Sıradaki"nin yeri hep ayrılır: yanlış cevapta klavye/şıklar yukarı kaymaz (revize-2 §2). Gizliyken düğme değil,
+    /// aynı boyda görünmez yer tutucu (VoiceOver ve UI testleri düğmeyi görmesin)
+    @ViewBuilder
+    private var nextSlot: some View {
+        if round.answerState == .wrong {
+            Button { next() } label: { nextLabel }.buttonStyle(.plain)
+        } else {
+            nextLabel.hidden().accessibilityHidden(true)
+        }
     }
 
     /// "Sıradaki" / "Turu bitir" düğmesinin görünümü

@@ -7,6 +7,8 @@ import SwiftUI
 
 struct QuizMessageArea: View {
     let message: QuizMessage
+    /// Telefon yan çevrilmiş klavyeli soruda: kalan yükseklik kadar (en az 44 pt), içi kayar
+    var flexible = false
     /// Ayrılan yükseklik (büyük yazıda büyür)
     @ScaledMetric(relativeTo: .body) private var height: Double = 92
 
@@ -18,7 +20,7 @@ struct QuizMessageArea: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .scrollIndicators(.automatic)
-        .frame(height: height)
+        .frame(minHeight: flexible ? 44 : height, maxHeight: flexible ? .infinity : height)
         .animation(.easeOut(duration: 0.18), value: message)
     }
 
