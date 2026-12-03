@@ -10,7 +10,9 @@ kaydedilir, kurgu burada (Linux) yapılır.
   paylaşma, seriler, puan kazanıp ünvan alma ve kullanım kolaylığı.
 - **"Ücretsiz · reklamsız"** küçük gösterilir (kapanışta, logonun altında, ikincil renkte); videonun konusu yapılmaz.
 - **AI slop yok:**
-  - Ekranlar yalnız uygulamanın gerçek kaydı. Uydurma arayüz, stok görsel ya da yapay zekâ görseli kullanılmaz.
+  - Ekranlar yalnız uygulamanın gerçek kaydı. Uydurma arayüz ya da yapay zekâ görseli kullanılmaz.
+  - Stok çekim (3 Aralık, Ceren'in isteğiyle) yalnız gerçek dünya görüntüsü için: lisanslı (Pexels), yüz, marka ve logo
+    görünmez. Kullanılanlar: Pexels 7178772 (piyanoda eller), 7322031 (kalemle nota, fotoğraf).
   - Yorum, kullanıcı sayısı ya da başarı oranı uydurulmaz.
   - Kalıp cümle kullanılmaz ("potansiyelini keşfet", "oyunun kurallarını değiştir" gibi). Yazılar uygulamadaki dille
     yazılır: kısa, "sen" diliyle, Türkçe yazım kurallarına uygun.
@@ -19,12 +21,13 @@ kaydedilir, kurgu burada (Linux) yapılır.
 
 ## Araçlar
 
-| Araç                     | Ne için                                       | Not                                                   |
-| ------------------------ | --------------------------------------------- | ----------------------------------------------------- |
-| Remotion                 | Yazı, sayaç ve geçişlerle videoyu kodla çizer | `node render.mjs <kompozisyon> <çıktı.mp4>`           |
-| HyperFrames              | HTML'den video çizer (alternatif)             | `HYPERFRAMES_NO_TELEMETRY=1` ile çalıştır (telemetri) |
-| FFmpeg                   | Kesme, birleştirme, ses                       | Sistemde kurulu                                       |
-| Whisper (faster-whisper) | Konuşmalı videolara altyazı                   | Model Hugging Face'ten iner (ortamda izinli)          |
-| yt-dlp                   | Video indirme                                 | YouTube/Instagram bu ortamda kapalı (ağ izni yok)     |
+| Araç                     | Ne için                                       | Not                                                    |
+| ------------------------ | --------------------------------------------- | ------------------------------------------------------ |
+| Remotion                 | Yazı, sayaç ve geçişlerle videoyu kodla çizer | `node render.mjs <kompozisyon> <çıktı.mp4>`            |
+| Remotion (kare)          | Storyboard için tek tek kare çizer            | `node kare.mjs <kompozisyon> <klasör> '[["ad",kare]]'` |
+| HyperFrames              | HTML'den video çizer (alternatif)             | `HYPERFRAMES_NO_TELEMETRY=1` ile çalıştır (telemetri)  |
+| FFmpeg                   | Kesme, birleştirme, ses                       | Sistemde kurulu                                        |
+| Whisper (faster-whisper) | Konuşmalı videolara altyazı                   | Model Hugging Face'ten iner (ortamda izinli)           |
+| yt-dlp                   | Video indirme                                 | YouTube/Instagram bu ortamda kapalı (ağ izni yok)      |
 
 Ham kayıtlar: Actions'ta "Reels kayıtları" iş akışı (`.github/workflows/reels.yml`) → `reels-ham` dalı.
