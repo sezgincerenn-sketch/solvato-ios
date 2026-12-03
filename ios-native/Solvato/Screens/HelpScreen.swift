@@ -16,8 +16,8 @@ struct HelpScreen: View {
                     .font(.ui(FontSize.xs, .bold))
                     .tracking(em: 0.08, size: FontSize.xs)
                     .foregroundStyle(ThemeColor.violetText.color)
-                    .padding(.horizontal, 4)
-                    .padding(.bottom, 6)
+                    .padding(.horizontal, Space.s1)
+                    .padding(.bottom, Space.s1_5)
                     .accessibilityAddTraits(.isHeader)
                 AppCard(padding: 0) {
                     VStack(spacing: 0) {
@@ -29,9 +29,9 @@ struct HelpScreen: View {
                 }
                 contact.padding(.top, Space.s6)
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal, Space.s5)
             .padding(.top, Space.s2)
-            .padding(.bottom, 32)
+            .padding(.bottom, Space.s8)
             .remembersScroll(model, .help)
         }
         .scrollIndicators(.hidden)
@@ -47,7 +47,7 @@ struct HelpScreen: View {
                 .fixedSize(horizontal: false, vertical: true)
             AppButton(HelpContent.contactTitle, block: true) { model.go(.contact) }
         }
-        .padding(.horizontal, 4)
+        .padding(.horizontal, Space.s1)
     }
 
     private func row(_ i: Int, _ item: HelpItem) -> some View {
@@ -57,7 +57,7 @@ struct HelpScreen: View {
                 let change = { if expanded { open.remove(i) } else { open.insert(i) } }
                 if reduceMotion { change() } else { withAnimation(.easeOut(duration: 0.18)) { change() } }
             } label: {
-                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                HStack(alignment: .firstTextBaseline, spacing: Space.s2_5) {
                     Text(item.question)
                         .font(.ui(FontSize.md, .semibold))
                         .foregroundStyle(ThemeColor.text.color)
@@ -68,8 +68,8 @@ struct HelpScreen: View {
                         .foregroundStyle(ThemeColor.textSubtle.color)
                         .rotationEffect(.degrees(expanded ? 90 : 0))
                 }
-                .padding(.vertical, 12)
-                .padding(.horizontal, 14)
+                .padding(.vertical, Space.s3)
+                .padding(.horizontal, Space.s3_5)
                 .frame(minHeight: 50)
                 .contentShape(Rectangle())
             }
@@ -85,8 +85,8 @@ struct HelpScreen: View {
                     .lineHeight(1.55, size: FontSize.sm)
                     .fixedSize(horizontal: false, vertical: true)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 14)
-                    .padding(.bottom, 14)
+                    .padding(.horizontal, Space.s3_5)
+                    .padding(.bottom, Space.s3_5)
                     .transition(.opacity)
             }
         }

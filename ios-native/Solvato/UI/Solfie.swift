@@ -189,7 +189,7 @@ struct SolfieSays: View {
                 .font(.ui(FontSize.sm, .semibold))
                 .foregroundStyle((amber ? ThemeColor.amberText : ThemeColor.text).color)
                 .padding(.vertical, Space.s2)
-                .padding(.horizontal, 14)
+                .padding(.horizontal, Space.s3_5)
                 .background(
                     UnevenRoundedRectangle(topLeadingRadius: Radius.lg, bottomLeadingRadius: 4, bottomTrailingRadius: Radius.lg, topTrailingRadius: Radius.lg)
                         .fill(ThemeColor.fillStrong.color))

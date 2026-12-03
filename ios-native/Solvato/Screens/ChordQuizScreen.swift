@@ -50,25 +50,25 @@ struct ChordQuizScreen: View {
                 topBar
                 if land {
                     // Yan düzen: solda soru, sağda cevaplar ve ana düğme; iki sütun ayrı kayar
-                    HStack(alignment: .top, spacing: 14) {
+                    HStack(alignment: .top, spacing: Space.s3_5) {
                         ScrollView {
                             VStack(spacing: 0) {
                                 questionCard.padding(.bottom, Space.s2)
-                                messageArea.padding(.bottom, 8)
+                                messageArea.padding(.bottom, Space.s2)
                             }
                         }
                         .scrollIndicators(.hidden)
                         .scrollBounceBehavior(.basedOnSize)
                         VStack(spacing: 0) {
                             ScrollView {
-                                answers.padding(.bottom, 8)
+                                answers.padding(.bottom, Space.s2)
                             }
                             .scrollIndicators(.hidden)
                             .scrollBounceBehavior(.basedOnSize)
                             bottomBar
                         }
                     }
-                    .padding(.horizontal, 16)
+                    .padding(.horizontal, Space.s4)
                 } else if fitsScreen {
                     // Kaydırmasız düzen: kartın çizimi kalan yere göre küçülür, mesaj alanı ve cevaplar sabit
                     VStack(spacing: 0) {
@@ -77,7 +77,7 @@ struct ChordQuizScreen: View {
                         answers
                         Spacer(minLength: 0)
                     }
-                    .padding(.horizontal, 16)
+                    .padding(.horizontal, Space.s4)
                     bottomBar
                 } else {
                     ScrollView {
@@ -86,8 +86,8 @@ struct ChordQuizScreen: View {
                             messageArea.padding(.bottom, Space.s2)
                             answers
                         }
-                        .padding(.horizontal, 16)
-                        .padding(.bottom, 8)
+                        .padding(.horizontal, Space.s4)
+                        .padding(.bottom, Space.s2)
                     }
                     .scrollIndicators(.hidden)
                     bottomBar
@@ -117,7 +117,7 @@ struct ChordQuizScreen: View {
     /// Şıklar ya da akor klavyesi
     @ViewBuilder
     private var answers: some View {
-        if round.usesPiano { pianoArea } else { options.padding(.bottom, 14) }
+        if round.usesPiano { pianoArea } else { options.padding(.bottom, Space.s3_5) }
     }
 
     /// Akoru arpej çalar: notalar 0,22 sn arayla (web listenChord(true)); çalarken düğme koyulaşır
@@ -134,14 +134,14 @@ struct ChordQuizScreen: View {
 
     // MARK: Üst çubuk
     private var topBar: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: Space.s2_5) {
             RoundCloseButton { model.exitRound() }
-            HStack(spacing: 3) {
-                RoundDotsView(dots: round.dots, index: round.index, currentWidth: 14, width: 5, spacing: 3, upcoming: .fillStrong)
+            HStack(spacing: Space.s0_5) {
+                RoundDotsView(dots: round.dots, index: round.index, currentWidth: 14, width: 5, spacing: Space.s0_5, upcoming: .fillStrong)
                 Text(verbatim: "\(round.index + 1)/\(round.questions.count)")
                     .font(.mono(FontSize.sm, .bold))
                     .foregroundStyle(ThemeColor.textMuted.color)
-                    .padding(.leading, 4)
+                    .padding(.leading, Space.s1)
                     .accessibilityHidden(true)
             }
             .frame(maxWidth: .infinity)
@@ -149,14 +149,14 @@ struct ChordQuizScreen: View {
             Text(verbatim: "\(round.score) XP")
                 .font(.mono(FontSize.sm, .bold))
                 .foregroundStyle(ThemeColor.violetText.color)
-                .padding(.vertical, 4)
-                .padding(.horizontal, 10)
+                .padding(.vertical, Space.s1)
+                .padding(.horizontal, Space.s2_5)
                 .background(Capsule().fill(PaletteColor.violet500.opacity(0.12)))
                 .overlay(Capsule().strokeBorder(PaletteColor.violet500.opacity(0.25), lineWidth: 1))
         }
-        .padding(.top, 14)
-        .padding(.horizontal, 16)
-        .padding(.bottom, 10)
+        .padding(.top, Space.s3_5)
+        .padding(.horizontal, Space.s4)
+        .padding(.bottom, Space.s2_5)
     }
 
     // MARK: Soru kartı
@@ -164,13 +164,13 @@ struct ChordQuizScreen: View {
         let q = round.question
         let c = q.chord
         return VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: 8) {
+            HStack(spacing: Space.s2) {
                 Text(round.typeTag)
                     .font(.ui(FontSize.xs, .bold))
                     .tracking(em: 0.1, size: FontSize.xs)
                     .foregroundStyle(ThemeColor.violetText.color)
-                    .padding(.vertical, 3)
-                    .padding(.horizontal, 10)
+                    .padding(.vertical, Space.s0_5)
+                    .padding(.horizontal, Space.s2_5)
                     .background(Capsule().fill(PaletteColor.violet500.opacity(0.14)))
                     .overlay(Capsule().strokeBorder(PaletteColor.violet500.opacity(0.3), lineWidth: 1))
                 Text(round.levelLabel).font(.ui(FontSize.xs, .semibold)).foregroundStyle(ThemeColor.textMuted.color)
@@ -181,8 +181,8 @@ struct ChordQuizScreen: View {
                     .allowsHitTesting(round.hintAvailable)
                     .accessibilityHidden(!round.hintAvailable)
             }
-            .padding(.bottom, 10)
-            HStack(alignment: .top, spacing: 8) {
+            .padding(.bottom, Space.s2_5)
+            HStack(alignment: .top, spacing: Space.s2) {
                 Text(round.prompt)
                     .font(.ui(FontSize.md, .bold))
                     .foregroundStyle(ThemeColor.textSecondary.color)
@@ -199,13 +199,13 @@ struct ChordQuizScreen: View {
                     .id(round.index)
                 }
                 Button(action: listenChord) {
-                    HStack(spacing: 6) {
+                    HStack(spacing: Space.s1_5) {
                         Icon(.speaker, size: 16)
                         Text("Dinle").font(.ui(FontSize.sm, .bold))
                     }
                     .foregroundStyle(ThemeColor.violetText.color)
-                    .padding(.vertical, 7)
-                    .padding(.horizontal, 12)
+                    .padding(.vertical, Space.s1_5)
+                    .padding(.horizontal, Space.s3)
                     .background(RoundedRectangle(cornerRadius: Radius.md).fill(PaletteColor.violet500.opacity(playingChord ? 0.25 : 0.12)))
                     .overlay(
                         RoundedRectangle(cornerRadius: Radius.md).strokeBorder(PaletteColor.violet500.opacity(playingChord ? 0.55 : 0.25), lineWidth: 1))
@@ -214,35 +214,35 @@ struct ChordQuizScreen: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel(AccessibilityText.listen)
             }
-            .padding(.bottom, 10)
+            .padding(.bottom, Space.s2_5)
             switch q.type {
             case .staff:
                 ChordStaffView(chord: c, color: .palette(round.state == .correct ? .green500 : .violet500))
-                    .padding(.top, 6)
-                    .padding(.horizontal, 8)
+                    .padding(.top, Space.s1_5)
+                    .padding(.horizontal, Space.s2)
                     .frame(maxWidth: .infinity)
                     .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.bg.color))
                     .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(ThemeColor.border.color, lineWidth: 1))
             case .keys:
                 MultiPianoView(keys: round.pianoKeys, disabled: true, height: cardPianoHeight) { _ in }
-                    .padding(.top, 4)
-                    .padding(.horizontal, 2)
-                    .padding(.bottom, 10)
+                    .padding(.top, Space.s1)
+                    .padding(.horizontal, Space.s0_5)
+                    .padding(.bottom, Space.s2_5)
             case .build:
-                VStack(spacing: 2) {
+                VStack(spacing: Space.s0_5) {
                     Text(c.name).font(.ui(FontSize.xxl, .heavy)).tracking(em: -0.02, size: FontSize.xxl).foregroundStyle(ThemeColor.text.color)
                     Text(c.symbol).font(.mono(FontSize.lg, .bold)).foregroundStyle(ThemeColor.violetText.color)
                 }
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 10)
-                .padding(.horizontal, 12)
+                .padding(.vertical, Space.s2_5)
+                .padding(.horizontal, Space.s3)
                 .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.bg.color))
                 .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(ThemeColor.border.color, lineWidth: 1))
             }
         }
-        .padding(.top, 14)
-        .padding(.horizontal, 16)
-        .padding(.bottom, 12)
+        .padding(.top, Space.s3_5)
+        .padding(.horizontal, Space.s4)
+        .padding(.bottom, Space.s3)
         .background(RoundedRectangle(cornerRadius: Radius.lg).fill(ThemeColor.surface.color))
         .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(ThemeColor.border.color, lineWidth: 1))
     }
@@ -260,7 +260,7 @@ struct ChordQuizScreen: View {
 
     // MARK: Şıklar
     private var options: some View {
-        LazyVGrid(columns: [GridItem(.flexible(), spacing: 9), GridItem(.flexible(), spacing: 9)], spacing: 9) {
+        LazyVGrid(columns: [GridItem(.flexible(), spacing: Space.s2), GridItem(.flexible(), spacing: Space.s2)], spacing: Space.s2) {
             ForEach(round.question.options, id: \.id) { opt in
                 let st = round.optionState(opt.id)
                 let (bg, border, fg, glow): (Color, Color, Color, Color) =
@@ -273,14 +273,14 @@ struct ChordQuizScreen: View {
                     case .idle: (ThemeColor.fill.color, ThemeColor.border.color, ThemeColor.textSecondary.color, .clear)
                     }
                 Button { round.choose(opt.id) } label: {
-                    VStack(spacing: 2) {
+                    VStack(spacing: Space.s0_5) {
                         Text(opt.name).font(.ui(FontSize.md, .bold))
                         Text(opt.symbol).font(.mono(FontSize.sm, .semibold)).opacity(0.7)
                     }
                     .multilineTextAlignment(.center)
                     .foregroundStyle(fg)
-                    .padding(.vertical, 14)
-                    .padding(.horizontal, 12)
+                    .padding(.vertical, Space.s3_5)
+                    .padding(.horizontal, Space.s3)
                     // En az 60 pt, iç boşluk dahil (web min-height, border-box)
                     .frame(maxWidth: .infinity, minHeight: 60)
                     .background(RoundedRectangle(cornerRadius: Radius.lg).fill(bg))
@@ -299,22 +299,22 @@ struct ChordQuizScreen: View {
 
     // MARK: Akoru bas
     private var pianoArea: some View {
-        VStack(spacing: 10) {
-            HStack(spacing: 8) {
+        VStack(spacing: Space.s2_5) {
+            HStack(spacing: Space.s2) {
                 Text("SEÇİLEN")
                     .font(.ui(FontSize.xs, .bold))
                     .tracking(em: 0.06, size: FontSize.xs)
                     .foregroundStyle(ThemeColor.textSubtle.color)
-                HStack(spacing: 5) {
+                HStack(spacing: Space.s1) {
                     if round.selectedKeys.isEmpty {
-                        Text(round.emptyKeysText).font(.ui(FontSize.xs)).foregroundStyle(ThemeColor.textFaint.color)
+                        Text(round.emptyKeysText).font(.ui(FontSize.xs)).foregroundStyle(ThemeColor.textSubtle.color)
                     } else {
                         ForEach(round.selectedKeys, id: \.self) { k in
                             Text(k)
                                 .font(.mono(FontSize.sm, .bold))
                                 .foregroundStyle(ThemeColor.violetText.color)
-                                .padding(.vertical, 2)
-                                .padding(.horizontal, 8)
+                                .padding(.vertical, Space.s0_5)
+                                .padding(.horizontal, Space.s2)
                                 .background(Capsule().fill(PaletteColor.violet500.opacity(0.15)))
                                 .overlay(Capsule().strokeBorder(PaletteColor.violet500.opacity(0.35), lineWidth: 1))
                         }
@@ -327,15 +327,15 @@ struct ChordQuizScreen: View {
                         .foregroundStyle(ThemeColor.textSubtle.color)
                 }
             }
-            .padding(.vertical, 8)
-            .padding(.horizontal, 14)
+            .padding(.vertical, Space.s2)
+            .padding(.horizontal, Space.s3_5)
             .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.fill.color))
             .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(ThemeColor.border.color, lineWidth: 1))
             // VoiceOver: "Seçilen: Do, Mi, Sol" tek öğe; Temizle düğmesi ayrı kalır
             .accessibilityElement(children: .combine)
             MultiPianoView(keys: round.pianoKeys, disabled: !round.pending, height: buildPianoHeight) { key in round.toggleKey(key.note) }
-                .padding(.horizontal, 2)
-                .padding(.bottom, 8)
+                .padding(.horizontal, Space.s0_5)
+                .padding(.bottom, Space.s2)
         }
         .id(round.index)
     }
@@ -343,7 +343,7 @@ struct ChordQuizScreen: View {
     // MARK: Alt çubuk
     private var bottomBar: some View {
         let active = !round.pending || round.canCheck
-        return VStack(spacing: 10) {
+        return VStack(spacing: Space.s2_5) {
             Button { mainAction() } label: {
                 Text(round.buttonTitle)
                     .font(.ui(FontSize.md, .heavy))
@@ -363,9 +363,9 @@ struct ChordQuizScreen: View {
             .buttonStyle(.plain)
             .allowsHitTesting(active)
         }
-        .padding(.top, 10)
-        .padding(.horizontal, 16)
-        .padding(.bottom, 12)
+        .padding(.top, Space.s2_5)
+        .padding(.horizontal, Space.s4)
+        .padding(.bottom, Space.s3)
         .background(.ultraThinMaterial)
         .background(ThemeColor.overlay.color)
         .overlay(alignment: .top) { ThemeColor.border.color.frame(height: 1) }

@@ -17,9 +17,9 @@ struct NotesSettingsScreen: View {
                     .lineHeight(1.5, size: FontSize.sm)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal, Space.s5)
             .padding(.top, Space.s2)
-            .padding(.bottom, 32)
+            .padding(.bottom, Space.s8)
         }
         .scrollIndicators(.hidden)
         .background(ThemeColor.bg.color)

@@ -120,6 +120,39 @@ final class TokensTests: XCTestCase {
     }
 }
 
+/// Native'e eklenen ara basamaklar (3 Aralık tasarım düzeni) ve ekranlarda elle yazılmış boşluk kalmadığı
+final class SpacingScaleTests: XCTestCase {
+    func testNativeSteps() {
+        XCTAssertEqual([Space.s0_5, Space.s1_5, Space.s2_5, Space.s3_5, Space.s7, Space.s9], [2, 6, 10, 14, 28, 36])
+        XCTAssertEqual([Radius.mdPlus, Radius.xl], [16, 24])
+        let steps = [Space.s0, Space.s0_5, Space.s1, Space.s1_5, Space.s2, Space.s2_5, Space.s3, Space.s3_5, Space.s4, Space.s5,
+                     Space.s6, Space.s7, Space.s8, Space.s9, Space.s10, Space.s12]
+        XCTAssertEqual(steps, steps.sorted(), "ölçek sıralı")
+    }
+
+    /// SwiftUI ekranlarında `spacing: 10` ya da `.padding(14)` gibi sayı yok; Space basamağı kullanılır.
+    /// Çizim ölçüsü olan istisnanın bir üst satırında "ölçekten değil" yazar.
+    func testNoRawSpacingInScreens() throws {
+        let app = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../../Solvato")
+        let raw = try NSRegularExpression(
+            pattern: #"(\bspacing: |\.padding\((?:(?:\.[a-zA-Z]+|\[[^\]]*\]), )?)[1-9][0-9]*(?![.\d])"#)
+        let radius = try NSRegularExpression(pattern: #"RoundedRectangle\(cornerRadius: [0-9]"#)
+        var found: [String] = []
+        let files = FileManager.default.enumerator(atPath: app.path)?.compactMap { $0 as? String }.filter { $0.hasSuffix(".swift") } ?? []
+        XCTAssertGreaterThan(files.count, 30, "Solvato klasörü bulunamadı")
+        for f in files {
+            let lines = try String(contentsOf: app.appendingPathComponent(f), encoding: .utf8).components(separatedBy: "\n")
+            for (i, l) in lines.enumerated() {
+                let r = NSRange(l.startIndex..., in: l)
+                guard raw.firstMatch(in: l, range: r) != nil || radius.firstMatch(in: l, range: r) != nil else { continue }
+                if i > 0, lines[i - 1].contains("ölçekten değil") { continue }
+                found.append("\(f):\(i + 1): \(l.trimmingCharacters(in: .whitespaces))")
+            }
+        }
+        XCTAssertEqual(found, [], "elle yazılmış boşluk ya da köşe")
+    }
+}
+
 final class ThemeModeTests: XCTestCase {
     func testStoredValues() {
         XCTAssertEqual(ThemeMode.storageKey, "pianote_theme_v1")

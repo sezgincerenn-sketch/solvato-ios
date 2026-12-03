@@ -68,19 +68,19 @@ private func beatText(_ b: Double) -> String {
 /// Ders: Nota değerleri (RhythmMemo learn + NoteTree)
 struct RhythmValuesLesson: View {
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Space.s4) {
             memo
             NoteTreeCard()
         }
     }
 
     private var memo: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: Space.s2_5) {
             Text("NOTA DEĞERLERİ VE VURUŞ SÜRELERİ")
                 .font(.ui(FontSize.xs, .bold))
                 .tracking(em: 0.08, size: FontSize.xs)
                 .foregroundStyle(ThemeColor.textMuted.color)
-            VStack(spacing: 8) {
+            VStack(spacing: Space.s2) {
                 memoCard {
                     VStack(alignment: .leading, spacing: 0) {
                         Text("Temel fikir").font(.ui(FontSize.sm, .bold)).foregroundStyle(ThemeColor.textSoft.color)
@@ -96,10 +96,10 @@ struct RhythmValuesLesson: View {
                 }
                 ForEach(values, id: \.kind) { v in
                     memoCard {
-                        HStack(spacing: 14) {
+                        HStack(spacing: Space.s3_5) {
                             NoteGlyph(kind: v.kind, color: v.color.color).frame(width: 40)
-                            VStack(spacing: 8) {
-                                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                            VStack(spacing: Space.s2) {
+                                HStack(alignment: .firstTextBaseline, spacing: Space.s2) {
                                     Text(v.name).font(.ui(FontSize.sm, .bold)).foregroundStyle(ThemeColor.textSoft.color)
                                     Spacer(minLength: 0)
                                     Text(beatText(v.beats)).font(.ui(FontSize.sm, .heavy)).foregroundStyle(v.color.color)
@@ -126,8 +126,8 @@ struct RhythmValuesLesson: View {
 
     private func memoCard<C: View>(@ViewBuilder _ c: () -> C) -> some View {
         c()
-            .padding(.vertical, 14)
-            .padding(.horizontal, 16)
+            .padding(.vertical, Space.s3_5)
+            .padding(.horizontal, Space.s4)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.surface.color))
             .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(ThemeColor.border.color, lineWidth: 1))
@@ -144,9 +144,9 @@ struct MemoCard<C: View>: View {
             Text(title).font(.ui(FontSize.md, .bold)).foregroundStyle(ThemeColor.text.color)
             content
         }
-        .padding(.top, 14)
-        .padding(.horizontal, 14)
-        .padding(.bottom, 16)
+        .padding(.top, Space.s3_5)
+        .padding(.horizontal, Space.s3_5)
+        .padding(.bottom, Space.s4)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(RoundedRectangle(cornerRadius: Radius.lg).fill(ThemeColor.surface.color))
         .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(ThemeColor.border.color, lineWidth: 1))
@@ -170,10 +170,10 @@ struct MemoSub: View {
 struct NoteTreeCard: View {
     var body: some View {
         MemoCard(title: "Nota ağacı") {
-            MemoSub("Her satırın toplam süresi aynı: 4 vuruş. Aşağı indikçe nota sayısı ikiye katlanır.").padding(.bottom, 10)
-            VStack(spacing: 6) {
+            MemoSub("Her satırın toplam süresi aynı: 4 vuruş. Aşağı indikçe nota sayısı ikiye katlanır.").padding(.bottom, Space.s2_5)
+            VStack(spacing: Space.s1_5) {
                 ForEach(values, id: \.kind) { v in
-                    HStack(spacing: 8) {
+                    HStack(spacing: Space.s2) {
                         Text("\(v.n) \(v.name.lowercased(with: Locale(identifier: "tr")))")
                             .font(.ui(FontSize.sm, .bold))
                             .foregroundStyle(v.color.color)
@@ -205,8 +205,8 @@ struct NoteTreeCard: View {
 struct RestsCard: View {
     var body: some View {
         MemoCard(title: "Sus işaretleri") {
-            MemoSub("Her notanın aynı süren bir susu var.").padding(.bottom, 6)
-            HStack(alignment: .top, spacing: 4) {
+            MemoSub("Her notanın aynı süren bir susu var.").padding(.bottom, Space.s1_5)
+            HStack(alignment: .top, spacing: Space.s1) {
                 ForEach(values, id: \.kind) { v in
                     VStack(spacing: 0) {
                         NotationView(score: v.rest, maxW: 64)

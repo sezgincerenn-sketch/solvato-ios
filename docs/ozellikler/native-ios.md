@@ -725,6 +725,10 @@ yazılır.
   (segmentli), seçilen döneme göre yalnız o karttaki doğruluk halkası ve Süre · Tur · Soru kutuları değişir. Altında
   seri kartı ("Serin", eski adı Bu hafta). Konular hep tüm zamanlar. Dönem süresi için gün gün süre kaydı
   (`AppStats.dailyStudy`, istatistik içinde) 3 Aralık'tan sonra başlar. Haftalık raporda soru satırının altında "Çalışma süresi: 1 sa 30 dk" (bu haftanın süresi; bir dakikadan azsa satır yok, React'ta yoktu).
+- Tasarım düzeni (Ceren, 3 Aralık): ekranlardaki tüm boşluk ve köşe değerleri ölçeğe bağlandı (`Space` ara basamakları
+  2/6/10/14 ve 28/36, `Radius.mdPlus` 16 ve `xl` 24). Ölçekte olmayan tek sayılar bir alttaki basamağa (ör. 9 → 8, 15 →
+  14), 18/22/26 iki alta indi: web'den 1–2 pt fark, gözle fark edilmez. Akor sınavındaki "tuş seçilmedi" yazısı ve akor
+  dersindeki kök notası filtreleri okunur renge geçti (soluk renk yalnız yer tutucuda).
 - Gizlilik onayı (avukat önerisi, Ceren 3 Aralık): tanıtımın giriş adımında ad kutusunun altında "Gizlilik
   politikasını okudum, onaylıyorum." kutusu ve "Gizlilik politikasını oku ›" bağlantısı (gizlilik metni sayfada açılır).
   Kutu işaretlenmeden "Başla" ve "Atla" çalışmaz (soluk). İşaretlendiği gün `solvato_privacy_consent_v1`'de saklanır;

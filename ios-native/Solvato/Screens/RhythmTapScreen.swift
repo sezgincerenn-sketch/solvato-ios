@@ -23,7 +23,7 @@ struct RhythmTapScreen: View {
         ZStack {
             VStack(alignment: .leading, spacing: Space.s3) {
                 topBar
-                VStack(alignment: .leading, spacing: 4) {
+                VStack(alignment: .leading, spacing: Space.s1) {
                     Text(round.header.uppercased(with: Locale(identifier: "tr")))
                         .font(.ui(FontSize.xs, .bold))
                         .tracking(em: Tracking.label, size: FontSize.xs)
@@ -71,7 +71,7 @@ struct RhythmTapScreen: View {
     private var topBar: some View {
         HStack(spacing: Space.s3) {
             RoundCloseButton { model.exitRound() }
-            HStack(spacing: 4) {
+            HStack(spacing: Space.s1) {
                 ForEach(Array(round.segments.enumerated()), id: \.offset) { _, s in
                     Capsule().fill(segmentColor(s)).frame(height: 6)
                 }
@@ -94,7 +94,7 @@ struct RhythmTapScreen: View {
     // MARK: Sonuç ya da sayma
     @ViewBuilder private var middle: some View {
         if round.phase == .result, let s = round.summary {
-            VStack(alignment: .leading, spacing: 6) {
+            VStack(alignment: .leading, spacing: Space.s1_5) {
                 (Text(s.main) + Text(s.pct).foregroundColor(round.result?.passed == true ? ThemeColor.greenText.color : ThemeColor.amberText.color))
                     .font(.ui(FontSize.md, .bold))
                     .foregroundStyle(ThemeColor.text.color)
@@ -237,6 +237,7 @@ struct RhythmTimelineView: View {
                     ThemeColor.borderStrong.color.frame(width: 1, height: h - 16).offset(x: x(Double(b)), y: 8)
                 }
                 ForEach(RhythmTap.onsets(score), id: \.self) { b in
+                    // Vuruş çizgisi çizimi: 4 pt genişlikte yarım köşe (ölçekten değil)
                     RoundedRectangle(cornerRadius: 2).fill(CategoryColor.rhythm.base.opacity(0.9))
                         .frame(width: 4, height: 18).offset(x: x(b) - 2, y: 6)
                 }

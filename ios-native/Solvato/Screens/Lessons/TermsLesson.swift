@@ -7,16 +7,16 @@ struct TermsLesson: View {
     let group: TermGroup
 
     var body: some View {
-        VStack(spacing: 1) {
+        VStack(spacing: Space.s0_5) {
             ForEach(group.items, id: \.symbol) { item in
-                HStack(alignment: .center, spacing: 14) {
+                HStack(alignment: .center, spacing: Space.s3_5) {
                     Text(item.symbol)
                         .font(.custom("Georgia-BoldItalic", size: FontSize.md))
                         .tracking(em: 0.01, size: FontSize.md)
                         .foregroundStyle(group.color.color)
                         .lineHeight(1.5, size: FontSize.md, natural: 1.14)
                         .frame(minWidth: 52, alignment: .leading)
-                    VStack(alignment: .leading, spacing: 2) {
+                    VStack(alignment: .leading, spacing: Space.s0_5) {
                         if item.name.lowercased() != item.symbol.lowercased() {
                             Text(item.name).font(.ui(FontSize.sm, .semibold)).foregroundStyle(ThemeColor.textSecondary.color)
                                 .lineHeight(1.5, size: FontSize.sm)
@@ -26,8 +26,8 @@ struct TermsLesson: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .padding(.vertical, 10)
-                .padding(.horizontal, 16)
+                .padding(.vertical, Space.s2_5)
+                .padding(.horizontal, Space.s4)
                 .overlay(alignment: .bottom) { ThemeColor.border.color.frame(height: 1) }
                 .accessibilityElement(children: .combine)
             }

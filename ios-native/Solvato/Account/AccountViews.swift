@@ -294,7 +294,7 @@ struct AccountPage: View {
     var body: some View {
         AccountChoice(mode: .page, onGuest: onClose) { _ in onClose() }
             .padding(.top, Space.s6)
-            .padding(.horizontal, 20)
+            .padding(.horizontal, Space.s5)
             .padding(.bottom, Space.s6)
             .frame(maxWidth: Metrics.tabletColumn)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -343,8 +343,8 @@ struct SettingsAccountGroup: View {
                             .font(.ui(FontSize.md, .semibold))
                             .foregroundStyle(ThemeColor.redText.color)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.vertical, 12)
-                            .padding(.horizontal, 14)
+                            .padding(.vertical, Space.s3)
+                            .padding(.horizontal, Space.s3_5)
                             .frame(minHeight: 50)
                             .contentShape(Rectangle())
                     }
@@ -356,8 +356,8 @@ struct SettingsAccountGroup: View {
             if let error {
                 Text(error).font(.ui(FontSize.sm)).foregroundStyle(ThemeColor.redText.color)
                     .fixedSize(horizontal: false, vertical: true)
-                    .padding(.horizontal, 4)
-                    .padding(.top, 8)
+                    .padding(.horizontal, Space.s1)
+                    .padding(.top, Space.s2)
             }
     }
 }

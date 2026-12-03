@@ -79,8 +79,8 @@ struct SettingsScreen: View {
                         .font(.ui(FontSize.sm))
                         .foregroundStyle(ThemeColor.redText.color)
                         .fixedSize(horizontal: false, vertical: true)
-                        .padding(.horizontal, 4)
-                        .padding(.top, 8)
+                        .padding(.horizontal, Space.s1)
+                        .padding(.top, Space.s2)
                 }
 
                 SettingsGroup(title: "Diğer") {
@@ -103,15 +103,15 @@ struct SettingsScreen: View {
                     LinkRow(title: "Lisanslar") { model.go(.licenses) }
                 }
 
-                resetArea.padding(.top, 18)
+                resetArea.padding(.top, Space.s4)
                 Text("Sürüm 1.0")
                     .font(.ui(FontSize.sm))
                     .foregroundStyle(ThemeColor.textSubtle.color)
                     .frame(maxWidth: .infinity)
-                    .padding(.top, 10)
+                    .padding(.top, Space.s2_5)
             }
-            .padding(.horizontal, 20)
-            .padding(.bottom, 32)
+            .padding(.horizontal, Space.s5)
+            .padding(.bottom, Space.s8)
             .padding(.top, Space.s2)
             .remembersScroll(model, .settings)
         }
@@ -146,17 +146,17 @@ struct SettingsScreen: View {
                     .font(.ui(FontSize.md, .semibold))
                     .foregroundStyle(ThemeColor.redText.color)
                     .frame(maxWidth: .infinity)
-                    .padding(14)
+                    .padding(Space.s3_5)
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
         } else {
-            VStack(alignment: .leading, spacing: 12) {
+            VStack(alignment: .leading, spacing: Space.s3) {
                 Text(AccountText.resetWarning(signedIn: account.isSignedIn)).font(.ui(FontSize.md)).foregroundStyle(ThemeColor.redText.color)
-                HStack(spacing: 10) {
+                HStack(spacing: Space.s2_5) {
                     Button { confirmReset = false } label: {
                         Text("Vazgeç").font(.ui(FontSize.sm, .bold)).foregroundStyle(ThemeColor.textSecondary.color)
-                            .frame(maxWidth: .infinity).padding(12)
+                            .frame(maxWidth: .infinity).padding(Space.s3)
                             .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.fillStrong.color))
                             .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(ThemeColor.border.color, lineWidth: 1))
                     }
@@ -165,13 +165,13 @@ struct SettingsScreen: View {
                         model.resetProgress()
                     } label: {
                         Text("Sıfırla").font(.ui(FontSize.sm, .bold)).foregroundStyle(PaletteColor.white.color)
-                            .frame(maxWidth: .infinity).padding(12)
+                            .frame(maxWidth: .infinity).padding(Space.s3)
                             .background(RoundedRectangle(cornerRadius: Radius.md).fill(PaletteColor.red600.color))
                     }
                 }
                 .buttonStyle(.plain)
             }
-            .padding(14)
+            .padding(Space.s3_5)
             .background(RoundedRectangle(cornerRadius: Radius.md).fill(PaletteColor.red500.opacity(0.08)))
             .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(PaletteColor.red500.opacity(0.25), lineWidth: 1))
         }
@@ -184,11 +184,11 @@ struct NotesPicker: View {
     let onChange: ([String]) -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: Space.s2_5) {
             Segmented(options: allNotes.map { ($0, $0) }, isSelected: { value.contains($0) }, columns: 7, size: .sm) {
                 onChange(SettingsText.toggleNote($0, in: value))
             }
-            HStack(spacing: 8) {
+            HStack(spacing: Space.s2) {
                 ForEach(SettingsText.notePresets, id: \.label) { p in
                     Chip(p.label, selected: value == p.notes) { onChange(p.notes) }
                 }

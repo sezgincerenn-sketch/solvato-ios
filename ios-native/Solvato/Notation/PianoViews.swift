@@ -106,7 +106,7 @@ struct QuizPianoView: View {
                 ForEach(Array(blacks.enumerated()), id: \.offset) { _, k in
                     Button { press(k) } label: {
                         KeyFace(look: k.look, radius: 6)
-                            .overlay(alignment: .bottom) { KeyLabels(labels: k.labels).padding(.bottom, 6) }
+                            .overlay(alignment: .bottom) { KeyLabels(labels: k.labels).padding(.bottom, Space.s1_5) }
                     }
                     .buttonStyle(.plain)
                     .allowsHitTesting(!disabled)
@@ -147,7 +147,7 @@ struct MultiPianoView: View {
     var body: some View {
         let whites = keys.filter { !$0.isBlack }
         let blacks = keys.filter(\.isBlack)
-        VStack(spacing: 2) {
+        VStack(spacing: Space.s0_5) {
             GeometryReader { g in
                 ZStack(alignment: .topLeading) {
                     HStack(spacing: 0) {
@@ -161,9 +161,10 @@ struct MultiPianoView: View {
                                                     .fill(PaletteColor.violet500.color)
                                                     .frame(width: 8, height: 8)
                                                     .shadow(color: PaletteColor.violet500.color, radius: 3)
+                                                    // Klavye çizimi: etiketin tuş dibinden yüksekliği (ölçekten değil)
                                                     .padding(.bottom, 8 + 18)
                                             }
-                                            KeyLabels(labels: k.labels).padding(.bottom, 4)
+                                            KeyLabels(labels: k.labels).padding(.bottom, Space.s1)
                                         }
                                     }
                             }
