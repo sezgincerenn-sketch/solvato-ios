@@ -38,7 +38,7 @@ struct CodeField: View {
                     }
                     .accessibilityLabel(label)
                     .padding(.vertical, Space.s3)
-                    .padding(.horizontal, 14)
+                    .padding(.horizontal, Space.s3_5)
                     .frame(minHeight: 44)
                     .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.fillStrong.color))
                     .overlay(

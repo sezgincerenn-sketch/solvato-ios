@@ -9,24 +9,24 @@ struct SettingsGroup<Content: View>: View {
     @ViewBuilder let content: Content
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: Space.s1_5) {
             Text(title.uppercased(with: Locale(identifier: "tr")))
                 .font(.ui(FontSize.xs, .bold))
                 .tracking(em: 0.08, size: FontSize.xs)
                 .foregroundStyle(ThemeColor.violetText.color)
-                .padding(.horizontal, 4)
+                .padding(.horizontal, Space.s1)
                 .accessibilityAddTraits(.isHeader)
             AppCard(padding: 0) {
                 VStack(spacing: 0) { content }
             }
         }
-        .padding(.top, 20)
+        .padding(.top, Space.s5)
     }
 }
 
 /// Kart içindeki satırları ayıran ince çizgi
 struct SettingsDivider: View {
-    var body: some View { ThemeColor.border.color.frame(height: 1).padding(.leading, 14) }
+    var body: some View { ThemeColor.border.color.frame(height: 1).padding(.leading, Space.s3_5) }
 }
 
 /// Satırın sol tarafı: başlık ve isteğe bağlı alt yazı
@@ -35,7 +35,7 @@ private struct RowTitle: View {
     let sub: String?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: Space.s0_5) {
             Text(title).font(.ui(FontSize.md, .semibold)).foregroundStyle(ThemeColor.text.color)
                 .fixedSize(horizontal: false, vertical: true)
             if let sub {
@@ -53,7 +53,7 @@ private struct ValueRowLabel: View {
     let value: String?
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: Space.s2_5) {
             RowTitle(title: title, sub: sub)
             // Değer ve "›" önce yer alır (SE'de başlık bunları sıfıra itiyordu); uzun değer (notalar) sondan kısalır,
             // en fazla satırın yarısı
@@ -68,8 +68,8 @@ private struct ValueRowLabel: View {
             }
             Text("›").font(.ui(FontSize.lg)).foregroundStyle(ThemeColor.textSubtle.color).fixedSize().layoutPriority(2)
         }
-        .padding(.vertical, 12)
-        .padding(.horizontal, 14)
+        .padding(.vertical, Space.s3)
+        .padding(.horizontal, Space.s3_5)
         .frame(minHeight: 50)
         .contentShape(Rectangle())
     }
@@ -121,20 +121,20 @@ private struct ChoiceSheet<Value: Hashable>: View {
     let onPick: (Value) -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(title).font(.ui(FontSize.lg, .bold)).foregroundStyle(ThemeColor.text.color).padding(.bottom, 4)
+        VStack(alignment: .leading, spacing: Space.s2) {
+            Text(title).font(.ui(FontSize.lg, .bold)).foregroundStyle(ThemeColor.text.color).padding(.bottom, Space.s1)
                 .accessibilityAddTraits(.isHeader)
             ForEach(Array(options.enumerated()), id: \.offset) { _, o in
                 let on = o.value == value
                 Button { onPick(o.value) } label: {
-                    HStack(spacing: 10) {
+                    HStack(spacing: Space.s2_5) {
                         Text(o.label).font(.ui(FontSize.md, .semibold)).foregroundStyle(ThemeColor.text.color)
                         if let s = o.sub { Text(s).font(.ui(FontSize.sm)).foregroundStyle(ThemeColor.textMuted.color) }
                         Spacer(minLength: 0)
                         if on { Text("✓").font(.ui(FontSize.md, .heavy)).foregroundStyle(ThemeColor.violetText.color) }
                     }
-                    .padding(.vertical, 12)
-                    .padding(.horizontal, 14)
+                    .padding(.vertical, Space.s3)
+                    .padding(.horizontal, Space.s3_5)
                     .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.fill.color))
                     .overlay(
                         RoundedRectangle(cornerRadius: Radius.md)
@@ -199,8 +199,8 @@ struct InfoRow: View {
 
     var body: some View {
         RowTitle(title: title, sub: sub)
-            .padding(.vertical, 12)
-            .padding(.horizontal, 14)
+            .padding(.vertical, Space.s3)
+            .padding(.horizontal, Space.s3_5)
             .frame(minHeight: 50)
             .accessibilityElement(children: .combine)
     }
@@ -214,11 +214,12 @@ struct ToggleRow: View {
     let action: () -> Void
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: Space.s3) {
             RowTitle(title: title, sub: sub)
             Button(action: action) {
                 ZStack(alignment: on ? .trailing : .leading) {
                     Capsule().fill(on ? PaletteColor.violet600.color : ThemeColor.fillStronger.color)
+                    // Anahtar çizimi: 32 yükseklikte 26 düğme, 3 pt pay (ölçekten değil)
                     Circle().fill(PaletteColor.white.color).frame(width: 26, height: 26).padding(3)
                 }
                 .frame(width: 52, height: 32)
@@ -229,8 +230,8 @@ struct ToggleRow: View {
             .accessibilityValue(on ? "Açık" : "Kapalı")
             .accessibilityAddTraits(.isToggle)
         }
-        .padding(.vertical, 9)
-        .padding(.horizontal, 14)
+        .padding(.vertical, Space.s2)
+        .padding(.horizontal, Space.s3_5)
         .frame(minHeight: 50)
     }
 }

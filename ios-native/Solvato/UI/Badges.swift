@@ -100,7 +100,7 @@ struct StatTile<IconView: View>: View {
             }
                 .font(.ui(FontSize.xs))
                 .foregroundStyle(ThemeColor.textSubtle.color)
-                .padding(.top, 2)
+                .padding(.top, Space.s0_5)
         }
         .multilineTextAlignment(.center)
         .padding(.vertical, Space.s3)
@@ -152,13 +152,13 @@ struct StatPill<Leading: View>: View {
 
     private var pill: some View {
         let shape = Capsule()
-        return HStack(spacing: 6) {
+        return HStack(spacing: Space.s1_5) {
             leading.frame(width: 26, height: 26)
             Text(value).font(.mono(FontSize.sm, .bold)).lineLimit(1).fixedSize()
         }
         .foregroundStyle(tone.text.color)
-        .padding(.leading, 6)
-        .padding(.trailing, 12)
+        .padding(.leading, Space.s1_5)
+        .padding(.trailing, Space.s3)
         .frame(minHeight: 36)
         .background(tone.base.opacity(0.12), in: shape)
         .overlay(shape.strokeBorder(tone.base.opacity(0.3), lineWidth: 1))

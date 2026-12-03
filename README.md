@@ -198,16 +198,22 @@ ios-native/
 Kural: **ham renk ya da sayı yazılmaz.** Değerler `SolvatoCore/Tokens.swift` ve `Colors.swift`'te (web `tokens.ts`'ten
 birebir alındı, `TokensTests` doğrular); SwiftUI tarafı `Solvato/Design/` (`Theme.swift`, `Typography.swift`).
 
-| Grup                 | Ne zaman                                                                                                     |
-| -------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `ThemeColor.*`       | Metin, zemin, kenarlık ve vurgu metinleri; **temaya duyarlı** (koyu/açık). Açık tema bunlarla çalışır.       |
-| `PaletteColor.*`     | Temadan bağımsız sabit renkler: dolgu, gradyan, gölge. `.opacity(0.12)` ile saydamlaştırılır.                |
-| `CategoryColor.*`    | Konu renkleri (treble, bass, accidentals, rhythm, writing, terms, chords, ear); `.base` dolgu, `.text` yazı. |
-| `Radius`, `Space`    | `xs 4 · sm 8 · md 12 · lg 20`; 4'ün katları                                                                  |
-| `FontSize`, `.ui(…)` | `xs 12 · sm 14 · md 16 · lg 20 · xl 24 · xxl 32`; `Font.ui` / `.mono` / `.term`, büyümeyen yerde `…Fixed`    |
+| Grup                 | Ne zaman                                                                                                                                    |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ThemeColor.*`       | Metin, zemin, kenarlık ve vurgu metinleri; **temaya duyarlı** (koyu/açık). Açık tema bunlarla çalışır.                                      |
+| `PaletteColor.*`     | Temadan bağımsız sabit renkler: dolgu, gradyan, gölge. `.opacity(0.12)` ile saydamlaştırılır.                                               |
+| `CategoryColor.*`    | Konu renkleri (treble, bass, accidentals, rhythm, writing, terms, chords, ear); `.base` dolgu, `.text` yazı.                                |
+| `Radius`             | `xs 4 · sm 8 · md 12 · mdPlus 16 · lg 20 · xl 24 · pill`                                                                                    |
+| `Space`              | `sN` = N × 4: `s0_5 2 · s1 4 · s1_5 6 · s2 8 · s2_5 10 · s3 12 · s3_5 14 · s4 16 · s5 20 · s6 24 · s7 28 · s8 32 · s9 36 · s10 40 · s12 48` |
+| `FontSize`, `.ui(…)` | `xs 12 · sm 14 · md 16 · lg 20 · xl 24 · xxl 32`; `Font.ui` / `.mono` / `.term`, büyümeyen yerde `…Fixed`                                   |
 
 Yazı rengi için `ThemeColor.*Text` (ör. `greenText`): koyu temada açık, açık temada okunur koyu ton. Okunan yazıda
 `textFaint` kullanmayın (kontrast; yalnız yer tutucu ve süs).
+
+Ekranlarda `spacing:`, `.padding(…)` ve `RoundedRectangle(cornerRadius:)` yalnız `Space` / `Radius` alır;
+`SpacingScaleTests` elle yazılmış sayıyı yakalar. Çizim ölçüsü olan istisnanın üst satırına "ölçekten değil" yazılır
+(logo harf arası, ayar anahtarı, klavye etiketi). Ortak parçalar `Solvato/UI/`; her biri tasarım sistemi önizlemesinde
+(`DesignSystemScreen`, UI testi `testDesignSystem`) görünür. Yeni parça eklenince oraya da eklenir.
 
 ## Önemli kavramlar
 

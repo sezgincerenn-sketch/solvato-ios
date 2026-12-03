@@ -2,6 +2,7 @@
 // Tek kural: seçili = mor dolgu + beyaz yazı; seçili değil = açık zemin + ince çerçeve.
 //   Chip         hap biçimi, tek satır (filtreler, saat, hazır ayar)
 //   Segmented    eşit genişlikte düğme sırası (hedef, seviye, tema, ♯/♭)
+//   SegmentTrack tek şerit içinde kayan seçili parça; seçtiği bilgiyle aynı kartta durur (İlerleme dönemi)
 //   ChoiceCard   başlık + açıklama satırı olan büyük seçenek (tanıtım)
 import SolvatoCore
 import SwiftUI
@@ -92,7 +93,7 @@ struct Segmented<Value: Hashable>: View {
     }
 
     /// Web'deki ızgara aralığı
-    private static var gridGap: Double { 6 }
+    private static var gridGap: Double { Space.s1_5 }
 
     var body: some View {
         if let columns {
@@ -115,8 +116,8 @@ struct Segmented<Value: Hashable>: View {
                     .font(.ui(size == .sm ? FontSize.sm : FontSize.md, .bold))
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
-                    .padding(.vertical, size == .sm ? 8 : 10)
-                    .padding(.horizontal, size == .sm ? 2 : 6)
+                    .padding(.vertical, size == .sm ? Space.s2 : Space.s2_5)
+                    .padding(.horizontal, size == .sm ? Space.s0_5 : Space.s1_5)
                     .frame(maxWidth: .infinity, minHeight: Touch.min)
                     .choiceStyle(isSelected(value), radius: Radius.md)
             }
@@ -136,10 +137,10 @@ struct ChoiceCard<Leading: View>: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 14) {
+            HStack(spacing: Space.s3_5) {
                 leading
                     .foregroundStyle(selected ? PaletteColor.white.color : ThemeColor.violetText.color)
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: Space.s0_5) {
                     Text(title)
                         .font(.ui(FontSize.md, .bold))
                         .foregroundStyle(selected ? PaletteColor.white.color : ThemeColor.text.color)
@@ -152,10 +153,52 @@ struct ChoiceCard<Leading: View>: View {
                 Spacer(minLength: 0)
             }
             .multilineTextAlignment(.leading)
-            .padding(.vertical, 14)
-            .padding(.horizontal, 18)
+            .padding(.vertical, Space.s3_5)
+            .padding(.horizontal, Space.s4)
             .choiceStyle(selected, radius: Radius.lg)
         }
         .buttonStyle(.plain)
+    }
+}
+
+/// Tek şerit içinde eşit genişlikte seçenekler; seçili parça mor dolguyla kayar (iOS segmentli denetim gibi).
+/// Etkilediği bilgiyle aynı kartın içinde kullanılır (İlerleme'deki Bu hafta / Bu ay / Tümü, 3 Aralık).
+struct SegmentTrack<Value: Hashable>: View {
+    let value: Value
+    let options: [(Value, String)]
+    let onChange: (Value) -> Void
+    @Namespace private var thumb
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(options.indices, id: \.self) { i in
+                let (x, label) = options[i]
+                let on = x == value
+                Button {
+                    if reduceMotion { onChange(x) } else { withAnimation(.easeOut(duration: Motion.base)) { onChange(x) } }
+                } label: {
+                    Text(label)
+                        .font(.ui(FontSize.sm, .semibold))
+                        .foregroundStyle(on ? PaletteColor.white.color : ThemeColor.textMuted.color)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                        .frame(maxWidth: .infinity, minHeight: Touch.min)
+                        .background {
+                            if on {
+                                RoundedRectangle(cornerRadius: Radius.sm)
+                                    .fill(PaletteColor.violet500.color)
+                                    .matchedGeometryEffect(id: "thumb", in: thumb)
+                            }
+                        }
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(on ? .isSelected : [])
+            }
+        }
+        .padding(Space.s0_5)
+        .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.bg.color))
+        .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(ThemeColor.border.color, lineWidth: 1))
     }
 }

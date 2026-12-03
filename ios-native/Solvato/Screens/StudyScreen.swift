@@ -33,7 +33,7 @@ struct StudyScreen: View {
                             .font(.ui(FontSize.xs, .bold))
                             .tracking(em: Tracking.label, size: FontSize.xs)
                             .foregroundStyle(ThemeColor.textSubtle.color)
-                            .padding(.horizontal, 2)
+                            .padding(.horizontal, Space.s0_5)
                         VStack(spacing: 0) {
                             ForEach(Array(g.items.enumerated()), id: \.element.id) { i, l in
                                 row(l, first: i == 0)
@@ -172,7 +172,7 @@ struct LessonScreen: View {
                     Text(lesson.sub)
                         .font(.ui(FontSize.sm))
                         .foregroundStyle(ThemeColor.textMuted.color)
-                        .padding(.horizontal, 2)
+                        .padding(.horizontal, Space.s0_5)
                         .padding(.bottom, Space.s4)
                 }
                 if let lesson { LessonContent(lesson: lesson, chordLevel: model.settings.effectiveChordLevel) }
@@ -201,7 +201,7 @@ private struct LessonContent: View {
         case "mnemonic-treble": MnemonicsLesson(clef: .treble)
         case "mnemonic-bass": MnemonicsLesson(clef: .bass)
         case "accidentals":
-            VStack(spacing: 16) {
+            VStack(spacing: Space.s4) {
                 StaffStudyLesson(clef: .treble, accidentals: true)
                 AccidentalMemoView()
             }

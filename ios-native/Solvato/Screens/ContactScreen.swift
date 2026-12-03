@@ -81,17 +81,17 @@ struct ContactScreen: View {
                         .font(.ui(FontSize.sm, .semibold))
                         .foregroundStyle((r == .sent ? ThemeColor.greenText : ThemeColor.redText).color)
                         .fixedSize(horizontal: false, vertical: true)
-                        .padding(.vertical, 10)
-                        .padding(.horizontal, 14)
+                        .padding(.vertical, Space.s2_5)
+                        .padding(.horizontal, Space.s3_5)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .background(
                             RoundedRectangle(cornerRadius: Radius.md).fill((r == .sent ? PaletteColor.green500 : PaletteColor.red500).opacity(0.1)))
                         .transition(.opacity)
                 }
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal, Space.s5)
             .padding(.top, Space.s2)
-            .padding(.bottom, 32)
+            .padding(.bottom, Space.s8)
         }
         .scrollDismissesKeyboard(.interactively)
         .scrollIndicators(.hidden)
@@ -127,7 +127,7 @@ private struct FieldBox: ViewModifier {
     func body(content: Content) -> some View {
         content
             .padding(.vertical, Space.s3)
-            .padding(.horizontal, 14)
+            .padding(.horizontal, Space.s3_5)
             .frame(minHeight: 44)
             .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.fillStrong.color))
             .overlay(

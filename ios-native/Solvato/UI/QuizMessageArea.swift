@@ -34,20 +34,20 @@ struct QuizMessageArea: View {
                 .font(.ui(FontSize.sm, .medium))
                 .foregroundStyle(ThemeColor.amberText.color)
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(.vertical, 9)
-                .padding(.horizontal, 14)
+                .padding(.vertical, Space.s2)
+                .padding(.horizontal, Space.s3_5)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(RoundedRectangle(cornerRadius: Radius.md).fill(PaletteColor.amber500.opacity(0.1)))
                 .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(PaletteColor.amber500.opacity(0.25), lineWidth: 1))
                 .slideUpOnAppear()
         case let .correct(t):
-            HStack(spacing: 8) {
+            HStack(spacing: Space.s2) {
                 Icon(.check, size: 18, strokeWidth: 2.4)
                 Text(t).font(.ui(FontSize.md, .bold)).fixedSize(horizontal: false, vertical: true)
             }
             .foregroundStyle(ThemeColor.greenText.color)
-            .padding(.vertical, 10)
-            .padding(.horizontal, 14)
+            .padding(.vertical, Space.s2_5)
+            .padding(.horizontal, Space.s3_5)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(RoundedRectangle(cornerRadius: Radius.md).fill(PaletteColor.green500.opacity(0.12)))
             .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(PaletteColor.green500.opacity(0.35), lineWidth: 1))
@@ -78,7 +78,7 @@ struct QuizMessageArea: View {
     }
 
     private func redBox(head: Text, octave: String?, detail: String) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
+        VStack(alignment: .leading, spacing: Space.s0_5) {
             head
             if let o = octave {
                 Text(o).font(.ui(FontSize.sm, .semibold)).foregroundStyle(ThemeColor.amberText.color)
@@ -86,8 +86,8 @@ struct QuizMessageArea: View {
             Text(detail).font(.ui(FontSize.sm)).foregroundStyle(ThemeColor.textMuted.color)
         }
         .fixedSize(horizontal: false, vertical: true)
-        .padding(.vertical, 10)
-        .padding(.horizontal, 14)
+        .padding(.vertical, Space.s2_5)
+        .padding(.horizontal, Space.s3_5)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(RoundedRectangle(cornerRadius: Radius.md).fill(PaletteColor.red500.opacity(0.08)))
         .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(PaletteColor.red500.opacity(0.22), lineWidth: 1))
@@ -103,14 +103,14 @@ struct HintButton: View {
 
     var body: some View {
         Button { withAnimation(.easeOut(duration: 0.18)) { action() } } label: {
-            HStack(spacing: 4) {
+            HStack(spacing: Space.s1) {
                 Icon(.bulb, size: 14)
                 Text("İpucu")
             }
             .font(.ui(FontSize.sm, .semibold))
             .foregroundStyle((on ? ThemeColor.amberText : ThemeColor.textMuted).color)
-            .padding(.vertical, 7)
-            .padding(.horizontal, 12)
+            .padding(.vertical, Space.s1_5)
+            .padding(.horizontal, Space.s3)
             .background(Capsule().fill(on ? PaletteColor.amber500.opacity(0.2) : ThemeColor.fillStrong.color))
             .overlay(Capsule().strokeBorder(on ? PaletteColor.amber500.opacity(0.45) : ThemeColor.border.color, lineWidth: 1))
         }

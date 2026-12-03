@@ -69,14 +69,14 @@ struct QuizScreen: View {
                     }
                     if land && !round.usesPiano {
                         // Yan düzen, şıklı soru: solda soru başlığı ve kartı, sağda şıklar ve "Sıradaki"
-                        HStack(alignment: .top, spacing: 14) {
+                        HStack(alignment: .top, spacing: Space.s3_5) {
                             ScrollView {
                                 VStack(alignment: .leading, spacing: 0) {
                                     header
                                     promptCard(height: screenHeight)
                                     messageArea.padding(.top, Space.s2)
                                 }
-                                .padding(.bottom, 12)
+                                .padding(.bottom, Space.s3)
                             }
                             .scrollBounceBehavior(.basedOnSize)
                             .frame(width: (geo.size.width - 32 - 14) * 0.5)
@@ -88,7 +88,7 @@ struct QuizScreen: View {
                         // Yan düzen, klavyeli soru (Ceren, 2 Aralık: yanlış cevap kutusu sığmıyordu): solda soru, kalan
                         // yüksekliği dolduran mesaj alanı ve "Sıradaki"; sağda kart; klavye altta tam genişlikte. Klavyenin
                         // altında "Sıradaki" için yer ayrılmaz.
-                        HStack(alignment: .top, spacing: 14) {
+                        HStack(alignment: .top, spacing: Space.s3_5) {
                             VStack(alignment: .leading, spacing: Space.s2) {
                                 headerView(compact: true)
                                 QuizMessageArea(message: round.message, flexible: true)
@@ -99,7 +99,7 @@ struct QuizScreen: View {
                         }
                         .padding(.horizontal, Space.s4)
                         // Web: klavye/şıklar ızgaranın altında, tam genişlikte
-                        answerArea(withNext: false).padding(.top, 6)
+                        answerArea(withNext: false).padding(.top, Space.s1_5)
                     } else if fitsScreen {
                         // Kaydırmasız düzen (Ceren, 29 Kasım): kart kalan yere göre küçülür; mesaj alanı, klavye/şıklar
                         // ve "Sıradaki"nin yeri sabit, ekran kaymaz ve kaydırılmaz
@@ -199,12 +199,12 @@ struct QuizScreen: View {
     // MARK: Üst çubuk
     private var topBar: some View {
         ZStack {
-            HStack(spacing: 6) {
+            HStack(spacing: Space.s1_5) {
                 RoundDotsView(dots: round.dots, index: round.index)
                 Text(verbatim: "\(round.index + 1)/\(round.questions.count)")
                     .font(.mono(FontSize.sm, .bold))
                     .foregroundStyle(ThemeColor.textMuted.color)
-                    .padding(.leading, 2)
+                    .padding(.leading, Space.s0_5)
                     .accessibilityHidden(true)
             }
             .animation(.easeInOut(duration: 0.3), value: round.index)
@@ -214,8 +214,8 @@ struct QuizScreen: View {
                 Text(verbatim: "✓ \(round.score)")
                     .font(.mono(FontSize.sm, .bold))
                     .foregroundStyle(ThemeColor.greenText.color)
-                    .padding(.vertical, 5)
-                    .padding(.horizontal, 11)
+                    .padding(.vertical, Space.s1)
+                    .padding(.horizontal, Space.s2_5)
                     .background(Capsule().fill(PaletteColor.green500.opacity(0.1)))
                     .overlay(Capsule().strokeBorder(PaletteColor.green500.opacity(0.25), lineWidth: 1))
                     .accessibilityLabel("\(round.score) doğru")
@@ -228,9 +228,9 @@ struct QuizScreen: View {
                     }
             }
         }
-        .padding(.top, 14)
-        .padding(.horizontal, 16)
-        .padding(.bottom, 10)
+        .padding(.top, Space.s3_5)
+        .padding(.horizontal, Space.s4)
+        .padding(.bottom, Space.s2_5)
     }
 
     // MARK: Soru başlığı
@@ -246,8 +246,8 @@ struct QuizScreen: View {
                     .font(.ui(FontSize.xs, .bold))
                     .tracking(em: 0.1, size: FontSize.xs)
                     .foregroundStyle(cc.text.color)
-                    .padding(.vertical, 4)
-                    .padding(.horizontal, 10)
+                    .padding(.vertical, Space.s1)
+                    .padding(.horizontal, Space.s2_5)
                     .background(Capsule().fill(cc.base.opacity(0.14)))
                     .overlay(Capsule().strokeBorder(cc.base.opacity(0.2), lineWidth: 1))
                     .padding(.bottom, Space.s2)
@@ -257,7 +257,7 @@ struct QuizScreen: View {
                 .tracking(em: -0.02, size: size)
                 .foregroundStyle(ThemeColor.text.color)
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(.bottom, compact ? 0 : 12)
+                .padding(.bottom, compact ? 0 : Space.s3)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityFocused($questionFocused)
         }
@@ -280,14 +280,14 @@ struct QuizScreen: View {
             promptContent
             Spacer(minLength: 0)
         }
-        .padding(q.category == .writing ? EdgeInsets(top: 12, leading: 14, bottom: 12, trailing: 14) : EdgeInsets())
+        .padding(q.category == .writing ? EdgeInsets(top: Space.s3, leading: Space.s3_5, bottom: Space.s3, trailing: Space.s3_5) : EdgeInsets())
         .frame(maxWidth: .infinity, minHeight: flexible ? 0 : minH, maxHeight: flexible ? minH : nil)
         .onGeometryChange(for: Double.self) { $0.size.height } action: { cardHeight = $0 }
         .background(RoundedRectangle(cornerRadius: Radius.lg).fill(ThemeColor.paper.color))
         .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(ThemeColor.border.color, lineWidth: 1))
         .overlay(alignment: .topTrailing) {
             if round.hintAvailable {
-                HintButton(on: round.showHint) { round.showHint.toggle() }.padding(.top, 10).padding(.trailing, 12)
+                HintButton(on: round.showHint) { round.showHint.toggle() }.padding(.top, Space.s2_5).padding(.trailing, Space.s3)
             }
         }
         .clipShape(RoundedRectangle(cornerRadius: Radius.lg))
@@ -321,7 +321,7 @@ struct QuizScreen: View {
             }
         case .rhythm:
             if let score = q.score ?? NotationLayout.rhythmScore(rhythmType: q.rhythmType ?? "", displayText: q.displayText) {
-                NotationView(score: score, maxW: q.score == nil ? 220 : nil).padding(.horizontal, 12)
+                NotationView(score: score, maxW: q.score == nil ? 220 : nil).padding(.horizontal, Space.s3)
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(AccessibilityText.rhythmStaff)
                     .accessibilityAddTraits(.isImage)
@@ -335,7 +335,7 @@ struct QuizScreen: View {
         case .musicalTerms:
             if let score = round.termScore {
                 // Terimin kendisi okunur (cevap değil)
-                NotationView(score: score).padding(.horizontal, 12)
+                NotationView(score: score).padding(.horizontal, Space.s3)
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(round.promptAccessibilityLabel ?? "")
                     .accessibilityAddTraits(.isImage)
@@ -379,8 +379,8 @@ struct QuizScreen: View {
                 ) { key in
                     finish(round.answer(key.answer, timeMs: elapsed))
                 }
-                .padding(.horizontal, 10)
-                .padding(.bottom, 12)
+                .padding(.horizontal, Space.s2_5)
+                .padding(.bottom, Space.s3)
             } else {
                 choices
             }
@@ -407,7 +407,7 @@ struct QuizScreen: View {
             .tracking(em: -0.01, size: FontSize.md)
             .foregroundStyle(Brand.onPrimary.color)
             .frame(maxWidth: .infinity)
-            .padding(15)
+            .padding(Space.s3_5)
             .background(CSSLinearGradient(.primaryFlat).clipShape(RoundedRectangle(cornerRadius: Radius.lg)))
             .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(PaletteColor.violet500.opacity(0.3), lineWidth: 1))
             .shadow(color: PaletteColor.violet600.opacity(0.45), radius: 10, y: 4)
@@ -421,7 +421,7 @@ struct QuizScreen: View {
 
     private var choices: some View {
         let q = round.question
-        return LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+        return LazyVGrid(columns: [GridItem(.flexible(), spacing: Space.s2_5), GridItem(.flexible(), spacing: Space.s2_5)], spacing: Space.s2_5) {
             ForEach(q.options, id: \.self) { opt in
                 let state = round.optionState(opt)
                 let (bg, border, fg, glow): (Color, Color, Color, Color) =
@@ -438,15 +438,15 @@ struct QuizScreen: View {
                                 .overlay(alignment: .topLeading) {
                                     Text(opt).font(.ui(FontSize.xs, .bold)).opacity(0.7).offset(x: 4, y: 0)
                                 }
-                                .padding(.vertical, 8)
-                                .padding(.horizontal, 6)
+                                .padding(.vertical, Space.s2)
+                                .padding(.horizontal, Space.s1_5)
                                 .frame(maxWidth: .infinity, minHeight: 100)
                         } else {
                             Text(opt)
                                 .font(.ui(FontSize.md, .semibold))
                                 .multilineTextAlignment(.center)
-                                .padding(.vertical, 18)
-                                .padding(.horizontal, 14)
+                                .padding(.vertical, Space.s4)
+                                .padding(.horizontal, Space.s3_5)
                                 .frame(maxWidth: .infinity, minHeight: 64)
                         }
                     }
@@ -455,7 +455,7 @@ struct QuizScreen: View {
                     .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(border, lineWidth: 1))
                     .overlay(alignment: .trailing) {
                         if state == .reveal {
-                            Text("✓").font(.ui(FontSize.sm)).foregroundStyle(ThemeColor.greenText.color).padding(.trailing, 12)
+                            Text("✓").font(.ui(FontSize.sm)).foregroundStyle(ThemeColor.greenText.color).padding(.trailing, Space.s3)
                         }
                     }
                     .shadow(color: glow, radius: 7)
@@ -468,8 +468,8 @@ struct QuizScreen: View {
                 .accessibilityIdentifier(model.revealAnswers && round.isCorrectAnswer(opt) ? "dogru-cevap" : "")
             }
         }
-        .padding(.horizontal, 16)
-        .padding(.bottom, 16)
+        .padding(.horizontal, Space.s4)
+        .padding(.bottom, Space.s4)
         .id(round.index)
     }
 }
@@ -488,7 +488,7 @@ private struct TimerBar: View {
             let left = max(0, seconds - Int((ctx.date.timeIntervalSince(started) + 0.001).rounded(.down)))
             let pct = Double(left) / Double(max(seconds, 1)) * 100
             let color = (pct > 50 ? PaletteColor.green500 : pct > 25 ? PaletteColor.amber500 : PaletteColor.red500).color
-            HStack(spacing: 10) {
+            HStack(spacing: Space.s2_5) {
                 Text(verbatim: "\(left)").font(.mono(FontSize.sm, .bold)).foregroundStyle(color).frame(minWidth: 16)
                 GeometryReader { g in
                     ZStack(alignment: .leading) {
@@ -499,8 +499,8 @@ private struct TimerBar: View {
                 }
                 .frame(height: 3)
             }
-            .padding(.horizontal, 16)
-            .padding(.bottom, 8)
+            .padding(.horizontal, Space.s4)
+            .padding(.bottom, Space.s2)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(AccessibilityText.timeLeft(left))
             .opacity(running ? 1 : 0)
@@ -536,20 +536,20 @@ struct EarPromptView: View {
                 Text("Kulak soruları için sesi açman gerek.")
                     .font(.ui(FontSize.sm))
                     .foregroundStyle(ThemeColor.textMuted.color)
-                    .padding(.top, 4)
-                    .padding(.bottom, 14)
+                    .padding(.top, Space.s1)
+                    .padding(.bottom, Space.s3_5)
                 Button(action: onEnableSound) {
                     Text("Sesi aç")
                         .font(.ui(FontSize.md, .bold))
                         .foregroundStyle(PaletteColor.white.color)
-                        .padding(.horizontal, 20)
+                        .padding(.horizontal, Space.s5)
                         .frame(minHeight: 44)
                         .background(Capsule().fill(PaletteColor.violet600.color))
                 }
                 .buttonStyle(.plain)
             }
             .multilineTextAlignment(.center)
-            .padding(20)
+            .padding(Space.s5)
         } else {
             VStack(spacing: answerState == .pending ? 14 : 8) {
                 Button(action: play) {
@@ -575,7 +575,7 @@ struct EarPromptView: View {
                 .minimumScaleFactor(0.8)
             }
             .padding(.vertical, answerState == .pending && !compact ? 16 : 8)
-            .padding(.horizontal, 16)
+            .padding(.horizontal, Space.s4)
             .animation(.easeInOut(duration: 0.2), value: answerState)
             .animation(.easeInOut(duration: 0.2), value: playing > 0)
             // Soru açılınca kendiliğinden bir kez
@@ -620,5 +620,5 @@ private struct EarPulse: View {
 
 private extension View {
     /// "Sıradaki" düğmesinin ve yer tutucusunun boşlukları
-    func nextPadding() -> some View { padding(.top, 8).padding(.horizontal, 16).padding(.bottom, 12) }
+    func nextPadding() -> some View { padding(.top, 8).padding(.horizontal, Space.s4).padding(.bottom, Space.s3) }
 }

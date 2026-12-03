@@ -1,6 +1,6 @@
-// İlerleme sekmesi: Bu hafta · dönem seçici (Bu hafta / Bu ay / Tümü) · dönem kartı (doğruluk, süre, tur, soru) ·
-// Konular (seçili döneme göre) · Zorlandığın notalar · Son turlar (Ceren, 3 Aralık önizlemesi). Telefonda tek sütun,
-// iPad'de Bu hafta ve seçici üstte, altında iki bağımsız sütun. Başlık Apple'ın gezinme çubuğunda (büyük başlık); haftalık rapor sağ üstteki paylaş simgesinden
+// İlerleme sekmesi: dönem kartı (içinde tek parça Bu hafta / Bu ay / Tümü seçici; doğruluk, süre, tur, soru) · Serin
+// (bu haftanın günleri) · Konular (hep tüm zamanlar) · Zorlandığın notalar · Son turlar (Ceren, 3 Aralık önizlemeleri).
+// Seçici yalnız kendi kartını değiştirir. Telefonda tek sütun, iPad'de iki bağımsız sütun. Başlık Apple'ın gezinme çubuğunda (büyük başlık); haftalık rapor sağ üstteki paylaş simgesinden
 // gönderilir (gezinme-cubugu.md; kartta düğme yok). Web src/screens/ProgressScreen.tsx (+ WeeklyReportCard,
 // RoundHistory); gezinme revizesi (docs/ozellikler/gezinme.md): öğrenme yolu kartı yok, konularda "Çalış ▶".
 // Yazılar ve kurallar SolvatoCore ProgressContent'ten (web'le 50 durumda aynı).
@@ -18,41 +18,37 @@ struct ProgressScreen: View {
         ScrollView {
             Group {
                 if !c.hasAnswers {
-                    VStack(spacing: 16) {
+                    VStack(spacing: Space.s4) {
                         EmptyProgress { model.go(.home) }
                     }
-                    .padding(.horizontal, 16)
+                    .padding(.horizontal, Space.s4)
                     .padding(.top, Space.s2)
                 } else if sizeClass == .regular {
-                    VStack(spacing: 16) {
-                        WeekCard(c: c)
-                        periodPicker(c)
-                        HStack(alignment: .top, spacing: 16) {
-                            VStack(spacing: 16) {
-                                summary(c)
-                                weak(c)
-                            }
-                            VStack(spacing: 16) {
-                                topics(c)
-                                rounds(c)
-                            }
+                    HStack(alignment: .top, spacing: Space.s4) {
+                        VStack(spacing: Space.s4) {
+                            summary(c)
+                            weak(c)
+                        }
+                        VStack(spacing: Space.s4) {
+                            WeekCard(c: c)
+                            topics(c)
+                            rounds(c)
                         }
                     }
-                    .padding(.horizontal, 16)
+                    .padding(.horizontal, Space.s4)
                     .padding(.top, Space.s2)
-                    .padding(.bottom, 28)
+                    .padding(.bottom, Space.s7)
                 } else {
-                    VStack(spacing: 16) {
-                        WeekCard(c: c)
-                        periodPicker(c)
+                    VStack(spacing: Space.s4) {
                         summary(c)
+                        WeekCard(c: c)
                         topics(c)
                         weak(c)
                         rounds(c)
                     }
-                    .padding(.horizontal, 16)
+                    .padding(.horizontal, Space.s4)
                     .padding(.top, Space.s2)
-                    .padding(.bottom, 28)
+                    .padding(.bottom, Space.s7)
                 }
             }
             .remembersScroll(model, .dashboard)
@@ -80,7 +76,7 @@ struct ProgressScreen: View {
 
     private func card<C: View>(@ViewBuilder _ content: () -> C) -> some View {
         VStack(alignment: .leading, spacing: 0) { content() }
-            .padding(16)
+            .padding(Space.s4)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(RoundedRectangle(cornerRadius: Radius.lg).fill(ThemeColor.surface.color))
             .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(ThemeColor.border.color, lineWidth: 1))
@@ -91,23 +87,19 @@ struct ProgressScreen: View {
     }
 
     // MARK: Dönem
-    /// Bu hafta / Bu ay / Tümü: altındaki dönem kartı ve Konular buna göre
-    private func periodPicker(_ c: ProgressContent) -> some View {
-        Segmented(value: period ?? c.defaultPeriod, options: AccuracyPeriod.allCases.map { ($0, $0.label) }) { period = $0 }
-    }
-
     /// Doğruluk halkası ve Süre · Tur · Soru kutuları, seçilen döneme göre
     private func summary(_ c: ProgressContent) -> some View {
         let p = period ?? c.defaultPeriod
         let a = c.accuracy(p)
         return card {
+            SegmentTrack(value: p, options: AccuracyPeriod.allCases.map { ($0, $0.label) }) { period = $0 }.padding(.bottom, Space.s4)
             if a.pct == nil {
-                cardTitle("Doğruluk").padding(.bottom, 6)
+                cardTitle("Doğruluk").padding(.bottom, Space.s1_5)
                 Text(a.empty).font(.ui(FontSize.sm)).foregroundStyle(ThemeColor.textMuted.color)
             } else {
-                HStack(spacing: 16) {
+                HStack(spacing: Space.s4) {
                     ScoreRing(value: a.correct, max: a.total, size: 88, label: "%\(a.pct!)", color: .violet500)
-                    VStack(alignment: .leading, spacing: 2) {
+                    VStack(alignment: .leading, spacing: Space.s0_5) {
                         cardTitle("Doğruluk")
                         Text(a.summary).font(.ui(FontSize.sm)).foregroundStyle(ThemeColor.textMuted.color)
                         if let d = a.delta { Text(d).font(.ui(FontSize.sm, .semibold)).foregroundStyle(ThemeColor.greenText.color) }
@@ -118,7 +110,9 @@ struct ProgressScreen: View {
             HStack(spacing: Space.s2) {
                 ForEach(c.totals(p), id: \.label) { t in StatTile(value: t.value, label: t.label) }
             }
-            .padding(.top, 14)
+            // StatTile boyu esner; iPad sütununda kutular uzamasın
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.top, Space.s3_5)
         }
     }
 
@@ -126,9 +120,9 @@ struct ProgressScreen: View {
     private func topics(_ c: ProgressContent) -> some View {
         card {
             cardTitle("Konular")
-            ForEach(Array(c.topics(period ?? c.defaultPeriod).enumerated()), id: \.element.key) { i, t in
+            ForEach(Array(c.topics.enumerated()), id: \.element.key) { i, t in
                 Button { t.key == "chords" ? model.go(.chordquiz) : model.startQuiz(FilterCategory(rawValue: t.key) ?? .all) } label: {
-                    HStack(spacing: 10) {
+                    HStack(spacing: Space.s2_5) {
                         VStack(alignment: .leading, spacing: 0) {
                             Text(t.label).font(.ui(FontSize.sm, .semibold)).foregroundStyle(ThemeColor.text.color)
                             if let n = t.note { Text(n).font(.ui(FontSize.xs)).foregroundStyle(ThemeColor.textMuted.color) }
@@ -150,7 +144,7 @@ struct ProgressScreen: View {
                         StudyPill()
                     }
                     .frame(minHeight: 44)
-                    .padding(.vertical, 6)
+                    .padding(.vertical, Space.s1_5)
                     // İlk satırın üstünde çizgi yok, sonrakiler arasında var
                     .overlay(alignment: .top) { if i > 0 { ThemeColor.border.color.frame(height: 1) } }
                     .contentShape(Rectangle())
@@ -167,17 +161,17 @@ struct ProgressScreen: View {
         if !c.weak.isEmpty {
             card {
                 cardTitle("Zorlandığın notalar")
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 3), spacing: 8) {
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: Space.s2), count: 3), spacing: Space.s2) {
                     ForEach(c.weak, id: \.key) { n in
-                        VStack(alignment: .leading, spacing: 2) {
+                        VStack(alignment: .leading, spacing: Space.s0_5) {
                             MusicalStaffView(clef: n.clef, noteY: n.noteY, ledgerLines: n.ledgerLines, accidental: n.accidental, maxHeight: 72)
                             (Text(n.note).bold().foregroundStyle(ThemeColor.text.color) + Text(verbatim: " %\(n.pct)"))
                                 .font(.ui(FontSize.sm))
                                 .foregroundStyle(ThemeColor.textMuted.color)
                         }
-                        .padding(.top, 6)
-                        .padding(.horizontal, 8)
-                        .padding(.bottom, 8)
+                        .padding(.top, Space.s1_5)
+                        .padding(.horizontal, Space.s2)
+                        .padding(.bottom, Space.s2)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.fill.color))
                         .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(ThemeColor.border.color, lineWidth: 1))
@@ -185,8 +179,8 @@ struct ProgressScreen: View {
                         .accessibilityLabel("\(n.clef == .treble ? "Sol" : "Fa") anahtarında \(n.note), yüzde \(n.pct)")
                     }
                 }
-                .padding(.top, 10)
-                .padding(.bottom, 14)
+                .padding(.top, Space.s2_5)
+                .padding(.bottom, Space.s3_5)
                 AppButton("Bu notaları çalış", block: true) { model.startWeakPractice(c.weak.map(\.key)) }
             }
         }
@@ -204,10 +198,10 @@ struct ProgressScreen: View {
                         Button(allRounds ? "Daha az" : "Tümünü göster") { allRounds.toggle() }
                             .font(.ui(FontSize.sm, .semibold))
                             .foregroundStyle(ThemeColor.violetText.color)
-                            .padding(6)
+                            .padding(Space.s1_5)
                     }
                 }
-                .padding(.bottom, 4)
+                .padding(.bottom, Space.s1)
                 ForEach(Array(c.rounds.prefix(allRounds ? 30 : 3).enumerated()), id: \.offset) { i, r in
                     // Satıra dokununca aynı konudan yeni tur (R17)
                     Button { replay(r.replay, weak: c.weak) } label: { roundRow(i, r) }
@@ -252,14 +246,14 @@ struct ProgressScreen: View {
 /// Konu satırının sağındaki küçük mor hap "Çalış ▶" (satırın tamamı basılır)
 private struct StudyPill: View {
     var body: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: Space.s1) {
             Text("Çalış")
             PlayShape().frame(width: 9, height: 9)
         }
         .font(.ui(FontSize.xs, .bold))
         .foregroundStyle(ThemeColor.violetTextSoft.color)
-        .padding(.vertical, 5)
-        .padding(.horizontal, 10)
+        .padding(.vertical, Space.s1)
+        .padding(.horizontal, Space.s2_5)
         .background(Capsule().fill(PaletteColor.violet500.opacity(0.16)))
         .fixedSize()
         .accessibilityHidden(true)
@@ -273,7 +267,8 @@ private struct WeekCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s3) {
             HStack(alignment: .firstTextBaseline) {
-                Text("Bu hafta").font(.ui(FontSize.md, .bold)).foregroundStyle(ThemeColor.text.color)
+                // Başlık "Serin": üstteki dönem seçicinin "Bu hafta"sıyla karışmasın (Ceren, 3 Aralık)
+                Text("Serin").font(.ui(FontSize.md, .bold)).foregroundStyle(ThemeColor.text.color)
                 Spacer()
                 Text(c.report.range).font(.ui(FontSize.sm)).foregroundStyle(ThemeColor.textMuted.color)
             }
@@ -281,15 +276,15 @@ private struct WeekCard: View {
                 Icon(.flame, size: 22, fill: c.report.streak > 0)
                     .foregroundStyle(ThemeColor.orangeText.color)
                     .frame(width: 40, height: 40)
-                    .background(RoundedRectangle(cornerRadius: 12).fill(PaletteColor.orange500.opacity(c.report.streak > 0 ? 0.16 : 0.08)))
+                    .background(RoundedRectangle(cornerRadius: Radius.md).fill(PaletteColor.orange500.opacity(c.report.streak > 0 ? 0.16 : 0.08)))
                 VStack(alignment: .leading, spacing: 0) {
                     Text(c.streakTitle).font(.ui(FontSize.lg, .heavy)).foregroundStyle(ThemeColor.text.color)
                     Text(c.streakNudge).font(.ui(FontSize.sm)).foregroundStyle(ThemeColor.textMuted.color)
                 }
             }
-            HStack(spacing: 6) {
+            HStack(spacing: Space.s1_5) {
                 ForEach(Array(c.weekDays.enumerated()), id: \.offset) { _, d in
-                    VStack(spacing: 4) {
+                    VStack(spacing: Space.s1) {
                         ZStack {
                             if d.goalMet {
                                 Circle().fill(PaletteColor.green500.color)
@@ -356,32 +351,31 @@ private struct EmptyProgress: View {
                 ctx.stroke(stem, with: .color(v), style: StrokeStyle(lineWidth: 2.4, lineCap: .round))
             }
             .frame(width: 168, height: 120)
-            .padding(.bottom, 18)
+            .padding(.bottom, Space.s4)
             .accessibilityHidden(true)
             Text("İstatistiklerin burada görünecek")
                 .font(.ui(FontSize.xl, .heavy))
                 .foregroundStyle(ThemeColor.text.color)
                 .multilineTextAlignment(.center)
-                .padding(.bottom, 8)
+                .padding(.bottom, Space.s2)
             Text("İlk turunu çöz; doğruluğun, serin ve zorlandığın notalar burada görünsün.")
                 .font(.ui(FontSize.md))
                 .foregroundStyle(ThemeColor.textMuted.color)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: 280)
-                .padding(.bottom, 22)
+                .padding(.bottom, Space.s5)
             Button(action: onStart) {
                 Text("İlk tura başla")
                     .font(.ui(FontSize.md, .bold))
                     .foregroundStyle(Brand.onPrimary.color)
-                    .padding(.vertical, 15)
-                    .padding(.horizontal, 28)
+                    .padding(.vertical, Space.s3_5)
+                    .padding(.horizontal, Space.s7)
                     .background(CSSLinearGradient(.primaryFlat).clipShape(RoundedRectangle(cornerRadius: Radius.lg)))
                     .shadow(color: PaletteColor.violet600.opacity(0.45), radius: 10, y: 4)
             }
             .buttonStyle(.plain)
         }
-        .padding(28)
+        .padding(Space.s7)
         .frame(maxWidth: .infinity)
     }
 }
-

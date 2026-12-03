@@ -1,5 +1,5 @@
 // İlerleme sekmesi içeriği (web src/screens/ProgressScreen.tsx, progress/WeeklyReportCard.tsx, profile/RoundHistory.tsx):
-// başlık, bu hafta şeridi, dönem seçici (bu hafta / bu ay / tümü: doğruluk, süre, tur, soru ve konular), konular ("Çalış ▶"), zorlandığın notalar, son turlar.
+// başlık, dönem kartı (bu hafta / bu ay / tümü: doğruluk, süre, tur, soru), bu hafta şeridi (ekranda "Serin"), konular ("Çalış ▶"), zorlandığın notalar, son turlar.
 // Öğrenme yolu kartı gezinme revizesiyle kalktı (docs/ozellikler/gezinme.md); altın tablo ilerleme.json revize
 // önizleme dalından (revize-onizleme) üretildi. SwiftUI ekranı (Screens/ProgressScreen) bunu çizer; `texts(period:)` web'deki sırayla yazılar.
 import Foundation
@@ -247,24 +247,6 @@ extension ProgressContent {
             questions = sum(stats.dailyQuestions)
         }
         return [(Self.studyTime(seconds), "Süre"), ("\(rounds)", "Tur"), ("\(questions)", "Soru")]
-    }
-
-    /// Konular, seçilen döneme göre. Tümü: bugüne kadarki konu doğrulukları (ek çizgi notuyla); Bu hafta / Bu ay:
-    /// günlük konu kayıtlarından (son 60 gün tutulur; diyez-bemol soruları burada Sol/Fa anahtarına girmez).
-    public func topics(_ period: AccuracyPeriod) -> [Topic] {
-        guard period != .all else { return topics }
-        var sum = OrderedMap<Tally>()
-        for k in dayKeys(period) {
-            for e in stats.dailyTopics?[k]?.entries ?? [] { sum[e.key] = (sum[e.key] ?? .zero).adding(correct: e.value.correct, total: e.value.total) }
-        }
-        return topics.map { t in
-            var x = t
-            let v = sum[t.key] ?? .zero
-            x.pct = v.total > 0 ? jsRound(Double(v.correct) / Double(v.total) * 100) : nil
-            x.note = nil
-            x.accessibility = "\(t.label): \(x.pct.map { "yüzde \($0)" } ?? "henüz çözülmedi"). Bu konuda tur başlat"
-            return x
-        }
     }
 
     /// Bu hafta / Bu ay takvim döneminin günleri (YYYY-MM-DD)

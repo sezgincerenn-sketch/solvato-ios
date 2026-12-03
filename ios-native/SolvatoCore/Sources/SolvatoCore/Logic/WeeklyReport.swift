@@ -1,6 +1,6 @@
 // Haftalık rapor (öğretmene/veliye WhatsApp ile gider) ve dönem doğruluğu. Web karşılıkları
 // src/utils/weeklyReport.ts ve src/state/stats.ts `accuracyFor`. Takvim haftası Pazartesi–Pazar; gelecek günler
-// şeritte silik, metinde yok. Metin React'la karakter karakter aynı.
+// şeritte silik, metinde yok. Metin React'la karakter karakter aynı; tek ek "Çalışma süresi" satırı (süre kaydı varsa).
 import Foundation
 
 extension Progress {
@@ -45,6 +45,8 @@ public struct WeeklyReport: Equatable, Sendable {
     public var activeDays: Int
     public var goalDays: Int
     public var questions: Int
+    /// Bu haftanın çalışma süresi (sn, `dailyStudy`'den; 3 Aralık 2026'dan önce kayıt yok, 0 ise metinde satır yok)
+    public var studySeconds: Int
     public var accuracy: Int?
     public var prevAccuracy: Int?
     /// Çok çözülenden aza
@@ -109,6 +111,7 @@ public struct WeeklyReport: Equatable, Sendable {
         activeDays = days.filter { $0.questions > 0 }.count
         goalDays = days.filter(\.goalMet).count
         questions = days.reduce(0) { $0 + $1.questions }
+        studySeconds = days.reduce(0) { $0 + (stats.dailyStudy?[$1.key] ?? 0) }
         accuracy = Self.pct(week.correct, week.total)
         prevAccuracy = Self.pct(prev.correct, prev.total)
         weak = WeakNotes.list(stats, limit: 4)
@@ -134,6 +137,8 @@ public struct WeeklyReport: Equatable, Sendable {
                 if let prevAccuracy { acc += " (geçen hafta %\(prevAccuracy))" }
             }
             lines.append(acc)
+            // React'ta yok; Ceren'in isteği (3 Aralık). Bir dakikadan azsa yazılmaz.
+            if studySeconds >= 60 { lines.append("Çalışma süresi: \(ProgressContent.studyTime(studySeconds))") }
             if !topics.isEmpty {
                 lines += ["", "Konular:"]
                 lines += topics.map { "• \($0.label): \($0.total) soru, %\($0.pct)" }

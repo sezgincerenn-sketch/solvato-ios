@@ -281,17 +281,19 @@ Kural: uygulama "yeniden paketlenmiş bir web sitesinin" ötesine geçen özelli
 9. **Kategori:** Eğitim, ikincil Müzik.
 10. **İnceleme notu** (App Review Information › Notes), hazır metin:
 
-    > Solvato is a piano note-reading practice app for students (Turkish UI). No account or login is needed; all
-    > data stays on the device and nothing is sent to a server.
+    > (Güncel metin, 3 Aralık; hesap, kullanım verisi ve Bize yaz eklendiği için öncekinin yerine.)
     >
-    > Native features: daily local reminder notification (Settings › Günlük hatırlatma), haptics, iOS share sheet
-    > (teacher code, weekly report, challenge codes), orientation lock, full offline use.
+    > Solfado is a piano note-reading practice app for students (Turkish UI). An account is optional: the whole app
+    > works as a guest ("Misafir olarak devam et" on the first screen). Sign in with Apple or Google is offered only to
+    > sync progress between devices; the account can be deleted in the app (Ayarlar › Hesap › Hesabı sil). Anonymous
+    > usage statistics can be turned off in Ayarlar › Diğer. "Bize yaz" (Ayarlar › Yardım ve destek) sends a support
+    > message to our own server.
     >
-    > To try the teacher code: Settings › Öğretmen kodu, enter **367-GJ3**. It sets treble clef, beginner level,
-    > a 10-question daily goal and the topics "Treble clef" and "Rhythm".
+    > Native features: home screen widget, daily local reminder notification, haptics, iOS share sheet (teacher
+    > code, weekly report, challenge codes).
     >
-    > The ear-training questions and the "Ritmi Tut" rhythm game use sound: please make sure the device is not in
-    > silent mode.
+    > To try the teacher code: Ayarlar › Öğretmen kodu, enter **367-GJ3**. It sets treble clef, beginner level, a
+    > 10-question daily goal and the topics "Treble clef" and "Rhythm".
 
     "Sign-in required" kutusunu **işaretleme**. İletişim bilgisi olarak adın, telefonun ve e-postan istenecek.
 

@@ -288,7 +288,7 @@ struct RotateHintView: View {
 
     var body: some View {
         Button(action: onClose) {
-            HStack(spacing: 12) {
+            HStack(spacing: Space.s3) {
                 ZStack {
                     phone
                         .keyframeAnimator(initialValue: 0.0, repeating: !reduce) { c, r in
@@ -311,8 +311,8 @@ struct RotateHintView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Text("✕").font(.ui(FontSize.md)).foregroundStyle(ThemeColor.textMuted.color).accessibilityHidden(true)
             }
-            .padding(.vertical, 10)
-            .padding(.horizontal, 14)
+            .padding(.vertical, Space.s2_5)
+            .padding(.horizontal, Space.s3_5)
             .background(RoundedRectangle(cornerRadius: Radius.md).fill(PaletteColor.violet500.opacity(0.12)))
             .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(PaletteColor.violet500.opacity(0.3), lineWidth: 1))
         }

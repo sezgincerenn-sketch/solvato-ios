@@ -37,24 +37,24 @@ struct HomeScreen: View {
         ScrollViewReader { proxy in
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                topBar(c).padding(.bottom, 20).id("top").zIndex(1)
+                topBar(c).padding(.bottom, Space.s5).id("top").zIndex(1)
                 if let g = c.greeting {
                     Text(g)
                         .font(.ui(FontSize.lg, .heavy))
                         .tracking(em: -0.02, size: FontSize.lg)
                         .foregroundStyle(ThemeColor.text.color)
-                        .padding(.horizontal, 2)
+                        .padding(.horizontal, Space.s0_5)
                         .padding(.top, -4)
-                        .padding(.bottom, 12)
+                        .padding(.bottom, Space.s3)
                 }
                 LevelCardView(content: c) { model.openLevelSettings() }.coachTarget("level").id("level").padding(.bottom, Space.s3)
                 todayCard(c).padding(.bottom, Space.s4)
-                gamesCard(c).coachTarget("games").id("games").padding(.bottom, 20)
+                gamesCard(c).coachTarget("games").id("games").padding(.bottom, Space.s5)
                 Text(c.sectionTitle.uppercased(with: Locale(identifier: "tr")))
                     .font(.ui(FontSize.xs, .bold))
                     .tracking(em: 0.08, size: FontSize.xs)
                     .foregroundStyle(ThemeColor.textSubtle.color)
-                    .padding(.bottom, 12)
+                    .padding(.bottom, Space.s3)
                 ForEach(Array(c.groups.enumerated()), id: \.offset) { _, g in
                     if let title = g.restTitle {
                         restHeader(title)
@@ -159,7 +159,7 @@ struct HomeScreen: View {
             }
             .padding(.bottom, Space.s2)
             GoalBar(filled: c.goalSegments, total: c.goalBoxes, done: c.goalDone, label: c.goalLabel)
-            HStack(spacing: 4) {
+            HStack(spacing: Space.s1) {
                 if c.goalDone { Icon(.flame, size: 13, fill: true).foregroundStyle(ThemeColor.orangeText.color) }
                 Text(c.goalFooter)
             }
@@ -169,8 +169,8 @@ struct HomeScreen: View {
             .padding(.bottom, Space.s4)
 
             Button { model.startQuiz(.all) } label: {
-                HStack(spacing: 12) {
-                    VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: Space.s3) {
+                    VStack(alignment: .leading, spacing: Space.s0_5) {
                         Text(c.todayTitle).font(.ui(FontSize.md, .heavy)).foregroundStyle(PaletteColor.white.color)
                         Text(c.todaySub).font(.ui(FontSize.sm)).foregroundStyle(PaletteColor.violet100.opacity(0.85))
                     }
@@ -182,25 +182,25 @@ struct HomeScreen: View {
                         .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.fillStronger.color))
                         .accessibilityHidden(true)
                 }
-                .padding(.vertical, 14)
-                .padding(.horizontal, 16)
-                .background(CSSLinearGradient(.primary).clipShape(RoundedRectangle(cornerRadius: 16)))
-                .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(PaletteColor.violet300.opacity(0.35), lineWidth: 1))
+                .padding(.vertical, Space.s3_5)
+                .padding(.horizontal, Space.s4)
+                .background(CSSLinearGradient(.primary).clipShape(RoundedRectangle(cornerRadius: Radius.mdPlus)))
+                .overlay(RoundedRectangle(cornerRadius: Radius.mdPlus).strokeBorder(PaletteColor.violet300.opacity(0.35), lineWidth: 1))
                 .shadow(color: PaletteColor.violet600.opacity(0.38), radius: 14, y: 8)
             }
             .buttonStyle(.plain)
             .coachTarget("today")
             .id("today")
         }
-        .padding(20)
-        .background(RoundedRectangle(cornerRadius: 24).fill(ThemeColor.fill.color))
-        .overlay(RoundedRectangle(cornerRadius: 24).strokeBorder(ThemeColor.border.color, lineWidth: 1))
+        .padding(Space.s5)
+        .background(RoundedRectangle(cornerRadius: Radius.xl).fill(ThemeColor.fill.color))
+        .overlay(RoundedRectangle(cornerRadius: Radius.xl).strokeBorder(ThemeColor.border.color, lineWidth: 1))
     }
 
     // MARK: Oyunlar
     private func gamesCard(_ c: HomeContent) -> some View {
         Button { model.go(.games) } label: {
-            HStack(spacing: 12) {
+            HStack(spacing: Space.s3) {
                 Icon(.trophy, size: 19)
                     .foregroundStyle(ThemeColor.greenText.color)
                     .frame(width: 36, height: 36)
@@ -214,14 +214,14 @@ struct HomeScreen: View {
                     .font(.ui(FontSize.xs, .bold))
                     .lineLimit(1)
                     .foregroundStyle((c.gamesDone ? ThemeColor.textMuted : ThemeColor.greenText).color)
-                    .padding(.vertical, 4)
-                    .padding(.horizontal, 10)
+                    .padding(.vertical, Space.s1)
+                    .padding(.horizontal, Space.s2_5)
                     .background(Capsule().fill(c.gamesDone ? ThemeColor.fillStrong.color : PaletteColor.green500.opacity(0.14)))
             }
-            .padding(.vertical, 10)
-            .padding(.horizontal, 14)
-            .background(RoundedRectangle(cornerRadius: 16).fill(PaletteColor.green500.opacity(0.06)))
-            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(PaletteColor.green500.opacity(0.3), lineWidth: 1))
+            .padding(.vertical, Space.s2_5)
+            .padding(.horizontal, Space.s3_5)
+            .background(RoundedRectangle(cornerRadius: Radius.mdPlus).fill(PaletteColor.green500.opacity(0.06)))
+            .overlay(RoundedRectangle(cornerRadius: Radius.mdPlus).strokeBorder(PaletteColor.green500.opacity(0.3), lineWidth: 1))
         }
         .buttonStyle(.plain)
     }
@@ -242,14 +242,14 @@ struct HomeScreen: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .padding(.bottom, 10)
+        .padding(.bottom, Space.s2_5)
         .accessibilityValue(showRest ? "Açık" : "Kapalı")
     }
 
     @ViewBuilder
     private func topicList(_ rows: [HomeContent.Row]) -> some View {
-        let columns = sizeClass == .regular ? [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)] : [GridItem(.flexible())]
-        LazyVGrid(columns: columns, spacing: sizeClass == .regular ? 12 : 10) {
+        let columns = sizeClass == .regular ? [GridItem(.flexible(), spacing: Space.s3), GridItem(.flexible(), spacing: Space.s3)] : [GridItem(.flexible())]
+        LazyVGrid(columns: columns, spacing: sizeClass == .regular ? Space.s3 : Space.s2_5) {
             ForEach(Array(rows.enumerated()), id: \.offset) { _, row in
                 switch row {
                 case let .category(cat):
@@ -274,7 +274,7 @@ private struct CategoryCard: View {
     var body: some View {
         let base = cat.color.base
         Button(action: action) {
-            HStack(spacing: 14) {
+            HStack(spacing: Space.s3_5) {
                 Group {
                     switch cat.icon {
                     case let .clef(c): ClefIconView(clef: c, size: 24)
@@ -286,7 +286,7 @@ private struct CategoryCard: View {
                 .frame(width: 44, height: 44)
                 .background(CSSLinearGradient([base.opacity(0x28 / 255), base.opacity(0x14 / 255)]).clipShape(RoundedRectangle(cornerRadius: Radius.md)))
                 .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(base.opacity(0x33 / 255), lineWidth: 1))
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: Space.s0_5) {
                     Text(cat.label).font(.ui(FontSize.md, .semibold)).foregroundStyle(ThemeColor.text.color)
                     Text(cat.sub).font(.ui(FontSize.sm)).foregroundStyle(ThemeColor.textMuted.color)
                 }
@@ -298,10 +298,10 @@ private struct CategoryCard: View {
                     .frame(width: 10, height: 10)
                     .accessibilityHidden(true)
             }
-            .padding(.vertical, 10)
-            .padding(.horizontal, 16)
-            .background(RoundedRectangle(cornerRadius: 16).fill(ThemeColor.fill.color))
-            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(ThemeColor.border.color, lineWidth: 1))
+            .padding(.vertical, Space.s2_5)
+            .padding(.horizontal, Space.s4)
+            .background(RoundedRectangle(cornerRadius: Radius.mdPlus).fill(ThemeColor.fill.color))
+            .overlay(RoundedRectangle(cornerRadius: Radius.mdPlus).strokeBorder(ThemeColor.border.color, lineWidth: 1))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -336,14 +336,14 @@ struct LevelCardView: View {
                         .foregroundStyle(ThemeColor.text.color)
                 }
                 Spacer(minLength: 0)
-                HStack(spacing: 6) {
+                HStack(spacing: Space.s1_5) {
                     ForEach(1...3, id: \.self) { k in
                         let lv = content.level
                         Text(QuestionLevel.label(k))
                             .font(.ui(FontSize.xs, .bold))
                             .foregroundStyle(k == lv ? PaletteColor.white.color : k < lv ? ThemeColor.violetTextSoft.color : ThemeColor.textMuted.color)
-                            .padding(.vertical, 4)
-                            .padding(.horizontal, 10)
+                            .padding(.vertical, Space.s1)
+                            .padding(.horizontal, Space.s2_5)
                             .background(
                                 Capsule().fill(
                                     k == lv ? PaletteColor.violet600.color : k < lv ? PaletteColor.violet500.opacity(0.25) : ThemeColor.fillStrong.color))
@@ -412,8 +412,8 @@ private struct StreakTipBubble: View {
             .lineHeight(1.4, size: FontSize.sm)
             .fixedSize(horizontal: false, vertical: true)
             .frame(width: 240, alignment: .leading)
-            .padding(.vertical, 10)
-            .padding(.horizontal, 12)
+            .padding(.vertical, Space.s2_5)
+            .padding(.horizontal, Space.s3)
             .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.surface.color))
             .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(ThemeColor.borderStrong.color, lineWidth: 1))
             .shadow(color: PaletteColor.black.opacity(0.25), radius: 10, y: 4)

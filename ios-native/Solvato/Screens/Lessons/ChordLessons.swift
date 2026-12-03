@@ -30,14 +30,14 @@ struct ChordBuildLesson: View {
     let level: Int
 
     var body: some View {
-        VStack(spacing: 10) {
+        VStack(spacing: Space.s2_5) {
             MemoCard(title: "Majör ve minör") {
                 MemoSub("Kökten başla, birer tuş atlayarak üç nota bas. Kemerdeki sayı iki nota arasındaki yarım ses.")
                 chordRow("Do majör", "C", [0, 4, 7], ["Do", "Mi", "Sol"], .violet500, "4 + 3 · parlak")
                 chordRow("Do minör", "Cm", [0, 3, 7], ["Do", "Mi♭", "Sol"], .red400, "3 + 4 · hüzünlü")
             }
             MemoCard(title: "Formüller") {
-                MemoSub("Her kökte aynı sayıları say. Örnekler Do'dan.").padding(.bottom, 4)
+                MemoSub("Her kökte aynı sayıları say. Örnekler Do'dan.").padding(.bottom, Space.s1)
                 formula("Majör", "C", "4 + 3", "Do – Mi – Sol", .violet500)
                 formula("Minör", "Cm", "3 + 4", "Do – Mi♭ – Sol", .red400)
                 if level >= 3 {
@@ -54,7 +54,7 @@ struct ChordBuildLesson: View {
                     formula("9'lu / 13'lü", "C9 · C13", "dom. 7 + 9 · + 13", "Do – Mi – Sol – Si♭ – Re · Do – Mi – Si♭ – La", .amber400)
                 }
                 if level >= 2 {
-                    MemoSub("Kök siyah tuş olsa da aynı: Re♭ majör = Re♭ – Fa – La♭ (4 + 3).").padding(.top, 8)
+                    MemoSub("Kök siyah tuş olsa da aynı: Re♭ majör = Re♭ – Fa – La♭ (4 + 3).").padding(.top, Space.s2)
                 }
             }
             MemoCard(title: "Yarım ses") {
@@ -69,26 +69,26 @@ struct ChordBuildLesson: View {
     }
 
     private func chordRow(_ name: String, _ sym: String, _ semis: [Int], _ names: [String], _ color: PaletteColor, _ note: String) -> some View {
-        VStack(spacing: 2) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
+        VStack(spacing: Space.s0_5) {
+            HStack(alignment: .firstTextBaseline, spacing: Space.s2) {
                 nameSym(name, sym, color, .heavy)
                 Spacer(minLength: 0)
                 Text(note).font(.ui(FontSize.xs)).foregroundStyle(ThemeColor.textMuted.color)
             }
             KeyIntervalsView(semis: semis, color: color.rgba, names: names)
         }
-        .padding(.top, 10)
+        .padding(.top, Space.s2_5)
     }
 
     private func formula(_ name: String, _ sym: String, _ gaps: String, _ notes: String, _ color: PaletteColor) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
+        VStack(alignment: .leading, spacing: Space.s0_5) {
+            HStack(alignment: .firstTextBaseline, spacing: Space.s2) {
                 nameSym(name, sym, color, .bold).frame(maxWidth: .infinity, alignment: .leading)
                 Text(gaps).font(.mono(FontSize.sm, .bold)).foregroundStyle(ThemeColor.textSoft.color).multilineTextAlignment(.trailing)
             }
             Text(notes).font(.ui(FontSize.sm)).foregroundStyle(ThemeColor.textMuted.color).fixedSize(horizontal: false, vertical: true)
         }
-        .padding(.vertical, 10)
+        .padding(.vertical, Space.s2_5)
         .overlay(alignment: .top) { ThemeColor.border.color.frame(height: 1) }
     }
 }
@@ -102,15 +102,15 @@ struct ChordCardsLesson: View {
     var body: some View {
         let active = ChordStudy.activeRoot(level: level, rootFilter: rootFilter)
         let cards = ChordStudy.filtered(level: level, rootFilter: rootFilter)
-        VStack(alignment: .leading, spacing: 12) {
-            FlowLayout(spacing: 6) {
-                pill("Tümü", on: active == nil, hPad: 12, offColor: ThemeColor.textMuted.color) { rootFilter = "*" }
+        VStack(alignment: .leading, spacing: Space.s3) {
+            FlowLayout(spacing: Space.s1_5) {
+                pill("Tümü", on: active == nil, hPad: Space.s3) { rootFilter = "*" }
                 ForEach(ChordStudy.roots(level: level), id: \.self) { r in
-                    pill(r, on: active == r, hPad: 11, offColor: ThemeColor.textFaint.color) { rootFilter = r }
+                    pill(r, on: active == r, hPad: Space.s2_5) { rootFilter = r }
                 }
             }
             if sizeClass == .regular {
-                LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: Space.s3), GridItem(.flexible(), spacing: Space.s3)], spacing: Space.s3) {
                     ForEach(cards, id: \.chord.id) { ChordCardView(card: $0) }
                 }
             } else {
@@ -119,12 +119,12 @@ struct ChordCardsLesson: View {
         }
     }
 
-    private func pill(_ t: String, on: Bool, hPad: Double, offColor: Color, _ action: @escaping () -> Void) -> some View {
+    private func pill(_ t: String, on: Bool, hPad: Double, _ action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Text(t)
                 .font(.mono(FontSize.sm, .bold))
-                .foregroundStyle(on ? ThemeColor.violetText.color : offColor)
-                .padding(.vertical, 5)
+                .foregroundStyle(on ? ThemeColor.violetText.color : ThemeColor.textMuted.color)
+                .padding(.vertical, Space.s1)
                 .padding(.horizontal, hPad)
                 .background(Capsule().fill(on ? PaletteColor.violet500.opacity(0.2) : ThemeColor.fill.color))
                 .overlay(Capsule().strokeBorder(on ? PaletteColor.violet500.opacity(0.4) : ThemeColor.border.color, lineWidth: 1))
@@ -149,7 +149,7 @@ struct ChordCardView: View {
         .onTapGesture { flipped.toggle() }
         .accessibilityAddTraits(.isButton)
         .accessibilityHint(flipped ? "Kartın önüne dön" : "Örnek diziler için çevir")
-        .padding(.bottom, 4)
+        .padding(.bottom, Space.s1)
     }
 
     /// Akoru çalar: birlikte ya da 200 ms arayla arpej (web ChordCard playChord); çalarken düğme renklenir
@@ -191,8 +191,8 @@ struct ChordCardView: View {
     }
 
     private var front: some View {
-        face(border: 0x33, glow: 0x18, glowRadius: 24, padding: 16, spacing: 10) {
-            HStack(alignment: .top, spacing: 10) {
+        face(border: 0x33, glow: 0x18, glowRadius: 24, padding: Space.s4, spacing: Space.s2_5) {
+            HStack(alignment: .top, spacing: Space.s2_5) {
                 (Text("\(card.rootTR) \(card.nameTR) ").font(.ui(FontSize.md, .heavy)).foregroundColor(ThemeColor.text.color)
                     + Text("(\(card.chord.symbol))").font(.ui(FontSize.xs, .semibold)).foregroundColor(ThemeColor.textMuted.color))
                     .tracking(em: -0.02, size: FontSize.md)
@@ -220,31 +220,31 @@ struct ChordCardView: View {
             }
             ChordStaffView(chord: card.chord, color: .color(c), maxWidth: 280)
                 .frame(maxWidth: .infinity)
-                .padding(.top, 8)
-                .padding(.horizontal, 8)
-                .padding(.bottom, 2)
+                .padding(.top, Space.s2)
+                .padding(.horizontal, Space.s2)
+                .padding(.bottom, Space.s0_5)
                 .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.bg.color))
                 .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(ThemeColor.border.color, lineWidth: 1))
             inset(h: 12, v: 10) {
-                VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: Space.s1_5) {
                     caption("Piyano Tuşları", tracking: 0.08)
                     ChordPianoStrip(card: card)
                 }
             }
-            HStack(alignment: .top, spacing: 8) {
-                VStack(alignment: .leading, spacing: 3) {
+            HStack(alignment: .top, spacing: Space.s2) {
+                VStack(alignment: .leading, spacing: Space.s0_5) {
                     caption("Formül")
                     Text(card.interval).font(.ui(FontSize.sm, .semibold)).foregroundStyle(c.color)
                         .lineHeight(1.4, size: FontSize.sm)
                 }
-                .padding(.vertical, 9)
-                .padding(.horizontal, 11)
+                .padding(.vertical, Space.s2)
+                .padding(.horizontal, Space.s2_5)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                 .background(RoundedRectangle(cornerRadius: Radius.md).fill(hexA(c, 0x0E)))
                 .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(hexA(c, 0x22), lineWidth: 1))
-                VStack(spacing: 3) {
+                VStack(spacing: Space.s0_5) {
                     caption("Parmak")
-                    HStack(spacing: 4) {
+                    HStack(spacing: Space.s1) {
                         ForEach(Array(card.fingers.enumerated()), id: \.offset) { _, f in
                             Text(f).font(.monoFixed(FontSize.sm, .heavy)).foregroundStyle(c.color)
                                 .frame(width: 22, height: 22)
@@ -253,8 +253,8 @@ struct ChordCardView: View {
                         }
                     }
                 }
-                .padding(.vertical, 9)
-                .padding(.horizontal, 11)
+                .padding(.vertical, Space.s2)
+                .padding(.horizontal, Space.s2_5)
                 .frame(minWidth: 72)
                 .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.fill.color))
                 .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(ThemeColor.border.color, lineWidth: 1))
@@ -269,7 +269,7 @@ struct ChordCardView: View {
     }
 
     private var back: some View {
-        face(border: 0x44, glow: 0x28, glowRadius: 28, padding: 18, spacing: 12) {
+        face(border: 0x44, glow: 0x28, glowRadius: 28, padding: Space.s4, spacing: Space.s3) {
             HStack {
                 Text("Akor yapısı ve örnek diziler").font(.ui(FontSize.md, .heavy)).foregroundStyle(ThemeColor.text.color)
                 Spacer(minLength: 0)
@@ -277,23 +277,23 @@ struct ChordCardView: View {
             }
             inset(h: 14, v: 12) {
                 VStack(alignment: .leading, spacing: 0) {
-                    caption("Akor Yapısı").padding(.bottom, 8)
-                    FlowLayout(spacing: 6) {
+                    caption("Akor Yapısı").padding(.bottom, Space.s2)
+                    FlowLayout(spacing: Space.s1_5) {
                         ForEach(Array(zip(card.chord.noteNames, card.intervalNames).enumerated()), id: \.offset) { _, pair in
                             let nc = NoteColors.byName[pair.0]?.rgba ?? c
-                            VStack(spacing: 3) {
+                            VStack(spacing: Space.s0_5) {
                                 Text(pair.0).font(.mono(FontSize.md, .heavy)).foregroundStyle(nc.color)
                                 if !pair.1.isEmpty {
                                     Text(pair.1).font(.ui(FontSize.sm)).foregroundStyle(ThemeColor.textMuted.color)
                                 }
                             }
-                            .padding(.vertical, 6)
-                            .padding(.horizontal, 14)
+                            .padding(.vertical, Space.s1_5)
+                            .padding(.horizontal, Space.s3_5)
                             .background(RoundedRectangle(cornerRadius: Radius.md).fill(hexA(nc, 0x18)))
                             .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(hexA(nc, 0x35), lineWidth: 1))
                         }
                     }
-                    .padding(.bottom, 8)
+                    .padding(.bottom, Space.s2)
                     Text("\(card.chord.formula) · \(card.interval)")
                         .font(.ui(FontSize.sm))
                         .foregroundStyle(ThemeColor.textSubtle.color)
@@ -301,13 +301,13 @@ struct ChordCardView: View {
                 }
             }
             inset(h: 14, v: 12) {
-                VStack(alignment: .leading, spacing: 8) {
-                    caption("Sık kullanılan diziler").padding(.bottom, 2)
+                VStack(alignment: .leading, spacing: Space.s2) {
+                    caption("Sık kullanılan diziler").padding(.bottom, Space.s0_5)
                     ForEach(Array(card.progressions.enumerated()), id: \.offset) { i, p in
-                        HStack(spacing: 8) {
+                        HStack(spacing: Space.s2) {
                             Text("\(i + 1)").font(.ui(FontSize.sm, .bold)).foregroundStyle(c.color)
-                                .padding(.vertical, 2)
-                                .padding(.horizontal, 6)
+                                .padding(.vertical, Space.s0_5)
+                                .padding(.horizontal, Space.s1_5)
                                 .background(RoundedRectangle(cornerRadius: Radius.xs).fill(hexA(c, 0x18)))
                                 .overlay(RoundedRectangle(cornerRadius: Radius.xs).strokeBorder(hexA(c, 0x33), lineWidth: 1))
                             Text(p).font(.mono(FontSize.sm, .bold)).tracking(em: 0.05, size: FontSize.sm)
@@ -322,13 +322,13 @@ struct ChordCardView: View {
             Button {
                 play(arpeggio: true)
             } label: {
-                HStack(spacing: 7) {
-                    Icon(.speaker, size: 15).padding(.trailing, 6)
+                HStack(spacing: Space.s1_5) {
+                    Icon(.speaker, size: 15).padding(.trailing, Space.s1_5)
                     Text("Arpej Dinle").font(.ui(FontSize.sm, .bold))
                 }
                 .foregroundStyle(c.color)
                 .frame(maxWidth: .infinity)
-                .padding(11)
+                .padding(Space.s2_5)
                 .background(
                     RoundedRectangle(cornerRadius: Radius.md)
                         .fill(LinearGradient(colors: [hexA(c, 0x33), hexA(c, 0x18)], startPoint: .topLeading, endPoint: .bottomTrailing)))
@@ -387,7 +387,7 @@ private struct ChordPianoStrip: View {
                                 Color.black.opacity(0.15).frame(height: 3).clipShape(shape)
                             }
                             if on {
-                                Text(labels[n] ?? n).font(.uiFixed(FontSize.xs, .heavy)).foregroundStyle(c.color).padding(.bottom, 4)
+                                Text(labels[n] ?? n).font(.uiFixed(FontSize.xs, .heavy)).foregroundStyle(c.color).padding(.bottom, Space.s1)
                             }
                         }
                         .overlay(shape.stroke(PaletteColor.slate800.color, lineWidth: 1))
@@ -405,7 +405,7 @@ private struct ChordPianoStrip: View {
                         if on {
                             Text(labels[bk.0] ?? bk.0).font(.uiFixed(FontSize.xs, .heavy)).foregroundStyle(PaletteColor.slate900.color)
                                 .fixedSize()
-                                .padding(.bottom, 2)
+                                .padding(.bottom, Space.s0_5)
                         }
                     }
                     .overlay(shape.stroke(on ? c.color : PaletteColor.slate900.color, lineWidth: 1))

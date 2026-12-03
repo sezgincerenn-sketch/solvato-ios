@@ -26,25 +26,25 @@ struct ResultScreen: View {
         ScrollView {
             VStack(spacing: 0) {
                 // VoiceOver: başlık, doğruluk, yıldız ve XP başlıkta tek seferde okunur (erisilebilirlik-ipad.md)
-                Stars(value: c.stars, size: 52, animate: true).padding(.bottom, 14).accessibilityHidden(true)
+                Stars(value: c.stars, size: 52, animate: true).padding(.bottom, Space.s3_5).accessibilityHidden(true)
                 Text(c.title)
                     .font(.ui(FontSize.xl, .heavy))
                     .tracking(em: -0.03, size: FontSize.xl)
                     .foregroundStyle(ThemeColor.text.color)
                     .multilineTextAlignment(.center)
-                    .padding(.bottom, 4)
+                    .padding(.bottom, Space.s1)
                     .accessibilityLabel(
                         AccessibilityText.join([c.title, "%\(c.pct) doğru", AccessibilityText.stars(c.stars), c.points > 0 ? "+\(c.points) XP" : nil]))
                     .accessibilityAddTraits(.isHeader)
                 Text(c.categoryLabel)
                     .font(.ui(FontSize.sm, .medium))
                     .foregroundStyle(ThemeColor.textSubtle.color)
-                    .padding(.bottom, 6)
+                    .padding(.bottom, Space.s1_5)
                 SolfieSays(text: c.solfieText, amber: c.newBest, pose: c.newBest ? .cheer : .idle)
-                    .padding(.top, 4)
-                    .padding(.bottom, 20)
-                if offer { reminderOffer.padding(.bottom, 20) }
-                if widgetOffer { widgetOfferCard.padding(.bottom, 20) }
+                    .padding(.top, Space.s1)
+                    .padding(.bottom, Space.s5)
+                if offer { reminderOffer.padding(.bottom, Space.s5) }
+                if widgetOffer { widgetOfferCard.padding(.bottom, Space.s5) }
                 ScoreRing(value: c.correct, max: c.total, label: "%\(c.pct)", caption: "Doğruluk", detail: "\(c.correct)/\(c.total) doğru")
                     .background {
                         // web: inset −10 daire, radial-gradient(circle, violet .4 0%, saydam 65%); yarıçap en uzak köşe 80·√2
@@ -53,19 +53,19 @@ struct ResultScreen: View {
                             .padding(-10)
                             .allowsHitTesting(false)
                     }
-                    .padding(.bottom, 28)
-                HStack(spacing: 10) {
+                    .padding(.bottom, Space.s7)
+                HStack(spacing: Space.s2_5) {
                     statBox(
                         icon: AnyView(Icon(.sparkles, size: 20)), value: "+\(c.points)", label: "XP", text: .amberText, tint: .amber500)
                     statBox(icon: AnyView(ClockIcon().frame(width: 20, height: 20)), value: c.timeValue, label: c.timeLabel, text: .blueText, tint: .blue400)
                 }
-                .padding(.bottom, 16)
-                RankCardView(xp: c.totalXp, gained: c.points).padding(.bottom, 16)
-                VStack(spacing: 10) {
+                .padding(.bottom, Space.s4)
+                RankCardView(xp: c.totalXp, gained: c.points).padding(.bottom, Space.s4)
+                VStack(spacing: Space.s2_5) {
                     // kullanici-testi-revize-2.md §1: zayıf turda ilgili ders, ikincil düğme
                     if let l = c.studyLesson, let t = c.studyTitle {
                         Button { model.studyFromResult(l.id) } label: {
-                            HStack(spacing: 8) {
+                            HStack(spacing: Space.s2) {
                                 Icon(.bookOpen, size: 18)
                                 Text(t).font(.ui(FontSize.md, .bold)).multilineTextAlignment(.center)
                             }
@@ -79,7 +79,7 @@ struct ResultScreen: View {
                         .buttonStyle(.plain)
                     }
                     Button { c.hasWrong ? model.retryWrong() : model.retry() } label: {
-                        HStack(spacing: 8) {
+                        HStack(spacing: Space.s2) {
                             PlayShape().fill(PaletteColor.violet100.color).frame(width: 16, height: 16)
                             Text(c.primaryTitle).font(.ui(FontSize.md, .bold)).tracking(em: -0.01, size: FontSize.md)
                         }
@@ -102,10 +102,10 @@ struct ResultScreen: View {
                     }
                     .buttonStyle(.plain)
                 }
-                .padding(.bottom, 28)
+                .padding(.bottom, Space.s7)
             }
-            .padding(.top, 36)
-            .padding(.horizontal, 20)
+            .padding(.top, Space.s9)
+            .padding(.horizontal, Space.s5)
         }
         .scrollIndicators(.hidden)
         // Web: ekran 16 pt aşağıdan belirir (.animate-fade-in-up)
@@ -208,7 +208,7 @@ struct ResultScreen: View {
     }
 
     private func statBox(icon: AnyView, value: String, label: String, text: ThemeColor, tint: PaletteColor) -> some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Space.s1) {
             icon.foregroundStyle(text.color)
             Text(value).font(.mono(FontSize.md, .heavy)).foregroundStyle(text.color)
             Text(label.uppercased(with: Locale(identifier: "tr")))
@@ -217,8 +217,8 @@ struct ResultScreen: View {
                 .foregroundStyle(ThemeColor.textSubtle.color)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 14)
-        .padding(.horizontal, 10)
+        .padding(.vertical, Space.s3_5)
+        .padding(.horizontal, Space.s2_5)
         .background(RoundedRectangle(cornerRadius: Radius.lg).fill(tint.opacity(0.08)))
         .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(tint.opacity(0.2), lineWidth: 1))
     }
@@ -227,7 +227,7 @@ struct ResultScreen: View {
 /// Widget önerisindeki küçük widget resmi: yüzey rengi kare, %60 dolu mor halka ve alev (resim, okunmaz)
 private struct WidgetThumbnail: View {
     var body: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: Space.s1) {
             ZStack {
                 Circle().stroke(ThemeColor.fillStrong.color, lineWidth: 4)
                 Circle().trim(from: 0, to: 0.6).stroke(PaletteColor.violet500.color, style: StrokeStyle(lineWidth: 4, lineCap: .round))
@@ -351,10 +351,10 @@ struct RankCardView: View {
 
     private func list(_ r: RankInfo) -> some View {
         let vis = ProfileText.visibleRanks(r.rank)
-        return VStack(alignment: .leading, spacing: 6) {
+        return VStack(alignment: .leading, spacing: Space.s1_5) {
             ForEach(Array(vis.enumerated()), id: \.offset) { k, i in
                 if k > 0 && i - vis[k - 1] > 1 {
-                    Text("⋮").foregroundStyle(ThemeColor.textFaint.color).padding(.leading, 5).accessibilityHidden(true)
+                    Text("⋮").foregroundStyle(ThemeColor.textFaint.color).padding(.leading, Space.s1).accessibilityHidden(true)
                 }
                 let done = i + 1 < r.rank
                 let cur = i + 1 == r.rank
@@ -390,11 +390,11 @@ struct CelebrationView: View {
             PaletteColor.slate950.opacity(0.72).ignoresSafeArea().onTapGesture(perform: onClose)
             if !reduceMotion { ConfettiView() }
             VStack(spacing: 0) {
-                Solfie(size: 88, pose: .cheer).padding(.bottom, 8)
-                Text("Harika iş!").font(.ui(FontSize.lg, .heavy)).foregroundStyle(ThemeColor.text.color).padding(.bottom, 14)
-                VStack(spacing: 8) {
+                Solfie(size: 88, pose: .cheer).padding(.bottom, Space.s2)
+                Text("Harika iş!").font(.ui(FontSize.lg, .heavy)).foregroundStyle(ThemeColor.text.color).padding(.bottom, Space.s3_5)
+                VStack(spacing: Space.s2) {
                     ForEach(data.rows, id: \.title) { r in
-                        HStack(spacing: 12) {
+                        HStack(spacing: Space.s3) {
                             Icon(r.icon, size: 28, fill: r.filled).foregroundStyle(r.color.color)
                             VStack(alignment: .leading, spacing: 0) {
                                 Text(r.title).font(.ui(FontSize.md, .bold)).foregroundStyle(r.color.color)
@@ -402,32 +402,32 @@ struct CelebrationView: View {
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
                         }
-                        .padding(.vertical, 10)
-                        .padding(.horizontal, 14)
+                        .padding(.vertical, Space.s2_5)
+                        .padding(.horizontal, Space.s3_5)
                         .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.fill.color))
                         .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(r.color.color.opacity(0x44 / 255), lineWidth: 1))
                         // VoiceOver: kazanılan her şey tek öğe ("Seri 5 gün, …")
                         .accessibilityElement(children: .combine)
                     }
                 }
-                .padding(.bottom, 18)
+                .padding(.bottom, Space.s4)
                 Button(action: onClose) {
                     Text("Devam")
                         .font(.ui(FontSize.md, .bold))
                         .foregroundStyle(Brand.onPrimary.color)
                         .frame(maxWidth: .infinity)
-                        .padding(13)
+                        .padding(Space.s3)
                         .background(CSSLinearGradient(.primaryFlat).clipShape(RoundedRectangle(cornerRadius: Radius.md)))
                 }
                 .buttonStyle(.plain)
             }
-            .padding(.top, 26)
-            .padding([.horizontal, .bottom], 20)
+            .padding(.top, Space.s6)
+            .padding([.horizontal, .bottom], Space.s5)
             .frame(maxWidth: 340)
             .background(RoundedRectangle(cornerRadius: Radius.lg).fill(ThemeColor.surface.color))
             .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(PaletteColor.violet500.opacity(0.35), lineWidth: 1))
             .shadow(color: .black.opacity(0.5), radius: 30, y: 20)
-            .padding(24)
+            .padding(Space.s6)
             // celebratePop: 0.8 → 1.03 → 1, aşağıdan
             .scaleEffect(shown || reduceMotion ? 1 : 0.8)
             .offset(y: shown || reduceMotion ? 0 : 14)

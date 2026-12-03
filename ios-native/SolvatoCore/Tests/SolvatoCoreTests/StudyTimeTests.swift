@@ -15,7 +15,7 @@ final class StudyTimeTests: XCTestCase {
         XCTAssertEqual(ProgressContent.studyTime(2 * 3600 + 15 * 60), "2 sa 15 dk")
     }
 
-    /// İlerleme'deki dönem kartı: Süre · Tur · Soru ve Konular, Bu hafta / Bu ay / Tümü (Ceren, 3 Aralık)
+    /// İlerleme'deki dönem kartı: Süre · Tur · Soru, Bu hafta / Bu ay / Tümü; haftalık rapordaki süre satırı (Ceren, 3 Aralık)
     func testPeriodTotalsAndTopics() async {
         let clock = DayClock(timeZone: TimeZone(identifier: "Europe/Istanbul")!)
         // 18 Kasım 2026 Çarşamba 10:00; hafta 16–22 Kasım
@@ -38,16 +38,14 @@ final class StudyTimeTests: XCTestCase {
         XCTAssertEqual(c.totals(.month).map(\.value), ["35 dk", "6", "62"])
         XCTAssertEqual(c.totals(.all).map(\.value), ["2 sa 30 dk", "11", "112"])
 
-        func topic(_ p: AccuracyPeriod, _ k: String) -> ProgressContent.Topic { c.topics(p).first { $0.key == k }! }
-        XCTAssertEqual(c.topics(.week).map(\.key), c.topics.map(\.key), "sıra hep aynı")
-        XCTAssertEqual(topic(.week, "treble").pct, 80)
-        XCTAssertNil(topic(.week, "treble").note, "ek çizgi notu yalnız Tümü'de")
-        XCTAssertNil(topic(.week, "rhythm").pct)
-        XCTAssertEqual(topic(.week, "rhythm").accessibility, "Ritim: henüz çözülmedi. Bu konuda tur başlat")
-        XCTAssertEqual(topic(.month, "treble").pct, 45)
-        XCTAssertEqual(topic(.month, "rhythm").pct, 75)
-        XCTAssertEqual(topic(.all, "treble").pct, 75)
-        XCTAssertEqual(topic(.all, "treble").note, "Ek çizgiler %80")
+        // Haftalık rapor: soru satırının altında bu haftanın süresi; bir dakikadan azsa satır yok
+        let lines = c.report.text.components(separatedBy: "\n")
+        let i = lines.firstIndex { $0.hasPrefix("Çözülen soru: 32") }!
+        XCTAssertEqual(lines[i + 1], "Çalışma süresi: 15 dk")
+        s.dailyStudy = OrderedMap([("2026-11-18", 59)])
+        XCTAssertFalse(ProgressContent(stats: s, settings: Settings(), now: now).report.text.contains("Çalışma süresi"))
+        s.dailyStudy = OrderedMap([("2026-11-16", 3600), ("2026-11-18", 1800)])
+        XCTAssertTrue(ProgressContent(stats: s, settings: Settings(), now: now).report.text.contains("Çalışma süresi: 1 sa 30 dk"))
     }
 
     /// Günlük süre kaydı: saklanır, eski kayıtta yok, cihaz payları toplanır

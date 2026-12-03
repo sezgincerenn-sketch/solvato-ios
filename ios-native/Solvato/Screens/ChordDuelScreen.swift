@@ -58,7 +58,7 @@ struct ChordDuelScreen: View {
 
     // MARK: Kurulum
     private var setup: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: Space.s3_5) {
             Text(DuelGame.intro)
                 .font(.ui(FontSize.sm))
                 .foregroundStyle(ThemeColor.textMuted.color)
@@ -73,12 +73,12 @@ struct ChordDuelScreen: View {
                     .foregroundStyle(ThemeColor.text.color)
                     .autocorrectionDisabled()
                     .accessibilityLabel("\(i + 1). oyuncunun adı")
-                    .padding(.vertical, 14)
-                    .padding(.horizontal, 16)
+                    .padding(.vertical, Space.s3_5)
+                    .padding(.horizontal, Space.s4)
                     .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.fillStrong.color))
                     .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(DuelGame.colors[i].color, lineWidth: 1.5))
             }
-            Text("Akor seviyesi").font(.ui(FontSize.md, .semibold)).foregroundStyle(ThemeColor.text.color).padding(.top, 6)
+            Text("Akor seviyesi").font(.ui(FontSize.md, .semibold)).foregroundStyle(ThemeColor.text.color).padding(.top, Space.s1_5)
             Segmented(value: level, options: (1...4).map { ($0, Chords.levelLabels[$0]!) }, columns: 4, size: .sm) { level = $0 }
             Spacer(minLength: 0)
             Button(action: start) {
@@ -87,14 +87,14 @@ struct ChordDuelScreen: View {
                     .lineHeight(1.5, size: FontSize.md)
                     .foregroundStyle(Brand.onPrimary.color)
                     .frame(maxWidth: .infinity)
-                    .padding(16)
+                    .padding(Space.s4)
                     .background(CSSLinearGradient(.primaryFlat).clipShape(RoundedRectangle(cornerRadius: Radius.lg)))
             }
             .buttonStyle(.plain)
         }
         .padding(.top, Space.s2)
-        .padding(.horizontal, 20)
-        .padding(.bottom, 24)
+        .padding(.horizontal, Space.s5)
+        .padding(.bottom, Space.s6)
         .scrollDismissesKeyboard(.interactively)
     }
 
@@ -115,8 +115,8 @@ struct ChordDuelScreen: View {
                 Spacer(minLength: 0)
                 Color.clear.frame(width: Touch.min, height: 1)
             }
-            .padding(.vertical, 4)
-            .padding(.horizontal, 14)
+            .padding(.vertical, Space.s1)
+            .padding(.horizontal, Space.s3_5)
             .background(ThemeColor.fill.color)
             DuelHalf(q: q, name: names[0], score: g.scores[0], color: DuelGame.colors[0], flipped: false, locked: g.locked[0], reveal: g.reveal, picked: g.picked[0]) {
                 pick(0, $0)
@@ -162,31 +162,31 @@ struct ChordDuelScreen: View {
 
     // MARK: Sonuç
     private func result(_ g: DuelGame) -> some View {
-        VStack(spacing: 10) {
+        VStack(spacing: Space.s2_5) {
             Text("Düello bitti").font(.ui(FontSize.md)).foregroundStyle(ThemeColor.textMuted.color)
             Text(g.resultTitle(names: names))
                 .font(.ui(FontSize.xxl, .heavy))
                 .foregroundStyle(g.winner.map { DuelGame.colors[$0].color } ?? ThemeColor.text.color)
                 .multilineTextAlignment(.center)
             Text(g.scoreText).font(.mono(FontSize.xl, .heavy)).foregroundStyle(ThemeColor.text.color)
-            HStack(spacing: 10) {
+            HStack(spacing: Space.s2_5) {
                 Button { model.back() } label: {
                     Text("Çık").font(.ui(FontSize.md, .bold)).lineHeight(1.5, size: FontSize.md).foregroundStyle(ThemeColor.textSecondary.color)
-                        .frame(maxWidth: .infinity).padding(14)
+                        .frame(maxWidth: .infinity).padding(Space.s3_5)
                         .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.fillStrong.color))
                         .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(ThemeColor.border.color, lineWidth: 1))
                 }
                 Button(action: start) {
                     Text("Rövanş").font(.ui(FontSize.md, .bold)).lineHeight(1.5, size: FontSize.md).foregroundStyle(Brand.onPrimary.color)
-                        .frame(maxWidth: .infinity).padding(14)
+                        .frame(maxWidth: .infinity).padding(Space.s3_5)
                         .background(CSSLinearGradient(.primaryFlat).clipShape(RoundedRectangle(cornerRadius: Radius.md)))
                 }
             }
             .buttonStyle(.plain)
             .frame(maxWidth: 320)
-            .padding(.top, 16)
+            .padding(.top, Space.s4)
         }
-        .padding(24)
+        .padding(Space.s6)
     }
 
     private func exitDialog(_ g: DuelGame) -> some View {
@@ -198,19 +198,19 @@ struct ChordDuelScreen: View {
                     .font(.ui(FontSize.sm))
                     .foregroundStyle(ThemeColor.textMuted.color)
                     .multilineTextAlignment(.center)
-                    .padding(.top, 6)
-                    .padding(.bottom, 16)
-                HStack(spacing: 10) {
+                    .padding(.top, Space.s1_5)
+                    .padding(.bottom, Space.s4)
+                HStack(spacing: Space.s2_5) {
                     AppButton("Devam et", block: true) { confirmExit = false }
                     AppButton("Çık", variant: .secondary, block: true) { model.back() }
                 }
             }
-            .padding(20)
+            .padding(Space.s5)
             .frame(maxWidth: 340)
             .background(RoundedRectangle(cornerRadius: Radius.lg).fill(ThemeColor.surface.color))
             .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(ThemeColor.border.color, lineWidth: 1))
             .popInOnAppear()
-            .padding(24)
+            .padding(Space.s6)
             // Kap adlı bir grup; içindeki düğmeler ayrı ayrı erişilebilir kalır
             .accessibilityElement(children: .contain)
             .accessibilityAddTraits(.isModal)
@@ -232,7 +232,7 @@ private struct DuelHalf: View {
     let onPick: (String) -> Void
 
     var body: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: Space.s2) {
             HStack {
                 Text(name).font(.ui(FontSize.md, .heavy)).foregroundStyle(color.color)
                 Spacer(minLength: 0)
@@ -246,20 +246,20 @@ private struct DuelHalf: View {
                     MultiPianoView(
                         keys: Piano.multiKeys(selected: [], correctKeys: [], showResult: false, lit: Chords.litKeys(q.chord)), disabled: true
                     ) { _ in }
-                    .padding(.top, 4)
-                    .padding(.horizontal, 6)
-                    .padding(.bottom, 18)
+                    .padding(.top, Space.s1)
+                    .padding(.horizontal, Space.s1_5)
+                    .padding(.bottom, Space.s4)
                     .scaleEffect(0.92)
                 }
             }
             .frame(maxHeight: .infinity)
             .clipShape(RoundedRectangle(cornerRadius: Radius.md))
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 6), GridItem(.flexible(), spacing: 6)], spacing: 6) {
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: Space.s1_5), GridItem(.flexible(), spacing: Space.s1_5)], spacing: Space.s1_5) {
                 ForEach(q.options, id: \.id) { o in option(o) }
             }
         }
-        .padding(.vertical, 10)
-        .padding(.horizontal, 14)
+        .padding(.vertical, Space.s2_5)
+        .padding(.horizontal, Space.s3_5)
         // İki oyuncunun alanı göz ucuyla ayrışsın (Ceren, 2 Aralık): alttaki oyuncu (1.) açık mor zeminde, üstteki
         // ekranın kendi zemininde
         .background(flipped ? Color.clear : PaletteColor.violet500.opacity(0.14))
@@ -281,8 +281,8 @@ private struct DuelHalf: View {
             .foregroundStyle(ThemeColor.textSoft.color)
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 10)
-            .padding(.horizontal, 6)
+            .padding(.vertical, Space.s2_5)
+            .padding(.horizontal, Space.s1_5)
             .background(RoundedRectangle(cornerRadius: Radius.md).fill(bg))
             .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(bd, lineWidth: 1))
             .opacity(locked && !reveal ? 0.45 : 1)

@@ -384,6 +384,13 @@ public final class AppModel {
         track(.roundEnd(kind: .duel, topic: "chords", level: level, questions: questions, correct: correct, seconds: 0, wrongNotes: []))
     }
 
+    // MARK: Gizlilik onayı
+    /// Tanıtımın girişinde "Gizlilik politikasını okudum, onaylıyorum" işaretli mi (bu kurulumda bir kez)
+    public var privacyAccepted: Bool { persistence.privacyConsent() != nil }
+
+    /// Onay işaretlendi ya da kaldırıldı: işaretlendiği gün saklanır
+    public func setPrivacyAccepted(_ on: Bool) { persistence.setPrivacyConsent(on ? now.todayKey : nil) }
+
     // MARK: Çalışma süresi
     /// Ekran ya da uygulamanın ön planda olup olmadığı değişti: o ana kadarki süre eklenir; şimdiki ekran sayılıyorsa
     /// ve uygulama öndeyse saat yeniden başlar. AppRoot ekran değişiminde ve uygulama arka plana geçince çağırır.

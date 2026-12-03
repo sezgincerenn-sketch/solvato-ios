@@ -51,6 +51,7 @@ struct Logo: View {
         let fontSize = (size * 0.82).rounded()
         HStack(spacing: (size * 0.3).rounded()) {
             LogoMark(size: size)
+            // Logo çizimi: harf arası 1 pt, ölçekten değil
             HStack(alignment: .firstTextBaseline, spacing: 1) {
                 Text("Solf")
                     .font(.uiFixed(fontSize, .heavy))

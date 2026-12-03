@@ -74,7 +74,7 @@ struct ScreenHeader<Right: View>: View {
     @ViewBuilder var right: Right
 
     var body: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: Space.s2_5) {
             if let onBack { BackButton(action: onBack) }
             Text(title)
                 .font(.ui(FontSize.xl, .heavy))
@@ -129,7 +129,7 @@ struct ToastView: View {
                 .lineLimit(multiline ? 3 : 1)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: !multiline, vertical: true)
-                .padding(.vertical, 10)
+                .padding(.vertical, Space.s2_5)
                 .padding(.horizontal, Space.s4)
                 .background(RoundedRectangle(cornerRadius: Radius.md).fill(PaletteColor.violet950.color))
                 .shadow(BoxShadow.raised)
@@ -181,7 +181,7 @@ struct TopicLink: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 14) {
+            HStack(spacing: Space.s3_5) {
                 Icon(icon, size: 22)
                     .foregroundStyle(color.text.color)
                     .frame(width: 44, height: 44)
@@ -194,7 +194,7 @@ struct TopicLink: View {
                         // inset 0 1px 0 rgba(255,255,255,0.06)
                         PaletteColor.white.opacity(0.06).frame(height: 1).padding(.horizontal, Radius.md / 2)
                     }
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: Space.s0_5) {
                     Text(title).font(.ui(FontSize.md, .semibold)).foregroundStyle(ThemeColor.text.color)
                     Text(sub).font(.ui(FontSize.sm)).foregroundStyle(ThemeColor.textMuted.color)
                 }
@@ -211,10 +211,10 @@ struct TopicLink: View {
                     PlayChip()
                 }
             }
-            .padding(.vertical, 10)
-            .padding(.horizontal, 16)
-            .background(RoundedRectangle(cornerRadius: 16).fill(ThemeColor.fill.color))
-            .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(ThemeColor.border.color, lineWidth: 1))
+            .padding(.vertical, Space.s2_5)
+            .padding(.horizontal, Space.s4)
+            .background(RoundedRectangle(cornerRadius: Radius.mdPlus).fill(ThemeColor.fill.color))
+            .overlay(RoundedRectangle(cornerRadius: Radius.mdPlus).strokeBorder(ThemeColor.border.color, lineWidth: 1))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -233,19 +233,19 @@ struct ExitConfirm: View {
         ZStack {
             ThemeColor.scrim.color.ignoresSafeArea().onTapGesture {}
             VStack(alignment: .leading, spacing: 0) {
-                Text(title).font(.ui(FontSize.md, .bold)).foregroundStyle(ThemeColor.text.color).padding(.bottom, 6)
+                Text(title).font(.ui(FontSize.md, .bold)).foregroundStyle(ThemeColor.text.color).padding(.bottom, Space.s1_5)
                 Text(text)
                     .font(.ui(FontSize.sm))
                     .lineSpacing(FontSize.sm * 0.5 - 4)
                     .foregroundStyle(ThemeColor.textMuted.color)
-                    .padding(.bottom, 16)
-                HStack(spacing: 10) {
+                    .padding(.bottom, Space.s4)
+                HStack(spacing: Space.s2_5) {
                     Button(action: onStay) {
                         Text("Devam et")
                             .font(.ui(FontSize.sm, .bold))
                             .foregroundStyle(Brand.onPrimary.color)
                             .frame(maxWidth: .infinity)
-                            .padding(13)
+                            .padding(Space.s3)
                             .background(CSSLinearGradient(.primaryFlat).clipShape(RoundedRectangle(cornerRadius: Radius.md)))
                     }
                     Button(action: onExit) {
@@ -253,18 +253,18 @@ struct ExitConfirm: View {
                             .font(.ui(FontSize.sm, .bold))
                             .foregroundStyle(ThemeColor.textSecondary.color)
                             .frame(maxWidth: .infinity)
-                            .padding(13)
+                            .padding(Space.s3)
                             .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.fillStrong.color))
                             .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(ThemeColor.border.color, lineWidth: 1))
                     }
                 }
                 .buttonStyle(.plain)
             }
-            .padding(20)
+            .padding(Space.s5)
             .frame(maxWidth: 320)
             .background(RoundedRectangle(cornerRadius: Radius.lg).fill(ThemeColor.surface.color))
             .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(ThemeColor.border.color, lineWidth: 1))
-            .padding(24)
+            .padding(Space.s6)
         }
         // Kap adlı bir grup; içindeki düğmeler ayrı ayrı erişilebilir kalır
         .accessibilityElement(children: .contain)

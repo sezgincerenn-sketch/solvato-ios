@@ -15,11 +15,11 @@ struct StaffStudyLesson: View {
 
     var body: some View {
         let color = NoteColors.byName[st.note.name]
-        VStack(spacing: 16) {
+        VStack(spacing: Space.s4) {
             if st.accidentalsMode {
                 Segmented(value: st.acc ?? .sharp, options: [(Accidental.sharp, "♯ Diyez"), (.flat, "♭ Bemol")], size: .sm) { st.setAcc($0) }
             }
-            HStack(spacing: 10) {
+            HStack(spacing: Space.s2_5) {
                 arrow("‹", "Önceki nota") { go(-1) }
                 VStack(spacing: 0) {
                     Text(st.counter).font(.mono(FontSize.xs)).foregroundStyle(ThemeColor.textSubtle.color)
@@ -31,14 +31,14 @@ struct StaffStudyLesson: View {
                 .frame(maxWidth: .infinity)
                 arrow("›", "Sonraki nota") { go(1) }
             }
-            VStack(alignment: .leading, spacing: 16) {
-                HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: Space.s4) {
+                HStack(spacing: Space.s3) {
                     Text(st.badge)
                         .font(.uiFixed(FontSize.lg, .heavy))
                         .foregroundStyle(color?.color ?? ThemeColor.violetText.color)
                         .frame(width: 44, height: 44)
                         .background(RoundedRectangle(cornerRadius: Radius.md).fill((color ?? .violet600).opacity(Double(0x22) / 255)))
-                    VStack(alignment: .leading, spacing: 2) {
+                    VStack(alignment: .leading, spacing: Space.s0_5) {
                         Text(st.title).font(.ui(FontSize.md, .bold)).foregroundStyle(ThemeColor.textSoft.color)
                         Text(st.desc).font(.ui(FontSize.sm)).foregroundStyle(ThemeColor.textMuted.color)
                             .fixedSize(horizontal: false, vertical: true)
@@ -52,7 +52,7 @@ struct StaffStudyLesson: View {
                     .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(ThemeColor.border.color, lineWidth: 1))
                 MiniPiano(st: st, color: (color ?? .violet400).rgba) { n, o, sharp in st.pick(n, o, sharp: sharp) }
             }
-            .padding(20)
+            .padding(Space.s5)
             .background(RoundedRectangle(cornerRadius: Radius.lg).fill(ThemeColor.surface.color))
             .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(ThemeColor.border.color, lineWidth: 1))
         }
@@ -92,15 +92,15 @@ private struct MiniPiano: View {
 
     var body: some View {
         let hi = st.highlighted
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: Space.s1_5) {
             HStack {
                 Text("Piyanoda:").font(.ui(FontSize.sm)).foregroundStyle(ThemeColor.textMuted.color)
                 Spacer(minLength: 0)
                 Text(st.keyName)
                     .font(.ui(FontSize.sm, .bold))
                     .foregroundStyle(color.color)
-                    .padding(.vertical, 3)
-                    .padding(.horizontal, 10)
+                    .padding(.vertical, Space.s0_5)
+                    .padding(.horizontal, Space.s2_5)
                     .background(RoundedRectangle(cornerRadius: Radius.sm).fill(color.opacity(Double(0x22) / 255).color))
                     .overlay(RoundedRectangle(cornerRadius: Radius.sm).strokeBorder(color.opacity(Double(0x55) / 255).color, lineWidth: 1))
             }
@@ -120,7 +120,7 @@ private struct MiniPiano: View {
                                     .foregroundStyle(on ? PaletteColor.white.color : ok ? PaletteColor.slate600.color : PaletteColor.slate500.color)
                                     .lineLimit(1)
                                     .minimumScaleFactor(0.5)
-                                    .padding(.bottom, 4)
+                                    .padding(.bottom, Space.s1)
                             }
                             .overlay(SidesAndBottom().stroke(PaletteColor.slate400.color, lineWidth: 1))
                         }
@@ -178,7 +178,7 @@ struct MnemonicsLesson: View {
     let clef: Clef
 
     var body: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: Space.s3) {
             ForEach(Mnemonics.cards(clef), id: \.title) { MnemonicCardView(card: $0, clef: clef) }
         }
     }
@@ -197,20 +197,20 @@ private struct MnemonicCardView: View {
                     // Notalar 260 ms arayla (web MemoCard playAll)
                     Sound.play(Sounds.notes(card.pitches(clef), gap: 0.26))
                 } label: {
-                    HStack(spacing: 5) {
+                    HStack(spacing: Space.s1) {
                         Icon(.speaker, size: 14)
                         Text("Dinle").font(.ui(FontSize.sm, .bold))
                     }
                     .foregroundStyle(ThemeColor.violetText.color)
-                    .padding(.vertical, 6)
-                    .padding(.horizontal, 10)
+                    .padding(.vertical, Space.s1_5)
+                    .padding(.horizontal, Space.s2_5)
                     .background(RoundedRectangle(cornerRadius: Radius.sm).fill(PaletteColor.violet500.opacity(0.12)))
                     .overlay(RoundedRectangle(cornerRadius: Radius.sm).strokeBorder(PaletteColor.violet500.opacity(0.3), lineWidth: 1))
                 }
                 .buttonStyle(.plain)
                 .accessibilityLabel("Notaları sırayla çal")
             }
-            .padding(.bottom, 4)
+            .padding(.bottom, Space.s1)
             DrawingView(drawing: Mnemonics.staff(card, clef: clef))
                 // Notaya dokununca çalar (web MemoCard: her notanın <g onClick>'i); çizim 300×118 kutuya sığdırılmış
                 .overlay {
@@ -232,12 +232,12 @@ private struct MnemonicCardView: View {
                 .foregroundStyle(ThemeColor.textSecondary.color)
                 .lineHeight(1.4, size: FontSize.md)
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(.top, 6)
-            keyboard.padding(.top, 10)
+                .padding(.top, Space.s1_5)
+            keyboard.padding(.top, Space.s2_5)
         }
-        .padding(.top, 14)
-        .padding(.horizontal, 14)
-        .padding(.bottom, 16)
+        .padding(.top, Space.s3_5)
+        .padding(.horizontal, Space.s3_5)
+        .padding(.bottom, Space.s4)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(RoundedRectangle(cornerRadius: Radius.lg).fill(ThemeColor.surface.color))
         .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(ThemeColor.border.color, lineWidth: 1))
@@ -274,7 +274,7 @@ private struct MnemonicCardView: View {
                                 Rectangle().fill(c?.color ?? PaletteColor.slate50.color)
                                 Text(n).font(.uiFixed(FontSize.xs, .heavy))
                                     .foregroundStyle(c != nil ? PaletteColor.slate900.color : ThemeColor.textMuted.color)
-                                    .padding(.bottom, 3)
+                                    .padding(.bottom, Space.s0_5)
                             }
                             .overlay(SidesAndBottom().stroke(PaletteColor.slate400.color, lineWidth: 1))
                         }
@@ -303,12 +303,12 @@ struct AccidentalMemoView: View {
     @State private var active: String?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: Space.s2_5) {
             Text("DİYEZ ♯ VE BEMOL ♭")
                 .font(.ui(FontSize.xs, .bold))
                 .tracking(em: 0.08, size: FontSize.xs)
                 .foregroundStyle(ThemeColor.textMuted.color)
-            VStack(spacing: 8) {
+            VStack(spacing: Space.s2) {
                 card {
                     cardTitle("Kural")
                     (Text("♯ diyez notayı yarım ses ") + Text("yükseltir").font(.ui(FontSize.sm, .bold))
@@ -320,16 +320,16 @@ struct AccidentalMemoView: View {
                     cardTitle("Diyez ve bemol sırası")
                     order(AccidentalMemoContent.sharpOrder, "♯")
                     order(AccidentalMemoContent.flatOrder, "♭")
-                    Text("Bemol sırası, diyez sırasının tersidir.").modifier(BodyText(color: ThemeColor.textMuted.color)).padding(.top, 6)
+                    Text("Bemol sırası, diyez sırasının tersidir.").modifier(BodyText(color: ThemeColor.textMuted.color)).padding(.top, Space.s1_5)
                 }
                 card {
                     cardTitle("Siyah tuşlar — dokun ve dinle")
                     Text("Her siyah tuşun iki adı vardır (aynı ses).").modifier(BodyText())
                     // Web flex "1 1 30%": satırda 3 düğme, son satırdakiler kalan genişliğe yayılır (5 tuş: 3 + 2)
                     let keys = AccidentalMemoContent.blackKeys
-                    VStack(spacing: 8) {
+                    VStack(spacing: Space.s2) {
                     ForEach(Array(stride(from: 0, to: keys.count, by: 3)), id: \.self) { row in
-                    HStack(spacing: 8) {
+                    HStack(spacing: Space.s2) {
                         ForEach(keys[row..<min(row + 3, keys.count)], id: \.self) { k in
                             Button {
                                 active = k
@@ -341,8 +341,8 @@ struct AccidentalMemoView: View {
                                     .lineLimit(1)
                                     .minimumScaleFactor(0.8)
                                     .frame(maxWidth: .infinity)
-                                    .padding(.vertical, 12)
-                                    .padding(.horizontal, 6)
+                                    .padding(.vertical, Space.s3)
+                                    .padding(.horizontal, Space.s1_5)
                                     .background(
                                         RoundedRectangle(cornerRadius: Radius.md)
                                             .fill(active == k ? PaletteColor.violet600.opacity(0.3) : ThemeColor.bg.color))
@@ -355,7 +355,7 @@ struct AccidentalMemoView: View {
                     }
                     }
                     }
-                    .padding(.top, 8)
+                    .padding(.top, Space.s2)
                 }
             }
         }
@@ -378,24 +378,24 @@ struct AccidentalMemoView: View {
 
     private func card<C: View>(@ViewBuilder _ c: () -> C) -> some View {
         VStack(alignment: .leading, spacing: 0) { c() }
-            .padding(.vertical, 14)
-            .padding(.horizontal, 16)
+            .padding(.vertical, Space.s3_5)
+            .padding(.horizontal, Space.s4)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.surface.color))
             .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(ThemeColor.border.color, lineWidth: 1))
     }
 
     private func order(_ names: [String], _ sym: String) -> some View {
-        FlowLayout(spacing: 6) {
+        FlowLayout(spacing: Space.s1_5) {
             ForEach(names, id: \.self) { n in
                 Text(n + sym)
                     .font(.ui(FontSize.sm, .bold))
                     .foregroundStyle(ThemeColor.violetTextSoft.color)
-                    .padding(.vertical, 6)
-                    .padding(.horizontal, 10)
+                    .padding(.vertical, Space.s1_5)
+                    .padding(.horizontal, Space.s2_5)
                     .background(RoundedRectangle(cornerRadius: Radius.sm).fill(PaletteColor.violet600.opacity(0.18)))
             }
         }
-        .padding(.top, 6)
+        .padding(.top, Space.s1_5)
     }
 }

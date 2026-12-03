@@ -92,7 +92,7 @@ struct TeacherScreen: View {
             muted("Seçimlerini yap, kodu öğrencine gönder. Her öğrenciye ya da her döneme ayrı kod verebilirsin.")
 
             label("Konular")
-            FlowLayout(spacing: 8) {
+            FlowLayout(spacing: Space.s2) {
                 Chip("Hepsi", selected: TeacherCode.allTopics(setup.topics)) { setup.topics = [] }
                 ForEach(TeacherCode.topics, id: \.key) { t in
                     Chip(t.label, selected: TeacherFlow.topicSelected(t.key, in: setup.topics)) {
@@ -114,7 +114,7 @@ struct TeacherScreen: View {
             label("Tuşlarda nota adları")
             Segmented(value: setup.keyLabels, options: [(false, "Gizli"), (true, "Görünür")], size: .sm) { setup.keyLabels = $0 }
 
-            VStack(spacing: 4) {
+            VStack(spacing: Space.s1) {
                 muted("Öğrencinin gireceği kod", size: FontSize.xs)
                 Text(teacherCode)
                     .font(.mono(FontSize.xxl, .heavy))
@@ -147,7 +147,7 @@ struct TeacherScreen: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .padding(.leading, 18)
+        .padding(.leading, Space.s4)
     }
 
     private func title(_ t: String) -> some View {

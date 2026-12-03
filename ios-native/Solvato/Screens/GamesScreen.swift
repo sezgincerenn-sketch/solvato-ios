@@ -61,7 +61,7 @@ struct GamesListScreen: View {
                     Text(sub).font(.ui(FontSize.sm)).foregroundStyle(ThemeColor.textMuted.color).lineHeight(1.5, size: FontSize.sm)
                         .fixedSize(horizontal: false, vertical: true)
                     if let status {
-                        Text(status).font(.mono(FontSize.xs, .bold)).foregroundStyle(ThemeColor.textSubtle.color).padding(.top, 4)
+                        Text(status).font(.mono(FontSize.xs, .bold)).foregroundStyle(ThemeColor.textSubtle.color).padding(.top, Space.s1)
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -138,7 +138,7 @@ struct ChallengeGameScreen: View {
                 VStack(alignment: .leading, spacing: Space.s3) {
                     Text("Yeni meydan okuma").font(.ui(FontSize.md, .bold)).foregroundStyle(ThemeColor.text.color)
                     muted("Konuyu seç, \(Games.length) soruyu çöz. Sonunda arkadaşına göndereceğin bir kod çıkar.")
-                    FlowLayout(spacing: 6) {
+                    FlowLayout(spacing: Space.s1_5) {
                         ForEach(GameCategory.allCases, id: \.self) { c in
                             Chip(c.label, selected: category == c) { category = c }
                         }
@@ -178,7 +178,7 @@ struct GameResultScreen: View {
         if let c = model.gameResult {
             GeometryReader { geo in
                 ScrollView {
-                    VStack(spacing: 14) {
+                    VStack(spacing: Space.s3_5) {
                         IconBadge(name: icon(c.badge), color: c.badgeColor, size: .lg, glow: true)
                         VStack(spacing: Space.s1) {
                             Text(c.title)
@@ -203,7 +203,7 @@ struct GameResultScreen: View {
                         .frame(maxWidth: 360)
                         .padding(.top, Space.s2)
                     }
-                    .padding(.top, 36)
+                    .padding(.top, Space.s9)
                     .padding(.horizontal, Space.s5)
                     .padding(.bottom, Space.s6)
                     .frame(maxWidth: .infinity, minHeight: geo.size.height)
@@ -227,7 +227,7 @@ struct GameResultScreen: View {
         case .daily:
             ScoreRing(value: c.correct, max: Games.length, caption: "doğru")
             Marks(results: c.marks)
-            HStack(spacing: 10) {
+            HStack(spacing: Space.s2_5) {
                 StatTile(value: Games.formatSeconds(c.sec), label: "Süre")
                 StatTile(value: "\(c.dailyStreak) gün", label: "Seri")
             }
@@ -241,7 +241,7 @@ struct GameResultScreen: View {
         case let .newChallenge(code):
             ScoreRing(value: c.correct, max: Games.length, caption: "doğru")
             Marks(results: c.marks)
-            VStack(spacing: 2) {
+            VStack(spacing: Space.s0_5) {
                 Text("MEYDAN OKUMA KODU")
                     .font(.ui(FontSize.xs, .bold))
                     .tracking(em: Tracking.label, size: FontSize.xs)
@@ -256,7 +256,7 @@ struct GameResultScreen: View {
                     .foregroundStyle(ThemeColor.textMuted.color)
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 14)
+            .padding(.vertical, Space.s3_5)
             .padding(.horizontal, Space.s4)
             .background(RoundedRectangle(cornerRadius: Radius.lg).fill(PaletteColor.violet500.opacity(0.1)))
             .overlay(
@@ -264,7 +264,7 @@ struct GameResultScreen: View {
                     .strokeBorder(PaletteColor.violet400.opacity(0.55), style: StrokeStyle(lineWidth: 1, dash: [3, 3])))
             .frame(maxWidth: 360)
         case let .compare(o, win):
-            HStack(spacing: 10) {
+            HStack(spacing: Space.s2_5) {
                 player("Sen", c.correct, c.sec, win == true)
                 player("Arkadaşın", o.correct, o.sec, win == false)
             }
@@ -278,7 +278,7 @@ struct GameResultScreen: View {
     }
 
     private func player(_ label: String, _ correct: Int, _ sec: Int, _ winner: Bool) -> some View {
-        VStack(spacing: 2) {
+        VStack(spacing: Space.s0_5) {
             Text(label).font(.ui(FontSize.sm, .bold)).foregroundStyle(winner ? ThemeColor.violetTextSoft.color : ThemeColor.textMuted.color)
             ScoreRing(value: correct, max: Games.length, size: 104, caption: "doğru")
             Text(Games.formatSeconds(sec)).font(.ui(FontSize.sm)).foregroundStyle(ThemeColor.textMuted.color)
@@ -296,7 +296,7 @@ private struct Marks: View {
     let results: [Bool]
 
     var body: some View {
-        HStack(spacing: 5) {
+        HStack(spacing: Space.s1) {
             ForEach(Array(results.enumerated()), id: \.offset) { _, ok in
                 RoundedRectangle(cornerRadius: Radius.xs)
                     .fill(ok ? PaletteColor.green500.color : PaletteColor.red500.color)

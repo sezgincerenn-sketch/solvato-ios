@@ -5,7 +5,8 @@
 // Hesap açıkken (hesap.md Revize 1) tanıtımdan önce karşılama ekranı (Misafir / Google / Apple; AccountWelcome): Misafir
 // → tanıtım; var olan hesap → tanıtım atlanır; yeni hesap → yaş sorusu, sonra tanıtım ("Adın" Apple/Google adıyla dolu).
 // Kullanım verisi (analitik.md): Ayarların'ın en altında Gizlilik kartı ("Uygulamayı geliştirmemize yardım et", açık
-// gelir); her adım ve tanıtımın nasıl bittiği kullanım olayı olur.
+// gelir); her adım ve tanıtımın nasıl bittiği kullanım olayı olur. Girişte "Gizlilik politikasını okudum, onaylıyorum"
+// kutusu (avukat önerisi, 3 Aralık): işaretlenmeden "Başla" ve "Atla" çalışmaz; altındaki bağlantı gizlilik metnini açar.
 import SolvatoCore
 import SwiftUI
 import UIKit
@@ -30,11 +31,15 @@ struct OnboardingScreen: View {
     @Environment(AnalyticsService.self) private var analytics
     /// Gizlilik kartındaki anahtar (Ayarların'da "Devam"la kaydedilir)
     @State private var share = true
+    /// Girişteki gizlilik onayı (işaretlendiği gün AppModel'de saklanır)
+    @State private var accepted: Bool
+    @State private var showPrivacy = false
 
     init(model: AppModel, onDone: @escaping (OnboardingEnd) -> Void) {
         self.model = model
         self.onDone = onDone
         _role = State(initialValue: OnboardingFlow.initialRole(model.settings))
+        _accepted = State(initialValue: model.privacyAccepted)
     }
 
     private static let levels: [(label: String, sub: String, level: Int)] = [
@@ -72,9 +77,9 @@ struct OnboardingScreen: View {
                 }
             }
             .onAppear { if welcome == nil { welcome = showsWelcome } }
-            .padding(.top, 20)
-            .padding(.horizontal, 20)
-            .padding(.bottom, 24)
+            .padding(.top, Space.s5)
+            .padding(.horizontal, Space.s5)
+            .padding(.bottom, Space.s6)
             .frame(maxWidth: Metrics.tabletColumn)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(ThemeColor.bg.color.ignoresSafeArea())
@@ -110,7 +115,7 @@ struct OnboardingScreen: View {
                     .disabled(!showsBack)
                     .accessibilityHidden(!showsBack)
                 Spacer(minLength: 8)
-                HStack(spacing: 6) {
+                HStack(spacing: Space.s1_5) {
                     ForEach(OnboardingFlow.steps, id: \.self) { k in
                         Capsule()
                             .fill(k.rawValue <= step.rawValue ? PaletteColor.violet500.color : ThemeColor.fillStronger.color)
@@ -120,22 +125,26 @@ struct OnboardingScreen: View {
                 .accessibilityHidden(true)
                 Spacer(minLength: 8)
                 if step != .done {
+                    // Girişte gizlilik onayı işaretlenmeden atlanamaz
+                    let canSkip = step != .intro || accepted
                     Button("Atla") { onDone(.skipped) }
                         .font(.ui(FontSize.md))
                         .foregroundStyle(ThemeColor.textMuted.color)
-                        .padding(.vertical, 10)
-                        .padding(.horizontal, 4)
+                        .padding(.vertical, Space.s2_5)
+                        .padding(.horizontal, Space.s1)
+                        .disabled(!canSkip)
+                        .opacity(canSkip ? 1 : 0.4)
                 } else {
                     Color.clear.frame(width: 44, height: 1)
                 }
             }
             .frame(minHeight: 44)
-            .padding(.bottom, 6)
+            .padding(.bottom, Space.s1_5)
             content.frame(maxHeight: .infinity, alignment: .top)
         }
-        .padding(.top, 20)
-        .padding(.horizontal, 20)
-        .padding(.bottom, 24)
+        .padding(.top, Space.s5)
+        .padding(.horizontal, Space.s5)
+        .padding(.bottom, Space.s6)
         .frame(maxWidth: Metrics.tabletColumn)
         .frame(maxWidth: .infinity)
         .background(ThemeColor.bg.color.ignoresSafeArea())
@@ -151,7 +160,7 @@ struct OnboardingScreen: View {
         case .intro:
             VStack(spacing: 0) {
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 18) {
+                    VStack(alignment: .leading, spacing: Space.s4) {
                         Logo(size: 48)
                         Text(OnboardingFlow.introTitle)
                             .font(.ui(FontSize.xxl, .heavy))
@@ -165,9 +174,9 @@ struct OnboardingScreen: View {
                             .lineHeight(1.5, size: FontSize.md)
                             .fixedSize(horizontal: false, vertical: true)
                         // Basılacakmış gibi görünmeyen düz liste: çerçeve, zemin ve gölge yok; VoiceOver tek öğe
-                        VStack(alignment: .leading, spacing: 10) {
+                        VStack(alignment: .leading, spacing: Space.s2_5) {
                             ForEach(Array(OnboardingFlow.features.enumerated()), id: \.offset) { i, label in
-                                HStack(spacing: 12) {
+                                HStack(spacing: Space.s3) {
                                     Text(verbatim: Self.featureGlyphs[i].glyph)
                                         .font(.ui(FontSize.lg))
                                         .foregroundStyle(Self.featureGlyphs[i].color.color)
@@ -184,16 +193,17 @@ struct OnboardingScreen: View {
                             .textContentType(.givenName)
                             .submitLabel(.done)
                             .onChange(of: name) { _, v in if v.count > 24 { name = String(v.prefix(24)) } }
-                            .padding(.vertical, 14)
-                            .padding(.horizontal, 16)
+                            .padding(.vertical, Space.s3_5)
+                            .padding(.horizontal, Space.s4)
                             .background(RoundedRectangle(cornerRadius: Radius.lg).fill(ThemeColor.fillStrong.color))
                             .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(ThemeColor.borderStrong.color, lineWidth: 1))
-                            .padding(.top, 6)
+                            .padding(.top, Space.s1_5)
                             .accessibilityLabel("Adın (isteğe bağlı)")
+                        consent
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.top, 12)
-                    .padding(.bottom, 18)
+                    .padding(.top, Space.s3)
+                    .padding(.bottom, Space.s4)
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 .scrollDismissesKeyboard(.interactively)
@@ -201,10 +211,12 @@ struct OnboardingScreen: View {
                     model.settings.name = name.trimmingCharacters(in: .whitespacesAndNewlines)
                     next()
                 }
+                .disabled(!accepted)
+                .opacity(accepted ? 1 : 0.45)
             }
         case .teacher:
-            VStack(alignment: .leading, spacing: 12) {
-                title("Bir öğretmenle mi çalışıyorsun?").padding(.bottom, 6)
+            VStack(alignment: .leading, spacing: Space.s3) {
+                title("Bir öğretmenle mi çalışıyorsun?").padding(.bottom, Space.s1_5)
                 ForEach(OnboardingFlow.roles, id: \.title) { r in
                     ChoiceCard(selected: role == r.role, title: r.title, sub: r.sub, action: { role = r.role }) { EmptyView() }
                 }
@@ -230,7 +242,7 @@ struct OnboardingScreen: View {
         case .setup:
             VStack(alignment: .leading, spacing: 0) {
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 12) {
+                    VStack(alignment: .leading, spacing: Space.s3) {
                         title("Ayarların")
                         bodyText("Hepsini sonra Ayarlar'dan değiştirebilirsin.")
                         sectionTitle("Hangi anahtarı okuyorsun?")
@@ -265,8 +277,8 @@ struct OnboardingScreen: View {
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.top, 8)
-                    .padding(.bottom, 18)
+                    .padding(.top, Space.s2)
+                    .padding(.bottom, Space.s4)
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 primary("Devam") {
@@ -291,8 +303,8 @@ struct OnboardingScreen: View {
         case .done:
             VStack(spacing: 0) {
                 Spacer()
-                SolfieSays(text: "Her gün birlikte çalışalım!", size: 104, pose: .cheer).padding(.bottom, 22)
-                title("Hazırsın").padding(.bottom, 12)
+                SolfieSays(text: "Her gün birlikte çalışalım!", size: 104, pose: .cheer).padding(.bottom, Space.s5)
+                title("Hazırsın").padding(.bottom, Space.s3)
                 Text(verbatim: "Günde \(goal) soru yeter. Doğru cevapladıkça yeni sorular açılır.")
                     .font(.ui(FontSize.md))
                     .lineHeight(1.55, size: FontSize.md)
@@ -306,13 +318,61 @@ struct OnboardingScreen: View {
         }
     }
 
+    /// Gizlilik onayı: işaret kutusu ve altında metni açan bağlantı
+    private var consent: some View {
+        VStack(alignment: .leading, spacing: Space.s1_5) {
+            Button {
+                accepted.toggle()
+                model.setPrivacyAccepted(accepted)
+            } label: {
+                HStack(alignment: .top, spacing: Space.s3) {
+                    ZStack {
+                        RoundedRectangle(cornerRadius: Radius.sm)
+                            .fill(accepted ? PaletteColor.violet500.color : ThemeColor.fillStrong.color)
+                        RoundedRectangle(cornerRadius: Radius.sm)
+                            .strokeBorder(accepted ? PaletteColor.violet500.color : ThemeColor.borderStrong.color, lineWidth: 1.5)
+                        if accepted { Icon(.check, size: 14, strokeWidth: 3).foregroundStyle(PaletteColor.white.color) }
+                    }
+                    .frame(width: 24, height: 24)
+                    Text(OnboardingFlow.consentText)
+                        .font(.ui(FontSize.md, .semibold))
+                        .foregroundStyle(ThemeColor.text.color)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(OnboardingFlow.consentLabel)
+            .accessibilityAddTraits(accepted ? .isSelected : [])
+            Button(OnboardingFlow.consentLink + " ›") { showPrivacy = true }
+                .font(.ui(FontSize.sm, .semibold))
+                .foregroundStyle(ThemeColor.violetText.color)
+                .padding(.leading, Space.s9)
+                .frame(minHeight: 44, alignment: .leading)
+                .accessibilityLabel(OnboardingFlow.consentLink)
+        }
+        .padding(.top, Space.s1)
+        .sheet(isPresented: $showPrivacy) {
+            NavigationStack {
+                LegalScreen(model: model, page: .privacy)
+                    .navigationTitle("Gizlilik")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .topBarTrailing) { Button(AccountText.close) { showPrivacy = false } }
+                    }
+            }
+        }
+    }
+
     private func title(_ s: String) -> some View {
         Text(s).font(.ui(FontSize.xl, .heavy)).tracking(em: -0.03, size: FontSize.xl).foregroundStyle(ThemeColor.text.color)
             .accessibilityAddTraits(.isHeader)
     }
 
     private func sectionTitle(_ s: String) -> some View {
-        Text(s).font(.ui(FontSize.md, .bold)).foregroundStyle(ThemeColor.text.color).padding(.top, 10)
+        Text(s).font(.ui(FontSize.md, .bold)).foregroundStyle(ThemeColor.text.color).padding(.top, Space.s2_5)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityAddTraits(.isHeader)
     }
@@ -330,7 +390,7 @@ private func primary(_ title: String, action: @escaping () -> Void) -> some View
             .font(.ui(FontSize.md, .bold))
             .foregroundStyle(PaletteColor.violet100.color)
             .frame(maxWidth: .infinity)
-            .padding(16)
+            .padding(Space.s4)
             .background(CSSLinearGradient(.primaryFlat).clipShape(RoundedRectangle(cornerRadius: Radius.lg)))
             .shadow(color: PaletteColor.violet600.opacity(0.45), radius: 10, y: 4)
     }
@@ -357,7 +417,7 @@ private struct TryStep: View {
     @State private var picked: String?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: Space.s3_5) {
             Text(title).font(.ui(FontSize.xl, .heavy)).tracking(em: -0.03, size: FontSize.xl).foregroundStyle(ThemeColor.text.color)
             MusicalStaffView(clef: .treble, noteY: noteY, ledgerLines: ledger, label: AccessibilityText.noteStaff(.treble))
                 .frame(maxWidth: .infinity, minHeight: 170)

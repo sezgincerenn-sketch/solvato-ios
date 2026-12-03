@@ -41,20 +41,26 @@ ayarlar, öğrenci haftalık raporunu paylaşım menüsüyle öğretmenine gönd
 Önce yapılacaklar:
 
 - [x] **Hesap ve analitiği cihazda denemek** (Ceren denedi, 30 Kasım): iki cihazda hesap aç / gir / çık / sil, eşitleme; panelde sayılar.
-- [ ] **Hukuki kontrol**: gizlilik metni ve KVKK (yurt dışında saklama, analitikte meşru menfaat).
+- [x] **Hukuki kontrol** (avukat okudu, 3 Aralık): gizlilik metni ve KVKK; önerisiyle tanıtımın girişine "Gizlilik
+      politikasını okudum, onaylıyorum" onayı eklendi.
 - [ ] **Mağaza**: ekran görüntüleri yeniden (karşılama ekranı, hesap), açıklamada "veri toplamaz" cümlesi kalmasın,
       inceleme notu (hesap isteğe bağlı, Apple ile giriş, hesap silme).
 - [x] **Ritmi Tut gerçek telefonda** (Ceren denedi, iyi; 30 Kasım): dokunuş gecikmesi cihaza göre değişir; gerekirse `audioLatency`ye düzeltme.
 - [x] ~~Kapalı test~~: yapılmayacak; Ceren çevresiyle yüz yüze deniyor (30 Kasım).
 
-Yayın sonrası adaylar:
+Yayın sonrası:
+
+- [ ] **Android, yayından sonra ilk iş** (Ceren, 3 Aralık). Aynı sunucu ve hesap. Başlamadan önce karar: Kotlin ile
+      native mi, `web-arsiv` dalındaki React kodu mu (o kod 27 Kasım'da kaldı; sonraki revizeler, widget ve İlerleme
+      düzeni onda yok). Google Play kapalı testi en az 12 kişi, 14 gün.
+
+Sonraki adaylar:
 
 - [ ] İki el / iki porte okuma (5 kişi istedi); kaldırılan sürümden daha basit bir yaklaşımla.
 - [ ] Aralık ve kalıp okuma (notayı tek tek değil, çizgi ve boşluk ilişkisiyle).
 - [ ] Sınav / konservatuvar hazırlık içeriği; metot kitabıyla uyumlu sıra.
 - [ ] Solvato Plus ve öğretmen paneli (hesap altyapısı üstüne).
 - [ ] E-postayla şifresiz kodlu giriş (alan adı alınınca, `hesap.md`).
-- [ ] Android (aynı sunucu).
 
 Kod borcu:
 

@@ -78,25 +78,36 @@ public enum BrandGradient: String, CaseIterable, Sendable {
     }
 }
 
-/// Köşe yuvarlaklığı: xs ince çubuklar, sm küçük öğe, md düğme/şık, lg kart, pill hap.
+/// Köşe yuvarlaklığı: xs ince çubuklar, sm küçük öğe, md düğme/şık, mdPlus satır kartı, lg kart, xl büyük kart, pill hap.
+/// mdPlus ve xl yalnız native'de (web'de bu değerler ekranlarda elle yazılıydı; 3 Aralık tasarım düzeni).
 public enum Radius {
     public static let xs: Double = 4
     public static let sm: Double = 8
     public static let md: Double = 12
+    public static let mdPlus: Double = 16
     public static let lg: Double = 20
+    public static let xl: Double = 24
     public static let pill: Double = 999
 }
 
-/// 4'ün katları. Boşluk, iç boşluk ve aralıklar bu basamaklardan seçilir (web: space[0…12]).
+/// 4'ün katları (sN = N × 4). Boşluk, iç boşluk ve aralıklar bu basamaklardan seçilir (web: space[0…12]).
+/// Ara basamaklar (s0_5 2, s1_5 6, s2_5 10, s3_5 14) ve s7, s9 yalnız native'de: web'de ekranlara elle yazılan
+/// değerler bunlardı (3 Aralık tasarım düzeni). Ölçekte olmayan tek sayı ya da 18/22/26 artık kullanılmaz.
 public enum Space {
     public static let s0: Double = 0
+    public static let s0_5: Double = 2
     public static let s1: Double = 4
+    public static let s1_5: Double = 6
     public static let s2: Double = 8
+    public static let s2_5: Double = 10
     public static let s3: Double = 12
+    public static let s3_5: Double = 14
     public static let s4: Double = 16
     public static let s5: Double = 20
     public static let s6: Double = 24
+    public static let s7: Double = 28
     public static let s8: Double = 32
+    public static let s9: Double = 36
     public static let s10: Double = 40
     public static let s12: Double = 48
 }

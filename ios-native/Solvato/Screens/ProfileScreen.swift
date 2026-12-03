@@ -140,8 +140,8 @@ private struct TeacherCodeCard: View {
         Text(title)
             .font(.ui(FontSize.sm, .semibold))
             .foregroundStyle(color.color)
-            .padding(.vertical, 8)
-            .padding(.horizontal, 12)
+            .padding(.vertical, Space.s2)
+            .padding(.horizontal, Space.s3)
             .frame(minHeight: Touch.min)
             .background(RoundedRectangle(cornerRadius: Radius.md).fill(fill.color))
     }
