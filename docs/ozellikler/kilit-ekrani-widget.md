@@ -1,6 +1,6 @@
 # Kilit ekranı widget'ları ve widget'tan tur başlatma
 
-Durum: **onaylandı (Ceren, 3 Aralık 2026); 1.0.1'e girer**. Yalnız native iOS (`ios-native/`). Ana ekran widget'ının
+Durum: **onaylandı (Ceren, 3 Aralık 2026); uygulandı (3 Aralık 2026), cihazda denenecek; 1.0.1'e girer**. Yalnız native iOS (`ios-native/`). Ana ekran widget'ının
 devamıdır (`widget.md`); oradaki kurallar (sayılar, seri, akşam uyarısı, gece yarısı, özet) aynen geçerli, bu doküman
 yalnız farkları anlatır.
 

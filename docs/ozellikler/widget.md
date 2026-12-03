@@ -51,11 +51,12 @@ Orta widget'ta hafta şeridi boş daireler.
 
 ### Dokununca
 
-> 1.0.1'de değişiyor: widget'a dokununca bugünün turu başlar (`kilit-ekrani-widget.md`).
+> 1.0.1'den beri: widget'a dokununca bugünün turu başlar; kurallar `kilit-ekrani-widget.md` "Dokununca" bölümünde
+> (bağlantı `solfado://today`). Aşağıdaki eski davranış yalnız eski `solfado://home` bağlantısı için geçerli.
 
-Uygulama açılır ve **Ana sayfa** sekmesi görünür (bugünkü adıyla Pratik). Tur kendiliğinden başlamaz. Uygulama başka
-bir sekmede ya da bir turun içinde açık kaldıysa: tur açıksa olduğu yerde kalır (yarım tur kaybolmaz), değilse Ana
-sayfaya geçer.
+~~Uygulama açılır ve **Ana sayfa** sekmesi görünür (bugünkü adıyla Pratik). Tur kendiliğinden başlamaz.~~ Uygulama
+başka bir sekmede ya da bir turun içinde açık kaldıysa: tur açıksa olduğu yerde kalır (yarım tur kaybolmaz), değilse
+Ana sayfaya geçer.
 
 ### Widget önerisi (Ceren, 30 Kasım)
 
@@ -114,7 +115,7 @@ iOS widget'ı uygulamanın yerine ana ekrana ekleyemez; uygulama önerir ve nas�
 - [ ] Uygulama açılmadan gece yarısı geçince halka "0/hedef" ve seri K-07'ye göre (dün seri günüyse aynı sayı, değilse 0).
 - [ ] Orta widget'ta hafta şeridinin dolu/yarım/boş/bugün/gelecek durumları İlerleme'deki şeritle aynı gün için aynı.
 - [ ] Tanıtım bitmemişken "0/10" ve "İlk turunu çöz".
-- [ ] Dokununca uygulama Ana sayfada açılıyor; açık bir tur varsa tur kaybolmuyor.
+- [ ] Dokununca bugünün turu başlıyor (`kilit-ekrani-widget.md`); açık bir tur varsa tur kaybolmuyor.
 - [ ] Telefon açık ve koyu modda, iOS renkli ve şeffaf widget görünümünde yazılar okunuyor (ekran görüntüleri).
 - [ ] VoiceOver metni yukarıdaki gibi.
 - [ ] Widget hiçbir ağ isteği yapmıyor; özette sayılardan başka veri yok.
