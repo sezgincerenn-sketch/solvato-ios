@@ -41,7 +41,8 @@ ayarlar, öğrenci haftalık raporunu paylaşım menüsüyle öğretmenine gönd
 Önce yapılacaklar:
 
 - [x] **Hesap ve analitiği cihazda denemek** (Ceren denedi, 30 Kasım): iki cihazda hesap aç / gir / çık / sil, eşitleme; panelde sayılar.
-- [ ] **Hukuki kontrol**: gizlilik metni ve KVKK (yurt dışında saklama, analitikte meşru menfaat).
+- [x] **Hukuki kontrol** (avukat okudu, 3 Aralık): gizlilik metni ve KVKK; önerisiyle tanıtımın girişine "Gizlilik
+      politikasını okudum, onaylıyorum" onayı eklendi.
 - [ ] **Mağaza**: ekran görüntüleri yeniden (karşılama ekranı, hesap), açıklamada "veri toplamaz" cümlesi kalmasın,
       inceleme notu (hesap isteğe bağlı, Apple ile giriş, hesap silme).
 - [x] **Ritmi Tut gerçek telefonda** (Ceren denedi, iyi; 30 Kasım): dokunuş gecikmesi cihaza göre değişir; gerekirse `audioLatency`ye düzeltme.
