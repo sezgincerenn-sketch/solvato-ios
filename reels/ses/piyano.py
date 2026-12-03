@@ -1,6 +1,6 @@
 # Reels için basit piyano sesi üretir (toplamalı sentez: harmonikler + sönümlenme + tuş vuruşu). Uygulama sesi değil;
 # yalnız Reels kurgusunda kesmelere eşlik eder. Kullanım: python3 piyano.py <çıktı.wav> <süre sn> "<sn>:<nota,nota>" ...
-# Nota adları: C4 D4 E4 F4 G4 A4 B4 C5 (Do4 = C4).
+# Nota adları: C4 D4 E4 F4 G4 A4 B4 C5 (Do4 = C4). Sona "@0.4" eklenirse o vuruş daha yumuşak çalar ("4.2:E5@0.4").
 import sys, wave
 import numpy as np
 
@@ -25,10 +25,11 @@ def main():
     mix = np.zeros(int(SR * total))
     for ev in sys.argv[3:]:
         at, notes = ev.split(":")
+        notes, _, vel = notes.partition("@")
         start = int(float(at) * SR)
         ns = notes.split(",")
         for n in ns:
-            s = tone(freq(n), total - float(at), 1.0 / len(ns) ** 0.5)
+            s = tone(freq(n), total - float(at), float(vel or 1) / len(ns) ** 0.5)
             mix[start : start + len(s)] += s[: len(mix) - start]
     fade = int(SR * 0.4)
     mix[-fade:] *= np.linspace(1, 0, fade)
