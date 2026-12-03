@@ -69,6 +69,8 @@ jobs:
             sips -s format jpeg -s formatOptions 75 --resampleWidth 700 "$f" --out "$D/$(basename "${f%.png}").jpg" > /dev/null
           done
           cp build/ekranlar/*.txt "$D/" 2>/dev/null || true
+          # Mağaza görselleri tam boyutlu PNG olarak (App Store'a yüklenir): magaza/ klasörü
+          if ls build/ekranlar/magaza-*.png > /dev/null 2>&1; then mkdir -p "$D/magaza" && cp build/ekranlar/magaza-*.png "$D/magaza/"; fi
           # Performans tablosu: dalda duran eski tabloya bu koşunun satırı eklenir
           git fetch -q --depth=1 origin ekranlar 2>/dev/null && git show FETCH_HEAD:performans.md > /tmp/performans-eski.md 2>/dev/null || rm -f /tmp/performans-eski.md
           python3 scripts/native-performans.py build/xcodebuild-performans.log "$( [ -s /tmp/performans-eski.md ] && echo /tmp/performans-eski.md || echo - )" \
