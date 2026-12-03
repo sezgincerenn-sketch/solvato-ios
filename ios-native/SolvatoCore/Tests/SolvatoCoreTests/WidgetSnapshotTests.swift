@@ -137,6 +137,77 @@ final class WidgetSnapshotTests: XCTestCase {
         XCTAssertEqual(content(AppStats(), settings(), now: at(10)).mode, .firstUse)
     }
 
+    // MARK: Kilit ekranı (kilit-ekrani-widget.md)
+
+    func testLockScreenNormal() {
+        let c = content(stats(), settings(), now: at(10))
+        XCTAssertEqual(c.lockCount, "12")
+        XCTAssertEqual(c.lockGoal, "/20")
+        XCTAssertFalse(c.lockDone)
+        XCTAssertEqual(c.rectTitle, "5 gün")
+        XCTAssertEqual(c.rectDetail, "Bugün 12/20 soru")
+        XCTAssertEqual(c.inlineText, "5 gün · 12/20")
+        XCTAssertTrue(c.rectShowsFlame && c.inlineShowsFlame && c.flameFilled && c.rectShowsBar)
+        XCTAssertFalse(c.flameBold)
+        XCTAssertEqual(WidgetContent.tapURL, "solfado://today")
+        XCTAssertEqual(AccessibilityText.widgetTapHint, "Bugünün turunu başlatır.")
+    }
+
+    func testLockScreenStreakZero() {
+        var zero = stats()
+        zero.lastPlayDate = clock.dateString(clock.date(year: 2026, month: 11, day: 10))
+        zero.dailyQuestions["2026-11-18"] = 3
+        let c = content(zero, settings(), now: at(22))
+        XCTAssertEqual(c.rectTitle, "Seri yok")
+        XCTAssertEqual(c.rectDetail, "Bugün 3/20 soru")
+        XCTAssertEqual(c.inlineText, "Seri yok · 3/20")
+        XCTAssertTrue(c.rectShowsFlame, "boş alev")
+        XCTAssertFalse(c.flameFilled)
+        XCTAssertFalse(c.inlineShowsFlame)
+    }
+
+    func testLockScreenGoalDone() {
+        var s = stats()
+        s.dailyQuestions["2026-11-18"] = 22
+        s.lastPlayDate = clock.dateString(clock.date(year: 2026, month: 11, day: 18))
+        let c = content(s, settings(), now: at(22, 30))
+        XCTAssertTrue(c.lockDone)
+        XCTAssertEqual(c.progress, 1)
+        XCTAssertEqual(c.rectTitle, "5 gün")
+        XCTAssertEqual(c.rectDetail, "Hedef tamam")
+        XCTAssertEqual(c.inlineText, "5 gün · Hedef tamam")
+        XCTAssertFalse(c.flameBold, "hedef tamamlanınca uyarı kalkar")
+    }
+
+    func testLockScreenWarnings() {
+        XCTAssertEqual(content(stats(), settings(), now: at(17, 59)).rectDetail, "Bugün 12/20 soru")
+        XCTAssertEqual(content(stats(), settings(), now: at(17, 59)).inlineText, "5 gün · 12/20")
+        let e = content(stats(), settings(), now: at(18))
+        XCTAssertEqual(e.rectDetail, "Serin bugün bitmesin")
+        XCTAssertEqual(e.inlineText, "Serin bugün bitmesin")
+        XCTAssertTrue(e.flameBold)
+        XCTAssertEqual(content(stats(), settings(), now: at(21, 59)).inlineText, "Serin bugün bitmesin")
+        let l = content(stats(), settings(), now: at(22))
+        XCTAssertEqual(l.rectTitle, "5 gün")
+        XCTAssertEqual(l.rectDetail, "2 saat kaldı · Serin bitmesin")
+        XCTAssertEqual(l.inlineText, "2 saat kaldı · Serin bitmesin")
+        XCTAssertTrue(l.flameBold && l.flameFilled)
+        let last = content(stats(), settings(), now: at(23))
+        XCTAssertEqual(last.rectDetail, "1 saatten az kaldı · Serin bitmesin")
+        XCTAssertEqual(last.inlineText, "1 saatten az kaldı · Serin bitmesin")
+    }
+
+    func testLockScreenFirstUse() {
+        let c = content(AppStats(), settings(goal: 10, onboarded: false), now: at(19))
+        XCTAssertEqual(c.lockCount, "0")
+        XCTAssertEqual(c.lockGoal, "/10")
+        XCTAssertEqual(c.progress, 0)
+        XCTAssertEqual(c.rectTitle, "Solfado")
+        XCTAssertEqual(c.rectDetail, "İlk turunu çöz")
+        XCTAssertEqual(c.inlineText, "Solfado · İlk turunu çöz")
+        XCTAssertFalse(c.rectShowsFlame || c.inlineShowsFlame || c.rectShowsBar)
+    }
+
     func testRefreshDates() {
         let f = DateFormatter()
         f.timeZone = clock.calendar.timeZone

@@ -232,10 +232,29 @@ public final class AppModel {
         go(.lesson)
     }
 
-    /// Ana ekran widget'ına dokunuldu (widget.md): Ana sayfa açılır; bir tur açıksa olduğu yerde kalır (yarım tur kaybolmaz)
-    public func openFromWidget() {
-        guard !nav.current.confirmsExit else { return }
-        if nav.current != .home { go(.home) }
+    /// Widget'tan açılışın sonucu
+    public enum WidgetOpen: Equatable, Sendable {
+        /// Bugünün turu başladı (Bugün kartının turu)
+        case startedRound
+        /// Açık bir tur vardı: yerinde kalındı
+        case stayedInRound
+        /// Tanıtım bitmemiş: tanıtım kaldığı yerden açık
+        case onboarding
+        /// Eski `solfado://home`: Ana sayfa
+        case home
+    }
+
+    /// Widget'a dokunuldu (kilit-ekrani-widget.md). `.today`: Ana sayfanın üstünde bugünün turu başlar (Bugün kartıyla
+    /// aynı `startQuiz(.all)`; hedef tamamsa da), turdan çıkınca Ana sayfa. Açık bir tur varsa yerinde kalınır (yarım tur
+    /// kaybolmaz); tanıtım bitmemişse tanıtım açık kalır. `.home` (eski bağlantı): Ana sayfa.
+    @discardableResult
+    public func openFromWidget(_ link: WidgetLink = .today) -> WidgetOpen {
+        if nav.current.confirmsExit { return .stayedInRound }
+        if showOnboarding { return .onboarding }
+        if nav.current != .home || !nav.stack.isEmpty { go(.home) }
+        guard link == .today else { return .home }
+        startQuiz(.all)
+        return .startedRound
     }
 
     /// Ana sayfadaki seviye kartı: Ayarlar açılır, seviye seçim penceresi açık gelir (kullanici-testi-revize-2.md §3).

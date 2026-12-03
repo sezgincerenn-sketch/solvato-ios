@@ -632,7 +632,7 @@ ekran için geçerli; aşağıda yalnızca kolay gözden kaçacak olanlar yazıl
 | Durum çubuğu       | `@capacitor/status-bar`                 | SwiftUI `preferredColorScheme`                                 | G-04                                                                                                        |
 | Kalıcı depolama    | `@capacitor/preferences` + localStorage | `UserDefaults`                                                 | G-09                                                                                                        |
 | Ses oturumu        | `AppDelegate.swift`                     | `AVAudioSession` `.playback`, `.mixWithOthers`                 | G-07                                                                                                        |
-| Ana ekran widget'ı | — (yalnız native)                       | WidgetKit uzantısı `SolvatoWidget`, özet anahtar zincirinde    | `widget.md`; Küçük ve Orta, ağ yok, özette yalnız sayılar                                                   |
+| Ana ekran widget'ı | — (yalnız native)                       | WidgetKit uzantısı `SolvatoWidget`, özet anahtar zincirinde    | `widget.md`, `kilit-ekrani-widget.md`; Küçük, Orta ve kilit ekranı, ağ yok, özette yalnız sayılar           |
 | Gizlilik bildirimi | `PrivacyInfo.xcprivacy`                 | Aynı dosya, yalnız kullanılan API'ler                          | UserDefaults (CA92.1); izleme yok, veri toplama yok                                                         |
 
 ## Referans görüntüler

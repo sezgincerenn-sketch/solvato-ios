@@ -52,7 +52,7 @@ targets:
         LSRequiresIPhoneOS: true
         # Widget'la ortak anahtar zinciri grubu (Shared/WidgetStore.swift)
         SolvatoKeychainGroup: $(AppIdentifierPrefix)com.solvato.shared
-        # Widget'a dokununca solfado://home (Ana sayfa)
+        # Widget'a dokununca solfado://today (bugünün turu); eski solfado://home (Ana sayfa) da tanınır
         CFBundleURLTypes:
           - CFBundleURLName: com.solvato.app.widget-link
             CFBundleURLSchemes: [solfado]

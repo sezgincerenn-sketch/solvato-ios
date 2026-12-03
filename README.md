@@ -174,14 +174,18 @@ ios-native/
   `AppModel.studyFromResult` (Öğren sekmesinin üstünde ders).
 - **Seviye kartı:** Ana sayfada dokununca Ayarlar açılır ve seviye penceresi açık gelir
   (`AppModel.openLevelSettings`, `levelPickerRequested`; `ChoiceRow(autoOpen:)`). Profil'de seviye kartı yok.
-- **Ana ekran widget'ı (`docs/ozellikler/widget.md`):** "Solfado · Bugün", Küçük ve Orta; uzantı hedefi
+- **Ana ekran ve kilit ekranı widget'ı (`docs/ozellikler/widget.md`, `kilit-ekrani-widget.md`):** "Solfado · Bugün",
+  ana ekranda Küçük ve Orta, kilit ekranında yuvarlak, dikdörtgen ve tek satır (`AccessoryWidgetView`: iOS'un camı,
+  saatin rengi, `Gauge`, kayan rakam, Solfie siluet; yazılar `WidgetContent.rectTitle/rectDetail/inlineText`); uzantı hedefi
   `SolvatoWidget` (`com.solvato.app.widget`, `project.yml`). Ne gösterileceği (halka, seri, 18:00 ve 22:00 uyarıları,
   hafta şeridi, Solfie'nin pozu, yenilenme saatleri) `SolvatoCore/App/WidgetSnapshot.swift`'te (testli). Uygulama özeti
   (yalnız sayılar) `Solvato/Widget/WidgetBridge.swift` ile istatistik ya da hedef değişince ve arka plana geçerken yazar;
   kayıt `Shared/WidgetStore.swift`: App Group yerine ortak anahtar zinciri grubu (`TAKIM.com.solvato.shared`,
   `SolvatoKeychainGroup`), varsayılan imza profilinde izinli, elle ayar yok. Uygulamanın kendi grubu entitlements'ta
   ilk sırada: hesap kayıtları orada kalır. Tema, yazı tipi, ikon ve Solfie uygulamadan paylaşılır. Dokununca
-  `solfado://home` (`AppModel.openFromWidget`; açık tur kaybolmaz). Tur sonucunda bir kez widget önerisi
+  `solfado://today` bugünün turunu başlatır (`AppModel.openFromWidget`, `WidgetLink`: Bugün kartıyla aynı
+  `startQuiz(.all)`; açık tur kaybolmaz, tanıtım bitmemişse tur başlamaz, turdan çıkınca Ana sayfa); eski
+  `solfado://home` Ana sayfayı açar. Tur sonucunda bir kez widget önerisi
   (`WidgetOffer`: seri ≥ 2 ve bugünkü hedef tamam, widget ekli değil; `Settings.widgetOffered`, eşitlenmez) ve "Nasıl
   eklenir?" penceresi.
 - **Bize yaz (`kullanici-testi-revize-2.md` §4):** Ayarlar › Yardım ve destek › Bize yaz uygulama içi form

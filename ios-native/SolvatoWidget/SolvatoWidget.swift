@@ -1,7 +1,8 @@
-// Ana ekran widget'ı "Solfado · Bugün" (docs/ozellikler/widget.md): Küçük (hedef halkası, seri, Solfie) ve Orta (yanında
-// bu haftanın yedi günü). Uygulamanın yazdığı özeti (Shared/WidgetStore) okur, ne gösterileceğini SolvatoCore
-// WidgetContent hesaplar (testli). Zaman çizelgesi 18:00, 22:00, 23:00 ve gece yarısında kendiliğinden yenilenir; ağ
-// isteği yok. Dokununca uygulama Ana sayfada açılır (`solfado://home`).
+// Widget "Solfado · Bugün": ana ekranda Küçük (hedef halkası, seri, Solfie) ve Orta (yanında bu haftanın yedi günü,
+// docs/ozellikler/widget.md); kilit ekranında yuvarlak, dikdörtgen ve tek satır (kilit-ekrani-widget.md). Uygulamanın
+// yazdığı özeti (Shared/WidgetStore) okur, ne gösterileceğini SolvatoCore WidgetContent hesaplar (testli). Zaman
+// çizelgesi 18:00, 22:00, 23:00 ve gece yarısında kendiliğinden yenilenir; ağ isteği yok. Dokununca uygulama bugünün
+// turuyla açılır (`solfado://today`).
 import SolvatoCore
 import SwiftUI
 import WidgetKit
@@ -41,12 +42,29 @@ struct TodayProvider: TimelineProvider {
 struct SolvatoTodayWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: WidgetContent.kind, provider: TodayProvider()) { entry in
-            TodayWidgetView(content: entry.content)
-                .containerBackground(for: .widget) { WidgetTheme.background(entry.content.mode) }
-                .widgetURL(URL(string: "solfado://home"))
+            TodayEntryView(content: entry.content)
         }
         .configurationDisplayName(WidgetContent.title)
         .description(WidgetContent.galleryText)
-        .supportedFamilies([.systemSmall, .systemMedium])
+        .supportedFamilies([.systemSmall, .systemMedium, .accessoryCircular, .accessoryRectangular, .accessoryInline])
+    }
+}
+
+/// Aileye göre görünüm ve zemin: ana ekranda tema zemini, kilit ekranında iOS'un camı
+private struct TodayEntryView: View {
+    let content: WidgetContent
+    @Environment(\.widgetFamily) private var family
+
+    var body: some View {
+        Group {
+            switch family {
+            case .accessoryCircular, .accessoryRectangular, .accessoryInline:
+                AccessoryWidgetView(content: content).containerBackground(for: .widget) { Color.clear }
+            default:
+                TodayWidgetView(content: content).containerBackground(for: .widget) { WidgetTheme.background(content.mode) }
+            }
+        }
+        .widgetURL(URL(string: WidgetContent.tapURL))
+        .accessibilityHint(AccessibilityText.widgetTapHint)
     }
 }
