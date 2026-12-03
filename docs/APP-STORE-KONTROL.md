@@ -292,7 +292,7 @@ Kural: uygulama "yeniden paketlenmiş bir web sitesinin" ötesine geçen özelli
     > usage statistics can be turned off in Ayarlar › Diğer. "Bize yaz" (Ayarlar › Yardım ve destek) sends a support
     > message to our own server.
     >
-    > Native features: home screen widget, daily local reminder notification, haptics, iOS share sheet (teacher
+    > Native features: home screen and lock screen widgets, daily local reminder notification, haptics, iOS share sheet (teacher
     > code, weekly report, challenge codes).
     >
     > To try the teacher code: Ayarlar › Öğretmen kodu, enter **367-GJ3**. It sets treble clef, beginner level, a
