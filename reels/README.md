@@ -36,6 +36,11 @@ kaydedilir, kurgu burada (Linux) yapılır.
 
 - **Kime:** öncelik öğrenci ve veli. Öğretmene yönelik içerik ayda 1–2.
 - **Sıklık:** haftada 2: bir **tek özellik** ve bir **mini soru**. Uzun tanıtım ayda bir, yayın gibi anlarda.
+- **Kanallar (3 Aralık):** Instagram (ana kanal) ve TikTok, aynı adla. Aynı video aynı gün ikisine; TikTok'a ayrı
+  içerik üretilmez. Yüklenen dosya `cikti/`deki temiz mp4 (Instagram'dan indirilmiş, damgalı kopya değil). Açıklama
+  ve etiketler her platform için ayrı yazılır (TikTok'ta daha kısa). App Store bağlantısında kanal etiketi
+  (`ct=instagram`, `ct=tiktok`) kullanılır; hangi kanalın indirme getirdiği App Store Connect'te görülür. 4–6 hafta
+  sonra bakılır.
 
 | Kalıp                | Süre     | Dil                         | Ne anlatır                                                                     |
 | -------------------- | -------- | --------------------------- | ------------------------------------------------------------------------------ |
