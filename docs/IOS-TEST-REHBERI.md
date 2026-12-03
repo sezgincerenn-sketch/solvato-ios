@@ -161,19 +161,21 @@ incelemesi gerekir.
 
 Tarayıcı önizlemesinde görülemeyen, yalnızca gerçek cihazda anlaşılan şeyler:
 
-- [ ] **Ses, sessiz düğme açıkken:** Kulak sorusu ve Ritmi Tut ses çalıyor mu?
-- [ ] **Ses, arkada müzik çalarken:** Spotify / Apple Music çalarken Solvato'da ses çal; müzik durmamalı.
-- [ ] **Ritmi Tut zamanlaması:** tam vuruşta dokununca "tam" sayılıyor mu, hep geç ya da hep erken mi?
-- [ ] **Hatırlatma:** Ayarlar'da hatırlatmayı aç, izin penceresi Türkçe mi, izin verince bir sonraki saatte bildirim geliyor mu?
+Son tur: Ceren telefonda hepsini denedi, sorun yok (3 Aralık).
+
+- [x] **Ses, sessiz düğme açıkken:** Kulak sorusu ve Ritmi Tut ses çalıyor mu?
+- [x] **Ses, arkada müzik çalarken:** Spotify / Apple Music çalarken Solvato'da ses çal; müzik durmamalı.
+- [x] **Ritmi Tut zamanlaması:** tam vuruşta dokununca "tam" sayılıyor mu, hep geç ya da hep erken mi?
+- [x] **Hatırlatma:** Ayarlar'da hatırlatmayı aç, izin penceresi Türkçe mi, izin verince bir sonraki saatte bildirim geliyor mu?
       (İzni reddedip tekrar açmayı da dene: Türkçe yönlendirme çıkmalı.)
-- [ ] **Titreşim:** doğru ve yanlış cevapta hissediliyor mu, Ayarlar'dan kapatınca duruyor mu?
-- [ ] **Paylaşım:** haftalık rapor ve öğretmen kodunda paylaşım menüsü Türkçe açılıyor mu; menüyü kapatınca ikinci menü çıkmamalı.
-- [ ] **Ekran yönü (iPhone):** soru ekranında telefonu yan çevirince iki sütun oluyor mu, diğer ekranlar dikey kalıyor mu?
-- [ ] **iPad:** tüm ekranlar dikey ve yatayda; Split View'da (iki uygulama yan yana) dar pencerede taşma var mı?
-- [ ] **Kalıcılık:** birkaç tur çöz, uygulamayı tamamen kapat (yukarı kaydır), aç: ilerleme ve seri duruyor mu?
-- [ ] **Çevrimdışı:** uçak modunda uygulamayı aç; her şey çalışmalı.
-- [ ] **Tema:** Ayarlar'da Sistem seçiliyken telefonu koyu/açık moda alınca uygulama da değişiyor mu, durum çubuğu okunuyor mu?
-- [ ] **Çentik ve alt çubuk:** üstte saat/pil, altta ana ekran çizgisi hiçbir düğmenin üstüne binmiyor mu?
+- [x] **Titreşim:** doğru ve yanlış cevapta hissediliyor mu, Ayarlar'dan kapatınca duruyor mu?
+- [x] **Paylaşım:** haftalık rapor ve öğretmen kodunda paylaşım menüsü Türkçe açılıyor mu; menüyü kapatınca ikinci menü çıkmamalı.
+- [x] **Ekran yönü (iPhone):** soru ekranında telefonu yan çevirince iki sütun oluyor mu, diğer ekranlar dikey kalıyor mu?
+- [x] **iPad:** tüm ekranlar dikey ve yatayda; Split View'da (iki uygulama yan yana) dar pencerede taşma var mı?
+- [x] **Kalıcılık:** birkaç tur çöz, uygulamayı tamamen kapat (yukarı kaydır), aç: ilerleme ve seri duruyor mu?
+- [x] **Çevrimdışı:** uçak modunda uygulamayı aç; her şey çalışmalı.
+- [x] **Tema:** Ayarlar'da Sistem seçiliyken telefonu koyu/açık moda alınca uygulama da değişiyor mu, durum çubuğu okunuyor mu?
+- [x] **Çentik ve alt çubuk:** üstte saat/pil, altta ana ekran çizgisi hiçbir düğmenin üstüne binmiyor mu?
 
 Bulduğun her sorunu ekran görüntüsüyle Claude'a yaz: hangi cihaz (iPhone/iPad), hangi ekran, ne oldu, ne bekliyordun.
 
