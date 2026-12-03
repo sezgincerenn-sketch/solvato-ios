@@ -51,6 +51,8 @@ Orta widget'ta hafta şeridi boş daireler.
 
 ### Dokununca
 
+> 1.0.1'de değişiyor: widget'a dokununca bugünün turu başlar (`kilit-ekrani-widget.md`).
+
 Uygulama açılır ve **Ana sayfa** sekmesi görünür (bugünkü adıyla Pratik). Tur kendiliğinden başlamaz. Uygulama başka
 bir sekmede ya da bir turun içinde açık kaldıysa: tur açıksa olduğu yerde kalır (yarım tur kaybolmaz), değilse Ana
 sayfaya geçer.
@@ -121,8 +123,8 @@ iOS widget'ı uygulamanın yerine ana ekrana ekleyemez; uygulama önerir ve nas�
 
 ## Kapsam dışı
 
-- Kilit ekranı widget'ı, StandBy, Apple Watch, Büyük boyut.
-- Widget'tan tur başlatma, etkileşimli düğmeler.
+- Kilit ekranı widget'ı ve widget'tan tur başlatma (1.0.1, `kilit-ekrani-widget.md`).
+- StandBy, Apple Watch, Büyük boyut, etkileşimli düğmeler.
 - Widget'ta sıradaki konu, XP/ünvan, öğretmen bilgisi. Solfie'nin hareketli hâli (widget'ta animasyon yok).
 - Android widget'ı (Android işi başlayınca ayrıca).
 - React (web) sürümü.
