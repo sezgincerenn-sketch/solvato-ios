@@ -32,6 +32,31 @@ kaydedilir, kurgu burada (Linux) yapılır.
 | **Koyu minimal + gerçek çekim** | `src/Tanitim.jsx` · `cikti/solfado-tanitim.mp4` (3 Aralık) | Koyu zemin, ortada büyük yazı (bir kelimesi mor), sade şekiller (noktalar, çubuklar, kod kutusu); açılış ve sonda siyah-beyaz stok çekim. Sahne başına bir mesaj, sakin piyano.                                    |
 | **Pazartesiden pazartesiye**    | `src/Hafta.jsx` · `cikti/solfado-hafta.mp4` (3 Aralık)     | Uygulamanın açık (ya da koyu) teması; sahne başına kadrajdan taşan tek dev şekil, altta tek büyük kelime ve küçük satır, üstte mono etiket. Amber tek vurgu. Ses: her sahnede gamın bir notası. Ceren'in favorisi. |
 
+## Paylaşım planı (3 Aralık)
+
+- **Kime:** öncelik öğrenci ve veli. Öğretmene yönelik içerik ayda 1–2.
+- **Sıklık:** haftada 2: bir **tek özellik** ve bir **mini soru**. Uzun tanıtım ayda bir, yayın gibi anlarda.
+
+| Kalıp                | Süre     | Dil                         | Ne anlatır                                                                     |
+| -------------------- | -------- | --------------------------- | ------------------------------------------------------------------------------ |
+| Tek özellik          | 8–15 sn  | Pazartesiden pazartesiye    | Bir özelliğin ne işe yaradığı ve nasıl çalıştığı; uygulamayı bilmeyen anlasın. |
+| Mini soru            | 7–10 sn  | Pazartesiden pazartesiye    | "Bu nota hangisi?": soru, 3 sn bekleme, cevap. Yorumda cevap ister.            |
+| Uzun tanıtım         | 30–40 sn | Pazartesiden pazartesiye    | Uygulamanın bütünü (`Hafta.jsx`).                                              |
+| Öğretmene / duygusal | 20–30 sn | Koyu minimal + gerçek çekim | Öğretmen kodu, haftalık rapor, dersler arası (`Tanitim.jsx`).                  |
+
+Konu sırası (her biri yine storyboard onayıyla):
+
+| Hafta | Tek özellik                             | Mini soru                               |
+| ----- | --------------------------------------- | --------------------------------------- |
+| 1     | Öğretmen kodu: ödev tek kodda           | Sol anahtarı: bu nota hangisi?          |
+| 2     | Kulak: önce Do, sonra hangi nota?       | Fa anahtarı: bu nota hangisi?           |
+| 3     | Seri, XP ve ünvanlar                    | Ritim: bu ritmi tutabilir misin?        |
+| 4     | Haftalık rapor: öğretmenine tek dokunuş | Kulak: Do'dan sonra çalan nota hangisi? |
+| 5     | Arkadaşına meydan oku                   | Sol anahtarı, çizgi üstü notalar        |
+| 6     | Öğren (çalışma) bölümü                  | Fa anahtarı, çizgi üstü notalar         |
+
+Ayda bir de öğretmene yönelik koyu video (ilk konu: "Ödevini kodla ver, haftalık raporu al").
+
 ## Araçlar
 
 | Araç                     | Ne için                                       | Not                                                    |
