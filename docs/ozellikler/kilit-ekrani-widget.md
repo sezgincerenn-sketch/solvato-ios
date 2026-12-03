@@ -41,15 +41,14 @@ parlak kalır, yazılar okunur (widget.md'deki renkli/şeffaf kuralı; ekran gö
 
 ### Dikdörtgen (saatin altı, geniş)
 
-- Solda küçük hedef halkası (yuvarlakla aynı).
-- Sağda üç satır:
-  1. Alev simgesi + **"5 gün"** (seri 0 ise boş alev + **"Seri yok"**).
-  2. **"Bugün 12/20 soru"**.
-  3. Durum satırı, yalnız gerektiğinde:
+- Sağ üstte küçük Solfie; solda üç satır (önizleme: 3 Aralık):
+  1. Alev simgesi + **"5 gün"** (seri 0 ise boş alev + **"Seri yok"**); hedef tamamsa yanında küçük yıldız.
+  2. İnce **hedef çubuğu** (çözülen soru oranında dolu).
+  3. **"Bugün 12/20 soru"**; şu durumlarda bunun yerine:
      - Hedef tamamsa **"Hedef tamam"**.
      - Akşam uyarısında (18:00 sonrası, seri ≥ 1, hedef tamam değil) **"Serin bugün bitmesin"**.
-     - Son uyarıda (22:00 sonrası, aynı koşul) **"Serini kaybedeceksin · 2 saat kaldı"** (son saatte "1 saatten az
-       kaldı"). Bu durumda alev simgesi dolu ve kalın olur; renk değil, simge ve yazı uyarır.
+     - Son uyarıda (22:00 sonrası, aynı koşul) **"2 saat kaldı · Serin bitmesin"** (son saatte "1 saatten az kaldı ·
+       Serin bitmesin"; dar alana sığsın diye ana ekrandakinden kısa). Bu durumda alev simgesi dolu ve kalın olur; renk değil, simge ve yazı uyarır.
 - **İlk kullanım**: "Solfado" başlığı, altında **"İlk turunu çöz"**.
 
 ### Tek satır (saatin üstü)
@@ -97,8 +96,7 @@ kuralının yerini alır.
 - **Ses, titreşim, hareket**: yok.
 - **Eski bağlantı**: daha önce eklenmiş ana ekran widget'ları güncellemeden sonra yeni davranışı alır; uygulama eski
   `solfado://home` bağlantısını da tanımaya devam eder (Ana sayfa açar).
-- **Yazım**: "5 gün", "Seri yok", "Bugün 12/20 soru", "Hedef tamam", "Serin bugün bitmesin", "Serini kaybedeceksin · 2
-  saat kaldı", "2 saat kaldı · Serin bitmesin", "1 saatten az kaldı", "İlk turunu çöz".
+- **Yazım**: "5 gün", "Seri yok", "Bugün 12/20 soru", "Hedef tamam", "Serin bugün bitmesin", "2 saat kaldı · Serin bitmesin", "1 saatten az kaldı", "İlk turunu çöz".
 
 ## Kabul ölçütleri
 
@@ -114,8 +112,7 @@ kuralının yerini alır.
 - [ ] Hedef tamamken yuvarlakta tam halka ve ✓, dikdörtgende "Hedef tamam", tek satırda "5 gün · Hedef tamam".
 - [ ] Seri 0 iken dikdörtgende boş alev ve "Seri yok", tek satırda "Seri yok · 3/20".
 - [ ] 18:00'den sonra (seri ≥ 1, hedef tamam değil) dikdörtgende ve tek satırda "Serin bugün bitmesin"; 17:59'da yok.
-- [ ] 22:00'den sonra dikdörtgende "Serini kaybedeceksin · 2 saat kaldı", tek satırda "2 saat kaldı · Serin
-      bitmesin"; 23:00'te "1 saatten az kaldı"; hedef tamamlanınca uyarı kalkıyor.
+- [ ] 22:00'den sonra dikdörtgende ve tek satırda "2 saat kaldı · Serin bitmesin"; 23:00'te "1 saatten az kaldı"; hedef tamamlanınca uyarı kalkıyor.
 - [ ] Tanıtım bitmemişken yuvarlakta "0" / "/10", dikdörtgende "İlk turunu çöz", tek satırda "Solfado · İlk turunu
       çöz".
 - [ ] Kilit ekranı widget'ına dokununca (kilit açıldıktan sonra) Bugün kartının turu başlıyor; ana ekran widget'ına
