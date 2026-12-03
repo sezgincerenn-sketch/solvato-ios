@@ -709,7 +709,8 @@ final class ScreenshotTests: XCTestCase {
         try must(app, app.buttons["dogru-cevap"].firstMatch, "doğru tuş yok", shot: "magaza-2-hata", timeout: 5)
         Thread.sleep(forTimeInterval: 0.6)
         app.buttons["dogru-cevap"].firstMatch.tap()
-        // Doğru cevaptan 0,7 sn sonra sıradaki soru: hemen çekilir
+        // Doğru satırı 0,25 sn'de belirir, 0,7 sn sonra sıradaki soru: arada çekilir
+        Thread.sleep(forTimeInterval: 0.35)
         snap("magaza-2-soru-koyu")
         app.terminate()
 
