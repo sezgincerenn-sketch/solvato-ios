@@ -1,6 +1,7 @@
 // "Pazartesiden pazartesiye" tanıtımı (~33 sn), Risograph stili (Lemo-Opuscar'ın risograph rehberinden dil; kod bizim):
-// kâğıt zemin, iki mürekkep (mor + sarı) üst üste baskı, yarım ton nokta, kayık kalıp. Haftanın her günü bir özellik;
-// her gün gamın bir notası (Do → Do). Uygulama ekranı, stok ya da yapay zekâ görseli yok. Storyboard: 3 Aralık.
+// sade riso: kâğıt zemin, mor mürekkep, sarı her sahnede tek vurgu; sahne başına kadrajdan taşan tek dev şekil ve tek
+// büyük kelime. Haftanın her günü bir özellik, her gün gamın bir notası (Do → Do). Uygulama ekranı, stok ya da yapay
+// zekâ görseli yok. Storyboard v2: 3 Aralık.
 import React from "react"
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, Easing } from "remotion"
 import { logoMark } from "../../scripts/reels/marka.mjs"
@@ -59,106 +60,66 @@ const Tane = () => {
 }
 
 /** Çift vuruş yazı: sarı kalıp kayık, mor kalıp yerinde */
-const Yazi = ({ x = 80, y, size, children, bas = 0, renk = R.mor, w = 920, align = "left" }) => {
-  const f = useCurrentFrame()
-  const o = f >= bas ? 1 : 0
-  const st = { position: "absolute", left: x, top: y, width: w, fontFamily: "Bric", fontWeight: 800, fontSize: size, lineHeight: 0.95, letterSpacing: "-0.03em", textAlign: align, opacity: o }
-  return (
-    <>
-      <Kalip dx={7} dy={5}>
-        <div style={{ ...st, color: R.sari }}>{children}</div>
-      </Kalip>
-      <Kalip>
-        <div style={{ ...st, color: renk }}>{children}</div>
-      </Kalip>
-    </>
-  )
-}
-const Alt = ({ children, bas = 14 }) => {
-  const f = useCurrentFrame()
-  return (
-    <Kalip>
-      <div style={{ position: "absolute", left: 80, right: 80, bottom: 250, fontFamily: "Bric", fontWeight: 800, fontSize: 70, lineHeight: 1.05, letterSpacing: "-0.02em", color: R.mor, clipPath: `inset(0 ${interpolate(f, [bas, bas + 10], [100, 0], { ...cl, easing: ease })}% 0 0)` }}>
-        {children}
-      </div>
-    </Kalip>
-  )
-}
-
-/** Haftanın şeridi: 7 nokta, bugüne kadar olan günler dolu */
-const Serit = ({ gun }) => (
-  <Kalip>
-    <div style={{ position: "absolute", left: 80, bottom: 150, display: "flex", gap: 18 }}>
-      {[...Array(7)].map((_, i) => (
-        <div key={i} style={{ width: 30, height: 30, borderRadius: 15, border: `4px solid ${R.mor}`, background: i <= gun ? R.mor : "transparent" }} />
-      ))}
-    </div>
-  </Kalip>
-)
-
-/** Güneş diski: gün ilerledikçe soldan sağa yürür (zamanın geçişi) */
-const Gunes = ({ gun }) => (
-  <Kalip dx={-5} dy={3}>
-    <div style={{ position: "absolute", left: 60 + gun * 95 - 140, top: 640, width: 560, height: 560, borderRadius: "50%", background: R.sari }} />
-  </Kalip>
-)
-
-const Gun = ({ ad, gun, alt, children, gunes = true }) => (
-  <AbsoluteFill>
-    {gunes && <Gunes gun={gun} />}
-    <Silindir sure={9}>{children}</Silindir>
-    <Yazi y={140} size={176}>{ad}</Yazi>
-    <Alt>{alt}</Alt>
-    <Serit gun={gun % 7} />
-  </AbsoluteFill>
-)
-
 const Svg = ({ children }) => (
   <svg width="1080" height="1920" style={{ position: "absolute", inset: 0 }}>
     {children}
   </svg>
 )
+const yaz = (size, renk = R.mor, extra = {}) => ({ fontFamily: "Bric", fontWeight: 800, fontSize: size, lineHeight: 0.9, letterSpacing: "-0.04em", color: renk, ...extra })
+const mono = (size, renk = R.mor) => ({ fontFamily: "Mono", fontWeight: 500, fontSize: size, letterSpacing: "0.18em", color: renk })
 
-// MARK: Günler
-
-const Kart = ({ kod, x = 140, y = 820, w = 800 }) => {
+/** Gün sahnesi: üstte küçük gün etiketi, ortada dev şekil (children), altta tek büyük kelime ve küçük satır */
+const Gun = ({ ad, no, kelime, satir, children }) => {
   const f = useCurrentFrame()
-  const n = Math.max(0, Math.floor((f - 16) / 3))
+  const k = interpolate(f, [4, 14], [100, 0], { ...cl, easing: ease })
+  const s = interpolate(f, [12, 20], [0, 1], cl)
   return (
-    <>
-      <Kalip dx={14} dy={14}>
-        <div style={{ position: "absolute", left: x, top: y, width: w, height: 300, borderRadius: 26, background: nokta(R.mor, 0.45) }} />
-      </Kalip>
+    <AbsoluteFill>
+      <Silindir sure={8}>{children}</Silindir>
       <Kalip>
-        <div style={{ position: "absolute", left: x, top: y, width: w, height: 300, borderRadius: 26, border: `8px solid ${R.mor}`, background: R.paper, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "Mono", fontWeight: 500, fontSize: 120, letterSpacing: "0.06em", color: R.mor }}>
-          {kod.slice(0, n)}
-          <span style={{ color: "transparent" }}>{kod.slice(n)}</span>
+        <div style={{ position: "absolute", left: 80, right: 80, top: 130, display: "flex", justifyContent: "space-between", ...mono(34) }}>
+          <span>{ad}</span>
+          <span>{no}</span>
         </div>
+        <div style={{ position: "absolute", left: 66, top: 1330, ...yaz(250), clipPath: `inset(0 ${k}% 0 0)` }}>{kelime}</div>
+        <div style={{ position: "absolute", left: 80, top: 1580, ...yaz(50, R.mor, { letterSpacing: "-0.01em", lineHeight: 1.1 }), opacity: s }}>{satir}</div>
       </Kalip>
-    </>
+    </AbsoluteFill>
   )
 }
 
-const Pzt = () => (
-  <Gun ad="Pazartesi" gun={0} alt={<>Ders günü. Öğretmenin<br />ödevi tek kodda.</>}>
-    <Kart kod="K7M-2QX" />
-  </Gun>
-)
+// MARK: Günler (her birinde sarı tek yerde)
+
+const Pzt = () => {
+  const f = useCurrentFrame()
+  const n = Math.max(0, Math.floor((f - 10) / 3))
+  const kod = "K7M-2QX"
+  const g = (i) => (i < n ? 1 : 0)
+  return (
+    <Gun ad="PAZARTESİ" no="1/7" kelime="Kod." satir="Öğretmenin ödevi tek kodda.">
+      <Kalip>
+        <div style={{ position: "absolute", left: 60, top: 330, ...mono(420), letterSpacing: "-0.02em", lineHeight: 1.05 }}>
+          {[...kod.slice(0, 3)].map((c, i) => <span key={i} style={{ opacity: g(i) }}>{c}</span>)}
+          <br />
+          {[...kod.slice(4)].map((c, i) => <span key={i} style={{ opacity: g(i + 4), color: R.sari }}>{c}</span>)}
+        </div>
+      </Kalip>
+    </Gun>
+  )
+}
 
 const Sal = () => {
   const f = useCurrentFrame()
-  const sp = 46, y0 = 820
-  const notalar = [0, 2, 4, 1, 3]
+  const y = interpolate(f, [6, 22], [-300, 0], { ...cl, easing: Easing.out(Easing.back(1.2)) })
   return (
-    <Gun ad="Salı" gun={1} alt={<>Notaları oku.</>}>
+    <Gun ad="SALI" no="2/7" kelime="Nota." satir="Sol anahtarında, Fa anahtarında.">
       <Kalip>
         <Svg>
-          {[...Array(5)].map((_, i) => <rect key={i} x="80" y={y0 + i * sp} width="920" height="7" fill={R.mor} />)}
-          {notalar.map((p, i) => {
-            const t = interpolate(f, [10 + i * 8, 20 + i * 8], [-160, 0], { ...cl, easing: Easing.out(Easing.back(1.4)) })
-            const y = y0 + 4 * sp - p * (sp / 2) + t
-            return <ellipse key={i} cx={260 + i * 160} cy={y} rx="34" ry="25" transform={`rotate(-20 ${260 + i * 160} ${y})`} fill={i === 4 ? R.sari : R.mor} stroke={R.mor} strokeWidth="8" opacity={f > 10 + i * 8 ? 1 : 0} />
-          })}
+          {[...Array(5)].map((_, i) => <rect key={i} x="0" y={560 + i * 130} width="1080" height="10" fill={R.mor} />)}
+          <g transform={`translate(0 ${y})`}>
+            <rect x="800" y="-40" width="34" height="900" fill={R.mor} />
+            <ellipse cx="560" cy="890" rx="290" ry="200" transform="rotate(-22 560 890)" fill={R.sari} />
+          </g>
         </Svg>
       </Kalip>
     </Gun>
@@ -167,16 +128,15 @@ const Sal = () => {
 
 const Car = () => {
   const f = useCurrentFrame()
-  const a = Math.sin((f / 30) * Math.PI * (66 / 60)) * 26 // 66 BPM metronom
+  const a = Math.sin((f / 30) * Math.PI * (66 / 60)) * 24 // 66 BPM
   return (
-    <Gun ad="Çarşamba" gun={2} alt={<>Ritmi tut.</>}>
+    <Gun ad="ÇARŞAMBA" no="3/7" kelime="Ritim." satir="Dinle, sonra sen tut.">
       <Kalip>
         <Svg>
-          <polygon points="400,1260 680,1260 600,760 480,760" fill={R.mor} />
-          <rect x="420" y="1090" width="240" height="20" fill={R.paper} />
-          <g transform={`rotate(${a} 540 1180)`}>
-            <rect x="532" y="700" width="16" height="490" rx="8" fill={R.paper} stroke={R.mor} strokeWidth="5" />
-            <rect x="510" y="860" width="60" height="44" rx="8" fill={R.sari} stroke={R.mor} strokeWidth="5" />
+          <polygon points="140,1290 940,1290 700,300 380,300" fill={R.mor} />
+          <g transform={`rotate(${a} 540 1240)`}>
+            <rect x="528" y="180" width="24" height="1080" rx="12" fill={R.paper} />
+            <rect x="480" y="520" width="120" height="80" rx="10" fill={R.sari} />
           </g>
         </Svg>
       </Kalip>
@@ -187,16 +147,13 @@ const Car = () => {
 const Per = () => {
   const f = useCurrentFrame()
   return (
-    <Gun ad="Perşembe" gun={3} alt={<>Kulağını çalıştır.</>}>
+    <Gun ad="PERŞEMBE" no="4/7" kelime="Kulak." satir="Duy, tanı, bul.">
       <Kalip>
         <Svg>
-          {[0, 1, 2, 3].map((i) => {
-            const r = ((f * 4 + i * 90) % 360) + 60
-            return <circle key={i} cx="540" cy="980" r={r} fill="none" stroke={R.mor} strokeWidth={14} opacity={1 - r / 420} />
+          {[0, 1, 2, 3, 4].map((i) => {
+            const r = 60 + i * 110 + ((f * 4) % 110)
+            return r < 520 ? <circle key={i} cx="0" cy="780" r={r} fill="none" stroke={i === 2 ? R.sari : R.mor} strokeWidth="40" /> : null
           })}
-          <path d="M440 1000 v-60 a100 100 0 0 1 200 0 v60" fill="none" stroke={R.mor} strokeWidth="26" strokeLinecap="round" />
-          <rect x="410" y="980" width="70" height="120" rx="22" fill={R.mor} />
-          <rect x="600" y="980" width="70" height="120" rx="22" fill={R.mor} />
         </Svg>
       </Kalip>
     </Gun>
@@ -205,17 +162,14 @@ const Per = () => {
 
 const Cum = () => {
   const f = useCurrentFrame()
-  const d = interpolate(f, [8, 26], [260, 120], { ...cl, easing: ease })
+  const d = interpolate(f, [6, 24], [220, 0], { ...cl, easing: ease })
   return (
-    <Gun ad="Cuma" gun={4} gunes={false} alt={<>Arkadaşına meydan oku.</>}>
+    <Gun ad="CUMA" no="5/7" kelime="Oyun." satir="Arkadaşına meydan oku.">
       <Kalip dx={4} dy={-3}>
-        <div style={{ position: "absolute", left: 540 - d - 220, top: 760, width: 440, height: 440, borderRadius: "50%", background: R.sari }} />
+        <div style={{ position: "absolute", left: -320 - d, top: 320, width: 900, height: 900, borderRadius: "50%", background: R.sari }} />
       </Kalip>
-      <Kalip tekme={26}>
-        <div style={{ position: "absolute", left: 540 + d - 220, top: 760, width: 440, height: 440, borderRadius: "50%", background: nokta(R.mor, 0.85, 9) }} />
-      </Kalip>
-      <Kalip>
-        <div style={{ position: "absolute", left: 0, right: 0, top: 1240, textAlign: "center", fontFamily: "Mono", fontWeight: 500, fontSize: 84, letterSpacing: "0.08em", color: R.mor }}>ABCD-EFGH</div>
+      <Kalip tekme={24}>
+        <div style={{ position: "absolute", left: 500 + d, top: 320, width: 900, height: 900, borderRadius: "50%", background: nokta(R.mor, 0.9, 12) }} />
       </Kalip>
     </Gun>
   )
@@ -224,10 +178,9 @@ const Cum = () => {
 const Cmt = () => {
   const f = useCurrentFrame()
   return (
-    <Gun ad="Cumartesi" gun={5} alt={<>Altı günlük seri.<br />Yeni ünvan: Çırak.</>}>
-      <Yazi x={80} y={620} size={720} w={600}>6</Yazi>
-      <Kalip tekme={40}>
-        <div style={{ position: "absolute", left: 560, top: 900, fontFamily: "Mono", fontWeight: 500, fontSize: 60, color: R.mor, opacity: f > 34 ? 1 : 0 }}>+20 XP</div>
+    <Gun ad="CUMARTESİ" no="6/7" kelime="Seri." satir="6 gün · +20 XP · Yeni ünvan: Çırak">
+      <Kalip tekme={30}>
+        <div style={{ position: "absolute", left: 120, top: 40, ...yaz(1500, R.sari, { lineHeight: 0.85 }) }}>6</div>
       </Kalip>
     </Gun>
   )
@@ -235,44 +188,31 @@ const Cmt = () => {
 
 const Paz = () => {
   const f = useCurrentFrame()
-  const boy = [0.5, 0.7, 0.4, 0.8, 0.6, 0.9, 0.3]
-  const uc = interpolate(f, [44, 70], [0, -520], { ...cl, easing: Easing.in(Easing.cubic) })
+  const uc = interpolate(f, [30, 70], [0, -260], { ...cl, easing: Easing.in(Easing.cubic) })
+  const boy = [0.45, 0.7, 0.35, 0.8, 0.6, 0.9, 1]
   return (
-    <Gun ad="Pazar" gun={6} alt={<>Haftalık raporun<br />öğretmenine.</>}>
-      <AbsoluteFill style={{ transform: `translateY(${uc}px) rotate(${uc / -60}deg)` }}>
-        <Kalip dx={12} dy={12}>
-          <div style={{ position: "absolute", left: 250, top: 700, width: 580, height: 600, borderRadius: 18, background: nokta(R.mor, 0.4) }} />
-        </Kalip>
-        <Kalip>
-          <div style={{ position: "absolute", left: 250, top: 700, width: 580, height: 600, borderRadius: 18, border: `8px solid ${R.mor}`, background: R.paper }} />
-          <Svg>
-            {boy.map((b, i) => {
-              const h = interpolate(f, [6 + i * 3, 20 + i * 3], [0, b * 380], { ...cl, easing: ease })
-              return <rect key={i} x={300 + i * 72} y={1240 - h} width="50" height={h} rx="8" fill={i === 6 ? R.sari : R.mor} stroke={R.mor} strokeWidth="6" />
-            })}
-          </Svg>
-        </Kalip>
-      </AbsoluteFill>
+    <Gun ad="PAZAR" no="7/7" kelime="Rapor." satir="Haftalık raporun öğretmenine.">
+      <Kalip>
+        <Svg>
+          <g transform={`translate(0 ${uc})`}>
+            <rect x="490" y="200" width="100" height="760" fill={R.mor} />
+            <polygon points="540,60 820,380 260,380" fill={R.mor} />
+          </g>
+          {boy.map((b, i) => <rect key={i} x={80 + i * 136} y={1250 - b * 220 * interpolate(f, [4 + i * 2, 18 + i * 2], [0, 1], cl)} width="96" height={b * 220 * interpolate(f, [4 + i * 2, 18 + i * 2], [0, 1], cl)} fill={i === 6 ? R.sari : R.mor} />)}
+        </Svg>
+      </Kalip>
     </Gun>
   )
 }
 
-function piyano(x, y, c) {
-  return (
-    <>
-      <rect x={x} y={y} width="520" height="430" rx="10" fill={c} />
-      <rect x={x - 30} y={y + 200} width="580" height="40" fill={c} />
-      {[...Array(13)].map((_, i) => <rect key={i} x={x - 18 + i * 43} y={y + 250} width="38" height="70" fill={R.paper} />)}
-      <rect x={x + 20} y={y + 430} width="30" height="110" fill={c} />
-      <rect x={x + 470} y={y + 430} width="30" height="110" fill={c} />
-    </>
-  )
-}
-
+/** Yukarıdan bakılan dev piyano tuşları; biri (logodaki gibi) sarı */
 const Pzt2 = () => (
-  <Gun ad="Pazartesi" gun={7} alt={<>Ders günü.<br />Bu sefer hazırsın.</>}>
+  <Gun ad="PAZARTESİ" no="1/7" kelime="Ders." satir="Bu sefer hazırsın.">
     <Kalip>
-      <Svg>{piyano(280, 760, R.mor)}</Svg>
+      <Svg>
+        {[...Array(5)].map((_, i) => <rect key={i} x={-60 + i * 250} y="280" width="236" height="1000" fill={i === 2 ? R.sari : "none"} stroke={R.mor} strokeWidth="14" />)}
+        {[0, 1, 3].map((i) => <rect key={i} x={-60 + i * 250 + 170} y="280" width="146" height="600" fill={R.mor} />)}
+      </Svg>
     </Kalip>
   </Gun>
 )
@@ -281,13 +221,17 @@ const Pzt2 = () => (
 
 const Giris = () => {
   const f = useCurrentFrame()
+  const k = interpolate(f, [18, 30], [100, 0], { ...cl, easing: ease })
   return (
     <AbsoluteFill>
-      <Kalip dx={-5} dy={3}>
-        <div style={{ position: "absolute", left: -140, top: 640, width: 560, height: 560, borderRadius: "50%", background: R.sari, clipPath: `inset(${interpolate(f, [0, 12], [100, 0], { ...cl, easing: ease })}% 0 0 0)` }} />
+      <Kalip dx={5} dy={-3}>
+        <div style={{ position: "absolute", left: 0, top: 860, width: 1000, height: 170, background: R.sari, clipPath: `inset(0 ${k}% 0 0)` }} />
       </Kalip>
-      <Yazi y={330} size={150} bas={4}>Pazartesiden</Yazi>
-      <Yazi y={500} size={150} bas={20}>pazartesiye.</Yazi>
+      <Kalip>
+        <div style={{ position: "absolute", left: 80, right: 80, top: 130, ...mono(34) }}>7 GÜN · 1 DERS</div>
+        <div style={{ position: "absolute", left: 66, top: 715, ...yaz(150), opacity: f >= 4 ? 1 : 0 }}>Pazartesiden</div>
+        <div style={{ position: "absolute", left: 66, top: 870, ...yaz(150), opacity: f >= 18 ? 1 : 0 }}>pazartesiye.</div>
+      </Kalip>
     </AbsoluteFill>
   )
 }
@@ -296,18 +240,15 @@ const Kapanis = () => {
   const f = useCurrentFrame()
   return (
     <AbsoluteFill>
-      <Kalip dx={6} dy={-4}>
-        <div style={{ position: "absolute", left: 160, top: 420, width: 760, height: 760, borderRadius: "50%", background: R.sari }} />
-      </Kalip>
       <Silindir sure={12}>
         <Kalip>
-          <div style={{ position: "absolute", left: 0, right: 0, top: 640, display: "flex", justifyContent: "center" }} dangerouslySetInnerHTML={{ __html: logoMark(260) }} />
+          <div style={{ position: "absolute", left: 66, top: 640 }} dangerouslySetInnerHTML={{ __html: logoMark(220) }} />
+          <div style={{ position: "absolute", left: 66, top: 900, ...yaz(230) }}>Solfado</div>
         </Kalip>
       </Silindir>
-      <Yazi y={980} size={150} x={0} w={1080} align="center" bas={8}>Solfado</Yazi>
-      <Yazi y={1240} size={72} x={0} w={1080} align="center" bas={20}>Çok yakında App Store'da</Yazi>
       <Kalip>
-        <div style={{ position: "absolute", left: 0, right: 0, top: 1350, textAlign: "center", fontFamily: "Bric", fontWeight: 800, fontSize: 38, color: R.mor, opacity: f > 30 ? 0.8 : 0 }}>iPhone ve iPad · ücretsiz · reklamsız</div>
+        <div style={{ position: "absolute", left: 80, top: 1180, ...yaz(64, R.mor, { letterSpacing: "-0.02em" }), opacity: f > 16 ? 1 : 0 }}>Çok yakında App Store'da</div>
+        <div style={{ position: "absolute", left: 80, top: 1270, ...mono(26), opacity: f > 26 ? 0.85 : 0 }}>IPHONE VE IPAD · ÜCRETSİZ · REKLAMSIZ</div>
       </Kalip>
     </AbsoluteFill>
   )
