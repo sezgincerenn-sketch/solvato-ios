@@ -312,14 +312,11 @@ private struct CategoryCard: View {
 /// "›" (R17): Ana sayfada Ayarlar'ı seviye penceresi açık olarak açar (kullanici-testi-revize-2.md §3).
 struct LevelCardView: View {
     let content: HomeContent
-    var detailed = false
-    /// Erişilebilirlik adının sonu: "Profili aç", "Ayarları aç"
-    var actionLabel = "Profili aç"
     var action: (() -> Void)?
 
     var body: some View {
         if let action {
-            Button(action: action) { card }.buttonStyle(.plain).accessibilityLabel("Seviye: \(content.levelLabel). \(actionLabel)")
+            Button(action: action) { card }.buttonStyle(.plain).accessibilityLabel("Seviye: \(content.levelLabel). Ayarları aç")
         } else {
             card
         }

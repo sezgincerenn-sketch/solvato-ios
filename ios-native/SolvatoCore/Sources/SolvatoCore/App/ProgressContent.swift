@@ -1,5 +1,5 @@
 // İlerleme sekmesi içeriği (web src/screens/ProgressScreen.tsx, progress/WeeklyReportCard.tsx, profile/RoundHistory.tsx):
-// başlık, doğruluk (bu hafta / bu ay / tümü), bu hafta şeridi, konular ("Çalış ▶"), zorlandığın notalar, son turlar.
+// başlık, bu hafta şeridi, dönem seçici (bu hafta / bu ay / tümü: doğruluk, süre, tur, soru ve konular), konular ("Çalış ▶"), zorlandığın notalar, son turlar.
 // Öğrenme yolu kartı gezinme revizesiyle kalktı (docs/ozellikler/gezinme.md); altın tablo ilerleme.json revize
 // önizleme dalından (revize-onizleme) üretildi. SwiftUI ekranı (Screens/ProgressScreen) bunu çizer; `texts(period:)` web'deki sırayla yazılar.
 import Foundation
@@ -228,10 +228,49 @@ public struct ProgressContent: Sendable {
 }
 
 extension ProgressContent {
-    /// İlerleme'nin üstündeki üç kutu: Toplam süre · Tamamlanan tur · Çözülen soru (kullanici-testi-revize.md madde 8)
-    public static func totals(_ stats: AppStats) -> [(value: String, label: String)] {
-        [(studyTime(stats.studySeconds), "Toplam süre"), ("\(stats.totalSessions)", "Tamamlanan tur"),
-         ("\(ProfileText.solved(stats))", "Çözülen soru")]
+    /// Dönem kartındaki üç kutu: Süre · Tur · Soru, seçilen döneme göre (İlerleme önizlemesi, Ceren 3 Aralık).
+    /// Tümü: toplam süre, tamamlanan tur, çözülen soru; Bu hafta / Bu ay: o takvim dönemindeki günlerin toplamı.
+    /// Süre gün gün 3 Aralık 2026'dan sonra kaydedildiği için dönem süresi o günden önceyi saymaz.
+    public func totals(_ period: AccuracyPeriod) -> [(value: String, label: String)] {
+        let seconds: Int
+        let rounds: Int
+        let questions: Int
+        if period == .all {
+            seconds = stats.studySeconds
+            rounds = stats.totalSessions
+            questions = ProfileText.solved(stats)
+        } else {
+            let keys = dayKeys(period)
+            func sum(_ m: OrderedMap<Int>?) -> Int { keys.reduce(0) { $0 + (m?[$1] ?? 0) } }
+            seconds = sum(stats.dailyStudy)
+            rounds = sum(stats.dailyLog)
+            questions = sum(stats.dailyQuestions)
+        }
+        return [(Self.studyTime(seconds), "Süre"), ("\(rounds)", "Tur"), ("\(questions)", "Soru")]
+    }
+
+    /// Konular, seçilen döneme göre. Tümü: bugüne kadarki konu doğrulukları (ek çizgi notuyla); Bu hafta / Bu ay:
+    /// günlük konu kayıtlarından (son 60 gün tutulur; diyez-bemol soruları burada Sol/Fa anahtarına girmez).
+    public func topics(_ period: AccuracyPeriod) -> [Topic] {
+        guard period != .all else { return topics }
+        var sum = OrderedMap<Tally>()
+        for k in dayKeys(period) {
+            for e in stats.dailyTopics?[k]?.entries ?? [] { sum[e.key] = (sum[e.key] ?? .zero).adding(correct: e.value.correct, total: e.value.total) }
+        }
+        return topics.map { t in
+            var x = t
+            let v = sum[t.key] ?? .zero
+            x.pct = v.total > 0 ? jsRound(Double(v.correct) / Double(v.total) * 100) : nil
+            x.note = nil
+            x.accessibility = "\(t.label): \(x.pct.map { "yüzde \($0)" } ?? "henüz çözülmedi"). Bu konuda tur başlat"
+            return x
+        }
+    }
+
+    /// Bu hafta / Bu ay takvim döneminin günleri (YYYY-MM-DD)
+    func dayKeys(_ period: AccuracyPeriod) -> [String] {
+        let r = now.clock.periodRange(period == .week ? .week : .month, offset: 0, now: now.date)
+        return now.clock.eachDay(from: r.from, to: r.to).map { now.clock.dayKey($0) }
     }
 
     /// Çalışma süresi: 1 saatin altında "35 dk", üstünde "2 sa 15 dk" (tam saatte "2 sa"); 1 dakikanın altında "0 dk"

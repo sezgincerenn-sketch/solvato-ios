@@ -99,6 +99,8 @@ public struct AppStats: Equatable, Sendable {
     /// Toplam çalışma süresi (sn): turlar, oyunlar ve derslerde geçen süre (İlerleme › Toplam süre;
     /// kullanici-testi-revize.md madde 8). Eski kayıtta yoksa son turların süreleriyle başlar.
     public var studySeconds = 0
+    /// Gün → çalışma süresi (sn); İlerleme'de Bu hafta / Bu ay süresi (3 Aralık 2026'dan sonra kaydedilir)
+    public var dailyStudy: OrderedMap<Int>?
 
     public init() {}
 
@@ -144,6 +146,7 @@ extension AppStats {
             OrderedMap(o.entries.map { ($0.key, tallies($0.value) ?? OrderedMap()) })
         }
         studySeconds = json["studySeconds"]?.int ?? Self.seedStudySeconds(history)
+        dailyStudy = ints(json["dailyStudy"])
     }
 
     public var json: JSON {
@@ -177,6 +180,7 @@ extension AppStats {
         if let bestStars { o["bestStars"] = ints(bestStars) }
         if let dailyTopics { o["dailyTopics"] = .object(dailyTopics.mapValues(tallies)) }
         o["studySeconds"] = .number(Double(studySeconds))
+        if let dailyStudy { o["dailyStudy"] = ints(dailyStudy) }
         return .object(o)
     }
 }

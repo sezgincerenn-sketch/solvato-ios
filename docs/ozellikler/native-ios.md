@@ -721,6 +721,11 @@ yazılır.
   son adımda "Atla" yok; Ritmi Tut alanında "Buraya dokun" / "Başlamak için buraya dokun"; mesaj alanında "Doğru cevap:"
   etiketi gri (cevap yeşil); "yan çevir" ipucu boş mesaj alanında; akor düellosunda alttaki oyuncunun yarısı açık mor
   zeminli, üstteki düz.
+- İlerleme dönemleri (Ceren, 3 Aralık): Bu hafta kartı en üstte; altında tek Bu hafta / Bu ay / Tümü seçici; seçilen
+  döneme göre doğruluk halkası, Süre · Tur · Soru kutuları ve Konular (önce kutular tüm zamanlar, seçici yalnız
+  doğrulukta). Dönem süresi için gün gün süre kaydı (`AppStats.dailyStudy`, istatistik içinde) 3 Aralık'tan sonra
+  başlar; dönem Konular'ı son 60 günün konu kayıtlarından (diyez-bemol soruları orada Sol/Fa'ya girmez, ek çizgi notu
+  yalnız Tümü'de).
 - Bilgisayara özgü davranışlar taşınmaz: fareyle üzerine gelme renkleri, boşluk tuşuyla Ritmi Tut, masaüstünde telefon
   çerçevesi, Android geri tuşu.
 

@@ -2,5 +2,5 @@
 # Hepsi üç cihazda 90 dakikayı aşıyor; o yüzden her adımda yalnız değişen ekranların testleri seçilir.
 # cihazlar: iphone, iphone-kucuk, ipad (boşluklu liste). testler: ScreenshotTests içindeki test adları ya da
 # "Sınıf/testAdı" (ör. AccessibilityTests/testBuyukYazi); boşsa hepsi. Performans testleri her koşuda ayrıca iPhone'da.
-cihazlar: magaza ipad iphone-kucuk
-testler: testMagaza testYanTur
+cihazlar: iphone ipad magaza
+testler: testIlerleme testMagaza2

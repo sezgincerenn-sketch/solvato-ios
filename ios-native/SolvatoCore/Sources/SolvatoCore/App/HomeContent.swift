@@ -103,7 +103,7 @@ public struct HomeContent: Equatable, Sendable {
         streakTip = HomeContent.streakTip(streak)
         self.rank = rank
         xpValue = "\(stats.totalPoints) XP"
-        xpLabel = "\(stats.totalPoints) XP, \(rank.rank). ünvan: \(rank.label). Ayarları aç"
+        xpLabel = "\(stats.totalPoints) XP, \(rank.rank). ünvan: \(rank.label). Profili aç"
         let trimmed = s.name.trimmingCharacters(in: .whitespacesAndNewlines)
         greeting = trimmed.isEmpty ? nil : "\(Self.greeting(hour: now.clock.calendar.component(.hour, from: now.date))), \(trimmed)"
 
