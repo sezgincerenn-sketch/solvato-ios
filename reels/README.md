@@ -23,6 +23,15 @@ kaydedilir, kurgu burada (Linux) yapılır.
   - Ekranda aynı anda tek mesaj, en fazla 1–2 emoji, gereksiz efekt ve geçiş yok.
   - Solfie yalnız açılışta ya da kapanışta görünür.
 
+## Video dilleri
+
+İkisi de Ceren'in onayladığı diller; yeni içerik bunlardan biriyle yapılır (istenirse karıştırılır).
+
+| Dil                             | Örnek (kod · çıktı)                                        | Nasıl                                                                                                                                                                                                              |
+| ------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Koyu minimal + gerçek çekim** | `src/Tanitim.jsx` · `cikti/solfado-tanitim.mp4` (3 Aralık) | Koyu zemin, ortada büyük yazı (bir kelimesi mor), sade şekiller (noktalar, çubuklar, kod kutusu); açılış ve sonda siyah-beyaz stok çekim. Sahne başına bir mesaj, sakin piyano.                                    |
+| **Pazartesiden pazartesiye**    | `src/Hafta.jsx` · `cikti/solfado-hafta.mp4` (3 Aralık)     | Uygulamanın açık (ya da koyu) teması; sahne başına kadrajdan taşan tek dev şekil, altta tek büyük kelime ve küçük satır, üstte mono etiket. Amber tek vurgu. Ses: her sahnede gamın bir notası. Ceren'in favorisi. |
+
 ## Araçlar
 
 | Araç                     | Ne için                                       | Not                                                    |
