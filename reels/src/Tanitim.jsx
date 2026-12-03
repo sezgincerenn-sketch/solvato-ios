@@ -233,7 +233,7 @@ const Rapor = () => {
   const y = interpolate(f, [14, 34], [0, -26], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: ease })
   return (
     <Orta gap={100}>
-      <svg width="150" height="180" viewBox="0 0 60 72" fill="none" stroke={C.violet} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="150" height="215" viewBox="0 -14 60 86" style={{ overflow: "visible" }} fill="none" stroke={C.violet} strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">
         <path d="M20 28 H12 V66 H48 V28 H40" />
         <g transform={`translate(0 ${y / 3})`}>
           <path d="M30 44 V6 M18 17 L30 5 L42 17" />
