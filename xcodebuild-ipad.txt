@@ -1,0 +1,42 @@
+objc[8141]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x107d28310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x108598398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+── son satırlar ──
+    t =   108.50s Find the "Ritmi Tut, Metronomla dokunarak çal, Yüzde 78 doğru" Button
+    t =   108.84s Checking existence of `"Ritmi Tut, Metronomla dokunarak çal, Yüzde 78 doğru" Button`
+    t =   109.49s Find the "Ritmi Tut, Metronomla dokunarak çal, Yüzde 78 doğru" Button
+    t =   109.98s Checking existence of `"Ritmi Tut, Metronomla dokunarak çal, Yüzde 78 doğru" Button`
+    t =   110.51s Find the "Ritmi Tut, Metronomla dokunarak çal, Yüzde 78 doğru" Button
+    t =   111.00s Checking existence of `"Ritmi Tut, Metronomla dokunarak çal, Yüzde 78 doğru" Button`
+    t =   111.43s Find the "Ritmi Tut, Metronomla dokunarak çal, Yüzde 78 doğru" Button
+    t =   111.98s Checking existence of `"Ritmi Tut, Metronomla dokunarak çal, Yüzde 78 doğru" Button`
+    t =   112.33s Tap "Ritmi Tut, Metronomla dokunarak çal, Yüzde 78 doğru" Button
+    t =   112.33s     Wait for com.solvato.app to idle
+    t =   112.34s     Find the "Ritmi Tut, Metronomla dokunarak çal, Yüzde 78 doğru" Button
+    t =   112.81s     Check for interrupting elements affecting "Ritmi Tut, Metronomla dokunarak çal, Yüzde 78 doğru" Button
+    t =   113.22s         Wait for com.apple.springboard to idle
+    t =   113.38s Ignoring failure to get hierarchy for remote element in process 9678 (Error getting main window kAXErrorServerNotFound)
+    t =   113.39s Ignoring failure to get hierarchy for remote element in process 9678 (Error getting main window kAXErrorServerNotFound)
+    t =   113.45s     Synthesize event
+    t =   113.83s     Wait for com.solvato.app to idle
+    t =   114.17s Waiting 4.0s for "Turdan çık" Button to exist
+    t =   115.20s     Checking `Expect predicate `existsNoRetry == 1` for object "Turdan çık" Button`
+    t =   115.20s         Checking existence of `"Turdan çık" Button`
+    t =   116.64s Added attachment named 'magaza-6-ritmi-tut-koyu'
+    t =   116.64s Terminate com.solvato.app:10697
+    t =   117.73s Tear Down
+Test Case '-[SolvatoUITests.ScreenshotTests testMagaza2]' passed (119.050 seconds).
+Test Suite 'ScreenshotTests' passed at 2026-12-03 21:47:46.274.
+	 Executed 1 test, with 0 failures (0 unexpected) in 119.050 (119.067) seconds
+Test Suite 'SolvatoUITests.xctest' passed at 2026-12-03 21:47:46.276.
+	 Executed 1 test, with 0 failures (0 unexpected) in 119.050 (119.069) seconds
+Test Suite 'Selected tests' passed at 2026-12-03 21:47:46.276.
+	 Executed 1 test, with 0 failures (0 unexpected) in 119.050 (119.072) seconds
+2026-12-03 21:47:49.507 xcodebuild[5337:19927] [MT] IDETestOperationsObserverDebug: 281.322 elapsed -- Testing started completed.
+2026-12-03 21:47:49.511 xcodebuild[5337:19927] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-03 21:47:49.512 xcodebuild[5337:19927] [MT] IDETestOperationsObserverDebug: 281.322 sec, +281.322 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/solvato-ios/solvato-ios/build/ui-ipad.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
