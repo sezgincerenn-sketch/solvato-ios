@@ -1,5 +1,6 @@
-// İlerleme sekmesi: Doğruluk · Bu hafta · Konular · Zorlandığın notalar · Son turlar. Telefonda tek sütun, iPad'de iki
-// bağımsız sütun. Başlık Apple'ın gezinme çubuğunda (büyük başlık); haftalık rapor sağ üstteki paylaş simgesinden
+// İlerleme sekmesi: Bu hafta · dönem seçici (Bu hafta / Bu ay / Tümü) · dönem kartı (doğruluk, süre, tur, soru) ·
+// Konular (seçili döneme göre) · Zorlandığın notalar · Son turlar (Ceren, 3 Aralık önizlemesi). Telefonda tek sütun,
+// iPad'de Bu hafta ve seçici üstte, altında iki bağımsız sütun. Başlık Apple'ın gezinme çubuğunda (büyük başlık); haftalık rapor sağ üstteki paylaş simgesinden
 // gönderilir (gezinme-cubugu.md; kartta düğme yok). Web src/screens/ProgressScreen.tsx (+ WeeklyReportCard,
 // RoundHistory); gezinme revizesi (docs/ozellikler/gezinme.md): öğrenme yolu kartı yok, konularda "Çalış ▶".
 // Yazılar ve kurallar SolvatoCore ProgressContent'ten (web'le 50 durumda aynı).
@@ -24,14 +25,14 @@ struct ProgressScreen: View {
                     .padding(.top, Space.s2)
                 } else if sizeClass == .regular {
                     VStack(spacing: 16) {
-                        totals
+                        WeekCard(c: c)
+                        periodPicker(c)
                         HStack(alignment: .top, spacing: 16) {
                             VStack(spacing: 16) {
-                                accuracy(c)
+                                summary(c)
                                 weak(c)
                             }
                             VStack(spacing: 16) {
-                                WeekCard(c: c)
                                 topics(c)
                                 rounds(c)
                             }
@@ -42,9 +43,9 @@ struct ProgressScreen: View {
                     .padding(.bottom, 28)
                 } else {
                     VStack(spacing: 16) {
-                        totals
-                        accuracy(c)
                         WeekCard(c: c)
+                        periodPicker(c)
+                        summary(c)
                         topics(c)
                         weak(c)
                         rounds(c)
@@ -58,7 +59,7 @@ struct ProgressScreen: View {
         }
         .scrollIndicators(.hidden)
         .background(ThemeColor.bg.color)
-        // Sekmeye her gelişte web'deki gibi baştan: doğruluk dönemi ve tur listesi varsayılanında (sekme yeniden kurulmaz)
+        // Sekmeye her gelişte baştan: dönem ve tur listesi varsayılanında (sekme yeniden kurulmaz)
         .onChange(of: model.nav.rootTab) { _, t in
             if t == .dashboard {
                 period = nil
@@ -77,13 +78,6 @@ struct ProgressScreen: View {
         }
     }
 
-    /// Toplam süre, tamamlanan tur, çözülen soru (seri altta Bu hafta kartında; kullanici-testi-revize.md madde 8)
-    private var totals: some View {
-        HStack(spacing: Space.s2) {
-            ForEach(ProgressContent.totals(model.stats), id: \.label) { t in StatTile(value: t.value, label: t.label) }
-        }
-    }
-
     private func card<C: View>(@ViewBuilder _ content: () -> C) -> some View {
         VStack(alignment: .leading, spacing: 0) { content() }
             .padding(16)
@@ -96,41 +90,35 @@ struct ProgressScreen: View {
         Text(s).font(.ui(FontSize.md, .bold)).foregroundStyle(ThemeColor.text.color)
     }
 
-    // MARK: Doğruluk
-    private func accuracy(_ c: ProgressContent) -> some View {
+    // MARK: Dönem
+    /// Bu hafta / Bu ay / Tümü: altındaki dönem kartı ve Konular buna göre
+    private func periodPicker(_ c: ProgressContent) -> some View {
+        Segmented(value: period ?? c.defaultPeriod, options: AccuracyPeriod.allCases.map { ($0, $0.label) }) { period = $0 }
+    }
+
+    /// Doğruluk halkası ve Süre · Tur · Soru kutuları, seçilen döneme göre
+    private func summary(_ c: ProgressContent) -> some View {
         let p = period ?? c.defaultPeriod
         let a = c.accuracy(p)
         return card {
-            HStack(spacing: 8) {
-                cardTitle("Doğruluk")
-                Spacer()
-                HStack(spacing: 4) {
-                    ForEach(AccuracyPeriod.allCases, id: \.self) { x in
-                        Button { period = x } label: {
-                            Text(x.label)
-                                .font(.ui(FontSize.xs, .semibold))
-                                .padding(.vertical, 4)
-                                .padding(.horizontal, 10)
-                                .frame(minHeight: 32)
-                                .choiceStyle(p == x, radius: Radius.pill)
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-            }
-            .padding(.bottom, 12)
             if a.pct == nil {
+                cardTitle("Doğruluk").padding(.bottom, 6)
                 Text(a.empty).font(.ui(FontSize.sm)).foregroundStyle(ThemeColor.textMuted.color)
             } else {
                 HStack(spacing: 16) {
                     ScoreRing(value: a.correct, max: a.total, size: 88, label: "%\(a.pct!)", color: .violet500)
                     VStack(alignment: .leading, spacing: 2) {
+                        cardTitle("Doğruluk")
                         Text(a.summary).font(.ui(FontSize.sm)).foregroundStyle(ThemeColor.textMuted.color)
                         if let d = a.delta { Text(d).font(.ui(FontSize.sm, .semibold)).foregroundStyle(ThemeColor.greenText.color) }
                         if let n = a.lowNote { Text(n).font(.ui(FontSize.sm)).foregroundStyle(ThemeColor.textSubtle.color) }
                     }
                 }
             }
+            HStack(spacing: Space.s2) {
+                ForEach(c.totals(p), id: \.label) { t in StatTile(value: t.value, label: t.label) }
+            }
+            .padding(.top, 14)
         }
     }
 
@@ -138,7 +126,7 @@ struct ProgressScreen: View {
     private func topics(_ c: ProgressContent) -> some View {
         card {
             cardTitle("Konular")
-            ForEach(Array(c.topics.enumerated()), id: \.element.key) { i, t in
+            ForEach(Array(c.topics(period ?? c.defaultPeriod).enumerated()), id: \.element.key) { i, t in
                 Button { t.key == "chords" ? model.go(.chordquiz) : model.startQuiz(FilterCategory(rawValue: t.key) ?? .all) } label: {
                     HStack(spacing: 10) {
                         VStack(alignment: .leading, spacing: 0) {

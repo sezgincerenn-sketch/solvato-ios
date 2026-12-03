@@ -396,6 +396,10 @@ public final class AppModel {
         let s = Int(min(max(0, seconds), Self.studySegmentCap).rounded())
         guard s > 0 else { return }
         stats.studySeconds += s
+        let day = now.todayKey
+        var daily = stats.dailyStudy ?? OrderedMap()
+        daily[day] = (daily[day] ?? 0) + s
+        stats.dailyStudy = daily
         track(.studyTime(seconds: s))
     }
 

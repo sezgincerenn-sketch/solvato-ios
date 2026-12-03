@@ -200,6 +200,7 @@ public enum Sync {
             out.totalPoints += p.totalPoints
             out.totalSessions += p.totalSessions
             out.studySeconds += p.studySeconds
+            if let d = p.dailyStudy { out.dailyStudy = add(out.dailyStudy ?? OrderedMap(), d, +) }
             out.dailyLog = add(out.dailyLog, p.dailyLog, +)
             out.dailyQuestions = add(out.dailyQuestions, p.dailyQuestions, +)
             out.noteStats = add(out.noteStats, p.noteStats, addTally)
@@ -239,6 +240,7 @@ public enum Sync {
         out.totalPoints = max(0, a.totalPoints - base.totalPoints)
         out.totalSessions = max(0, a.totalSessions - base.totalSessions)
         out.studySeconds = max(0, a.studySeconds - base.studySeconds)
+        if let d = a.dailyStudy { out.dailyStudy = minus(d, base.dailyStudy ?? OrderedMap()) { max(0, $0 - $1) } }
         out.dailyLog = minus(a.dailyLog, base.dailyLog) { max(0, $0 - $1) }
         out.dailyQuestions = minus(a.dailyQuestions, base.dailyQuestions) { max(0, $0 - $1) }
         out.noteStats = minus(a.noteStats, base.noteStats, subTally)
