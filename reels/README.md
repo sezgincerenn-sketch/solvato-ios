@@ -30,4 +30,7 @@ kaydedilir, kurgu burada (Linux) yapılır.
 | Whisper (faster-whisper) | Konuşmalı videolara altyazı                   | Model Hugging Face'ten iner (ortamda izinli)           |
 | yt-dlp                   | Video indirme                                 | YouTube/Instagram bu ortamda kapalı (ağ izni yok)      |
 
+Kurulum: bulut ortamı açılışta `reels/` için `npm ci` çalıştırır (Remotion, HyperFrames hazır gelir). Whisper ve yt-dlp
+gerekince kurulur: `pip install --break-system-packages faster-whisper yt-dlp` (Whisper için `HF_HUB_DISABLE_XET=1`).
+
 Ham kayıtlar: Actions'ta "Reels kayıtları" iş akışı (`.github/workflows/reels.yml`) → `reels-ham` dalı.
