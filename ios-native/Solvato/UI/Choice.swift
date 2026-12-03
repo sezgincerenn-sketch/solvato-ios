@@ -168,6 +168,9 @@ struct SegmentTrack<Value: Hashable>: View {
     let options: [(Value, String)]
     let onChange: (Value) -> Void
     @Namespace private var thumb
+    /// Şerit köşesi ve iç pay; seçili parçanın köşesi aradaki fark (iç içe köşeler aynı merkezli görünsün)
+    private static var outer: Double { Radius.md }
+    private static var inset: Double { Space.s1 }
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
@@ -186,7 +189,7 @@ struct SegmentTrack<Value: Hashable>: View {
                         .frame(maxWidth: .infinity, minHeight: Touch.min)
                         .background {
                             if on {
-                                RoundedRectangle(cornerRadius: Radius.sm)
+                                RoundedRectangle(cornerRadius: Self.outer - Self.inset)
                                     .fill(PaletteColor.violet500.color)
                                     .matchedGeometryEffect(id: "thumb", in: thumb)
                             }
@@ -197,8 +200,8 @@ struct SegmentTrack<Value: Hashable>: View {
                 .accessibilityAddTraits(on ? .isSelected : [])
             }
         }
-        .padding(Space.s0_5)
-        .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.bg.color))
-        .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(ThemeColor.border.color, lineWidth: 1))
+        .padding(Self.inset)
+        .background(RoundedRectangle(cornerRadius: Self.outer).fill(ThemeColor.bg.color))
+        .overlay(RoundedRectangle(cornerRadius: Self.outer).strokeBorder(ThemeColor.border.color, lineWidth: 1))
     }
 }
