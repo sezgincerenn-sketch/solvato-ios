@@ -55,13 +55,13 @@ const Yer = ({ top, h, yazi, goster }) =>
     </div>
   ) : null
 
-/** Konfeti: marka renklerinde yuvarlak ve şerit parçalar; `an` karesinde (x, y)'den patlar, yerçekimiyle düşer */
+/** Konfeti: marka renklerinde yuvarlak ve şerit parçalar; `an` karesinde (x, y)'den patlar, yerçekimiyle düşer, `bitis` sn'de söner */
 const RENK = ["#8B5CF6", "#7C3AED", "#FBBF24", "#C4B5FD", "#F59E0B", "#A78BFA"]
 const rastgele = (i, k) => {
   const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453
   return x - Math.floor(x)
 }
-const Konfeti = ({ f, an = 0, x = 540, y = 700, n = 70, guc = 1, W = 1080, H = 1920 }) => {
+const Konfeti = ({ f, an = 0, x = 540, y = 700, n = 70, guc = 1, bitis = 2.8, W = 1080, H = 1920 }) => {
   const t = (f - an) / 30
   if (t < 0) return null
   return (
@@ -73,7 +73,7 @@ const Konfeti = ({ f, an = 0, x = 540, y = 700, n = 70, guc = 1, W = 1080, H = 1
         const py = y + Math.sin(a) * v * t * Math.exp(-t * 0.8) + 700 * t * t
         const don = (rastgele(i, 3) - 0.5) * 900 * t
         const r = 10 + 12 * rastgele(i, 4)
-        const o = interpolate(t, [0, 0.05, 2.2, 2.8], [0, 1, 1, 0], cl)
+        const o = interpolate(t, [0, 0.05, bitis - 0.6, bitis], [0, 1, 1, 0], cl)
         const renk = RENK[i % RENK.length]
         return (
           <g key={i} transform={`translate(${px} ${py}) rotate(${don})`} opacity={o}>
@@ -251,7 +251,8 @@ const ReelsKapanis = () => {
   const zipla = f >= 15 ? -26 * nabiz(f) : 0
   return (
     <AbsoluteFill>
-      <Konfeti f={f} an={16} x={540} y={1500} n={90} />
+      {/* Solfie'nin yanından patlar, yazıların üstüne inmeden söner */}
+      <Konfeti f={f} an={16} x={780} y={440} n={80} guc={0.75} bitis={1.1} />
       <Solfie x={600} y={240} boy={400} style={{ transform: `translateY(${zipla}px) scale(${yay(f, 2)})`, transformOrigin: "center bottom" }} />
       <Logo x={70} y={700} boy={200} s={yay(f, 6)} />
       <Ad x={70} y={930} size={230} />

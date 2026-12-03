@@ -78,12 +78,27 @@ Konu sırası (her biri yine storyboard onayıyla):
 
 Ayda bir de öğretmene yönelik koyu video (ilk konu: "Ödevini kodla ver, haftalık raporu al").
 
+### App Store lansmanı (3 Aralık)
+
+"App Store'dayız!" coşkusu, özellikler önde; açık tema ve gerçek ekran görüntüleri telefon çerçevesinde
+(`public/lansman/`, `ekranlar` dalından, durum çubuğu kırpılmış, 900 genişlik). Kod `src/Lansman.jsx`, müzik
+`ses/lansman.py` (çalgılar `ses/calgi.py`, Hafta müziğiyle ortak).
+
+| Parça               | Çıktı                                               | Nasıl                                                    |
+| ------------------- | --------------------------------------------------- | -------------------------------------------------------- |
+| Reels (24 sn)       | `cikti/solfado-lansman.mp4`, kapak `…-kapak.jpg`    | `node render.mjs LansmanReels cikti/solfado-lansman.mp4` |
+| Story (tek kare)    | `cikti/lansman/solfado-lansman-story.png`           | `node stil.mjs <klasör> 1 '[["Hikaye",{"yer":false}]]'`  |
+| Kaydırmalı (8 kare) | `cikti/lansman/solfado-lansman-1…8.png` (1080×1350) | `node stil.mjs <klasör> 1 '[["Kaydir1"], …]'`            |
+
+Paylaşım metinleri: `cikti/lansman/aciklamalar.md`.
+
 ## Araçlar
 
 | Araç                     | Ne için                                       | Not                                                    |
 | ------------------------ | --------------------------------------------- | ------------------------------------------------------ |
 | Remotion                 | Yazı, sayaç ve geçişlerle videoyu kodla çizer | `node render.mjs <kompozisyon> <çıktı.mp4>`            |
 | Remotion (kare)          | Storyboard için tek tek kare çizer            | `node kare.mjs <kompozisyon> <klasör> '[["ad",kare]]'` |
+| Remotion (durağan)       | Story ve kaydırmalı gönderi (PNG)             | `node stil.mjs <klasör> <ölçek> '[["Kaydir1",{}]]'`    |
 | HyperFrames              | HTML'den video çizer (alternatif)             | `HYPERFRAMES_NO_TELEMETRY=1` ile çalıştır (telemetri)  |
 | FFmpeg                   | Kesme, birleştirme, ses                       | Sistemde kurulu                                        |
 | Whisper (faster-whisper) | Konuşmalı videolara altyazı                   | Model Hugging Face'ten iner (ortamda izinli)           |
