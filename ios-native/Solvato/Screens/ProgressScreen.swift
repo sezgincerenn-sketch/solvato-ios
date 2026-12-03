@@ -118,6 +118,8 @@ struct ProgressScreen: View {
             HStack(spacing: Space.s2) {
                 ForEach(c.totals(p), id: \.label) { t in StatTile(value: t.value, label: t.label) }
             }
+            // StatTile boyu esner; iPad sütununda kutular uzamasın
+            .fixedSize(horizontal: false, vertical: true)
             .padding(.top, 14)
         }
     }
