@@ -7,6 +7,7 @@
 // Kullanım verisi (analitik.md): Ayarların'ın en altında Gizlilik kartı ("Uygulamayı geliştirmemize yardım et", açık
 // gelir); her adım ve tanıtımın nasıl bittiği kullanım olayı olur. Girişte "Gizlilik politikasını okudum, onaylıyorum"
 // kutusu (avukat önerisi, 3 Aralık): işaretlenmeden "Başla" ve "Atla" çalışmaz; altındaki bağlantı gizlilik metnini açar.
+// Kutu kaydırılan içeriğin dışında, "Başla"nın üstünde durur (küçük iPhone'da ilk bakışta görünsün).
 import SolvatoCore
 import SwiftUI
 import UIKit
@@ -199,7 +200,6 @@ struct OnboardingScreen: View {
                             .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(ThemeColor.borderStrong.color, lineWidth: 1))
                             .padding(.top, Space.s1_5)
                             .accessibilityLabel("Adın (isteğe bağlı)")
-                        consent
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.top, Space.s3)
@@ -207,6 +207,8 @@ struct OnboardingScreen: View {
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 .scrollDismissesKeyboard(.interactively)
+                // Kaydırılan içeriğin dışında, "Başla"nın hemen üstünde: küçük ekranda da hep görünür (3 Aralık)
+                consent
                 primary("Başla") {
                     model.settings.name = name.trimmingCharacters(in: .whitespacesAndNewlines)
                     next()

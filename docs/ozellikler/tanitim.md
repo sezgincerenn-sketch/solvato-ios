@@ -27,7 +27,7 @@ Hazırsın.** Üstte solda geri oku, ortada adım noktaları, sağda "Atla" (son
   altında "Solvato, piyano öğrencileri için kısa pratik turları: nota, ritim, akor ve kulak. Ne kadar ilerlediğini de
   gösterir."; 2×2 küçük kutular: 𝄞 Nota okuma · ♩ Ritim · ♬ Akor · ◉ Kulak (renkleri önizlemedeki gibi). Altta
   **"Başlayalım"** düğmesi.
-- **Gizlilik onayı (3 Aralık, avukat önerisi):** girişte ad kutusunun altında "Gizlilik politikasını okudum,
+- **Gizlilik onayı (3 Aralık, avukat önerisi):** girişte "Başla"nın hemen üstünde (kaydırılan içeriğin dışında, küçük ekranda da hep görünür) "Gizlilik politikasını okudum,
   onaylıyorum." kutusu ve "Gizlilik politikasını oku ›" bağlantısı. İşaretlenmeden "Başla" ve "Atla" soluk ve
   çalışmaz.
 - **Geri oku (R28):** ikinci adımdan itibaren sol üstte (Ayarlar'daki geri düğmesinin aynısı, 44 pt). Bir önceki
