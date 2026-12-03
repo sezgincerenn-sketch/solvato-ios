@@ -721,11 +721,10 @@ yazılır.
   son adımda "Atla" yok; Ritmi Tut alanında "Buraya dokun" / "Başlamak için buraya dokun"; mesaj alanında "Doğru cevap:"
   etiketi gri (cevap yeşil); "yan çevir" ipucu boş mesaj alanında; akor düellosunda alttaki oyuncunun yarısı açık mor
   zeminli, üstteki düz.
-- İlerleme dönemleri (Ceren, 3 Aralık): Bu hafta kartı en üstte; altında tek Bu hafta / Bu ay / Tümü seçici; seçilen
-  döneme göre doğruluk halkası, Süre · Tur · Soru kutuları ve Konular (önce kutular tüm zamanlar, seçici yalnız
-  doğrulukta). Dönem süresi için gün gün süre kaydı (`AppStats.dailyStudy`, istatistik içinde) 3 Aralık'tan sonra
-  başlar; dönem Konular'ı son 60 günün konu kayıtlarından (diyez-bemol soruları orada Sol/Fa'ya girmez, ek çizgi notu
-  yalnız Tümü'de).
+- İlerleme dönemleri (Ceren, 3 Aralık): en üstte dönem kartı; kartın içinde tek parça Bu hafta / Bu ay / Tümü seçici
+  (segmentli), seçilen döneme göre yalnız o karttaki doğruluk halkası ve Süre · Tur · Soru kutuları değişir. Altında
+  seri kartı ("Serin", eski adı Bu hafta). Konular hep tüm zamanlar. Dönem süresi için gün gün süre kaydı
+  (`AppStats.dailyStudy`, istatistik içinde) 3 Aralık'tan sonra başlar.
 - Gizlilik onayı (avukat önerisi, Ceren 3 Aralık): tanıtımın giriş adımında ad kutusunun altında "Gizlilik
   politikasını okudum, onaylıyorum." kutusu ve "Gizlilik politikasını oku ›" bağlantısı (gizlilik metni sayfada açılır).
   Kutu işaretlenmeden "Başla" ve "Atla" çalışmaz (soluk). İşaretlendiği gün `solvato_privacy_consent_v1`'de saklanır;

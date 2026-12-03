@@ -1,6 +1,6 @@
-// İlerleme sekmesi: Bu hafta · dönem seçici (Bu hafta / Bu ay / Tümü) · dönem kartı (doğruluk, süre, tur, soru) ·
-// Konular (seçili döneme göre) · Zorlandığın notalar · Son turlar (Ceren, 3 Aralık önizlemesi). Telefonda tek sütun,
-// iPad'de Bu hafta ve seçici üstte, altında iki bağımsız sütun. Başlık Apple'ın gezinme çubuğunda (büyük başlık); haftalık rapor sağ üstteki paylaş simgesinden
+// İlerleme sekmesi: dönem kartı (içinde tek parça Bu hafta / Bu ay / Tümü seçici; doğruluk, süre, tur, soru) · Serin
+// (bu haftanın günleri) · Konular (hep tüm zamanlar) · Zorlandığın notalar · Son turlar (Ceren, 3 Aralık önizlemeleri).
+// Seçici yalnız kendi kartını değiştirir. Telefonda tek sütun, iPad'de iki bağımsız sütun. Başlık Apple'ın gezinme çubuğunda (büyük başlık); haftalık rapor sağ üstteki paylaş simgesinden
 // gönderilir (gezinme-cubugu.md; kartta düğme yok). Web src/screens/ProgressScreen.tsx (+ WeeklyReportCard,
 // RoundHistory); gezinme revizesi (docs/ozellikler/gezinme.md): öğrenme yolu kartı yok, konularda "Çalış ▶".
 // Yazılar ve kurallar SolvatoCore ProgressContent'ten (web'le 50 durumda aynı).
@@ -24,18 +24,15 @@ struct ProgressScreen: View {
                     .padding(.horizontal, 16)
                     .padding(.top, Space.s2)
                 } else if sizeClass == .regular {
-                    VStack(spacing: 16) {
-                        WeekCard(c: c)
-                        periodPicker(c)
-                        HStack(alignment: .top, spacing: 16) {
-                            VStack(spacing: 16) {
-                                summary(c)
-                                weak(c)
-                            }
-                            VStack(spacing: 16) {
-                                topics(c)
-                                rounds(c)
-                            }
+                    HStack(alignment: .top, spacing: 16) {
+                        VStack(spacing: 16) {
+                            summary(c)
+                            weak(c)
+                        }
+                        VStack(spacing: 16) {
+                            WeekCard(c: c)
+                            topics(c)
+                            rounds(c)
                         }
                     }
                     .padding(.horizontal, 16)
@@ -43,9 +40,8 @@ struct ProgressScreen: View {
                     .padding(.bottom, 28)
                 } else {
                     VStack(spacing: 16) {
-                        WeekCard(c: c)
-                        periodPicker(c)
                         summary(c)
+                        WeekCard(c: c)
                         topics(c)
                         weak(c)
                         rounds(c)
@@ -91,16 +87,12 @@ struct ProgressScreen: View {
     }
 
     // MARK: Dönem
-    /// Bu hafta / Bu ay / Tümü: altındaki dönem kartı ve Konular buna göre
-    private func periodPicker(_ c: ProgressContent) -> some View {
-        Segmented(value: period ?? c.defaultPeriod, options: AccuracyPeriod.allCases.map { ($0, $0.label) }) { period = $0 }
-    }
-
     /// Doğruluk halkası ve Süre · Tur · Soru kutuları, seçilen döneme göre
     private func summary(_ c: ProgressContent) -> some View {
         let p = period ?? c.defaultPeriod
         let a = c.accuracy(p)
         return card {
+            PeriodSegment(selection: p) { period = $0 }.padding(.bottom, 16)
             if a.pct == nil {
                 cardTitle("Doğruluk").padding(.bottom, 6)
                 Text(a.empty).font(.ui(FontSize.sm)).foregroundStyle(ThemeColor.textMuted.color)
@@ -128,7 +120,7 @@ struct ProgressScreen: View {
     private func topics(_ c: ProgressContent) -> some View {
         card {
             cardTitle("Konular")
-            ForEach(Array(c.topics(period ?? c.defaultPeriod).enumerated()), id: \.element.key) { i, t in
+            ForEach(Array(c.topics.enumerated()), id: \.element.key) { i, t in
                 Button { t.key == "chords" ? model.go(.chordquiz) : model.startQuiz(FilterCategory(rawValue: t.key) ?? .all) } label: {
                     HStack(spacing: 10) {
                         VStack(alignment: .leading, spacing: 0) {
@@ -275,7 +267,8 @@ private struct WeekCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s3) {
             HStack(alignment: .firstTextBaseline) {
-                Text("Bu hafta").font(.ui(FontSize.md, .bold)).foregroundStyle(ThemeColor.text.color)
+                // Başlık "Serin": üstteki dönem seçicinin "Bu hafta"sıyla karışmasın (Ceren, 3 Aralık)
+                Text("Serin").font(.ui(FontSize.md, .bold)).foregroundStyle(ThemeColor.text.color)
                 Spacer()
                 Text(c.report.range).font(.ui(FontSize.sm)).foregroundStyle(ThemeColor.textMuted.color)
             }
@@ -387,3 +380,42 @@ private struct EmptyProgress: View {
     }
 }
 
+/// Dönem kartının içindeki tek parça seçici: koyu kapsülde üç seçenek, seçilenin altında kayan mor zemin.
+/// VoiceOver'da her seçenek ayrı düğme, seçili olan "seçili".
+private struct PeriodSegment: View {
+    let selection: AccuracyPeriod
+    let onChange: (AccuracyPeriod) -> Void
+    @Namespace private var thumb
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(AccuracyPeriod.allCases, id: \.self) { x in
+                let on = x == selection
+                Button {
+                    if reduceMotion { onChange(x) } else { withAnimation(.easeOut(duration: 0.2)) { onChange(x) } }
+                } label: {
+                    Text(x.label)
+                        .font(.ui(FontSize.sm, .semibold))
+                        .foregroundStyle(on ? PaletteColor.white.color : ThemeColor.textMuted.color)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                        .frame(maxWidth: .infinity, minHeight: Touch.min)
+                        .background {
+                            if on {
+                                RoundedRectangle(cornerRadius: Radius.sm)
+                                    .fill(PaletteColor.violet500.color)
+                                    .matchedGeometryEffect(id: "thumb", in: thumb)
+                            }
+                        }
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(on ? .isSelected : [])
+            }
+        }
+        .padding(3)
+        .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.bg.color))
+        .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(ThemeColor.border.color, lineWidth: 1))
+    }
+}
