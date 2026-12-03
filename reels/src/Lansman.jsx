@@ -257,9 +257,9 @@ export const OZELLIKLER = [
   { ad: "PRATİK", kelime: "Pratik yap.", satir: "Her gün birkaç soru: nota, ritim, kulak, akor.", V: NotaV },
   { ad: "ÇALIŞ", kelime: "Çalış.", satir: "Konuyu kartlarla öğren, kolay hatırla.", V: CalisV },
   { ad: "İLERLEME", kelime: "İlerlemeni gör.", satir: "Serin, haftan ve her konuda doğruluğun.", V: IlerlemeV },
-  { ad: "ÖĞRETMEN KODU", kelime: "Ödevin tek kodda.", satir: "Öğretmenin ne çalışacağını seçer, sana bir kod verir.", V: KodV },
-  { ad: "HAFTALIK RAPOR", kelime: "Öğretmenine gönder.", satir: "Haftanın özeti tek dokunuşla öğretmeninde.", V: RaporV },
-  { ad: "OYUNLAR", kelime: "Oyun oyna.", satir: "Ritmi Tut, Akor ve arkadaşına meydan oku.", V: OyunV },
+  { ad: "ÖĞRETMEN KODU", kelime: "İstersen öğretmenin kod versin.", satir: "Ne çalışacağını o seçer; kodu gir, pratiğe başla.", V: KodV },
+  { ad: "HAFTALIK RAPOR", kelime: "İstersen öğretmenine gönder.", satir: "Haftanın özeti tek dokunuşla öğretmeninde.", V: RaporV },
+  { ad: "OYUNLAR", kelime: "Oyun oyna.", satir: "Ritmi tut, akorları bul. Kodu arkadaşına gönder, aynı soruları o da çözsün.", V: OyunV },
 ]
 
 // MARK: Hikâye (1080×1920, iki kare)
@@ -340,7 +340,7 @@ export const Kaydir = ({ no = 1 }) => {
           <V f={SON} w={940} h={620} />
         </div>
         <div style={{ position: "absolute", left: 66, right: 60, top: 810, display: "flex", flexDirection: "column", gap: 26 }}>
-          <div style={yaz(o.kelime.length > 12 ? 112 : 140)}>{o.kelime}</div>
+          <div style={yaz(o.kelime.length > 20 ? 104 : o.kelime.length > 12 ? 112 : 140)}>{o.kelime}</div>
           <div style={govde(46)}>{o.satir}</div>
         </div>
         <div style={{ position: "absolute", left: 70, right: 70, bottom: 56, display: "flex", justifyContent: "flex-end", ...mono(26, M.ikincil) }}>→</div>
@@ -403,7 +403,7 @@ const OzellikSahne = ({ o, i }) => {
         <V f={f} w={940} h={820} />
       </div>
       <div style={{ position: "absolute", left: 70, right: 60, top: 1180, display: "flex", flexDirection: "column", gap: 34 }}>
-        <div style={{ ...yaz(o.kelime.length > 12 ? 150 : 190), transform: `translateX(${(1 - k) * -120}px)`, opacity: Math.min(1, k * 1.5) }}>{o.kelime}</div>
+        <div style={{ ...yaz(o.kelime.length > 20 ? 128 : o.kelime.length > 12 ? 150 : 190), transform: `translateX(${(1 - k) * -120}px)`, opacity: Math.min(1, k * 1.5) }}>{o.kelime}</div>
         <div style={{ ...govde(54), opacity: interpolate(f, [6, 12], [0, 1], cl) }}>{o.satir}</div>
       </div>
     </AbsoluteFill>
