@@ -161,7 +161,13 @@ public struct Persistence: Sendable {
     }
     public func save(_ a: AnalyticsState) { store.write(AnalyticsState.storageKey, a.json.serialized) }
 
-    /// Uygulamanın bütün kayıtları (çıkışta silinir; analitik kaydı hariç)
+    // MARK: Gizlilik onayı (solvato_privacy_consent_v1): tanıtımın ilk adımında "okudum, onaylıyorum" işaretlendiği gün
+    // (YYYY-MM-DD). Çıkışta silinmez: onay bu kurulumun.
+    public static let privacyConsentKey = "solvato_privacy_consent_v1"
+    public func privacyConsent() -> String? { store.read(Self.privacyConsentKey) }
+    public func setPrivacyConsent(_ day: String?) { store.write(Self.privacyConsentKey, day) }
+
+    /// Uygulamanın bütün kayıtları (çıkışta silinir; analitik kaydı ve gizlilik onayı hariç)
     public static let allKeys = [
         Settings.storageKey, AppStats.storageKey, ThemeMode.storageKey, Games.dailyStorageKey, rotateHintKey, lastLessonKey,
         SyncState.storageKey, AccountRecord.storageKey,

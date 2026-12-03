@@ -45,13 +45,14 @@ final class ScreenshotTests: XCTestCase {
     @MainActor
     func testTanitim() throws {
         continueAfterFailure = false
-        let tries = ["Başla", "Do tuşu", "+1.4", "Sol tuşu", "+1.4"]
+        let tries = ["Gizlilik politikasını okudum", "Başla", "Do tuşu", "+1.4", "Sol tuşu", "+1.4"]
         let steps: [(String, [String])] = [
             ("tanitim-0-giris", []),
-            ("tanitim-1-deneme", ["Başla"]),
-            ("tanitim-1-yanlis", ["Başla", "Mi tuşu"]),
-            ("tanitim-1-dogru", ["Başla", "Do tuşu"]),
-            ("tanitim-2-sol", ["Başla", "Do tuşu", "+1.4"]),
+            ("tanitim-0-onay", ["Gizlilik politikasını okudum"]),
+            ("tanitim-1-deneme", ["Gizlilik politikasını okudum", "Başla"]),
+            ("tanitim-1-yanlis", ["Gizlilik politikasını okudum", "Başla", "Mi tuşu"]),
+            ("tanitim-1-dogru", ["Gizlilik politikasını okudum", "Başla", "Do tuşu"]),
+            ("tanitim-2-sol", ["Gizlilik politikasını okudum", "Başla", "Do tuşu", "+1.4"]),
             ("tanitim-3-ogretmen", tries),
         ]
         try runTanitim(steps)
@@ -83,7 +84,7 @@ final class ScreenshotTests: XCTestCase {
     @MainActor
     func testTanitimDevam() throws {
         continueAfterFailure = false
-        let base = ["Başla", "Do tuşu", "+1.4", "Sol tuşu", "+1.4", "Devam"]
+        let base = ["Gizlilik politikasını okudum", "Başla", "Do tuşu", "+1.4", "Sol tuşu", "+1.4", "Devam"]
         let steps: [(String, [String])] = [
             ("tanitim-4-ayarlar", base),
             ("tanitim-4-ayarlar-alt", base + ["^"]),
@@ -99,7 +100,7 @@ final class ScreenshotTests: XCTestCase {
     @MainActor
     func testTanitimOgretmen() throws {
         continueAfterFailure = false
-        let tries = ["Başla", "Do tuşu", "+1.4", "Sol tuşu", "+1.4"]
+        let tries = ["Gizlilik politikasını okudum", "Başla", "Do tuşu", "+1.4", "Sol tuşu", "+1.4"]
         try runTanitim([
             ("ogretmen-kodu-hazirla", tries + ["Ben öğretmenim", "Devam"]),
             ("ogretmen-kodu-gir", tries + ["Ben öğretmenim", "Devam", "Öğrenci misin?"]),

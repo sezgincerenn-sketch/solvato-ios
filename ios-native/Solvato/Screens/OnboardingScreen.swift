@@ -5,7 +5,8 @@
 // Hesap açıkken (hesap.md Revize 1) tanıtımdan önce karşılama ekranı (Misafir / Google / Apple; AccountWelcome): Misafir
 // → tanıtım; var olan hesap → tanıtım atlanır; yeni hesap → yaş sorusu, sonra tanıtım ("Adın" Apple/Google adıyla dolu).
 // Kullanım verisi (analitik.md): Ayarların'ın en altında Gizlilik kartı ("Uygulamayı geliştirmemize yardım et", açık
-// gelir); her adım ve tanıtımın nasıl bittiği kullanım olayı olur.
+// gelir); her adım ve tanıtımın nasıl bittiği kullanım olayı olur. Girişte "Gizlilik politikasını okudum, onaylıyorum"
+// kutusu (avukat önerisi, 3 Aralık): işaretlenmeden "Başla" ve "Atla" çalışmaz; altındaki bağlantı gizlilik metnini açar.
 import SolvatoCore
 import SwiftUI
 import UIKit
@@ -30,11 +31,15 @@ struct OnboardingScreen: View {
     @Environment(AnalyticsService.self) private var analytics
     /// Gizlilik kartındaki anahtar (Ayarların'da "Devam"la kaydedilir)
     @State private var share = true
+    /// Girişteki gizlilik onayı (işaretlendiği gün AppModel'de saklanır)
+    @State private var accepted: Bool
+    @State private var showPrivacy = false
 
     init(model: AppModel, onDone: @escaping (OnboardingEnd) -> Void) {
         self.model = model
         self.onDone = onDone
         _role = State(initialValue: OnboardingFlow.initialRole(model.settings))
+        _accepted = State(initialValue: model.privacyAccepted)
     }
 
     private static let levels: [(label: String, sub: String, level: Int)] = [
@@ -120,11 +125,15 @@ struct OnboardingScreen: View {
                 .accessibilityHidden(true)
                 Spacer(minLength: 8)
                 if step != .done {
+                    // Girişte gizlilik onayı işaretlenmeden atlanamaz
+                    let canSkip = step != .intro || accepted
                     Button("Atla") { onDone(.skipped) }
                         .font(.ui(FontSize.md))
                         .foregroundStyle(ThemeColor.textMuted.color)
                         .padding(.vertical, 10)
                         .padding(.horizontal, 4)
+                        .disabled(!canSkip)
+                        .opacity(canSkip ? 1 : 0.4)
                 } else {
                     Color.clear.frame(width: 44, height: 1)
                 }
@@ -190,6 +199,7 @@ struct OnboardingScreen: View {
                             .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(ThemeColor.borderStrong.color, lineWidth: 1))
                             .padding(.top, 6)
                             .accessibilityLabel("Adın (isteğe bağlı)")
+                        consent
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.top, 12)
@@ -201,6 +211,8 @@ struct OnboardingScreen: View {
                     model.settings.name = name.trimmingCharacters(in: .whitespacesAndNewlines)
                     next()
                 }
+                .disabled(!accepted)
+                .opacity(accepted ? 1 : 0.45)
             }
         case .teacher:
             VStack(alignment: .leading, spacing: 12) {
@@ -303,6 +315,54 @@ struct OnboardingScreen: View {
                 primary("Başlayalım") { onDone(.done) }
             }
             .frame(maxWidth: .infinity)
+        }
+    }
+
+    /// Gizlilik onayı: işaret kutusu ve altında metni açan bağlantı
+    private var consent: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Button {
+                accepted.toggle()
+                model.setPrivacyAccepted(accepted)
+            } label: {
+                HStack(alignment: .top, spacing: 12) {
+                    ZStack {
+                        RoundedRectangle(cornerRadius: Radius.sm)
+                            .fill(accepted ? PaletteColor.violet500.color : ThemeColor.fillStrong.color)
+                        RoundedRectangle(cornerRadius: Radius.sm)
+                            .strokeBorder(accepted ? PaletteColor.violet500.color : ThemeColor.borderStrong.color, lineWidth: 1.5)
+                        if accepted { Icon(.check, size: 14, strokeWidth: 3).foregroundStyle(PaletteColor.white.color) }
+                    }
+                    .frame(width: 24, height: 24)
+                    Text(OnboardingFlow.consentText)
+                        .font(.ui(FontSize.md, .semibold))
+                        .foregroundStyle(ThemeColor.text.color)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .frame(minHeight: 44)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(OnboardingFlow.consentLabel)
+            .accessibilityAddTraits(accepted ? .isSelected : [])
+            Button(OnboardingFlow.consentLink + " ›") { showPrivacy = true }
+                .font(.ui(FontSize.sm, .semibold))
+                .foregroundStyle(ThemeColor.violetText.color)
+                .padding(.leading, 36)
+                .frame(minHeight: 44, alignment: .leading)
+                .accessibilityLabel(OnboardingFlow.consentLink)
+        }
+        .padding(.top, 4)
+        .sheet(isPresented: $showPrivacy) {
+            NavigationStack {
+                LegalScreen(model: model, page: .privacy)
+                    .navigationTitle("Gizlilik")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .topBarTrailing) { Button(AccountText.close) { showPrivacy = false } }
+                    }
+            }
         }
     }
 

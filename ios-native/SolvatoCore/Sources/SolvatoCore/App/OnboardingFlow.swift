@@ -33,6 +33,12 @@ public enum OnboardingFlow {
     public static let features = ["Nota okuma", "Ritim", "Akor", "Kulak"]
     /// Liste VoiceOver'da tek öğe
     public static let featuresLabel = "Nota okuma, ritim, akor ve kulak çalışmaları"
+    /// Girişteki gizlilik onayı (avukat önerisi, Ceren 3 Aralık): işaretlenmeden "Başla" ve "Atla" çalışmaz
+    public static let consentText = "Gizlilik politikasını okudum, onaylıyorum."
+    /// Onayın altındaki bağlantı (gizlilik metnini açar)
+    public static let consentLink = "Gizlilik politikasını oku"
+    /// Onay kutusunun VoiceOver adı
+    public static let consentLabel = "Gizlilik politikasını okudum, onaylıyorum"
     /// Denemede doğru tuştan sonra sonraki adıma geçmeden önceki bekleme (sn)
     public static let autoAdvanceDelay = 1.0
 

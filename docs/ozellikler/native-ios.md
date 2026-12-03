@@ -726,6 +726,10 @@ yazılır.
   doğrulukta). Dönem süresi için gün gün süre kaydı (`AppStats.dailyStudy`, istatistik içinde) 3 Aralık'tan sonra
   başlar; dönem Konular'ı son 60 günün konu kayıtlarından (diyez-bemol soruları orada Sol/Fa'ya girmez, ek çizgi notu
   yalnız Tümü'de).
+- Gizlilik onayı (avukat önerisi, Ceren 3 Aralık): tanıtımın giriş adımında ad kutusunun altında "Gizlilik
+  politikasını okudum, onaylıyorum." kutusu ve "Gizlilik politikasını oku ›" bağlantısı (gizlilik metni sayfada açılır).
+  Kutu işaretlenmeden "Başla" ve "Atla" çalışmaz (soluk). İşaretlendiği gün `solvato_privacy_consent_v1`'de saklanır;
+  çıkışta silinmez. Tanıtımı daha önce bitirmiş kullanıcılara sorulmaz.
 - Bilgisayara özgü davranışlar taşınmaz: fareyle üzerine gelme renkleri, boşluk tuşuyla Ritmi Tut, masaüstünde telefon
   çerçevesi, Android geri tuşu.
 

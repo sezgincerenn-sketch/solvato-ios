@@ -151,4 +151,21 @@ final class OnboardingTests: XCTestCase {
         m.back()
         XCTAssertEqual(m.nav.current, .profile)
     }
+
+    /// Girişteki gizlilik onayı (avukat önerisi, 3 Aralık): işaretlendiği gün saklanır, çıkışta silinmez
+    @MainActor
+    func testPrivacyConsent() {
+        XCTAssertEqual(OnboardingFlow.consentText, "Gizlilik politikasını okudum, onaylıyorum.")
+        let store = MemoryStore()
+        let m = AppModel(persistence: Persistence(store: store))
+        XCTAssertFalse(m.privacyAccepted)
+        m.setPrivacyAccepted(true)
+        XCTAssertTrue(m.privacyAccepted)
+        XCTAssertEqual(store.read(Persistence.privacyConsentKey), m.now.todayKey)
+        Persistence(store: store).wipeAll()
+        XCTAssertTrue(AppModel(persistence: Persistence(store: store)).privacyAccepted, "çıkışta silinmez")
+        m.setPrivacyAccepted(false)
+        XCTAssertFalse(m.privacyAccepted)
+        XCTAssertFalse(Persistence.allKeys.contains(Persistence.privacyConsentKey))
+    }
 }
