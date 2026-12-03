@@ -275,7 +275,7 @@ Kural: uygulama "yeniden paketlenmiş bir web sitesinin" ötesine geçen özelli
 3. **App Privacy formu** (hesap, analitik ve Bize yaz'dan sonra; `PrivacyInfo.xcprivacy` ile aynı): **veri
    toplanıyor**, takip yok. Kullanıcıya bağlı, App Functionality: User ID, Other User Content (hesap), Email Address,
    Customer Support (Bize yaz). Kullanıcıya bağlı olmayan, Analytics: Product Interaction, Device ID (anonim kullanım
-   verisi). User ID ve Other User Content 29 Kasım'da girildi; diğer dördü yayından önce kontrol edilecek.
+   verisi). Altısı da App Store Connect'te girili (Ceren, 3 Aralık).
 4. **Yaş derecesi anketi:** her soruya "Hayır / Yok" (7. madde) → 4+. Kids kategorisini seçme.
 5. **Export compliance:** Info.plist'teki anahtar sayesinde sorulmayacak; sorulursa "Hayır, şifreleme kullanmıyor".
 6. **Fiyat:** Ücretsiz. Uygulama içi satın alma yok.
