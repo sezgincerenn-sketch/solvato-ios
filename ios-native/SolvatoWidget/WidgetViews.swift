@@ -41,6 +41,7 @@ enum WidgetTheme {
 struct TodayWidgetView: View {
     let content: WidgetContent
     @Environment(\.widgetFamily) private var family
+    @Environment(\.widgetRenderingMode) private var renderingMode
 
     var body: some View {
         Group {
@@ -78,7 +79,15 @@ struct TodayWidgetView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .overlay(alignment: .bottomTrailing) {
-            Solfie(size: 38, pose: solfiePose, animate: false).offset(x: 4, y: 4)
+            // Renkli görünümde tam renk; Şeffaf (cam) ve renkli tonlu görünümde parlak tek renk siluet
+            Group {
+                if renderingMode == .fullColor {
+                    Solfie(size: 38, pose: solfiePose, animate: false)
+                } else {
+                    SolfieSilhouette(pose: content.pose, size: 38)
+                }
+            }
+            .offset(x: 4, y: 4)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(content.accessibilityLabel)
@@ -178,5 +187,164 @@ private struct DayDot: View {
         .frame(width: 18, height: 18)
         .opacity(day.future ? 0.5 : 1)
         .widgetAccentable(day.fill != .empty)
+    }
+}
+
+// MARK: Kilit ekranı (docs/ozellikler/kilit-ekrani-widget.md)
+// iOS kilit ekranı widget'ını saatin rengine boyar: renk verilmez, parlaklık farkıyla çizilir. Halka, alev ve Solfie
+// tam parlak (`.primary`, `widgetAccentable`), yazılar bir ton yumuşak (`.secondary`). Yuvarlak ve dikdörtgen iOS'un cam
+// baloncuğunda (`AccessoryWidgetBackground`). Rakam değişince yukarı kayar (`numericText`; Hareketi azalt'ta iOS yalnız
+// değiştirir).
+
+struct AccessoryWidgetView: View {
+    let content: WidgetContent
+    @Environment(\.widgetFamily) private var family
+
+    var body: some View {
+        Group {
+            switch family {
+            case .accessoryCircular: LockCircular(content: content)
+            case .accessoryInline: LockInline(content: content)
+            default: LockRectangular(content: content)
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(content.accessibilityLabel)
+    }
+}
+
+/// Yuvarlak: hedef halkası, ortada "12" / "/20"; hedef tamamsa ✓
+private struct LockCircular: View {
+    let content: WidgetContent
+
+    var body: some View {
+        ZStack {
+            AccessoryWidgetBackground()
+            Gauge(value: content.progress) {
+                EmptyView()
+            } currentValueLabel: {
+                if content.lockDone {
+                    Icon(.check, size: 18, strokeWidth: 3).foregroundStyle(.primary)
+                } else {
+                    VStack(spacing: -2) {
+                        Text(content.lockCount)
+                            .font(.uiFixed(FontSize.lg, .heavy))
+                            .contentTransition(.numericText(value: Double(content.count)))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.6)
+                        Text(content.lockGoal)
+                            .font(.uiFixed(10, .semibold))
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
+                    }
+                    .padding(.horizontal, Space.s1)
+                }
+            }
+            .gaugeStyle(.accessoryCircularCapacity)
+            .widgetAccentable()
+        }
+        .animation(.smooth, value: content.progress)
+    }
+}
+
+/// Dikdörtgen: solda alev + "5 gün" (hedef tamamsa yıldız), hedef çubuğu, "Bugün 12/20 soru"; sağ üstte Solfie
+private struct LockRectangular: View {
+    let content: WidgetContent
+
+    var body: some View {
+        ZStack {
+            AccessoryWidgetBackground().clipShape(RoundedRectangle(cornerRadius: Radius.md))
+            HStack(alignment: .top, spacing: Space.s1) {
+                VStack(alignment: .leading, spacing: 3) {
+                    HStack(spacing: Space.s1) {
+                        if content.rectShowsFlame {
+                            Icon(.flame, size: 15, fill: content.flameFilled, strokeWidth: content.flameBold ? 3 : IconMetrics.strokeWidth)
+                                .foregroundStyle(.primary)
+                                .widgetAccentable()
+                        }
+                        Text(content.rectTitle)
+                            .font(.ui(FontSize.md, .heavy))
+                            .contentTransition(.numericText(value: Double(content.streak)))
+                            .lineLimit(1)
+                        if content.lockDone {
+                            Icon(.star, size: 11, fill: true).foregroundStyle(.primary).widgetAccentable()
+                        }
+                    }
+                    if content.rectShowsBar {
+                        GoalBarLine(progress: content.progress)
+                    }
+                    Text(content.rectDetail)
+                        .font(.ui(FontSize.xs, content.flameBold ? .bold : .semibold))
+                        .foregroundStyle(.secondary)
+                        .contentTransition(.numericText(value: Double(content.count)))
+                        .lineLimit(2)
+                        .truncationMode(.tail)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                SolfieSilhouette(pose: content.pose, size: 34).padding(.top, 2)
+            }
+            .padding(.horizontal, Space.s2)
+            .padding(.vertical, Space.s1)
+        }
+        .dynamicTypeSize(...DynamicTypeSize.xLarge)
+        .animation(.smooth, value: content.progress)
+    }
+}
+
+/// İnce hedef çubuğu: boş kısım soluk, dolu kısım parlak
+private struct GoalBarLine: View {
+    let progress: Double
+
+    var body: some View {
+        GeometryReader { g in
+            ZStack(alignment: .leading) {
+                Capsule().fill(.tertiary)
+                Capsule().fill(.primary).frame(width: max(4, g.size.width * progress)).widgetAccentable()
+            }
+        }
+        .frame(height: 4)
+        .accessibilityHidden(true)
+    }
+}
+
+/// Solfie'nin tek renk silueti (çizim uygulamadakiyle aynı): kilit ekranında saatin rengini, Şeffaf görünümde camın
+/// vurgu rengini alır
+private struct SolfieSilhouette: View {
+    let pose: WidgetContent.Pose
+    let size: Double
+
+    var body: some View {
+        Rectangle()
+            .fill(.primary)
+            .mask(Solfie(size: size, pose: solfiePose, animate: false))
+            .frame(width: size, height: size)
+            .widgetAccentable()
+            .accessibilityHidden(true)
+    }
+
+    private var solfiePose: SolfiePose {
+        switch pose {
+        case .idle: .idle
+        case .wave: .wave
+        case .cheer: .cheer
+        }
+    }
+}
+
+/// Tek satır (saatin üstü): iOS yalnız yazı ve tek resim gösterir; alev SF Symbol
+private struct LockInline: View {
+    let content: WidgetContent
+
+    var body: some View {
+        if content.inlineShowsFlame {
+            Label {
+                Text(content.inlineText)
+            } icon: {
+                Image(systemName: "flame.fill")
+            }
+        } else {
+            Text(content.inlineText)
+        }
     }
 }
