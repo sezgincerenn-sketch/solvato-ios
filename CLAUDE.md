@@ -94,3 +94,4 @@ Prettier'dan geçer.
 - Sunucu yok, hesap yok, veri toplanmaz (mağaza gizlilik beyanları buna dayanıyor).
 - Yayında **reklam yok**. Önce büyüme, sonra Solvato Plus ve öğretmen paneli (`docs/URUN.md`).
 - Solfie (maskot) az görünür: tanıtım, tur sonucu, kutlama. Her ekrana ekleme.
+- Instagram Reels: kurallar ve araçlar `reels/README.md`'de. **Her içerikten önce storyboard paylaş**, onaysız üretme.

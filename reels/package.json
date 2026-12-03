@@ -1,0 +1,19 @@
+{
+  "name": "solfado-reels",
+  "private": true,
+  "type": "module",
+  "description": "Instagram Reels kurgusu (Remotion). Ham ekran kayıtları reels-ham dalından; README'de nasıl çalıştığı.",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/media-utils": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "hyperframes": "0.10.10",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.548"
+  }
+}
