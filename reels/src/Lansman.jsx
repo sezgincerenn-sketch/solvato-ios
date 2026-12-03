@@ -1,20 +1,18 @@
 // App Store lansmanı: "App Store'dayız!" coşkusuyla üç paylaşım, ön planda özellikler. Hikâye (tek kare, 1080×1920;
 // Instagram bağlantı çıkartması üstüne eklenir), kaydırmalı gönderi (8 kare, 1080×1350) ve Reels (24 sn,
-// 120 BPM). Her özellik tek kelime + tek satır + uygulamadaki işleyişini gösteren sade bir şekil; uydurma arayüz,
-// uydurma sayı yok. Marka: açık tema, mor palet, amber tek vurgu, Outfit + JetBrains Mono; konfeti yalnız marka
-// renklerinde. Solfie yalnız açılış ve kapanışta. Storyboard v3: 3 Aralık (pratik, çalış, ilerleme, öğretmen kodu, rapor, oyun).
+// 120 BPM). Her özellik büyük cümle + tek satır + telefonda uygulamanın gerçek ekranı (ekran testlerinin görüntüleri ve
+// Reels kaydı, public/lansman; durum çubuğu kırpılır). Uydurma arayüz yok. Marka: açık tema, mor palet, amber tek vurgu, Outfit + JetBrains Mono; konfeti yalnız marka
+// renklerinde. Solfie yalnız açılış ve kapanışta. Storyboard v4: 3 Aralık (gerçek ekranlarla).
 import React from "react"
-import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion"
+import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion"
 import { logoMark, solfie } from "../../scripts/reels/marka.mjs"
-import { TEMA, fonts, yay, nabiz, Glif, VURUS } from "./Hafta.jsx"
+import { TEMA, fonts, yay, nabiz, VURUS } from "./Hafta.jsx"
 
 const M = TEMA.acik
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
 const yaz = (size, renk = M.text, extra = {}) => ({ fontFamily: "Outfit", fontWeight: 800, fontSize: size, lineHeight: 0.98, letterSpacing: "-0.035em", color: renk, ...extra })
 const mono = (size, renk = M.etiket) => ({ fontFamily: "Mono", fontWeight: 500, fontSize: size, letterSpacing: "0.16em", color: renk })
 const govde = (size, renk = M.ikincil) => ({ fontFamily: "Outfit", fontWeight: 600, fontSize: size, lineHeight: 1.25, color: renk })
-/** Durağan karelerde şekillerin son hâli */
-const SON = 999
 
 // MARK: Ortak parçalar
 
@@ -87,202 +85,62 @@ const Konfeti = ({ f, an = 0, x = 540, y = 700, n = 70, guc = 1, W = 1080, H = 1
   )
 }
 
-// MARK: Özellik şekilleri (w × h kutuda; f = sahne karesi, durağanda SON)
+// MARK: Telefon (gerçek ekran görüntüsü ya da kayıt)
 
-const Porte = ({ x, y, w, sp, notaX, noteY = 70, renk, inis = 1 }) => {
-  const Y = (n) => y + ((n - 40) / 10) * sp
-  const ny = Y(noteY)
-  return (
-    <g>
-      {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={x} y={y + i * sp - 3} width={w} height="7" rx="3" fill={M.text} opacity=".85" />)}
-      <Glif ad="gClef" x={x + 30} y={Y(70)} sp={sp} fill={M.text} />
-      <g transform={`translate(0 ${(1 - inis) * -300})`} opacity={Math.min(1, inis * 2)}>
-        <Glif ad="noteheadBlack" x={notaX} y={ny} sp={sp} fill={renk} />
-        <rect x={notaX + sp * 1.18 - 10} y={ny - sp * 3.5} width="10" height={sp * 3.5} fill={renk} />
-      </g>
-    </g>
-  )
-}
+/** Ekran oranı: görüntüler 900 × 1873 (durum çubuğu kırpılmış) */
+const ORAN = 1873 / 900
 
-/** Nota: porte, nota düşer; Mi · Sol · La şıklarından Sol doğru çıkar */
-const NotaV = ({ f, w, h }) => {
-  const dogru = f >= 30
-  const sp = 60
+/** Telefon: koyu çerçeve, yuvarlak ekran; içinde gerçek ekran (`ekran` görüntü adı ya da `video`). `yakin` hafif yakınlaşma. */
+const Telefon = ({ ekran, video, w, x, y, don = 0, s = 1, yakin = 0, golge = true }) => {
+  const pad = w * 0.035
   return (
-    <div style={{ position: "relative", width: w, height: h }}>
-      <svg width={w} height={h} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
-        <Porte x={50} y={h * 0.38 - 2 * sp} w={w - 100} sp={sp} notaX={w / 2 + 40} renk={dogru ? M.amberYazi : M.mor600} inis={yay(f, 0, 9)} />
-      </svg>
-      <div style={{ position: "absolute", left: 0, right: 0, bottom: 10, display: "flex", justifyContent: "center", gap: 28 }}>
-        {["Mi", "Sol", "La"].map((t, i) => (
-          <Hap key={t} size={58} s={yay(f, 6 + i * 4)} vurgu={dogru && t === "Sol"} soluk={dogru && t !== "Sol"} style={{ width: 230 }}>
-            {t}
-            {dogru && t === "Sol" ? " ✓" : ""}
-          </Hap>
-        ))}
+    <div
+      style={{
+        position: "absolute", left: x, top: y, width: w, padding: pad, borderRadius: w * 0.14, background: "#0F172A",
+        transform: `rotate(${don}deg) scale(${s})`, transformOrigin: "center top",
+        boxShadow: golge ? "0 50px 90px rgba(46,16,101,.30), 0 0 0 3px rgba(124,58,237,.35)" : "none",
+      }}
+    >
+      <div style={{ width: w - 2 * pad, height: (w - 2 * pad) * ORAN, borderRadius: w * 0.105, overflow: "hidden", background: "#080F1E" }}>
+        {video ? (
+          <OffthreadVideo src={staticFile(`lansman/${video}`)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+        ) : (
+          <Img src={staticFile(`lansman/${ekran}.jpg`)} style={{ width: "100%", display: "block", transform: `scale(${1 + yakin})`, transformOrigin: "50% 20%" }} />
+        )}
       </div>
     </div>
   )
 }
 
-/** Çalış: dört bölüm ve "Kolay hatırla" kartı (uygulamadaki Sol anahtarı cümlesi; çizgiler Mi Sol Si Re Fa) */
-const CalisV = ({ f, w, h }) => {
-  const heceler = [["Mi", "safir "], ["Sol", "a "], ["Si", "lgiyi "], ["Re", "çele "], ["F", "ırlattı"]]
-  const kart = yay(f, 14, 12)
-  return (
-    <div style={{ position: "relative", width: w, height: h, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 36 }}>
-      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 16 }}>
-        {["Notalar", "Ritim", "Akorlar", "Terimler"].map((t, i) => (
-          <Hap key={t} size={42} s={yay(f, i * 3)} vurgu={i === 0}>{t}</Hap>
-        ))}
-      </div>
-      <div style={{ width: w - 60, borderRadius: 44, background: M.hap, border: `6px solid ${M.mor600}`, padding: "40px 48px", transform: `translateY(${(1 - kart) * 80}px)`, opacity: Math.min(1, kart * 1.5), display: "flex", flexDirection: "column", gap: 20 }}>
-        <div style={mono(28)}>KOLAY HATIRLA · SOL ANAHTARI</div>
-        <div style={{ ...yaz(70, M.text, { letterSpacing: "-0.02em", lineHeight: 1.12 }) }}>
-          {heceler.map(([a, b], i) => (
-            <span key={i}>
-              <span style={{ color: f === SON || f >= 26 + i * 4 ? M.amberYazi : M.text }}>{a}</span>
-              {b}
-            </span>
-          ))}
-        </div>
-        <div style={govde(36)}>Çizgilerdeki notalar alttan üste: Mi, Sol, Si, Re, Fa.</div>
-      </div>
-    </div>
-  )
-}
-
-/** İlerlemeni gör: haftanın günleri (hedef tamam ✓, bugün amber), seri ve konulara göre doğruluk çubukları (sayısız) */
-const IlerlemeV = ({ f, w, h }) => {
-  const gunler = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Bugün"]
-  const konular = [["Sol anahtarı", 0.86], ["Fa anahtarı", 0.64], ["Ritim", 0.75]]
-  const gw = (w - 40) / 7
-  return (
-    <div style={{ position: "relative", width: w, height: h, display: "flex", flexDirection: "column", justifyContent: "center", gap: 40 }}>
-      <div style={{ display: "flex", alignItems: "baseline", gap: 24 }}>
-        <span style={yaz(120, M.amberYazi)}>6</span>
-        <span style={yaz(60, M.text, { letterSpacing: "-0.02em" })}>günlük seri</span>
-      </div>
-      <div style={{ display: "flex", gap: 0 }}>
-        {gunler.map((g, i) => {
-          const s = yay(f, i * 2, 12)
-          const bugun = i === 6
-          return (
-            <div key={g} style={{ width: gw, display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
-              <div style={{ width: gw * 0.78, height: gw * 0.78, borderRadius: 999, background: bugun ? M.amber : M.mor600, display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${s})`, ...yaz(gw * 0.4, bugun ? "#0F172A" : "#FFFFFF") }}>✓</div>
-              <div style={{ ...mono(22, M.ikincil), letterSpacing: "0.04em" }}>{g}</div>
-            </div>
-          )
-        })}
-      </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-        {konular.map(([k, v], i) => (
-          <div key={k} style={{ display: "flex", alignItems: "center", gap: 24 }}>
-            <div style={{ ...govde(36, M.text), width: 260 }}>{k}</div>
-            <div style={{ flex: 1, height: 30, borderRadius: 999, background: M.isik }}>
-              <div style={{ width: `${v * 100 * yay(f, 20 + i * 4, 14)}%`, height: "100%", borderRadius: 999, background: M.mor600 }} />
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-/** Oyunlar: Ritmi Tut, Akor ve meydan okuma; iki disk çarpışır, ortada meydan okuma kodu */
-const OyunV = ({ f, w, h }) => {
-  const yak = f === SON ? 1 : interpolate(f, [10, 24], [0, 1], cl)
-  const titre = f === SON ? 0 : 14 * nabiz(f)
-  const dh = h * 0.68
-  const r = dh * 0.4
-  return (
-    <div style={{ position: "relative", width: w, height: h }}>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 0, display: "flex", justifyContent: "center", gap: 16 }}>
-        {["Ritmi Tut", "Akor", "Meydan oku"].map((t, i) => (
-          <Hap key={t} size={44} s={yay(f, i * 4)}>{t}</Hap>
-        ))}
-      </div>
-      <svg width={w} height={dh} style={{ position: "absolute", left: 0, bottom: 0, overflow: "visible" }}>
-        <circle cx={-r * 0.4 + yak * (w / 2 - r * 0.62) - titre} cy={dh / 2} r={r} fill={M.amber} />
-        <circle cx={w + r * 0.4 - yak * (w / 2 - r * 0.62) + titre} cy={dh / 2} r={r} fill={M.mor600} />
-      </svg>
-      <div style={{ position: "absolute", left: 0, right: 0, bottom: dh / 2 - 56, display: "flex", justifyContent: "center" }}>
-        <Hap size={58} s={yay(f, 26)} style={{ fontFamily: "Mono", fontWeight: 500, letterSpacing: "0.06em" }}>ABCD-EFGH</Hap>
-      </div>
-    </div>
-  )
-}
-
-/** Öğretmen kodu: öğretmenin seçtikleri (üç hap) ve onlardan çıkan kod */
-const KodV = ({ f, w, h }) => {
-  const kod = "K7M-2QX"
-  const n = f === SON ? 7 : Math.max(0, Math.floor((f - 22) / 3))
-  return (
-    <div style={{ position: "relative", width: w, height: h, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 18 }}>
-      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 16, maxWidth: w - 40 }}>
-        {["Sol anahtarı", "Do'dan Sol'e", "Günde 20 soru"].map((t, i) => (
-          <Hap key={t} size={40} s={yay(f, i * 5)}>{t}</Hap>
-        ))}
-      </div>
-      <div style={{ ...yaz(70, M.mor400), lineHeight: 1, opacity: interpolate(f, [16, 20], [0, 1], cl) }}>↓</div>
-      <div style={{ width: w - 120, height: 240, borderRadius: 44, border: `6px solid ${M.mor600}`, background: M.hap, display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${yay(f, 18)})`, ...mono(Math.min(140, w / 7.5), M.mor400), letterSpacing: "0.04em" }}>
-        {[...kod].map((c, i) => <span key={i} style={{ opacity: i < n ? 1 : 0, color: i > 3 ? M.amberYazi : undefined }}>{c}</span>)}
-      </div>
-    </div>
-  )
-}
-
-/** Haftalık rapor: yedi gün çubuğu dolar, ok öğretmene fırlar */
-const RaporV = ({ f, w, h }) => {
-  const boy = [0.42, 0.6, 0.35, 0.72, 0.55, 0.8, 0.95]
-  const bw = Math.min(80, (w - 380) / 7)
-  const x0 = 70
-  const taban = h * 0.92
-  const ok = f === SON ? 0.25 : interpolate(f, [34, 52], [0, 1], cl)
-  return (
-    <svg width={w} height={h} style={{ overflow: "visible" }}>
-      {boy.map((b, i) => {
-        const s = yay(f, i * 3, 14)
-        return <rect key={i} x={x0 + i * (bw + 18)} y={taban - b * h * 0.75 * s} width={bw} height={b * h * 0.75 * s} rx="16" fill={i === 6 ? M.amber : M.mor600} />
-      })}
-      <g transform={`translate(${w - 110 + ok * 120} ${h * 0.5 - ok * 260}) rotate(-35)`} opacity={f === SON ? 1 : interpolate(f, [26, 32, 50, 56], [0, 1, 1, 0], cl)}>
-        <path d="M -80 18 L 30 18 L 30 50 L 100 0 L 30 -50 L 30 -18 L -80 -18 Z" fill={M.amberYazi} />
-      </g>
-    </svg>
-  )
-}
-
-/** Altı özellik: Reels ve kaydırmalı gönderi aynı sırayı ve metni kullanır */
+/** Altı özellik: Reels ve kaydırmalı gönderi aynı sırayı, metni ve ekranı kullanır */
 export const OZELLIKLER = [
-  { ad: "PRATİK", kelime: "Pratik yap.", satir: "Her gün birkaç soru: nota, ritim, kulak, akor.", V: NotaV },
-  { ad: "ÇALIŞ", kelime: "Çalış.", satir: "Konuyu kartlarla öğren, kolay hatırla.", V: CalisV },
-  { ad: "İLERLEME", kelime: "İlerlemeni gör.", satir: "Serin, haftan ve her konuda doğruluğun.", V: IlerlemeV },
-  { ad: "ÖĞRETMEN KODU", kelime: "İstersen öğretmenin kod versin.", satir: "Ne çalışacağını o seçer; kodu gir, pratiğe başla.", V: KodV },
-  { ad: "HAFTALIK RAPOR", kelime: "İstersen öğretmenine gönder.", satir: "Haftanın özeti tek dokunuşla öğretmeninde.", V: RaporV },
-  { ad: "OYUNLAR", kelime: "Oyun oyna.", satir: "Ritmi tut, akorları bul. Kodu arkadaşına gönder, aynı soruları o da çözsün.", V: OyunV },
+  { ad: "PRATİK", kelime: "Pratik yap.", satir: "Her gün birkaç soru: nota, ritim, kulak, akor.", ekran: "pratik", video: "pratik.mp4" },
+  { ad: "ÇALIŞ", kelime: "Çalış.", satir: "Konuyu kartlarla öğren, kolay hatırla.", ekran: "calis" },
+  { ad: "İLERLEME", kelime: "İlerlemeni gör.", satir: "Serin, haftan ve her konuda doğruluğun.", ekran: "ilerleme" },
+  { ad: "ÖĞRETMEN KODU", kelime: "İstersen öğretmenin kod versin.", satir: "Ne çalışacağını o seçer; kodu gir, pratiğe başla.", ekran: "kod" },
+  { ad: "HAFTALIK RAPOR", kelime: "İstersen öğretmenine gönder.", satir: "Haftanın özeti tek dokunuşla öğretmeninde.", ekran: "rapor" },
+  { ad: "OYUNLAR", kelime: "Oyun oyna.", satir: "Ritmi tut, akorları bul. Kodu arkadaşına gönder, aynı soruları o da çözsün.", ekran: "oyun" },
 ]
+const boyut = (k, uzun, orta, kisa) => (k.length > 20 ? uzun : k.length > 12 ? orta : kisa)
 
 // MARK: Hikâye (1080×1920, tek kare)
 
 export const Hikaye = ({ yer = true }) => (
   <Kabuk>
-    <Konfeti f={22} an={0} x={540} y={520} n={80} />
+    <Konfeti f={22} an={0} x={540} y={420} n={70} />
     <div style={{ position: "absolute", left: 80, top: 230, ...mono(32) }}>BUGÜN</div>
-    <Logo x={80} y={300} boy={160} />
-    <Solfie x={700} y={200} boy={290} />
-    <div style={{ position: "absolute", left: 76, top: 500, ...yaz(170) }}>
+    <Logo x={80} y={290} boy={150} />
+    <Solfie x={730} y={190} boy={260} />
+    <div style={{ position: "absolute", left: 76, top: 470, ...yaz(160) }}>
       App Store'
       <br />
       <span style={{ color: M.mor400 }}>dayız!</span>
     </div>
-    <div style={{ position: "absolute", left: 80, right: 80, top: 870, display: "flex", flexWrap: "wrap", gap: 18 }}>
-      {["Pratik yap", "Çalış", "İlerlemeni gör", "Öğretmen kodu", "Haftalık rapor", "Oyunlar"].map((t, i) => (
-        <Hap key={t} size={44} vurgu={i === 0}>{t}</Hap>
-      ))}
-    </div>
-    <div style={{ position: "absolute", left: 80, right: 80, top: 1250, ...govde(48) }}>Solfado artık iPhone ve iPad'de.</div>
-    <Yer top={1390} h={170} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
-    <div style={{ position: "absolute", left: 80, top: 1620, ...mono(26, M.ikincil) }}>ÜCRETSİZ · REKLAMSIZ</div>
+    <div style={{ position: "absolute", left: 80, top: 800, ...mono(26, M.ikincil) }}>IPHONE VE IPAD · ÜCRETSİZ · REKLAMSIZ</div>
+    <Telefon ekran="ilerleme" w={290} x={95} y={930} don={-9} />
+    <Telefon ekran="oyun" w={290} x={695} y={930} don={9} />
+    <Telefon ekran="pratik" w={320} x={380} y={880} />
+    <Yer top={1600} h={150} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
   </Kabuk>
 )
 
@@ -293,40 +151,33 @@ export const Kaydir = ({ no = 1 }) => {
   if (no === 1) {
     icerik = (
       <>
-        <Konfeti f={20} an={0} x={540} y={420} n={70} W={1080} H={1350} />
+        <Konfeti f={20} an={0} x={540} y={380} n={60} W={1080} H={1350} />
         <div style={{ position: "absolute", left: 70, top: 80, ...mono(30) }}>BUGÜN</div>
-        <Logo x={70} y={150} boy={150} />
-        <div style={{ position: "absolute", left: 66, top: 360, ...yaz(170) }}>
+        <Logo x={70} y={150} boy={140} />
+        <div style={{ position: "absolute", left: 66, top: 340, ...yaz(170) }}>
           App Store'
           <br />
           <span style={{ color: M.mor400 }}>dayız!</span>
         </div>
-        <div style={{ position: "absolute", left: 70, top: 740, ...govde(48) }}>
-          Piyano öğrencileri için pratik.
-          <br />
-          İçinde neler var?
-        </div>
+        <div style={{ position: "absolute", left: 70, width: 470, top: 740, ...govde(44) }}>Piyano öğrencileri için pratik. İçinde neler var?</div>
         <div style={{ position: "absolute", left: 70, bottom: 80, padding: "24px 44px", borderRadius: 999, background: M.mor600, ...yaz(48, "#FFFFFF", { letterSpacing: "-0.01em" }) }}>Kaydır →</div>
-        <Solfie x={700} y={960} boy={320} />
+        <Telefon ekran="ana" w={300} x={560} y={760} don={-7} />
+        <Telefon ekran="pratik" w={300} x={770} y={820} don={8} />
       </>
     )
   } else if (no <= 7) {
     const o = OZELLIKLER[no - 2]
-    const V = o.V
     icerik = (
       <>
-        <div style={{ position: "absolute", left: 70, right: 70, top: 70, display: "flex", justifyContent: "space-between", ...mono(28) }}>
-          <span>{o.ad}</span>
-          <span>{no - 1}/6</span>
+        <div style={{ position: "absolute", left: 70, top: 80, ...mono(28) }}>
+          {no - 1}/6 · {o.ad}
         </div>
-        <div style={{ position: "absolute", left: 70, top: 150 }}>
-          <V f={SON} w={940} h={620} />
+        <div style={{ position: "absolute", left: 66, width: 470, top: 190, display: "flex", flexDirection: "column", gap: 30 }}>
+          <div style={yaz(boyut(o.kelime, 84, 96, 120))}>{o.kelime}</div>
+          <div style={govde(40)}>{o.satir}</div>
         </div>
-        <div style={{ position: "absolute", left: 66, right: 60, top: 810, display: "flex", flexDirection: "column", gap: 26 }}>
-          <div style={yaz(o.kelime.length > 20 ? 104 : o.kelime.length > 12 ? 112 : 140)}>{o.kelime}</div>
-          <div style={govde(46)}>{o.satir}</div>
-        </div>
-        <div style={{ position: "absolute", left: 70, right: 70, bottom: 56, display: "flex", justifyContent: "flex-end", ...mono(26, M.ikincil) }}>→</div>
+        <div style={{ position: "absolute", left: 70, bottom: 60, ...mono(30, M.etiket) }}>→</div>
+        <Telefon ekran={o.ekran} w={460} x={600} y={150} don={no % 2 ? 5 : -5} />
       </>
     )
   } else {
@@ -360,35 +211,36 @@ const Acilis = () => {
   const f = useCurrentFrame()
   const a = yay(f, 6, 12)
   const b = yay(f, 15, 12)
+  const t1 = yay(f, 24, 14)
+  const t2 = yay(f, 30, 14)
   return (
     <AbsoluteFill>
-      <Konfeti f={f} an={15} x={540} y={1500} n={90} />
+      <Konfeti f={f} an={15} x={540} y={1300} n={90} />
       <div style={{ position: "absolute", left: 80, top: 130, ...mono(34), opacity: interpolate(f, [0, 4], [0, 1], cl) }}>BUGÜN</div>
-      <Logo x={70} y={420} boy={200} s={yay(f, 0, 9)} />
-      <div style={{ position: "absolute", left: 70, top: 700, ...yaz(200), transform: `translateY(${(1 - a) * 80}px)`, opacity: Math.min(1, a * 1.5) }}>App Store'</div>
-      <div style={{ position: "absolute", left: 70, top: 900, ...yaz(200, M.mor400), transform: `translateY(${(1 - b) * 80}px) scale(${1 + 0.05 * nabiz(Math.max(0, f - 30))})`, transformOrigin: "left center", opacity: Math.min(1, b * 1.5) }}>dayız!</div>
+      <Logo x={70} y={300} boy={190} s={yay(f, 0, 9)} />
+      <div style={{ position: "absolute", left: 70, top: 560, ...yaz(200), transform: `translateY(${(1 - a) * 80}px)`, opacity: Math.min(1, a * 1.5) }}>App Store'</div>
+      <div style={{ position: "absolute", left: 70, top: 760, ...yaz(200, M.mor400), transform: `translateY(${(1 - b) * 80}px) scale(${1 + 0.05 * nabiz(Math.max(0, f - 30))})`, transformOrigin: "left center", opacity: Math.min(1, b * 1.5) }}>dayız!</div>
+      <Telefon ekran="ana" w={440} x={90} y={1080 + (1 - t1) * 900} don={-7} />
+      <Telefon ekran="pratik" w={440} x={550} y={1140 + (1 - t2) * 900} don={7} />
     </AbsoluteFill>
   )
 }
 
-/** Özellik sahnesi: üstte etiket ve sıra, ortada şekil, altta büyük kelime ve tek satır */
+/** Özellik sahnesi: üstte etiket, büyük cümle ve tek satır; altta telefon yaylanarak çıkar, kadrajdan taşar */
 const OzellikSahne = ({ o, i }) => {
   const f = useCurrentFrame()
-  const V = o.V
   const k = yay(f, 0, 13)
+  const t = yay(f, 4, 14)
   return (
     <AbsoluteFill>
-      <div style={{ position: "absolute", left: 80, right: 80, top: 130, display: "flex", justifyContent: "space-between", ...mono(34) }}>
-        <span>{o.ad}</span>
-        <span>{i + 1}/{OZELLIKLER.length}</span>
+      <div style={{ position: "absolute", left: 80, top: 130, ...mono(34) }}>
+        {i + 1}/{OZELLIKLER.length} · {o.ad}
       </div>
-      <div style={{ position: "absolute", left: 70, top: 280 }}>
-        <V f={f} w={940} h={820} />
+      <div style={{ position: "absolute", left: 70, right: 60, top: 210, display: "flex", flexDirection: "column", gap: 26 }}>
+        <div style={{ ...yaz(boyut(o.kelime, 104, 128, 170)), transform: `translateX(${(1 - k) * -120}px)`, opacity: Math.min(1, k * 1.5) }}>{o.kelime}</div>
+        <div style={{ ...govde(48), opacity: interpolate(f, [6, 12], [0, 1], cl) }}>{o.satir}</div>
       </div>
-      <div style={{ position: "absolute", left: 70, right: 60, top: 1180, display: "flex", flexDirection: "column", gap: 34 }}>
-        <div style={{ ...yaz(o.kelime.length > 20 ? 128 : o.kelime.length > 12 ? 150 : 190), transform: `translateX(${(1 - k) * -120}px)`, opacity: Math.min(1, k * 1.5) }}>{o.kelime}</div>
-        <div style={{ ...govde(54), opacity: interpolate(f, [6, 12], [0, 1], cl) }}>{o.satir}</div>
-      </div>
+      <Telefon ekran={o.ekran} video={o.video} w={600} x={240} y={boyut(o.kelime, 760, 680, 600) + (1 - t) * 1000} don={i % 2 ? 4 : -4} yakin={interpolate(f, [10, OZELLIK], [0, 0.05], cl)} />
     </AbsoluteFill>
   )
 }
