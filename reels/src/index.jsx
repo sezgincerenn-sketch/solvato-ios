@@ -1,16 +1,10 @@
 // Remotion giriş noktası: Reels kompozisyonlarını kaydeder (render.mjs bunları çizer).
-import { registerRoot, Composition, AbsoluteFill, useCurrentFrame, interpolate } from "remotion"
+// Kompozisyonlar: Yakinda (9 sn tanıtım: gerçek ekrandan beş yakın plan + logo; storyboard 3 Aralık).
+import { registerRoot, Composition } from "remotion"
 import React from "react"
+import { Yakinda, YAKINDA_SURE } from "./Yakinda.jsx"
 
-const Deneme = () => {
-  const f = useCurrentFrame()
-  const o = interpolate(f, [0, 20], [0, 1], { extrapolateRight: "clamp" })
-  return (
-    <AbsoluteFill style={{ background: "#2E1065", color: "#fff", justifyContent: "center", alignItems: "center", fontSize: 90, fontFamily: "sans-serif", opacity: o }}>
-      Remotion çalışıyor
-    </AbsoluteFill>
-  )
-}
-
-const Root = () => <Composition id="Deneme" component={Deneme} durationInFrames={45} fps={30} width={1080} height={1920} />
+const Root = () => (
+  <Composition id="Yakinda" component={Yakinda} durationInFrames={YAKINDA_SURE} fps={30} width={1080} height={1920} />
+)
 registerRoot(Root)
