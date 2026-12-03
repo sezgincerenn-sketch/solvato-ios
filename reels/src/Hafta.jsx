@@ -1,4 +1,4 @@
-// "Pazartesiden pazartesiye" tanıtımı (~33 sn), Solfado marka kimliğiyle: uygulamanın koyu zemini, mor paleti, tek
+// "Pazartesiden pazartesiye" tanıtımı (~33 sn), Solfado marka kimliğiyle (koyu ve açık tema): uygulamanın zemini, mor paleti, tek
 // vurgu olarak logodaki amber, Outfit yazı tipi, kodlarda JetBrains Mono, yuvarlak köşeler. Her sahnede kadrajdan taşan
 // tek dev şekil ve tek büyük kelime; haftanın her günü bir özellik, her gün gamın bir notası (Do → Do).
 // Uygulama ekranı, stok ya da yapay zekâ görseli yok. Renkler SolvatoCore Colors.swift'teki değerler. Storyboard v3: 3 Aralık.
@@ -6,11 +6,19 @@ import React from "react"
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, Easing } from "remotion"
 import { logoMark } from "../../scripts/reels/marka.mjs"
 
-// Colors.swift: bgDeep, text, textSecondary, violet300/400/600/950, amber400
-const M = {
-  bgDeep: "#080F1E", text: "#F8FAFC", ikincil: "#CBD5E1",
-  mor300: "#C4B5FD", mor400: "#A78BFA", mor600: "#7C3AED", mor950: "#2E1065", amber: "#FBBF24",
+// Colors.swift'teki koyu ve açık tema değerleri. Koyu: bgDeep, text, textSecondary, violet300/400/600/950, amber400.
+// Açık: bg, text, textSecondary, violetText (violet700), violet100 ışık, amber500 (açık zeminde okunur), beyaz tuş + border.
+const TEMA = {
+  koyu: {
+    bgDeep: "#080F1E", isik: "#2E1065", text: "#F8FAFC", ikincil: "#CBD5E1", etiket: "#C4B5FD", tus: "#F8FAFC", cubuk: "#F8FAFC", tusKenar: "transparent",
+    mor400: "#A78BFA", mor600: "#7C3AED", mor950: "#2E1065", amber: "#FBBF24", amberYazi: "#FBBF24",
+  },
+  acik: {
+    bgDeep: "#F8FAFC", isik: "#EDE9FE", text: "#0F172A", ikincil: "#334155", etiket: "#6D28D9", tus: "#FFFFFF", cubuk: "#0F172A", tusKenar: "rgba(15,23,42,.22)",
+    mor400: "#8B5CF6", mor600: "#7C3AED", mor950: "#2E1065", amber: "#FBBF24", amberYazi: "#F59E0B",
+  },
 }
+let M = TEMA.koyu
 const ease = Easing.out(Easing.cubic)
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
 
@@ -29,7 +37,7 @@ const fonts = [
   .join("")
 
 const yaz = (size, renk = M.text, extra = {}) => ({ fontFamily: "Outfit", fontWeight: 800, fontSize: size, lineHeight: 0.92, letterSpacing: "-0.035em", color: renk, ...extra })
-const mono = (size, renk = M.mor300) => ({ fontFamily: "Mono", fontWeight: 500, fontSize: size, letterSpacing: "0.16em", color: renk })
+const mono = (size, renk = M.etiket) => ({ fontFamily: "Mono", fontWeight: 500, fontSize: size, letterSpacing: "0.16em", color: renk })
 
 /** Vurgu: öğe vurgu anında hafifçe sıçrar ve yerine oturur (yay) */
 const Sicra = ({ children, an = 0 }) => {
@@ -52,7 +60,7 @@ const Svg = ({ children }) => (
 )
 
 /** Zemin: uygulamanın koyu zemini, üstte hafif mor ışık */
-const Zemin = () => <AbsoluteFill style={{ background: `radial-gradient(120% 60% at 50% 0%, ${M.mor950} 0%, ${M.bgDeep} 62%)` }} />
+const Zemin = () => <AbsoluteFill style={{ background: `radial-gradient(120% 60% at 50% 0%, ${M.isik} 0%, ${M.bgDeep} 62%)` }} />
 
 /** Gün sahnesi: üstte küçük gün etiketi, ortada dev şekil (children), altta tek büyük kelime ve küçük satır */
 const Gun = ({ ad, no, kelime, satir, children }) => {
@@ -84,7 +92,7 @@ const Pzt = () => {
       <div style={{ position: "absolute", left: 60, top: 330, ...mono(420, M.mor400), letterSpacing: "-0.02em", lineHeight: 1.05 }}>
         {[...kod.slice(0, 3)].map((c, i) => <span key={i} style={{ opacity: g(i) }}>{c}</span>)}
         <br />
-        {[...kod.slice(4)].map((c, i) => <span key={i} style={{ opacity: g(i + 4), color: M.amber }}>{c}</span>)}
+        {[...kod.slice(4)].map((c, i) => <span key={i} style={{ opacity: g(i + 4), color: M.amberYazi }}>{c}</span>)}
       </div>
     </Gun>
   )
@@ -114,7 +122,7 @@ const Car = () => {
       <Svg>
         <path d="M200 1290 L880 1290 Q900 1290 895 1270 L700 320 Q696 300 676 300 L404 300 Q384 300 380 320 L185 1270 Q180 1290 200 1290 Z" fill={M.mor600} />
         <g transform={`rotate(${a} 540 1240)`}>
-          <rect x="528" y="180" width="24" height="1080" rx="12" fill={M.text} />
+          <rect x="528" y="180" width="24" height="1080" rx="12" fill={M.cubuk} />
           <rect x="480" y="520" width="120" height="80" rx="20" fill={M.amber} />
         </g>
       </Svg>
@@ -181,7 +189,7 @@ const Paz = () => {
 const Pzt2 = () => (
   <Gun ad="PAZARTESİ" no="1/7" kelime="Ders." satir="Bu sefer hazırsın.">
     <Svg>
-      {[...Array(5)].map((_, i) => <rect key={i} x={-60 + i * 250} y="240" width="232" height="1040" rx="40" fill={i === 2 ? M.amber : M.text} />)}
+      {[...Array(5)].map((_, i) => <rect key={i} x={-60 + i * 250} y="240" width="232" height="1040" rx="40" fill={i === 2 ? M.amber : M.tus} stroke={i === 2 ? "none" : M.tusKenar} strokeWidth="4" />)}
       {[0, 1, 3].map((i) => <rect key={i} x={-60 + i * 250 + 168} y="240" width="146" height="600" rx="30" fill={M.mor950} />)}
     </Svg>
   </Gun>
@@ -220,7 +228,9 @@ const Kapanis = () => {
 
 const BILESEN = { pzt: Pzt, sal: Sal, car: Car, per: Per, cum: Cum, cmt: Cmt, paz: Paz, pzt2: Pzt2 }
 
-export const Hafta = ({ ses = true }) => (
+export const Hafta = ({ ses = true, tema = "koyu" }) => {
+  M = TEMA[tema]
+  return (
   <AbsoluteFill style={{ background: M.bgDeep }}>
     <style>{fonts}</style>
     <Zemin />
@@ -240,4 +250,5 @@ export const Hafta = ({ ses = true }) => (
     </Sequence>
     {ses && <Audio src={staticFile("hafta/ses.wav")} />}
   </AbsoluteFill>
-)
+  )
+}

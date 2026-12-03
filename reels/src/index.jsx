@@ -11,6 +11,7 @@ const Root = () => (
   <>
     <Composition id="Yakinda" component={Yakinda} durationInFrames={YAKINDA_SURE} fps={30} width={1080} height={1920} />
     <Composition id="Hafta" component={Hafta} durationInFrames={HAFTA_SURE} fps={30} width={1080} height={1920} />
+    <Composition id="HaftaAcik" component={Hafta} defaultProps={{ tema: "acik" }} durationInFrames={HAFTA_SURE} fps={30} width={1080} height={1920} />
     <Composition id="Tanitim" component={Tanitim} durationInFrames={TANITIM_SURE} fps={30} width={1080} height={1920} />
   </>
 )
