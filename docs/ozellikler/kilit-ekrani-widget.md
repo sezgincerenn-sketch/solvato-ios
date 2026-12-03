@@ -11,9 +11,27 @@ tek adımda pratiğe geçsin: uygulama doğrudan bugünün turuyla açılır.
 
 ## Kullanıcı ne görür
 
-Kilit ekranını düzenlerken widget listesinde **"Solfado · Bugün"** altında üç yeni boyut çıkar. iOS kilit ekranında
-widget'ları tek renkte, duvar kâğıdına uygun boyar. Bu yüzden Solfie, mor/yeşil/kırmızı renkler ve arka plan yok;
-durumlar yazı ve simgeyle anlatılır.
+Kilit ekranını düzenlerken widget listesinde **"Solfado · Bugün"** altında üç yeni boyut çıkar.
+
+### Görünüm: cam ve canlılık (Ceren, 3 Aralık)
+
+iOS kilit ekranında widget'a kendi rengini vermeye izin vermez: hepsini, öğrencinin kilit ekranı için seçtiği saat
+rengine boyar (beyaz, pembe, mavi…). Canlılık bu sınırın içinde şöyle sağlanır:
+
+- **Cam zemin**: yuvarlak ve dikdörtgen, iOS'un buzlu cam baloncuğunun üstünde durur (duvar kâğıdı arkadan bulanık
+  görünür); saatin camıyla aynı aile.
+- **Renk**: halka, alev ve Solfie kilit ekranının seçili rengini parlak tonda alır; yazılar bir ton daha yumuşak. Pembe
+  saat seçen öğrencide widget da pembe olur.
+- **Solfie**: dikdörtgende sağda küçük Solfie (tek renk siluet, çizim uygulamadakiyle aynı). Poz ana ekran
+  widget'ındaki kurala göre: normal ve seri 0'da sakin, hedef tamamda kutlama, akşam/son uyarıda ve ilk kullanımda el
+  sallar.
+- **Kalın rakamlar**: "12" ve "5 gün" iri ve kalın (uygulamanın yuvarlak yazı tipi).
+- **Değişince kayan rakam**: tur bitip sayı arttığında rakam yukarı kayarak değişir; halka yeni yerine dolarak gider
+  (iOS'un widget geçişi; "Hareketi azalt" açıksa yalnız değişir).
+- **Durum simgeleri**: hedef tamamda halka içinde ✓ ve alevin yanında küçük yıldız; uyarıda alev dolu ve kalın.
+
+Ana ekran widget'ı da iOS 26'nın **Şeffaf** (cam) görünümünde güzel görünmeli: halka, alev ve Solfie camın üstünde
+parlak kalır, yazılar okunur (widget.md'deki renkli/şeffaf kuralı; ekran görüntüsüyle değil cihazda denenir).
 
 ### Yuvarlak (saatin altı)
 
@@ -23,15 +41,14 @@ durumlar yazı ve simgeyle anlatılır.
 
 ### Dikdörtgen (saatin altı, geniş)
 
-- Solda küçük hedef halkası (yuvarlakla aynı).
-- Sağda üç satır:
-  1. Alev simgesi + **"5 gün"** (seri 0 ise boş alev + **"Seri yok"**).
-  2. **"Bugün 12/20 soru"**.
-  3. Durum satırı, yalnız gerektiğinde:
+- Sağ üstte küçük Solfie; solda üç satır (önizleme: 3 Aralık):
+  1. Alev simgesi + **"5 gün"** (seri 0 ise boş alev + **"Seri yok"**); hedef tamamsa yanında küçük yıldız.
+  2. İnce **hedef çubuğu** (çözülen soru oranında dolu).
+  3. **"Bugün 12/20 soru"**; şu durumlarda bunun yerine:
      - Hedef tamamsa **"Hedef tamam"**.
      - Akşam uyarısında (18:00 sonrası, seri ≥ 1, hedef tamam değil) **"Serin bugün bitmesin"**.
-     - Son uyarıda (22:00 sonrası, aynı koşul) **"Serini kaybedeceksin · 2 saat kaldı"** (son saatte "1 saatten az
-       kaldı"). Bu durumda alev simgesi dolu ve kalın olur; renk değil, simge ve yazı uyarır.
+     - Son uyarıda (22:00 sonrası, aynı koşul) **"2 saat kaldı · Serin bitmesin"** (son saatte "1 saatten az kaldı ·
+       Serin bitmesin"; dar alana sığsın diye ana ekrandakinden kısa). Bu durumda alev simgesi dolu ve kalın olur; renk değil, simge ve yazı uyarır.
 - **İlk kullanım**: "Solfado" başlığı, altında **"İlk turunu çöz"**.
 
 ### Tek satır (saatin üstü)
@@ -65,8 +82,9 @@ kuralının yerini alır.
   kendi hesabını yapmaz. 18:00, 22:00, 23:00 ve gece yarısı geçişleri aynı zaman çizelgesiyle gelir.
 - **Telefon kilitliyken** özet okunabilir (widget.md: telefon bir kez açıldıktan sonra). Telefon yeniden başlatılıp
   hiç açılmadıysa son gösterilen içerik kalır.
-- **Tek renk**: iOS kilit ekranında widget'ı tek renge boyar. Tasarım bunu varsayar; okunurluk tek renkte
-  sağlanır (dolu/boş halka, dolu/boş alev, yazı). Ham renk yok.
+- **Kilit ekranı rengi**: iOS widget'ı kilit ekranının seçili rengine boyar; tasarım bunu varsayar. Okunurluk
+  parlaklık farkıyla sağlanır (dolu/boş halka, dolu/boş alev, yazı). Ham renk yok. iOS 17–25'te cam zemin iOS'un o
+  sürümdeki kilit ekranı baloncuğudur.
 - **Her zaman açık ekran** (iPhone 14 Pro ve sonrası): iOS kilit ekranı widget'larını soluk gösterir; yazılar okunur
   kalır.
 - **iPad**: iPadOS kilit ekranı widget'larını destekleyen iPad'lerde aynı üç boyut, aynı içerik.
@@ -78,8 +96,7 @@ kuralının yerini alır.
 - **Ses, titreşim, hareket**: yok.
 - **Eski bağlantı**: daha önce eklenmiş ana ekran widget'ları güncellemeden sonra yeni davranışı alır; uygulama eski
   `solfado://home` bağlantısını da tanımaya devam eder (Ana sayfa açar).
-- **Yazım**: "5 gün", "Seri yok", "Bugün 12/20 soru", "Hedef tamam", "Serin bugün bitmesin", "Serini kaybedeceksin · 2
-  saat kaldı", "2 saat kaldı · Serin bitmesin", "1 saatten az kaldı", "İlk turunu çöz".
+- **Yazım**: "5 gün", "Seri yok", "Bugün 12/20 soru", "Hedef tamam", "Serin bugün bitmesin", "2 saat kaldı · Serin bitmesin", "1 saatten az kaldı", "İlk turunu çöz".
 
 ## Kabul ölçütleri
 
@@ -87,11 +104,15 @@ kuralının yerini alır.
       ana ekran galerisinde Küçük ve Orta aynen duruyor.
 - [ ] Bugün 12 soru, hedef 20, seri 5 iken: yuvarlakta %60 dolu halka ve "12" / "/20"; dikdörtgende "5 gün" ve
       "Bugün 12/20 soru"; tek satırda "5 gün · 12/20".
+- [ ] Yuvarlak ve dikdörtgen cam baloncuk üstünde; kilit ekranı saat rengi pembe seçilince halka, alev ve Solfie
+      pembe ve parlak, yazılar okunur.
+- [ ] Dikdörtgende Solfie var; pozu normalde sakin, hedef tamamda kutlama, uyarıda ve ilk kullanımda el sallıyor.
+- [ ] Bir tur bitince kilit ekranındaki sayı kayarak değişiyor; "Hareketi azalt" açıkken kaymadan değişiyor.
+- [ ] Ana ekran widget'ı iOS 26 Şeffaf görünümünde halka, alev, Solfie ve yazılar okunur.
 - [ ] Hedef tamamken yuvarlakta tam halka ve ✓, dikdörtgende "Hedef tamam", tek satırda "5 gün · Hedef tamam".
 - [ ] Seri 0 iken dikdörtgende boş alev ve "Seri yok", tek satırda "Seri yok · 3/20".
 - [ ] 18:00'den sonra (seri ≥ 1, hedef tamam değil) dikdörtgende ve tek satırda "Serin bugün bitmesin"; 17:59'da yok.
-- [ ] 22:00'den sonra dikdörtgende "Serini kaybedeceksin · 2 saat kaldı", tek satırda "2 saat kaldı · Serin
-      bitmesin"; 23:00'te "1 saatten az kaldı"; hedef tamamlanınca uyarı kalkıyor.
+- [ ] 22:00'den sonra dikdörtgende ve tek satırda "2 saat kaldı · Serin bitmesin"; 23:00'te "1 saatten az kaldı"; hedef tamamlanınca uyarı kalkıyor.
 - [ ] Tanıtım bitmemişken yuvarlakta "0" / "/10", dikdörtgende "İlk turunu çöz", tek satırda "Solfado · İlk turunu
       çöz".
 - [ ] Kilit ekranı widget'ına dokununca (kilit açıldıktan sonra) Bugün kartının turu başlıyor; ana ekran widget'ına
@@ -113,7 +134,7 @@ kuralının yerini alır.
 - Apple Watch, Kontrol Merkezi düğmesi, Canlı Etkinlik (Dynamic Island).
 - Widget içinde düğme (etkileşimli widget); widget'ın tamamı tek dokunuşla turu başlatır.
 - Widget'tan konu seçmek ya da farklı tur türü (akor, Ritmi Tut) başlatmak.
-- Kilit ekranında Solfie ya da renk.
+- Kilit ekranında uygulamanın kendi renkleri (iOS izin vermiyor); Solfie'nin hareketli hâli.
 - Android widget'ı.
 
 ## Etkilenen dosyalar (tahmini)
@@ -125,7 +146,7 @@ kuralının yerini alır.
 - `SolvatoCore/Sources/SolvatoCore/App/AccessibilityText.swift`: kilit ekranı VoiceOver metinleri ve dokunma ipucu.
 - `SolvatoWidget/SolvatoWidget.swift`: `.accessoryCircular`, `.accessoryRectangular`, `.accessoryInline` aileleri;
   yeni bağlantı (ör. `solfado://today`).
-- `SolvatoWidget/WidgetViews.swift`: üç kilit ekranı görünümü (`widgetRenderingMode` tek renk; `Gauge` halka).
+- `SolvatoWidget/WidgetViews.swift`: üç kilit ekranı görünümü (`AccessoryWidgetBackground` cam zemin, `widgetAccentable` ile parlak katman, `Gauge` halka, `contentTransition(.numericText)`, Solfie siluet görseli).
 - `Solvato/AppRoot.swift`: yeni bağlantıyı tanıma; eski `solfado://home` korunur.
 - `docs/ozellikler/widget.md` ("Dokununca" bölümü bu dokümana yönlendirilir), `docs/ozellikler/native-ios.md`,
   `README.md`.
