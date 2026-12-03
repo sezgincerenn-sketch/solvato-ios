@@ -614,6 +614,31 @@ final class ScreenshotTests: XCTestCase {
     @MainActor
     func testWidgetOnerisi() throws { try resultShots(["widget-onerisi"]) }
 
+    /// Widget'a dokunma (kilit-ekrani-widget.md): `solfado://today` bugünün turunu açar; tur açıkken yeniden dokununca
+    /// tur yerinde kalır; turdan çıkınca Ana sayfa; eski `solfado://home` Ana sayfayı açar
+    @MainActor
+    func testWidgettenTur() throws {
+        continueAfterFailure = false
+        let today = URL(string: "solfado://today")!
+        let app = try launch(theme: "dark", scenario: "sonuc")
+        XCTAssertTrue(app.buttons["Profil"].waitForExistence(timeout: 10))
+        app.buttons["Profil"].tap()
+        app.open(today)
+        try must(app, app.buttons["Turdan çık"], "widget: tur açılmadı", shot: "widget-tur-hata", timeout: 5)
+        Thread.sleep(forTimeInterval: 0.6)
+        snap("widget-tur-koyu")
+        app.open(today)
+        Thread.sleep(forTimeInterval: 0.8)
+        XCTAssertTrue(app.buttons["Turdan çık"].exists, "açık tur yerinde kalır")
+        app.buttons["Turdan çık"].tap()
+        try must(app, app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Devam et' OR label BEGINSWITH 'Bugünün çalışması' OR label BEGINSWITH 'Bir tur daha'")).firstMatch, "widget: çıkınca Ana sayfa yok", shot: "widget-cikis-hata", timeout: 5)
+        app.buttons["Profil"].tap()
+        app.open(URL(string: "solfado://home")!)
+        try must(app, app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Devam et' OR label BEGINSWITH 'Bugünün çalışması' OR label BEGINSWITH 'Bir tur daha'")).firstMatch, "eski bağlantı: Ana sayfa yok", shot: "widget-home-hata", timeout: 5)
+        XCTAssertFalse(app.buttons["Turdan çık"].exists, "eski bağlantı tur başlatmaz")
+        app.terminate()
+    }
+
     @MainActor
     private func resultShots(_ names: [String]) throws {
         continueAfterFailure = false

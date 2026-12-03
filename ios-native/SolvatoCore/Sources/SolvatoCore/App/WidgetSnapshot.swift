@@ -1,4 +1,4 @@
-// Ana ekran widget'ı (docs/ozellikler/widget.md): uygulamanın widget için yazdığı küçük özet ve "şu tarih ve saatte
+// Ana ekran ve kilit ekranı widget'ları (docs/ozellikler/widget.md, kilit-ekrani-widget.md): uygulamanın widget için yazdığı küçük özet ve "şu tarih ve saatte
 // widget ne gösterir" hesabı. Özette yalnız sayılar var (hedef, seri, son seri günü, son 14 günün soru sayıları, ilk
 // kullanım mı); isim, öğretmen kodu, cevap yok. Sayılar uygulamadaki kurallardan: seri K-07 `Progress.currentStreak`,
 // hafta şeridi K-13 `WeeklyReport` ile aynı gün durumları. Widget (SolvatoWidget/) bunu çizer, uygulama
@@ -116,6 +116,37 @@ public struct WidgetContent: Equatable, Sendable {
     /// VoiceOver
     public var accessibilityLabel: String
 
+    // MARK: Kilit ekranı (kilit-ekrani-widget.md)
+    /// Yuvarlak: ortada "12", altında "/20"
+    public var lockCount: String
+    public var lockGoal: String
+    /// Hedef tamam: yuvarlakta ✓, dikdörtgende yıldız
+    public var lockDone: Bool
+    /// Dikdörtgenin ilk satırı: "5 gün" / "Seri yok" / ilk kullanımda "Solfado"
+    public var rectTitle: String
+    /// Dikdörtgenin son satırı: "Bugün 12/20 soru" / "Hedef tamam" / "Serin bugün bitmesin" / "2 saat kaldı · Serin
+    /// bitmesin" / "İlk turunu çöz"
+    public var rectDetail: String
+    /// Tek satır: "5 gün · 12/20" / "Seri yok · 3/20" / "5 gün · Hedef tamam" / uyarılar / "Solfado · İlk turunu çöz"
+    public var inlineText: String
+    /// Alev simgesi (dikdörtgen: ilk kullanım dışında; tek satır: seri varsa)
+    public var rectShowsFlame: Bool { mode != .firstUse }
+    public var inlineShowsFlame: Bool { mode != .firstUse && streak > 0 }
+    /// Alev dolu (seri ≥ 1); uyarıda dolu ve kalın
+    public var flameFilled: Bool { streak > 0 }
+    public var flameBold: Bool {
+        switch mode {
+        case .evening, .lastCall: true
+        default: false
+        }
+    }
+    /// Dikdörtgendeki hedef çubuğu (ilk kullanımda yok)
+    public var rectShowsBar: Bool { mode != .firstUse }
+
+    /// "2 saat kaldı" / "1 saatten az kaldı"
+    static func hoursLeftText(_ h: Int) -> String { h <= 1 ? "1 saatten az kaldı" : "\(h) saat kaldı" }
+    static let lockWarning = "Serin bitmesin"
+
     public init(_ s: WidgetSnapshot, now: Now) {
         let clock = now.clock
         let todayKey = now.todayKey
@@ -145,7 +176,7 @@ public struct WidgetContent: Equatable, Sendable {
         switch mode {
         case .firstUse: streakLine = "İlk turunu çöz"
         case .evening: streakLine = "\(streakText) · Serin bugün bitmesin"
-        case let .lastCall(h): streakLine = "Serini kaybedeceksin · " + (h <= 1 ? "1 saatten az kaldı" : "\(h) saat kaldı")
+        case let .lastCall(h): streakLine = "Serini kaybedeceksin · " + Self.hoursLeftText(h)
         case .normal, .done: streakLine = streakText
         }
         switch mode {
@@ -174,11 +205,36 @@ public struct WidgetContent: Equatable, Sendable {
         switch mode {
         case .firstUse: a = "Bugün 0/\(goal) soru. İlk turunu çöz."
         case .evening: a += " Serin bugün bitmesin."
-        case let .lastCall(h): a += " Serini kaybedeceksin, " + (h <= 1 ? "1 saatten az kaldı." : "\(h) saat kaldı.")
+        case let .lastCall(h): a += " Serini kaybedeceksin, " + Self.hoursLeftText(h) + "."
         case .normal, .done: break
         }
         accessibilityLabel = a
+
+        lockCount = "\(count)"
+        lockGoal = "/\(goal)"
+        lockDone = mode == .done
+        rectTitle = mode == .firstUse ? "Solfado" : streakText
+        switch mode {
+        case .firstUse:
+            rectDetail = "İlk turunu çöz"
+            inlineText = "Solfado · İlk turunu çöz"
+        case .done:
+            rectDetail = "Hedef tamam"
+            inlineText = "\(streakText) · Hedef tamam"
+        case .evening:
+            rectDetail = "Serin bugün bitmesin"
+            inlineText = rectDetail
+        case let .lastCall(h):
+            rectDetail = Self.hoursLeftText(h) + " · " + Self.lockWarning
+            inlineText = rectDetail
+        case .normal:
+            rectDetail = "Bugün \(count)/\(goal) soru"
+            inlineText = "\(streakText) · \(count)/\(goal)"
+        }
     }
+
+    /// Widget'a dokununca açılan bağlantı: bugünün turu (kilit-ekrani-widget.md)
+    public static let tapURL = "solfado://today"
 
     /// Hafta şeridinin VoiceOver metni (orta boy)
     public var weekAccessibilityLabel: String { "Bu hafta " + (weekText == "Henüz çalışmadın" ? "henüz çalışmadın." : "\(weekText).") }
@@ -196,5 +252,20 @@ public struct WidgetContent: Equatable, Sendable {
             for t in times where t > date && !out.contains(t) { out.append(t) }
         }
         return out.sorted()
+    }
+}
+
+/// Widget bağlantıları: `solfado://today` bugünün turunu başlatır (kilit-ekrani-widget.md); eski `solfado://home` Ana
+/// sayfayı açar (daha önce eklenmiş widget'lar ve eski sürümler için korunur)
+public enum WidgetLink: Equatable, Sendable {
+    case today, home
+
+    public init?(url: URL) {
+        guard url.scheme == "solfado" else { return nil }
+        switch url.host {
+        case "today": self = .today
+        case "home": self = .home
+        default: return nil
+        }
     }
 }

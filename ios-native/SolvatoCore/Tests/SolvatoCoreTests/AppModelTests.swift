@@ -65,17 +65,75 @@ final class AppModelTests: XCTestCase {
         XCTAssertEqual(m.nav.current, .home)
     }
 
-    /// Widget'a dokununca Ana sayfa; tur açıksa olduğu yerde kalır
+    /// Widget'a dokununca bugünün turu (kilit-ekrani-widget.md); tur açıksa yerinde kalır; çıkınca Ana sayfa
     func testOpenFromWidget() async {
         let m = model()
+        m.finishOnboarding()
         m.go(.profile)
         m.go(.settings)
+        XCTAssertEqual(m.openFromWidget(), .startedRound)
+        XCTAssertEqual(m.nav.current, .quiz)
+        XCTAssertEqual(m.nav.stack, [.home])
+        XCTAssertEqual(m.currentCategory, .all, "Bugün kartının turu: Karma")
+        XCTAssertEqual(m.sessionQuestions.count, 10)
+        let qs = m.sessionQuestions
+        XCTAssertEqual(m.openFromWidget(), .stayedInRound, "yarım tur kaybolmaz")
+        XCTAssertEqual(m.nav.current, .quiz)
+        XCTAssertEqual(m.sessionQuestions, qs, "sorular değişmez")
+        m.back()
+        XCTAssertEqual(m.nav.current, .home, "turdan çıkınca Ana sayfa")
+        // Tur bitince sonuçtan geri: Ana sayfa
         m.openFromWidget()
+        m.completeQuiz(answer(m.sessionQuestions) { _ in true })
+        XCTAssertEqual(m.nav.current, .result)
+        m.back()
+        XCTAssertEqual(m.nav.current, .home)
+        // Hedef tamamken de tur başlar ("Bir tur daha"); sonuç ekranından da
+        m.openFromWidget()
+        m.completeQuiz(answer(m.sessionQuestions) { _ in true })
+        XCTAssertEqual(m.openFromWidget(), .startedRound)
+        XCTAssertEqual(m.nav.current, .quiz)
+        // Diğer tur ekranları da yerinde kalır
+        for v in [AppView.chordquiz, .rhythmtap, .duel] {
+            m.go(.home)
+            m.go(v)
+            XCTAssertEqual(m.openFromWidget(), .stayedInRound)
+            XCTAssertEqual(m.nav.current, v)
+        }
+        // Eski bağlantı: Ana sayfa
+        m.go(.study)
+        XCTAssertEqual(m.openFromWidget(.home), .home)
         XCTAssertEqual(m.nav.current, .home)
         XCTAssertEqual(m.nav.stack, [])
-        m.startQuiz(.treble)
-        m.openFromWidget()
-        XCTAssertEqual(m.nav.current, .quiz, "yarım tur kaybolmaz")
+    }
+
+    /// Tanıtım bitmemişken widget tur başlatmaz
+    func testOpenFromWidgetDuringOnboarding() async {
+        let m = model()
+        XCTAssertTrue(m.showOnboarding)
+        XCTAssertEqual(m.openFromWidget(), .onboarding)
+        XCTAssertTrue(m.showOnboarding)
+        XCTAssertEqual(m.nav.current, .home)
+    }
+
+    /// Öğretmen kodu varsa widget'tan başlayan tur Bugün kartınınkiyle aynı yoldan (öğretmenin konuları)
+    func testOpenFromWidgetSameAsTodayCard() async {
+        let a = model()
+        a.finishOnboarding()
+        a.openFromWidget()
+        let b = model()
+        b.startQuiz(.all)
+        XCTAssertEqual(a.sessionQuestions.count, b.sessionQuestions.count)
+        XCTAssertEqual(a.currentCategory, b.currentCategory)
+        XCTAssertNil(a.sessionLabel)
+        XCTAssertNil(a.game)
+    }
+
+    func testWidgetLink() {
+        XCTAssertEqual(WidgetLink(url: URL(string: WidgetContent.tapURL)!), .today)
+        XCTAssertEqual(WidgetLink(url: URL(string: "solfado://home")!), .home)
+        XCTAssertNil(WidgetLink(url: URL(string: "solfado://x")!))
+        XCTAssertNil(WidgetLink(url: URL(string: "https://today")!))
     }
 
     func testFirstLaunch() async {

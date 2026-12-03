@@ -3,6 +3,9 @@
 // Kural: soru turunda portedeki notanın adı ya da yeri hiçbir öğede okunmaz.
 
 public enum AccessibilityText {
+    /// Widget'ın dokunma ipucu (kilit-ekrani-widget.md); widget'ın kendi metni WidgetContent.accessibilityLabel
+    public static let widgetTapHint = "Bugünün turunu başlatır."
+
     /// Tur üstündeki noktalar: "3. soru, 10 sorudan"
     public static func roundPosition(index: Int, count: Int) -> String { "\(index + 1). soru, \(count) sorudan" }
 
