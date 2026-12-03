@@ -724,7 +724,7 @@ yazılır.
 - İlerleme dönemleri (Ceren, 3 Aralık): en üstte dönem kartı; kartın içinde tek parça Bu hafta / Bu ay / Tümü seçici
   (segmentli), seçilen döneme göre yalnız o karttaki doğruluk halkası ve Süre · Tur · Soru kutuları değişir. Altında
   seri kartı ("Serin", eski adı Bu hafta). Konular hep tüm zamanlar. Dönem süresi için gün gün süre kaydı
-  (`AppStats.dailyStudy`, istatistik içinde) 3 Aralık'tan sonra başlar.
+  (`AppStats.dailyStudy`, istatistik içinde) 3 Aralık'tan sonra başlar. Haftalık raporda soru satırının altında "Çalışma süresi: 1 sa 30 dk" (bu haftanın süresi; bir dakikadan azsa satır yok, React'ta yoktu).
 - Gizlilik onayı (avukat önerisi, Ceren 3 Aralık): tanıtımın giriş adımında ad kutusunun altında "Gizlilik
   politikasını okudum, onaylıyorum." kutusu ve "Gizlilik politikasını oku ›" bağlantısı (gizlilik metni sayfada açılır).
   Kutu işaretlenmeden "Başla" ve "Atla" çalışmaz (soluk). İşaretlendiği gün `solvato_privacy_consent_v1`'de saklanır;
