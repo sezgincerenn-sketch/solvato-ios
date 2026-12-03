@@ -1,0 +1,51 @@
+# Instagram Reels için ham ekran kayıtları (elle başlatılır): uygulamayı GitHub'ın Mac sunucusunda derler,
+# ReelsTests'i 6,9 inç iPhone simülatöründe koşarken ekranı kaydeder (scripts/native-reels.sh). Videolar ve olay
+# anları `reels-ham` dalına konur (her koşu dalı baştan yazar); kurgu Linux'ta scripts/reels-kurgu.py ile yapılır.
+name: Reels kayıtları
+on:
+  workflow_dispatch:
+    inputs:
+      testler:
+        description: "ReelsTests test adları (boş: hepsi)"
+        required: false
+        default: ""
+concurrency:
+  group: reels
+  cancel-in-progress: true
+permissions:
+  contents: write # reels-ham dalına yazmak için
+jobs:
+  kayit:
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode projesini üret (XcodeGen)
+        run: |
+          xcodebuild -version
+          brew install xcodegen
+          cd ios-native && xcodegen generate
+      - name: Kayıtlar
+        env:
+          REELS_TESTLER: ${{ inputs.testler }}
+        run: bash scripts/native-reels.sh
+      - name: Günlükler
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reels
+          path: build/reels
+          if-no-files-found: ignore
+      - name: Videoları reels-ham dalına koy
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          D=$(mktemp -d)
+          cp build/reels/*.mp4 build/reels/*.txt "$D/"
+          cd "$D"
+          git init -q -b reels-ham
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -qm "Reels ham kayıtları (${GITHUB_SHA::7})"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" reels-ham
