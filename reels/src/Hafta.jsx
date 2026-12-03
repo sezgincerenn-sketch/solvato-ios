@@ -1,35 +1,40 @@
-// "Pazartesiden pazartesiye" tanıtımı (~33 sn), Solfado marka kimliğiyle (koyu ve açık tema): uygulamanın zemini, mor paleti, tek
-// vurgu olarak logodaki amber, Outfit yazı tipi, kodlarda JetBrains Mono, yuvarlak köşeler. Her sahnede kadrajdan taşan
-// tek dev şekil ve tek büyük kelime; haftanın her günü bir özellik, her gün gamın bir notası (Do → Do).
-// Uygulama ekranı, stok ya da yapay zekâ görseli yok. Renkler SolvatoCore Colors.swift'teki değerler. Storyboard v3: 3 Aralık.
+// "Pazartesiden pazartesiye" tanıtımı (~40 sn), Solfado marka kimliğiyle (koyu ve açık tema): uygulamanın zemini, mor
+// paleti, tek vurgu olarak logodaki amber, Outfit, kodlarda JetBrains Mono, yuvarlak köşeler. Haftanın her günü bir
+// özellik; her sahne 120 BPM'de 8 vuruş, şekiller vuruşa oturur. Altta büyük kelime ve uygulamayı bilmeyene ne işe
+// yaradığını anlatan iki satır. Uygulama ekranı, stok ya da yapay zekâ görseli yok; Solfie yalnız kapanışta.
+// Renkler SolvatoCore Colors.swift'ten. Storyboard v5: 3 Aralık.
 import React from "react"
-import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, Easing } from "remotion"
-import { logoMark } from "../../scripts/reels/marka.mjs"
+import { AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, Easing } from "remotion"
+import { logoMark, solfie } from "../../scripts/reels/marka.mjs"
+import smufl from "../../ios-native/SolvatoCore/Sources/SolvatoCore/Resources/smufl.json"
 
 // Colors.swift'teki koyu ve açık tema değerleri. Koyu: bgDeep, text, textSecondary, violet300/400/600/950, amber400.
 // Açık: bg, text, textSecondary, violetText (violet700), violet100 ışık, amber500 (açık zeminde okunur), beyaz tuş + border.
 const TEMA = {
   koyu: {
     bgDeep: "#080F1E", isik: "#2E1065", text: "#F8FAFC", ikincil: "#CBD5E1", etiket: "#C4B5FD", tus: "#F8FAFC", cubuk: "#F8FAFC", tusKenar: "transparent",
-    mor400: "#A78BFA", mor600: "#7C3AED", mor950: "#2E1065", amber: "#FBBF24", amberYazi: "#FBBF24",
+    mor400: "#A78BFA", mor600: "#7C3AED", mor950: "#2E1065", amber: "#FBBF24", amberYazi: "#FBBF24", hap: "#1E293B",
   },
   acik: {
     bgDeep: "#F8FAFC", isik: "#EDE9FE", text: "#0F172A", ikincil: "#334155", etiket: "#6D28D9", tus: "#FFFFFF", cubuk: "#0F172A", tusKenar: "rgba(15,23,42,.22)",
-    mor400: "#8B5CF6", mor600: "#7C3AED", mor950: "#2E1065", amber: "#FBBF24", amberYazi: "#F59E0B",
+    mor400: "#8B5CF6", mor600: "#7C3AED", mor950: "#2E1065", amber: "#FBBF24", amberYazi: "#F59E0B", hap: "#FFFFFF",
   },
 }
 let M = TEMA.koyu
 const ease = Easing.out(Easing.cubic)
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
 
-export const GIRIS = 75
-export const GUN = 99
-export const KAPANIS = 120
+/** 120 BPM: bir vuruş 15 kare; sahne 8 vuruş */
+export const VURUS = 15
+export const GIRIS = 8 * VURUS
+export const GUN = 8 * VURUS
+export const KAPANIS = 8 * VURUS
 export const GUNLER = ["pzt", "sal", "car", "per", "cum", "cmt", "paz", "pzt2"]
 export const HAFTA_SURE = GIRIS + GUNLER.length * GUN + KAPANIS
 
 const fonts = [
   ["Outfit", 600, "Outfit_600SemiBold"],
+  ["Outfit", 700, "Outfit_700Bold"],
   ["Outfit", 800, "Outfit_800ExtraBold"],
   ["Mono", 500, "JetBrainsMono_500Medium"],
 ]
@@ -39,19 +44,10 @@ const fonts = [
 const yaz = (size, renk = M.text, extra = {}) => ({ fontFamily: "Outfit", fontWeight: 800, fontSize: size, lineHeight: 0.92, letterSpacing: "-0.035em", color: renk, ...extra })
 const mono = (size, renk = M.etiket) => ({ fontFamily: "Mono", fontWeight: 500, fontSize: size, letterSpacing: "0.16em", color: renk })
 
-/** Vurgu: öğe vurgu anında hafifçe sıçrar ve yerine oturur (yay) */
-const Sicra = ({ children, an = 0 }) => {
-  const f = useCurrentFrame()
-  const k = f >= an ? Math.exp(-(f - an) / 4) * Math.cos((f - an) / 1.6) * 0.04 : 0
-  return <AbsoluteFill style={{ transform: `scale(${1 + k})` }}>{children}</AbsoluteFill>
-}
-
-/** Şekil sahneye aşağıdan yukarı açılan bir kenarla girer */
-const Ac = ({ children, sure = 9 }) => {
-  const f = useCurrentFrame()
-  const p = interpolate(f, [0, sure], [100, 0], { ...cl, easing: ease })
-  return <AbsoluteFill style={{ clipPath: `inset(${p}% 0 0 0)` }}>{children}</AbsoluteFill>
-}
+/** Yaylı belirme: `an` karesinde 0'dan 1'e, hafif taşarak */
+const yay = (f, an, damping = 11) => spring({ frame: f - an, fps: 30, config: { damping, stiffness: 170 } })
+/** Vuruş nabzı: her vuruşun başında 1'e çıkar, hızla söner */
+const nabiz = (f) => Math.exp(-(f % VURUS) / 3.5)
 
 const Svg = ({ children }) => (
   <svg width="1080" height="1920" style={{ position: "absolute", inset: 0 }}>
@@ -59,152 +55,225 @@ const Svg = ({ children }) => (
   </svg>
 )
 
-/** Zemin: uygulamanın koyu zemini, üstte hafif mor ışık */
 const Zemin = () => <AbsoluteFill style={{ background: `radial-gradient(120% 60% at 50% 0%, ${M.isik} 0%, ${M.bgDeep} 62%)` }} />
 
-/** Gün sahnesi: üstte küçük gün etiketi, ortada dev şekil (children), altta tek büyük kelime ve küçük satır */
+/** Hap: yuvarlak etiket (konu, şık, ünvan); `vurgu` amber dolgu */
+const Hap = ({ children, x, y, s = 1, vurgu = false, size = 56, style }) => (
+  <div
+    style={{
+      position: "absolute", left: x, top: y, transform: `scale(${s})`, transformOrigin: "left center", padding: "22px 40px",
+      borderRadius: 999, background: vurgu ? M.amber : M.hap, border: `4px solid ${vurgu ? M.amber : M.mor600}`,
+      fontFamily: "Outfit", fontWeight: 700, fontSize: size, color: vurgu ? "#0F172A" : M.text, whiteSpace: "nowrap", ...style,
+    }}
+  >
+    {children}
+  </div>
+)
+
+/** Gün sahnesi: üstte gün etiketi, ortada şekil (children), altta büyük kelime ve iki satır açıklama */
 const Gun = ({ ad, no, kelime, satir, children }) => {
   const f = useCurrentFrame()
-  const k = interpolate(f, [4, 14], [100, 0], { ...cl, easing: ease })
-  const s = interpolate(f, [12, 20], [0, 1], cl)
+  const k = yay(f, 2, 14)
+  const s = interpolate(f, [10, 18], [0, 1], cl)
   return (
     <AbsoluteFill>
-      <Ac>{children}</Ac>
+      {children}
       <div style={{ position: "absolute", left: 80, right: 80, top: 130, display: "flex", justifyContent: "space-between", ...mono(34) }}>
         <span>{ad}</span>
         <span>{no}</span>
       </div>
-      <div style={{ position: "absolute", left: 70, top: 1330, ...yaz(250), clipPath: `inset(0 ${k}% 0 0)` }}>{kelime}</div>
-      <div style={{ position: "absolute", left: 80, top: 1590, fontFamily: "Outfit", fontWeight: 600, fontSize: 50, color: M.ikincil, opacity: s }}>{satir}</div>
+      <div style={{ position: "absolute", left: 70, top: 1250, ...yaz(220), transform: `translateY(${(1 - k) * 60}px)`, opacity: Math.min(1, k * 1.5) }}>{kelime}</div>
+      <div style={{ position: "absolute", left: 80, right: 60, top: 1480, fontFamily: "Outfit", fontWeight: 600, fontSize: 50, lineHeight: 1.22, color: M.ikincil, opacity: s }}>{satir}</div>
     </AbsoluteFill>
   )
 }
 
-// MARK: Günler (amber her sahnede tek yerde)
+// MARK: Günler
 
+/** Pazartesi: öğretmen konuları seçer (üç hap), haplar koda dönüşür */
 const Pzt = () => {
   const f = useCurrentFrame()
-  const n = Math.max(0, Math.floor((f - 10) / 3))
+  const top = interpolate(f, [58, 70], [1, 0], { ...cl, easing: Easing.in(Easing.cubic) })
   const kod = "K7M-2QX"
-  const g = (i) => (i < n ? 1 : 0)
+  const n = Math.max(0, Math.floor((f - 68) / 3))
+  const kutu = yay(f, 64)
   return (
-    <Gun ad="PAZARTESİ" no="1/7" kelime="Kod." satir="Öğretmenin ödevi tek kodda.">
-      <div style={{ position: "absolute", left: 60, top: 330, ...mono(420, M.mor400), letterSpacing: "-0.02em", lineHeight: 1.05 }}>
-        {[...kod.slice(0, 3)].map((c, i) => <span key={i} style={{ opacity: g(i) }}>{c}</span>)}
-        <br />
-        {[...kod.slice(4)].map((c, i) => <span key={i} style={{ opacity: g(i + 4), color: M.amberYazi }}>{c}</span>)}
+    <Gun ad="PAZARTESİ" no="1/7" kelime="Ödev." satir={<>Öğretmenin ne çalışacağını seçer, sana<br />bir kod verir. Kodu gir, pratiğe başla.</>}>
+      <div style={{ position: "absolute", inset: 0, opacity: top, transform: `translateY(${(1 - top) * 120}px) scale(${0.85 + 0.15 * top})`, transformOrigin: "540px 900px" }}>
+        <Hap x={110} y={380} s={yay(f, 4)}>Sol anahtarı</Hap>
+        <Hap x={250} y={560} s={yay(f, 19)}>Do'dan Sol'e notalar</Hap>
+        <Hap x={160} y={740} s={yay(f, 34)}>Günde 20 soru</Hap>
+      </div>
+      <div style={{ position: "absolute", left: 90, right: 90, top: 520, height: 300, borderRadius: 48, border: `6px solid ${M.mor600}`, background: M.hap, display: "flex", alignItems: "center", justifyContent: "center", transform: `scale(${kutu})`, opacity: f >= 64 ? 1 : 0, ...mono(150, M.mor400), letterSpacing: "0.04em" }}>
+        {[...kod].map((c, i) => <span key={i} style={{ opacity: i < n ? 1 : 0, color: i > 3 ? M.amberYazi : undefined }}>{c}</span>)}
       </div>
     </Gun>
   )
 }
 
+/** SMuFL glifi (1 aralık = 250 birim, y yukarı) */
+const Glif = ({ ad, x, y, sp, fill }) => <path d={smufl[ad].d} transform={`translate(${x} ${y}) scale(${sp / 250} ${-sp / 250})`} fill={fill} />
+
+/** Salı: porte ve Sol notası; üç şıktan "Sol" doğru çıkar */
 const Sal = () => {
   const f = useCurrentFrame()
-  const y = interpolate(f, [6, 22], [-300, 0], { ...cl, easing: Easing.out(Easing.back(1.2)) })
+  const sp = 70, y0 = 380
+  const ny = y0 + 3 * sp // Sol anahtarında alttan ikinci çizgi = Sol
+  const d = yay(f, 4, 9)
+  const dogru = f >= 66
   return (
-    <Gun ad="SALI" no="2/7" kelime="Nota." satir="Notaları bul, pratik et.">
+    <Gun ad="SALI" no="2/7" kelime="Nota." satir={<>Porteyi oku, doğru notayı bul.<br />Sol ve Fa anahtarında.</>}>
       <Svg>
-        {[...Array(5)].map((_, i) => <rect key={i} x="0" y={560 + i * 130} width="1080" height="10" rx="5" fill={M.mor600} />)}
-        <g transform={`translate(0 ${y})`}>
-          <rect x="800" y="-40" width="34" height="900" rx="17" fill={M.mor400} />
-          <ellipse cx="560" cy="890" rx="290" ry="200" transform="rotate(-22 560 890)" fill={M.amber} />
+        {[...Array(5)].map((_, i) => <rect key={i} x="70" y={y0 + i * sp - 3} width="940" height="7" rx="3" fill={M.text} opacity=".85" />)}
+        <Glif ad="gClef" x={100} y={y0 + 3 * sp} sp={sp} fill={M.text} />
+        <g transform={`translate(0 ${(1 - d) * -260})`}>
+          <Glif ad="noteheadBlack" x={560} y={ny} sp={sp} fill={dogru ? M.amber : M.mor600} />
+          <rect x={560 + sp * 1.18 - 10} y={ny - sp * 3.5} width="10" height={sp * 3.5} fill={dogru ? M.amber : M.mor600} />
         </g>
       </Svg>
+      {["Mi", "Sol", "La"].map((t, i) => (
+        <Hap key={t} x={90 + i * 320} y={900} s={yay(f, 20 + i * 15)} vurgu={dogru && t === "Sol"} size={64} style={{ width: 260, textAlign: "center", transformOrigin: "center" }}>
+          {t}
+          {dogru && t === "Sol" ? " ✓" : ""}
+        </Hap>
+      ))}
     </Gun>
   )
 }
 
+/** Çarşamba: metronom vuruşa sallanır; dokunuş halkası her vuruşta yayılır */
 const Car = () => {
   const f = useCurrentFrame()
-  const a = Math.sin((f / 30) * Math.PI * (66 / 60)) * 24 // 66 BPM (uygulamadaki Ritmi Tut)
+  const a = Math.sin((f / VURUS) * Math.PI) * 22
+  const g = yay(f, 2)
+  const r = (f % VURUS) / VURUS
   return (
-    <Gun ad="ÇARŞAMBA" no="3/7" kelime="Ritim." satir="Dinle, sonra sen tut.">
+    <Gun ad="ÇARŞAMBA" no="3/7" kelime="Ritim." satir={<>Ritmi dinle, sonra ekrana<br />dokunarak sen çal.</>}>
       <Svg>
-        <path d="M200 1290 L880 1290 Q900 1290 895 1270 L700 320 Q696 300 676 300 L404 300 Q384 300 380 320 L185 1270 Q180 1290 200 1290 Z" fill={M.mor600} />
-        <g transform={`rotate(${a} 540 1240)`}>
-          <rect x="528" y="180" width="24" height="1080" rx="12" fill={M.cubuk} />
-          <rect x="480" y="520" width="120" height="80" rx="20" fill={M.amber} />
+        <g transform={`translate(330 1150) scale(${g}) translate(-330 -1150)`}>
+          <path d="M120 1150 L540 1150 Q556 1150 552 1134 L430 360 Q426 344 410 344 L250 344 Q234 344 230 360 L108 1134 Q104 1150 120 1150 Z" fill={M.mor600} />
+          <g transform={`rotate(${a} 330 1110)`}>
+            <rect x="320" y="250" width="20" height="880" rx="10" fill={M.cubuk} />
+            <rect x="282" y="520" width="96" height="66" rx="18" fill={M.amber} />
+          </g>
         </g>
+        {f >= 60 && (
+          <>
+            <circle cx="820" cy="760" r={70 + r * 140} fill="none" stroke={M.amber} strokeWidth="14" opacity={1 - r} />
+            <circle cx="820" cy="760" r={70 * (1 - 0.12 * nabiz(f))} fill={M.amber} />
+          </>
+        )}
       </Svg>
     </Gun>
   )
 }
 
+/** Perşembe: önce Do, sonra "?"; "?" Mi'ye döner; arkada ses halkaları */
 const Per = () => {
   const f = useCurrentFrame()
+  const cevap = f >= 75
+  const don = interpolate(f, [72, 80], [1, -1], cl)
   return (
-    <Gun ad="PERŞEMBE" no="4/7" kelime="Kulak." satir="Duy, tanı, bul.">
+    <Gun ad="PERŞEMBE" no="4/7" kelime="Kulak." satir={<>Önce Do'yu, sonra bir notayı duyarsın.<br />Kulağınla hangisi olduğunu bul.</>}>
       <Svg>
-        {[0, 1, 2, 3, 4].map((i) => {
-          const r = 60 + i * 110 + ((f * 4) % 110)
-          return r < 520 ? <circle key={i} cx="0" cy="780" r={r} fill="none" stroke={i === 2 ? M.amber : M.mor600} strokeWidth="40" /> : null
+        {[0, 1, 2, 3].map((i) => {
+          const r = 60 + i * 120 + ((f * 4) % 120)
+          return r < 480 ? <circle key={i} cx="0" cy="760" r={r} fill="none" stroke={M.mor600} strokeWidth="26" opacity={0.5} /> : null
         })}
       </Svg>
+      <div style={{ position: "absolute", left: 330, top: 520, width: 280, height: 280, borderRadius: "50%", background: M.mor600, display: "flex", alignItems: "center", justifyContent: "center", ...yaz(110, "#FFFFFF"), transform: `scale(${yay(f, 4)})` }}>Do</div>
+      <div style={{ position: "absolute", left: 680, top: 520, width: 280, height: 280, borderRadius: "50%", background: M.amber, display: "flex", alignItems: "center", justifyContent: "center", ...yaz(110, "#0F172A"), transform: `scale(${yay(f, 34)}) scaleX(${Math.abs(don) < 0.05 ? 0.05 : Math.abs(don)})` }}>
+        {cevap ? "Mi" : "?"}
+      </div>
     </Gun>
   )
 }
 
+/** Cuma: iki disk vuruşta çarpışır; ortada meydan okuma kodu */
 const Cum = () => {
   const f = useCurrentFrame()
-  const d = interpolate(f, [6, 24], [220, 0], { ...cl, easing: ease })
+  const gel = interpolate(f, [2, 20], [260, 0], { ...cl, easing: ease })
+  const carp = f >= 30 ? 30 * nabiz(f) : 0
+  const kod = yay(f, 60)
   return (
-    <Gun ad="CUMA" no="5/7" kelime="Oyun." satir="Arkadaşına meydan oku.">
-      <div style={{ position: "absolute", left: -320 - d, top: 320, width: 900, height: 900, borderRadius: "50%", background: M.amber }} />
-      <Sicra an={24}>
-        <div style={{ position: "absolute", left: 500 + d, top: 320, width: 900, height: 900, borderRadius: "50%", background: M.mor600, opacity: 0.92 }} />
-      </Sicra>
+    <Gun ad="CUMA" no="5/7" kelime="Oyun." satir={<>Soruları çöz, kodu arkadaşına gönder.<br />Aynı soruları o da çözsün, kim kazanacak?</>}>
+      <div style={{ position: "absolute", left: -340 - gel + carp, top: 300, width: 820, height: 820, borderRadius: "50%", background: M.amber }} />
+      <div style={{ position: "absolute", left: 600 + gel - carp, top: 300, width: 820, height: 820, borderRadius: "50%", background: M.mor600 }} />
+      <div style={{ position: "absolute", left: 0, right: 0, top: 640, display: "flex", justifyContent: "center", opacity: f >= 60 ? 1 : 0 }}>
+        <div style={{ padding: "26px 44px", borderRadius: 999, background: M.hap, border: `4px solid ${M.mor600}`, ...mono(72, M.text), letterSpacing: "0.08em", transform: `scale(${kod})` }}>ABCD-EFGH</div>
+      </div>
     </Gun>
   )
 }
 
-const Cmt = () => (
-  <Gun ad="CUMARTESİ" no="6/7" kelime="Seri." satir="6 gün · +20 XP · Yeni ünvan: Çırak">
-    <Sicra an={30}>
-      <div style={{ position: "absolute", left: 140, top: 40, ...yaz(1500, M.amber, { lineHeight: 0.85 }) }}>6</div>
-    </Sicra>
-  </Gun>
-)
+/** Cumartesi: seri her vuruşta bir artar (1 → 6), sonra +20 XP ve yeni ünvan */
+const Cmt = () => {
+  const f = useCurrentFrame()
+  const n = Math.min(6, 1 + Math.floor(f / VURUS))
+  const zip = 1 + 0.08 * (f < 6 * VURUS ? nabiz(f) : 0)
+  return (
+    <Gun ad="CUMARTESİ" no="6/7" kelime="Seri." satir={<>Her gün çalış, serin büyüsün.<br />XP topla, yeni ünvanlar aç.</>}>
+      <div style={{ position: "absolute", left: 110, top: 240, ...yaz(900, M.amber, { lineHeight: 0.85 }), transform: `scale(${zip})`, transformOrigin: "300px 600px", fontVariantNumeric: "tabular-nums" }}>{n}</div>
+      <div style={{ position: "absolute", left: 640, top: 360, ...yaz(64, M.ikincil, { letterSpacing: "-0.01em" }) }}>günlük<br />seri</div>
+      <Hap x={620} y={620} s={yay(f, 82)} size={60}>+20 XP</Hap>
+      <Hap x={620} y={790} s={yay(f, 92)} vurgu size={60}>Çırak</Hap>
+    </Gun>
+  )
+}
 
+/** Pazar: haftanın çubukları vuruşlarla dolar, ok vuruşta fırlar */
 const Paz = () => {
   const f = useCurrentFrame()
-  const uc = interpolate(f, [30, 70], [0, -260], { ...cl, easing: Easing.in(Easing.cubic) })
+  const uc = interpolate(f, [78, 104], [0, -420], { ...cl, easing: Easing.in(Easing.cubic) })
   const boy = [0.45, 0.7, 0.35, 0.8, 0.6, 0.9, 1]
   return (
-    <Gun ad="PAZAR" no="7/7" kelime="Rapor." satir="Haftalık raporun öğretmenine.">
+    <Gun ad="PAZAR" no="7/7" kelime="Rapor." satir={<>Haftanın özeti tek dokunuşla<br />öğretmeninde.</>}>
       <Svg>
-        <g transform={`translate(0 ${uc})`}>
-          <rect x="490" y="250" width="100" height="710" rx="50" fill={M.mor400} />
-          <path d="M540 70 L800 360 Q815 380 790 380 L290 380 Q265 380 280 360 Z" fill={M.mor400} />
+        <g transform={`translate(0 ${uc}) scale(1 ${1 + 0.06 * (f >= 60 && f < 78 ? nabiz(f) : 0)})`} style={{ transformOrigin: "540px 700px" }}>
+          <rect x="490" y="330" width="100" height="560" rx="50" fill={M.mor400} />
+          <path d="M540 170 L780 430 Q795 450 770 450 L310 450 Q285 450 300 430 Z" fill={M.mor400} />
         </g>
         {boy.map((b, i) => {
-          const h = b * 220 * interpolate(f, [4 + i * 2, 18 + i * 2], [0, 1], cl)
-          return <rect key={i} x={80 + i * 136} y={1250 - h} width="96" height={h} rx="16" fill={i === 6 ? M.amber : M.mor600} />
+          const h = b * 240 * yay(f, 4 + i * 7)
+          return <rect key={i} x={80 + i * 136} y={1170 - h} width="96" height={Math.max(0, h)} rx="16" fill={i === 6 ? M.amber : M.mor600} />
         })}
       </Svg>
     </Gun>
   )
 }
 
-/** Yukarıdan bakılan dev piyano tuşları: logodaki gibi beyaz tuşlar, koyu mor siyah tuşlar, biri amber */
-const Pzt2 = () => (
-  <Gun ad="PAZARTESİ" no="1/7" kelime="Ders." satir="Bu sefer hazırsın.">
-    <Svg>
-      {[...Array(5)].map((_, i) => <rect key={i} x={-60 + i * 250} y="240" width="232" height="1040" rx="40" fill={i === 2 ? M.amber : M.tus} stroke={i === 2 ? "none" : M.tusKenar} strokeWidth="4" />)}
-      {[0, 1, 3].map((i) => <rect key={i} x={-60 + i * 250 + 168} y="240" width="146" height="600" rx="30" fill={M.mor950} />)}
-    </Svg>
-  </Gun>
-)
+/** İkinci pazartesi: dev piyano tuşları, vuruşlarda sırayla basılır (biri amber, logodaki gibi) */
+const Pzt2 = () => {
+  const f = useCurrentFrame()
+  const sira = [0, 2, 4, 2, 1, 3, 2, 2]
+  const basili = sira[Math.floor(f / VURUS) % 8]
+  const bas = (i) => (i === basili ? 22 * nabiz(f) : 0)
+  return (
+    <Gun ad="PAZARTESİ" no="1/7" kelime="Ders." satir={<>Ders günü geldi.<br />Bu sefer hazırsın.</>}>
+      <Svg>
+        {[...Array(5)].map((_, i) => (
+          <rect key={i} x={-60 + i * 250} y={260 + bas(i)} width="232" height="920" rx="40" fill={i === 2 ? M.amber : M.tus} stroke={i === 2 ? "none" : M.tusKenar} strokeWidth="4" />
+        ))}
+        {[0, 1, 3].map((i) => <rect key={i} x={-60 + i * 250 + 168} y="260" width="146" height="540" rx="30" fill={M.mor950} />)}
+      </Svg>
+    </Gun>
+  )
+}
 
 // MARK: Giriş ve kapanış
 
 const Giris = () => {
   const f = useCurrentFrame()
-  const k = interpolate(f, [18, 30], [100, 0], { ...cl, easing: ease })
+  const a = yay(f, 4, 13)
+  const b = yay(f, 19, 13)
   return (
     <AbsoluteFill>
-      <div style={{ position: "absolute", left: 80, right: 80, top: 130, ...mono(34) }}>7 GÜN · 1 DERS</div>
-      <div style={{ position: "absolute", left: 70, top: 715, ...yaz(150), opacity: f >= 4 ? 1 : 0 }}>Pazartesiden</div>
-      <div style={{ position: "absolute", left: 70, top: 870, ...yaz(150, M.mor400), clipPath: `inset(0 ${k}% 0 0)` }}>pazartesiye.</div>
+      <div style={{ position: "absolute", left: 80, right: 80, top: 130, ...mono(34) }}>PİYANO ÖĞRENCİLERİ İÇİN</div>
+      <div style={{ position: "absolute", left: 70, top: 640, ...yaz(150), transform: `translateY(${(1 - a) * 80}px)`, opacity: Math.min(1, a * 1.5) }}>Pazartesiden</div>
+      <div style={{ position: "absolute", left: 70, top: 795, ...yaz(150, M.mor400), transform: `translateY(${(1 - b) * 80}px)`, opacity: Math.min(1, b * 1.5) }}>pazartesiye.</div>
+      <div style={{ position: "absolute", left: 80, right: 60, top: 1020, fontFamily: "Outfit", fontWeight: 600, fontSize: 52, lineHeight: 1.22, color: M.ikincil, opacity: interpolate(f, [40, 50], [0, 1], cl) }}>
+        Piyano dersin haftada bir gün.<br />Aradaki altı gün Solfado'yla pratik.
+      </div>
     </AbsoluteFill>
   )
 }
@@ -212,16 +281,16 @@ const Giris = () => {
 const Kapanis = () => {
   const f = useCurrentFrame()
   const o = (a) => interpolate(f, [a, a + 8], [0, 1], cl)
+  const zipla = f >= 15 ? -26 * nabiz(f) : 0
   return (
     <AbsoluteFill>
-      <Ac sure={12}>
-        <div style={{ position: "absolute", left: 70, top: 640 }} dangerouslySetInnerHTML={{ __html: logoMark(220) }} />
-        <div style={{ position: "absolute", left: 70, top: 900, ...yaz(230) }}>
-          Solf<span style={{ color: M.mor400 }}>ado</span>
-        </div>
-      </Ac>
-      <div style={{ position: "absolute", left: 80, top: 1180, ...yaz(64, M.text, { letterSpacing: "-0.02em" }), opacity: o(16) }}>Çok yakında App Store'da</div>
-      <div style={{ position: "absolute", left: 80, top: 1270, ...mono(26, M.ikincil), opacity: o(26) }}>IPHONE VE IPAD · ÜCRETSİZ · REKLAMSIZ</div>
+      <div style={{ position: "absolute", left: 600, top: 240, transform: `translateY(${zipla}px) scale(${yay(f, 2)})`, transformOrigin: "center bottom" }} dangerouslySetInnerHTML={{ __html: solfie(400, "cheer") }} />
+      <div style={{ position: "absolute", left: 70, top: 700, transform: `scale(${yay(f, 8)})`, transformOrigin: "left center" }} dangerouslySetInnerHTML={{ __html: logoMark(200) }} />
+      <div style={{ position: "absolute", left: 70, top: 930, ...yaz(230), opacity: o(12) }}>
+        Solf<span style={{ color: M.mor400 }}>ado</span>
+      </div>
+      <div style={{ position: "absolute", left: 80, top: 1200, ...yaz(64, M.text, { letterSpacing: "-0.02em" }), opacity: o(24) }}>Çok yakında App Store'da</div>
+      <div style={{ position: "absolute", left: 80, top: 1290, ...mono(26, M.ikincil), opacity: o(34) }}>IPHONE VE IPAD · ÜCRETSİZ · REKLAMSIZ</div>
     </AbsoluteFill>
   )
 }
@@ -231,24 +300,24 @@ const BILESEN = { pzt: Pzt, sal: Sal, car: Car, per: Per, cum: Cum, cmt: Cmt, pa
 export const Hafta = ({ ses = true, tema = "koyu" }) => {
   M = TEMA[tema]
   return (
-  <AbsoluteFill style={{ background: M.bgDeep }}>
-    <style>{fonts}</style>
-    <Zemin />
-    <Sequence durationInFrames={GIRIS}>
-      <Giris />
-    </Sequence>
-    {GUNLER.map((g, i) => {
-      const B = BILESEN[g]
-      return (
-        <Sequence key={g} from={GIRIS + i * GUN} durationInFrames={GUN}>
-          <B />
-        </Sequence>
-      )
-    })}
-    <Sequence from={GIRIS + GUNLER.length * GUN}>
-      <Kapanis />
-    </Sequence>
-    {ses && <Audio src={staticFile("hafta/ses.wav")} />}
-  </AbsoluteFill>
+    <AbsoluteFill style={{ background: M.bgDeep }}>
+      <style>{fonts}</style>
+      <Zemin />
+      <Sequence durationInFrames={GIRIS}>
+        <Giris />
+      </Sequence>
+      {GUNLER.map((g, i) => {
+        const B = BILESEN[g]
+        return (
+          <Sequence key={g} from={GIRIS + i * GUN} durationInFrames={GUN}>
+            <B />
+          </Sequence>
+        )
+      })}
+      <Sequence from={GIRIS + GUNLER.length * GUN}>
+        <Kapanis />
+      </Sequence>
+      {ses && <Audio src={staticFile("hafta/ses.wav")} />}
+    </AbsoluteFill>
   )
 }

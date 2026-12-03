@@ -38,4 +38,5 @@ def main():
     with wave.open(path, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
 
-main()
+if __name__ == "__main__":
+    main()
