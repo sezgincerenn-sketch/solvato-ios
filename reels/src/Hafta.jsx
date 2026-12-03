@@ -102,7 +102,7 @@ const Sal = () => {
   const f = useCurrentFrame()
   const y = interpolate(f, [6, 22], [-300, 0], { ...cl, easing: Easing.out(Easing.back(1.2)) })
   return (
-    <Gun ad="SALI" no="2/7" kelime="Nota." satir="Sol anahtarında, Fa anahtarında.">
+    <Gun ad="SALI" no="2/7" kelime="Nota." satir="Notaları bul, pratik et.">
       <Svg>
         {[...Array(5)].map((_, i) => <rect key={i} x="0" y={560 + i * 130} width="1080" height="10" rx="5" fill={M.mor600} />)}
         <g transform={`translate(0 ${y})`}>
