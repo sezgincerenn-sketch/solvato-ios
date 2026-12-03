@@ -44,16 +44,32 @@ kaydedilir, kurgu burada (Linux) yapılır.
 | Uzun tanıtım         | 30–40 sn | Pazartesiden pazartesiye    | Uygulamanın bütünü (`Hafta.jsx`).                                              |
 | Öğretmene / duygusal | 20–30 sn | Koyu minimal + gerçek çekim | Öğretmen kodu, haftalık rapor, dersler arası (`Tanitim.jsx`).                  |
 
+Mini sorular uygulamadaki soru kategorilerini sırayla dolaşır; soru metni ve şıklar uygulamanın soru bankasından
+(`soru-bankasi.json`) ya da oyun ekranından birebir alınır, sorunun hangi kategoriden olduğu üstteki mono etikette yazar.
+
+| Kategori (uygulamadaki adı) | Örnek soru                                         |
+| --------------------------- | -------------------------------------------------- |
+| Sol Anahtarı                | Bu nota hangisi?                                   |
+| Ritim & Ölçü                | 4/4 ölçüde kaç sekizlik bir ölçüye sığar?          |
+| Müzik Terimleri             | 'Rallentando' ne demektir?                         |
+| Nota Yazımı                 | Diyez hangisinde doğru yazılmış? (dört porte, A–D) |
+| Fa Anahtarı                 | Bu nota hangisi?                                   |
+| Kulak                       | Önce Do, sonra bir nota: hangisi? (sesli)          |
+| Diyez & Bemol               | Nota işaretine dikkat: bu nota hangisi?            |
+| Akor                        | Klavyede basılı akor hangisi?                      |
+
 Konu sırası (her biri yine storyboard onayıyla):
 
-| Hafta | Tek özellik                             | Mini soru                               |
-| ----- | --------------------------------------- | --------------------------------------- |
-| 1     | Öğretmen kodu: ödev tek kodda           | Sol anahtarı: bu nota hangisi?          |
-| 2     | Kulak: önce Do, sonra hangi nota?       | Fa anahtarı: bu nota hangisi?           |
-| 3     | Seri, XP ve ünvanlar                    | Ritim: bu ritmi tutabilir misin?        |
-| 4     | Haftalık rapor: öğretmenine tek dokunuş | Kulak: Do'dan sonra çalan nota hangisi? |
-| 5     | Arkadaşına meydan oku                   | Sol anahtarı, çizgi üstü notalar        |
-| 6     | Öğren (çalışma) bölümü                  | Fa anahtarı, çizgi üstü notalar         |
+| Hafta | Tek özellik                             | Mini soru       |
+| ----- | --------------------------------------- | --------------- |
+| 1     | Öğretmen kodu: ödev tek kodda           | Sol Anahtarı    |
+| 2     | Kulak: önce Do, sonra hangi nota?       | Ritim & Ölçü    |
+| 3     | Seri, XP ve ünvanlar                    | Müzik Terimleri |
+| 4     | Haftalık rapor: öğretmenine tek dokunuş | Nota Yazımı     |
+| 5     | Arkadaşına meydan oku                   | Fa Anahtarı     |
+| 6     | Ritmi Tut                               | Kulak           |
+| 7     | Öğren (çalışma) bölümü                  | Diyez & Bemol   |
+| 8     | Akor: tanı, tuşlara bas                 | Akor            |
 
 Ayda bir de öğretmene yönelik koyu video (ilk konu: "Ödevini kodla ver, haftalık raporu al").
 
