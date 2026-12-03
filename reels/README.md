@@ -32,6 +32,47 @@ kaydedilir, kurgu burada (Linux) yapılır.
 | **Koyu minimal + gerçek çekim** | `src/Tanitim.jsx` · `cikti/solfado-tanitim.mp4` (3 Aralık) | Koyu zemin, ortada büyük yazı (bir kelimesi mor), sade şekiller (noktalar, çubuklar, kod kutusu); açılış ve sonda siyah-beyaz stok çekim. Sahne başına bir mesaj, sakin piyano.                                    |
 | **Pazartesiden pazartesiye**    | `src/Hafta.jsx` · `cikti/solfado-hafta.mp4` (3 Aralık)     | Uygulamanın açık (ya da koyu) teması; sahne başına kadrajdan taşan tek dev şekil, altta tek büyük kelime ve küçük satır, üstte mono etiket. Amber tek vurgu. Ses: her sahnede gamın bir notası. Ceren'in favorisi. |
 
+## Paylaşım planı (3 Aralık)
+
+- **Kime:** öncelik öğrenci ve veli. Öğretmene yönelik içerik ayda 1–2.
+- **Sıklık:** haftada 2: bir **tek özellik** ve bir **mini soru**. Uzun tanıtım ayda bir, yayın gibi anlarda.
+
+| Kalıp                | Süre     | Dil                         | Ne anlatır                                                                     |
+| -------------------- | -------- | --------------------------- | ------------------------------------------------------------------------------ |
+| Tek özellik          | 8–15 sn  | Pazartesiden pazartesiye    | Bir özelliğin ne işe yaradığı ve nasıl çalıştığı; uygulamayı bilmeyen anlasın. |
+| Mini soru            | 7–10 sn  | Pazartesiden pazartesiye    | "Bu nota hangisi?": soru, 3 sn bekleme, cevap. Yorumda cevap ister.            |
+| Uzun tanıtım         | 30–40 sn | Pazartesiden pazartesiye    | Uygulamanın bütünü (`Hafta.jsx`).                                              |
+| Öğretmene / duygusal | 20–30 sn | Koyu minimal + gerçek çekim | Öğretmen kodu, haftalık rapor, dersler arası (`Tanitim.jsx`).                  |
+
+Mini sorular uygulamadaki soru kategorilerini sırayla dolaşır; soru metni ve şıklar uygulamanın soru bankasından
+(`soru-bankasi.json`) ya da oyun ekranından birebir alınır, sorunun hangi kategoriden olduğu üstteki mono etikette yazar.
+
+| Kategori (uygulamadaki adı) | Örnek soru                                         |
+| --------------------------- | -------------------------------------------------- |
+| Sol Anahtarı                | Bu nota hangisi?                                   |
+| Ritim & Ölçü                | 4/4 ölçüde kaç sekizlik bir ölçüye sığar?          |
+| Müzik Terimleri             | 'Rallentando' ne demektir?                         |
+| Nota Yazımı                 | Diyez hangisinde doğru yazılmış? (dört porte, A–D) |
+| Fa Anahtarı                 | Bu nota hangisi?                                   |
+| Kulak                       | Önce Do, sonra bir nota: hangisi? (sesli)          |
+| Diyez & Bemol               | Nota işaretine dikkat: bu nota hangisi?            |
+| Akor                        | Klavyede basılı akor hangisi?                      |
+
+Konu sırası (her biri yine storyboard onayıyla):
+
+| Hafta | Tek özellik                             | Mini soru       |
+| ----- | --------------------------------------- | --------------- |
+| 1     | Öğretmen kodu: ödev tek kodda           | Sol Anahtarı    |
+| 2     | Kulak: önce Do, sonra hangi nota?       | Ritim & Ölçü    |
+| 3     | Seri, XP ve ünvanlar                    | Müzik Terimleri |
+| 4     | Haftalık rapor: öğretmenine tek dokunuş | Nota Yazımı     |
+| 5     | Arkadaşına meydan oku                   | Fa Anahtarı     |
+| 6     | Ritmi Tut                               | Kulak           |
+| 7     | Öğren (çalışma) bölümü                  | Diyez & Bemol   |
+| 8     | Akor: tanı, tuşlara bas                 | Akor            |
+
+Ayda bir de öğretmene yönelik koyu video (ilk konu: "Ödevini kodla ver, haftalık raporu al").
+
 ## Araçlar
 
 | Araç                     | Ne için                                       | Not                                                    |
