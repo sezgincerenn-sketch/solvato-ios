@@ -6,6 +6,10 @@ kaydedilir, kurgu burada (Linux) yapılır.
 ## Ceren'in kuralları (2 Aralık)
 
 - **Önce storyboard:** hiçbir içerik storyboard paylaşılıp onaylanmadan üretilmez.
+- **Marka kimliği (3 Aralık):** her video uygulamanın kimliğini taşır: koyu zemin (`bgDeep` + üstte `violet950` ışık),
+  mor palet (`violet300/400/600/950`), tek vurgu olarak logodaki amber (`amber400`), yazıda Outfit, kodlarda JetBrains
+  Mono, yuvarlak köşeler, kapanışta logo. Değerler `SolvatoCore` `Colors.swift`'ten. Dış stiller (Lemo-Opuscar vb.)
+  yalnız kurgu ve hareket fikri için; renk ve yazı tipi değişmez.
 - **Özellikler öne çıkar:** pratik yapma, oyunlar, ilerlemeni görme, çalışma (Öğren), öğretmen kodu, haftalık raporu
   paylaşma, seriler, puan kazanıp ünvan alma ve kullanım kolaylığı.
 - **"Ücretsiz · reklamsız"** küçük gösterilir (kapanışta, logonun altında, ikincil renkte); videonun konusu yapılmaz.

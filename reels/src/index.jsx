@@ -1,6 +1,6 @@
 // Remotion giriş noktası: Reels kompozisyonlarını kaydeder (render.mjs bunları çizer).
 // Kompozisyonlar: Yakinda (9 sn, gerçek ekrandan beş yakın plan + logo), Tanitim (35 sn, minimal tipografi + iki stok çekim),
-// Hafta (33 sn, Risograph: pazartesiden pazartesiye, her gün bir özellik).
+// Hafta (33 sn, marka kimliğiyle: pazartesiden pazartesiye, her gün bir özellik).
 import { registerRoot, Composition } from "remotion"
 import React from "react"
 import { Yakinda, YAKINDA_SURE } from "./Yakinda.jsx"
