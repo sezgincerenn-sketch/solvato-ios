@@ -1,5 +1,5 @@
-// App Store lansmanı: "App Store'dayız!" coşkusuyla üç paylaşım, ön planda özellikler. Hikâye (2 kare, 1080×1920;
-// Instagram bağlantı ve test çıkartmaları üstüne eklenir), kaydırmalı gönderi (8 kare, 1080×1350) ve Reels (24 sn,
+// App Store lansmanı: "App Store'dayız!" coşkusuyla üç paylaşım, ön planda özellikler. Hikâye (tek kare, 1080×1920;
+// Instagram bağlantı çıkartması üstüne eklenir), kaydırmalı gönderi (8 kare, 1080×1350) ve Reels (24 sn,
 // 120 BPM). Her özellik tek kelime + tek satır + uygulamadaki işleyişini gösteren sade bir şekil; uydurma arayüz,
 // uydurma sayı yok. Marka: açık tema, mor palet, amber tek vurgu, Outfit + JetBrains Mono; konfeti yalnız marka
 // renklerinde. Solfie yalnız açılış ve kapanışta. Storyboard v3: 3 Aralık (pratik, çalış, ilerleme, öğretmen kodu, rapor, oyun).
@@ -257,49 +257,32 @@ export const OZELLIKLER = [
   { ad: "PRATİK", kelime: "Pratik yap.", satir: "Her gün birkaç soru: nota, ritim, kulak, akor.", V: NotaV },
   { ad: "ÇALIŞ", kelime: "Çalış.", satir: "Konuyu kartlarla öğren, kolay hatırla.", V: CalisV },
   { ad: "İLERLEME", kelime: "İlerlemeni gör.", satir: "Serin, haftan ve her konuda doğruluğun.", V: IlerlemeV },
-  { ad: "ÖĞRETMEN KODU", kelime: "Ödevin tek kodda.", satir: "Öğretmenin ne çalışacağını seçer, sana bir kod verir.", V: KodV },
-  { ad: "HAFTALIK RAPOR", kelime: "Öğretmenine gönder.", satir: "Haftanın özeti tek dokunuşla öğretmeninde.", V: RaporV },
-  { ad: "OYUNLAR", kelime: "Oyun oyna.", satir: "Ritmi Tut, Akor ve arkadaşına meydan oku.", V: OyunV },
+  { ad: "ÖĞRETMEN KODU", kelime: "İstersen öğretmenin kod versin.", satir: "Ne çalışacağını o seçer; kodu gir, pratiğe başla.", V: KodV },
+  { ad: "HAFTALIK RAPOR", kelime: "İstersen öğretmenine gönder.", satir: "Haftanın özeti tek dokunuşla öğretmeninde.", V: RaporV },
+  { ad: "OYUNLAR", kelime: "Oyun oyna.", satir: "Ritmi tut, akorları bul. Kodu arkadaşına gönder, aynı soruları o da çözsün.", V: OyunV },
 ]
 
-// MARK: Hikâye (1080×1920, iki kare)
+// MARK: Hikâye (1080×1920, tek kare)
 
-export const Hikaye = ({ no = 1, yer = true }) => (
+export const Hikaye = ({ yer = true }) => (
   <Kabuk>
-    {no === 1 ? (
-      <>
-        <Konfeti f={22} an={0} x={540} y={560} n={80} />
-        <div style={{ position: "absolute", left: 80, top: 230, ...mono(32) }}>BUGÜN</div>
-        <Logo x={80} y={300} boy={170} />
-        <div style={{ position: "absolute", left: 76, top: 520, ...yaz(170) }}>
-          App Store'
-          <br />
-          <span style={{ color: M.mor400 }}>dayız!</span>
-        </div>
-        <div style={{ position: "absolute", left: 80, right: 80, top: 900, ...govde(50) }}>
-          Solfado artık iPhone ve iPad'de. Pratik yap, çalış, ilerlemeni gör; öğretmeninle birlikte.
-        </div>
-        <Yer top={1180} h={170} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
-        <Solfie x={640} y={1400} boy={340} />
-      </>
-    ) : (
-      <>
-        <div style={{ position: "absolute", left: 80, right: 80, top: 230, display: "flex", justifyContent: "space-between", ...mono(32) }}>
-          <span>İLK SORU SENDEN</span>
-          <span>NOTA</span>
-        </div>
-        <div style={{ position: "absolute", left: 76, top: 330, ...yaz(150) }}>
-          Bu nota
-          <br />
-          <span style={{ color: M.mor400 }}>hangisi?</span>
-        </div>
-        <svg width="1080" height="420" style={{ position: "absolute", left: 0, top: 680, overflow: "visible" }}>
-          <Porte x={60} y={82} w={960} sp={64} notaX={580} renk={M.mor600} />
-        </svg>
-        <Yer top={1160} h={360} yazi={<>INSTAGRAM TEST ÇIKARTMASI<br />Do · Re · Mi · Sol (doğru: Sol)</>} goster={yer} />
-        <div style={{ position: "absolute", left: 80, right: 80, top: 1580, ...govde(46) }}>Bunun gibi 700'den fazla soru Solfado'da.</div>
-      </>
-    )}
+    <Konfeti f={22} an={0} x={540} y={520} n={80} />
+    <div style={{ position: "absolute", left: 80, top: 230, ...mono(32) }}>BUGÜN</div>
+    <Logo x={80} y={300} boy={160} />
+    <Solfie x={700} y={200} boy={290} />
+    <div style={{ position: "absolute", left: 76, top: 500, ...yaz(170) }}>
+      App Store'
+      <br />
+      <span style={{ color: M.mor400 }}>dayız!</span>
+    </div>
+    <div style={{ position: "absolute", left: 80, right: 80, top: 870, display: "flex", flexWrap: "wrap", gap: 18 }}>
+      {["Pratik yap", "Çalış", "İlerlemeni gör", "Öğretmen kodu", "Haftalık rapor", "Oyunlar"].map((t, i) => (
+        <Hap key={t} size={44} vurgu={i === 0}>{t}</Hap>
+      ))}
+    </div>
+    <div style={{ position: "absolute", left: 80, right: 80, top: 1250, ...govde(48) }}>Solfado artık iPhone ve iPad'de.</div>
+    <Yer top={1390} h={170} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
+    <div style={{ position: "absolute", left: 80, top: 1620, ...mono(26, M.ikincil) }}>ÜCRETSİZ · REKLAMSIZ</div>
   </Kabuk>
 )
 
@@ -340,7 +323,7 @@ export const Kaydir = ({ no = 1 }) => {
           <V f={SON} w={940} h={620} />
         </div>
         <div style={{ position: "absolute", left: 66, right: 60, top: 810, display: "flex", flexDirection: "column", gap: 26 }}>
-          <div style={yaz(o.kelime.length > 12 ? 112 : 140)}>{o.kelime}</div>
+          <div style={yaz(o.kelime.length > 20 ? 104 : o.kelime.length > 12 ? 112 : 140)}>{o.kelime}</div>
           <div style={govde(46)}>{o.satir}</div>
         </div>
         <div style={{ position: "absolute", left: 70, right: 70, bottom: 56, display: "flex", justifyContent: "flex-end", ...mono(26, M.ikincil) }}>→</div>
@@ -403,7 +386,7 @@ const OzellikSahne = ({ o, i }) => {
         <V f={f} w={940} h={820} />
       </div>
       <div style={{ position: "absolute", left: 70, right: 60, top: 1180, display: "flex", flexDirection: "column", gap: 34 }}>
-        <div style={{ ...yaz(o.kelime.length > 12 ? 150 : 190), transform: `translateX(${(1 - k) * -120}px)`, opacity: Math.min(1, k * 1.5) }}>{o.kelime}</div>
+        <div style={{ ...yaz(o.kelime.length > 20 ? 128 : o.kelime.length > 12 ? 150 : 190), transform: `translateX(${(1 - k) * -120}px)`, opacity: Math.min(1, k * 1.5) }}>{o.kelime}</div>
         <div style={{ ...govde(54), opacity: interpolate(f, [6, 12], [0, 1], cl) }}>{o.satir}</div>
       </div>
     </AbsoluteFill>
