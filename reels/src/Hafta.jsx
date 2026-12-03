@@ -10,7 +10,7 @@ import smufl from "../../ios-native/SolvatoCore/Sources/SolvatoCore/Resources/sm
 
 // Colors.swift'teki koyu ve açık tema değerleri. Koyu: bgDeep, text, textSecondary, violet300/400/600/950, amber400.
 // Açık: bg, text, textSecondary, violetText (violet700), violet100 ışık, amber500 (açık zeminde okunur), beyaz tuş + border.
-const TEMA = {
+export const TEMA = {
   koyu: {
     bgDeep: "#080F1E", isik: "#2E1065", text: "#F8FAFC", ikincil: "#CBD5E1", etiket: "#C4B5FD", tus: "#F8FAFC", cubuk: "#F8FAFC", tusKenar: "transparent",
     mor400: "#A78BFA", mor600: "#7C3AED", mor950: "#2E1065", amber: "#FBBF24", amberYazi: "#FBBF24", hap: "#1E293B",
@@ -32,7 +32,7 @@ export const KAPANIS = 8 * VURUS
 export const GUNLER = ["pzt", "sal", "car", "per", "cum", "cmt", "paz", "pzt2"]
 export const HAFTA_SURE = GIRIS + GUNLER.length * GUN + KAPANIS
 
-const fonts = [
+export const fonts = [
   ["Outfit", 600, "Outfit_600SemiBold"],
   ["Outfit", 700, "Outfit_700Bold"],
   ["Outfit", 800, "Outfit_800ExtraBold"],
@@ -45,9 +45,9 @@ const yaz = (size, renk = M.text, extra = {}) => ({ fontFamily: "Outfit", fontWe
 const mono = (size, renk = M.etiket) => ({ fontFamily: "Mono", fontWeight: 500, fontSize: size, letterSpacing: "0.16em", color: renk })
 
 /** Yaylı belirme: `an` karesinde 0'dan 1'e, hafif taşarak */
-const yay = (f, an, damping = 11) => spring({ frame: f - an, fps: 30, config: { damping, stiffness: 170 } })
+export const yay = (f, an, damping = 11) => spring({ frame: f - an, fps: 30, config: { damping, stiffness: 170 } })
 /** Vuruş nabzı: her vuruşun başında 1'e çıkar, hızla söner */
-const nabiz = (f) => Math.exp(-(f % VURUS) / 3.5)
+export const nabiz = (f) => Math.exp(-(f % VURUS) / 3.5)
 
 const Svg = ({ children }) => (
   <svg width="1080" height="1920" style={{ position: "absolute", inset: 0 }}>
@@ -112,7 +112,7 @@ const Pzt = () => {
 }
 
 /** SMuFL glifi (1 aralık = 250 birim, y yukarı) */
-const Glif = ({ ad, x, y, sp, fill }) => <path d={smufl[ad].d} transform={`translate(${x} ${y}) scale(${sp / 250} ${-sp / 250})`} fill={fill} />
+export const Glif = ({ ad, x, y, sp, fill }) => <path d={smufl[ad].d} transform={`translate(${x} ${y}) scale(${sp / 250} ${-sp / 250})`} fill={fill} />
 
 /** Salı: porte ve Sol notası; üç şıktan "Sol" doğru çıkar */
 const Sal = () => {
