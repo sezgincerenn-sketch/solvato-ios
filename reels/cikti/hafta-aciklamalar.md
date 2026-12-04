@@ -1,23 +1,15 @@
 # Pazartesiden pazartesiye: paylaşım metinleri (4 Aralık)
 
-Video `cikti/solfado-hafta.mp4` (40 sn), kapak `solfado-hafta-kapak.jpg`. Bağlantı profilde (`ct=instagram`,
-`ct=tiktok`).
+Video `cikti/solfado-hafta.mp4` (40 sn), kapak `solfado-hafta-kapak.jpg`. Lansmandan önce paylaşılır.
 
 ## Instagram (Reels)
 
-> Pazartesiden pazartesiye bir hafta 🎹
+> Nota, ritim, kulak: bir haftada hepsi 🎹 Yakında App Store'da, takipte kal!
 >
-> Pazartesi öğretmenin kodu verir. Salı nota, çarşamba ritim, perşembe kulak. Cuma arkadaşınla aynı soruları çözersin,
-> cumartesi serin büyür, pazar haftanın özeti öğretmenine gider. Pazartesi ders günü: bu sefer hazırsın.
->
-> Senin en zorlandığın gün hangisi? Yoruma yaz.
->
-> Solfado App Store'da, bağlantı profilde.
->
-> #solfado #solfej #notaokuma #müzikteorisi #müzikeğitimi #piyano #konservatuvar #müzikdersi
+> #solfado #solfej #notaokuma #müzikteorisi #müzikeğitimi #piyano
 
 ## TikTok
 
-> Bir haftada nota, ritim, kulak ve biraz da rekabet 🎹 Pazartesi ders günü: bu sefer hazırsın. En zor gün hangisi?
+> Bir haftada nota, ritim, kulak 🎹 Yakında App Store'da, takipte kal!
 >
-> #solfado #solfej #notaokuma #müzik #piyano #müzikeğitimi
+> #solfado #solfej #notaokuma #müzik #piyano
