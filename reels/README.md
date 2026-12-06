@@ -95,7 +95,7 @@ Paylaşım metinleri: `cikti/lansman/aciklamalar.md`.
 ### Şimdi App Store'da (6 Aralık)
 
 Ceren'in tek kare alternatiflerinden (`src/Ozet.jsx`, A–E) seçtiği A ("Müzik teorisi, cebinde.") ve C ("Solfado'da
-neler var?") üzerine kurulu set: `src/Simdi.jsx`, müzik `ses/simdi.py`. Kaydırmalı gönderi `cikti/simdi/solfado-simdi-1…7.png`,
+neler var?") üzerine kurulu set: `src/Simdi.jsx`, müzik `ses/simdi.py`. Kaydırmalı gönderi `cikti/simdi/solfado-simdi-1…8.png`,
 Story `solfado-simdi-story.png`, Reels `cikti/solfado-simdi.mp4` (14 sn). Metinler `cikti/simdi/aciklamalar.md`.
 
 ## Araçlar
