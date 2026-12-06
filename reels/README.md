@@ -96,7 +96,7 @@ Paylaşım metinleri: `cikti/lansman/aciklamalar.md`.
 
 Ceren'in tek kare alternatiflerinden (`src/Ozet.jsx`, A–H) seçtiği G ("Müzik teorisi, cebinde." + tikli altı özellik +
 ana sayfa) üzerine kurulu set: `src/Simdi.jsx`, müzik `ses/simdi.py`. Kaydırmalı gönderi
-`cikti/simdi/solfado-simdi-1…6.png` (G, dört özellik, kapanış), Story `solfado-simdi-story.png`, Reels
+`cikti/simdi/solfado-simdi-1…8.png` (G, altı özellik listedeki sırayla, kapanış), Story `solfado-simdi-story.png`, Reels
 `cikti/solfado-simdi.mp4` (10 sn: özellikler vuruşla tiklenir, kapanış). Metinler `cikti/simdi/aciklamalar.md`.
 
 ## Araçlar

@@ -1,7 +1,7 @@
 # Şimdi App Store'da: paylaşım metinleri (6 Aralık)
 
 Dosyalar: `cikti/solfado-simdi.mp4` (Reels, 10 sn, kapak `solfado-simdi-kapak.jpg`), `solfado-simdi-story.png`
-(Story), `solfado-simdi-1…6.png` (kaydırmalı gönderi, sırayla). App Store'a çıkınca paylaşılır; bağlantı kanal
+(Story), `solfado-simdi-1…8.png` (kaydırmalı gönderi, sırayla). App Store'a çıkınca paylaşılır; bağlantı kanal
 etiketiyle (`ct=instagram`, `ct=tiktok`).
 
 ## Kaydırmalı gönderi (Instagram)

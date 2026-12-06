@@ -90,8 +90,8 @@ export const Konfeti = ({ f, an = 0, x = 540, y = 700, n = 70, guc = 1, bitis = 
 /** Ekran oranı: görüntüler 900 × 1861 (durum çubuğu kırpılmış) */
 export const ORAN = 1861 / 900
 
-/** Telefon: koyu çerçeve, yuvarlak ekran; içinde gerçek ekran (`ekran` görüntü adı ya da `video`). `yakin` hafif yakınlaşma. */
-export const Telefon = ({ ekran, video, w, x, y, don = 0, s = 1, yakin = 0, golge = true }) => {
+/** Telefon: koyu çerçeve, yuvarlak ekran; içinde gerçek ekran (`ekran` görüntü adı ya da `video`). `yakin` hafif yakınlaşma, `kay` ekranı yukarı kaydırır (900 genişlikteki görüntüde px). */
+export const Telefon = ({ ekran, video, w, x, y, don = 0, s = 1, yakin = 0, kay = 0, golge = true }) => {
   const pad = w * 0.035
   return (
     <div
@@ -105,7 +105,7 @@ export const Telefon = ({ ekran, video, w, x, y, don = 0, s = 1, yakin = 0, golg
         {video ? (
           <OffthreadVideo src={staticFile(`lansman/${video}`)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         ) : (
-          <Img src={staticFile(`lansman/${ekran}.jpg`)} style={{ width: "100%", display: "block", transform: `scale(${1 + yakin})`, transformOrigin: "50% 20%" }} />
+          <Img src={staticFile(`lansman/${ekran}.jpg`)} style={{ width: "100%", display: "block", marginTop: (-kay * (w - 2 * pad)) / 900, transform: `scale(${1 + yakin})`, transformOrigin: "50% 20%" }} />
         )}
       </div>
     </div>

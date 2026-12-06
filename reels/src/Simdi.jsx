@@ -1,5 +1,5 @@
 // "Şimdi App Store'da" seti: Ceren'in seçtiği G düzeni (Ozet G: "Müzik teorisi, cebinde." + tikli altı özellik + ana
-// sayfa) üzerine kaydırmalı gönderi (6 kare, 1080×1350), hikâye (1080×1920) ve Reels (10 sn, 120 BPM). Ekranlar
+// sayfa) üzerine kaydırmalı gönderi (8 kare, 1080×1350), hikâye (1080×1920) ve Reels (10 sn, 120 BPM). Ekranlar
 // uygulamanın gerçek görüntüleri (public/lansman). Müzik ses/simdi.py. 6 Aralık.
 import React from "react"
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion"
@@ -28,16 +28,17 @@ const Cebinde = () => (
     Müzik teorisi, <span style={{ color: M.mor400 }}>cebinde.</span>
   </>
 )
-// MARK: Kaydırmalı gönderi (1080×1350, 6 kare: G, dört özellik, kapanış)
+// MARK: Kaydırmalı gönderi (1080×1350, 8 kare: G, altı özellik listedeki sırayla, kapanış)
 
-/** Özellik kareleri: üstte boydan boya cümle ve satır, altta kadrajdan taşan büyük telefon */
+/** Özellik kareleri: kapaktaki listeyle aynı sıra ve aynı adlar; tik + ad, açıklama, altta kadrajdan taşan telefon */
 const DETAY = [
-  { kelime: "Çalış.", satir: "Konuyu kartlarla öğren, kolay hatırla.", ekran: "calis" },
-  { kelime: "İlerlemeni gör.", satir: "Serin, haftan ve her konuda doğruluğun.", ekran: "ilerleme" },
-  { kelime: "İstersen öğretmenin kod versin.", satir: "Ne çalışacağını o seçer; haftanın özeti tek dokunuşla ona gider.", ekran: "kod" },
-  { kelime: "Oyun oyna.", satir: "Ritmi tut, akorları bul. Kodu arkadaşına gönder, aynı soruları o da çözsün.", ekran: "oyun" },
+  { ad: "Pratik", satir: "Her gün birkaç soru: nota, ritim, kulak, akor.", ekran: "pratik" },
+  { ad: "Çalış", satir: "Konuyu kartlarla öğren, kolay hatırla.", ekran: "calis" },
+  { ad: "İlerleme", satir: "Serin, haftan ve her konuda doğruluğun.", ekran: "ilerleme" },
+  { ad: "Öğretmen kodu", satir: "Ne çalışacağını öğretmenin seçer; kodu gir, pratiğe başla.", ekran: "kod" },
+  { ad: "Haftalık rapor", satir: "Haftanın özeti tek dokunuşla öğretmeninde.", ekran: "rapor", kay: 420 },
+  { ad: "Oyunlar", satir: "Ritmi tut, akorları bul. Kodu arkadaşına gönder, aynı soruları o da çözsün.", ekran: "oyun" },
 ]
-const boyut = (k) => (k.length > 20 ? 84 : k.length > 12 ? 100 : 116)
 export const SIMDI_KARE = 2 + DETAY.length
 
 export const SimdiKaydir = ({ no = 1 }) => {
@@ -57,16 +58,16 @@ export const SimdiKaydir = ({ no = 1 }) => {
     )
   } else if (no < SIMDI_KARE) {
     const d = DETAY[no - 2]
-    const uzun = d.kelime.length > 20
     icerik = (
       <>
         <Marka />
-        <Baslik top={200} size={uzun ? 92 : 112} width={940}>
-          {d.kelime}
-        </Baslik>
-        <div style={{ position: "absolute", left: 70, right: 70, top: uzun ? 420 : 340, ...govde(40) }}>{d.satir}</div>
-        {/* Telefon büyük, ortada; alttan kadrajdan taşar (ekranın üst kısmı görünür) */}
-        <Telefon ekran={d.ekran} w={560} x={260} y={uzun ? 560 : 500} don={no % 2 ? 3 : -3} />
+        <div style={{ position: "absolute", left: 66, top: 200, display: "flex", alignItems: "center", gap: 30 }}>
+          <div style={{ width: 96, height: 96, borderRadius: 99, background: M.mor600, display: "grid", placeItems: "center", ...yaz(58, "#FFFFFF", { letterSpacing: 0 }) }}>✓</div>
+          <div style={yaz(112)}>{d.ad}</div>
+        </div>
+        <div style={{ position: "absolute", left: 70, right: 70, top: 345, ...govde(40) }}>{d.satir}</div>
+        {/* Telefon büyük, ortada; alttan kadrajdan taşar */}
+        <Telefon ekran={d.ekran} w={560} x={260} y={500} kay={d.kay || 0} don={no % 2 ? 3 : -3} />
       </>
     )
   } else {
