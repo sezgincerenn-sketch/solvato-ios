@@ -60,6 +60,7 @@ platform süzgeci (Hepsi / iPhone / iPad).
    yanlış yapılan 10 nota; oyunlar, akor turu, Ritmi Tut, günün meydan okuması kullanımı; turdan yarıda çıkma oranı.
 4. **Cihaz ve sürüm**: iPhone / iPad oranı; uygulama sürümü ve iOS sürümü dağılımı; tema (koyu/açık/sistem); büyük yazı
    kullanan oranı; VoiceOver açık oranı.
+5. **Ünvanlar** (1.0.1): her ünvanda kaç cihaz, Efsane'de ve Efsane'ye yaklaşan cihaz sayısı (`panel-unvan.md`).
 
 Tek cihazın yolculuğu (cihaz cihaz olay listesi) **gösterilmez**.
 
@@ -71,6 +72,7 @@ türü (telefon/tablet). Başka hiçbir şey eklenmez; olay listesi ve alanları
 | Olay              | Ayrıntı                                                                                   |
 | ----------------- | ----------------------------------------------------------------------------------------- |
 | `open`            | iOS sürümü, tema, büyük yazı (evet/hayır), VoiceOver (evet/hayır), dil (tr/diğer)         |
+|                   | ünvan (1–15) ve toplam XP (1.0.1'den; `panel-unvan.md`)                                   |
 | `onboarding_step` | adım adı                                                                                  |
 | `onboarding_end`  | sonuç (bitti / atlandı / öğretmen), seviye, anahtar, günlük hedef                         |
 | `round_end`       | tür (konu / akor / Ritmi Tut / oyun / meydan okuma), konu, seviye, soru, doğru, süre (sn) |

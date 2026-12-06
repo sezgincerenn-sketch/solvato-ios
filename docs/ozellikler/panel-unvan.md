@@ -39,16 +39,16 @@ günde 50 soru çözen biri yaklaşık **2 ayda** ulaşır. Yani acil değil; il
 
 ## Kabul ölçütleri
 
-- [ ] `open` olayının alanlarına `rank` (1–15) ve `xp` (tam sayı) eklenir; `SolvatoCore` testleri olay JSON'unu bu
+- [x] `open` olayının alanlarına `rank` (1–15) ve `xp` (tam sayı) eklenir; `SolvatoCore` testleri olay JSON'unu bu
       alanlarla doğrular.
-- [ ] Sunucu (`solvato-admin` `analytics.ts` SCHEMA) `open` için `rank` ve `xp`'yi kabul eder; bilinmeyen alanlar yine
+- [x] Sunucu (`solvato-admin` `analytics.ts` SCHEMA) `open` için `rank` ve `xp`'yi kabul eder; bilinmeyen alanlar yine
       atılır; testli.
-- [ ] Panelde "Ünvanlar" bölümü 15 çubukla, "Efsane'de" ve "Efsane'ye yaklaşan" sayılarıyla görünür; tarih ve cihaz
+- [x] Panelde "Ünvanlar" bölümü 15 çubukla, "Efsane'de" ve "Efsane'ye yaklaşan" sayılarıyla görünür; tarih ve cihaz
       süzgeçleri uygulanır.
-- [ ] Bilgi yokken boş durum metni görünür.
-- [ ] Gizlilik metni (uygulama ve site) güncellenir: "Uygulama açılırken bunlara ek olarak…" cümlesine "ünvanın ve
+- [x] Bilgi yokken boş durum metni görünür.
+- [x] Gizlilik metni (uygulama ve site) güncellenir: "Uygulama açılırken bunlara ek olarak…" cümlesine "ünvanın ve
       toplam XP'n" eklenir; `analitik.md` olay tablosu güncellenir.
-- [ ] Değişiklik **1.0.1** sürümüyle App Store'a gider (sürüm numarası 1.0.1).
+- [x] Değişiklik **1.0.1** sürümüyle App Store'a gider (sürüm numarası 1.0.1).
 
 ## Kapsam dışı
 

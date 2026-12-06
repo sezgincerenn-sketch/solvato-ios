@@ -25,7 +25,7 @@ final class AnalyticsTests: XCTestCase {
     // MARK: Alanlar
     func testEveryEventHasOnlyListedFields() {
         let all: [AnalyticsEvent] = [
-            .open(ios: "18.2", theme: .dark, largeText: true, voiceOver: false, turkish: true),
+            .open(ios: "18.2", theme: .dark, largeText: true, voiceOver: false, turkish: true, xp: 1200),
             .onboardingStep(.setup), .onboardingEnd(.skipped, level: 2, clef: .bass, goal: 20),
             .roundEnd(kind: .topic, topic: "treble", level: 1, questions: 10, correct: 7, seconds: 31, wrongNotes: ["treble:70"]),
             .roundExit(kind: .chord, topic: "chords", answered: 3), .lessonOpen("notes-treble"), .studyTime(seconds: 60),
@@ -38,6 +38,24 @@ final class AnalyticsTests: XCTestCase {
             XCTAssertEqual(j.object?.keys, ["device", "seq", "name", "time", "version", "platform", "form", "props"])
             XCTAssertEqual(j["platform"]?.string, "ios")
         }
+    }
+
+    func testOpenCarriesRankAndXP() {
+        // Açılışta ünvan (1–15, Ranks ile) ve toplam XP gider (panel-unvan.md)
+        func props(_ xp: Int) -> JSON? {
+            AnalyticsState.eventJSON(
+                .open(ios: "18.2", theme: .dark, largeText: false, voiceOver: false, turkish: true, xp: xp), device: "d", seq: 1, time: 60,
+                context: ctx)["props"]
+        }
+        XCTAssertEqual(props(0)?["rank"]?.int, 1)
+        XCTAssertEqual(props(0)?["xp"]?.int, 0)
+        XCTAssertEqual(props(1200)?["rank"]?.int, 5)
+        XCTAssertEqual(props(1200)?["xp"]?.int, 1200)
+        XCTAssertEqual(props(21_990)?["rank"]?.int, 14)
+        XCTAssertEqual(props(22_000)?["rank"]?.int, 15)
+        XCTAssertEqual(props(250_000)?["rank"]?.int, 15)
+        XCTAssertEqual(props(-5)?["xp"]?.int, 0, "eksi XP gönderilmez")
+        XCTAssertEqual(Ranks.all.count, 15, "panel listesi (solvato-admin stats.ts RANKS) de 15")
     }
 
     func testNoPersonalDataInEvents() async {
@@ -148,7 +166,7 @@ final class AnalyticsTests: XCTestCase {
         s.record(.studyTime(seconds: 100), at: t0, day: "2026-11-18", context: ctx)
         s.record(.studyTime(seconds: 50), at: t0.addingTimeInterval(3600), day: "2026-11-18", context: ctx)
         XCTAssertTrue(s.queue.isEmpty, "gün bitmeden gönderilmez")
-        s.record(.open(ios: "18", theme: .system, largeText: false, voiceOver: false, turkish: true), at: t0.addingTimeInterval(86400), day: "2026-11-19", context: ctx)
+        s.record(.open(ios: "18", theme: .system, largeText: false, voiceOver: false, turkish: true, xp: 0), at: t0.addingTimeInterval(86400), day: "2026-11-19", context: ctx)
         XCTAssertEqual(names(s), ["study_time", "open"])
         XCTAssertEqual(s.queue[0]["props"]?["seconds"]?.int, 150)
         XCTAssertEqual(s.queue[0]["time"]?.int, AnalyticsState.minute(t0.addingTimeInterval(3600)), "o günün zamanıyla")

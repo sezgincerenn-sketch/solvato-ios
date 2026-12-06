@@ -52,7 +52,8 @@ final class AnalyticsService {
         record(
             .open(
                 ios: UIDevice.current.systemVersion, theme: model.themeMode, largeText: size > .large,
-                voiceOver: UIAccessibility.isVoiceOverRunning, turkish: Locale.preferredLanguages.first?.hasPrefix("tr") ?? false))
+                voiceOver: UIAccessibility.isVoiceOverRunning, turkish: Locale.preferredLanguages.first?.hasPrefix("tr") ?? false,
+                xp: model.stats.totalPoints))
         flush()
     }
 

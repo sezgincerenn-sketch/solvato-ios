@@ -64,7 +64,8 @@ public enum AccountAction: String, Sendable {
 
 /// Gönderilen olaylar. Alanlar `props`'ta; başka hiçbir şey eklenmez.
 public enum AnalyticsEvent: Equatable, Sendable {
-    case open(ios: String, theme: ThemeMode, largeText: Bool, voiceOver: Bool, turkish: Bool)
+    /// Açılış. `xp`: telefondaki toplam XP; ünvan (1–15) bundan `Ranks` ile hesaplanır (docs/ozellikler/panel-unvan.md)
+    case open(ios: String, theme: ThemeMode, largeText: Bool, voiceOver: Bool, turkish: Bool, xp: Int)
     case onboardingStep(OnboardingStep)
     case onboardingEnd(OnboardingEnd, level: Int, clef: ClefChoice, goal: Int)
     case roundEnd(kind: RoundKind, topic: String, level: Int, questions: Int, correct: Int, seconds: Int, wrongNotes: [String])
@@ -96,7 +97,7 @@ public enum AnalyticsEvent: Equatable, Sendable {
 
     /// Olay adı → izin verilen alanlar (sunucu da yalnız bunları kabul eder: solvato-admin worker/src/analytics.ts)
     public static let schema: [String: [String]] = [
-        "open": ["ios", "theme", "largeText", "voiceOver", "lang"],
+        "open": ["ios", "theme", "largeText", "voiceOver", "lang", "rank", "xp"],
         "onboarding_step": ["step"],
         "onboarding_end": ["result", "level", "clef", "goal"],
         "round_end": ["kind", "topic", "level", "questions", "correct", "seconds", "wrong"],
@@ -112,10 +113,11 @@ public enum AnalyticsEvent: Equatable, Sendable {
     public var props: OrderedMap<JSON> {
         func n(_ i: Int) -> JSON { .number(Double(i)) }
         switch self {
-        case let .open(ios, theme, large, vo, tr):
+        case let .open(ios, theme, large, vo, tr, xp):
+            let xp = max(0, xp)
             return OrderedMap([
                 ("ios", .string(ios)), ("theme", .string(theme.rawValue)), ("largeText", .bool(large)), ("voiceOver", .bool(vo)),
-                ("lang", .string(tr ? "tr" : "other")),
+                ("lang", .string(tr ? "tr" : "other")), ("rank", n(Ranks.from(xp: xp).rank)), ("xp", n(xp)),
             ])
         case let .onboardingStep(s):
             return OrderedMap([("step", .string(s.analyticsName))])

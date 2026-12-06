@@ -77,6 +77,8 @@ paylaşımı ve ana ekran widget'ı.
   (Compose, Glance, Credential Manager ve Google kimlik kütüphanesi, gerekirse WorkManager). Başka üçüncü taraf kod,
   analitik ya da reklam SDK'sı **yok**. Ağ isteği yalnız kendi sunucumuza (`HttpURLConnection`), iOS'taki üç yerden
   (hesap, kullanım verisi, Bize yaz).
+- **Kullanım verisi olayları** iOS'takiyle aynı adlar ve alanlarla gider; `open` olayında ünvan (`rank`, 1–15) ve toplam
+  XP (`xp`) de var (`panel-unvan.md`).
 - **Modüller**:
   - `core`: saf Kotlin/JVM; `SolvatoCore`'un karşılığı (mantık, metinler, VoiceOver/TalkBack metinleri, nota çizim
     verisi, ses sentezi, kalıcılık biçimi). Linux'ta testli. `SolvatoCore` testlerinin hepsi aynı girdi ve beklentilerle
