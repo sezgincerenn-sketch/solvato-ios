@@ -253,7 +253,7 @@ const Kapanis = () => (
         <Kelime size={130} renk={C.violet}>ado</Kelime>
       </div>
     </div>
-    <div style={{ fontWeight: 700, fontSize: 64, marginTop: 40, ...useGir(14) }}>Çok yakında App Store'da</div>
+    <div style={{ fontWeight: 700, fontSize: 64, marginTop: 40, ...useGir(14) }}>Şimdi App Store'da.</div>
     <div style={{ fontWeight: 500, fontSize: 38, color: C.muted, ...useGir(24) }}>iPhone ve iPad · ücretsiz · reklamsız</div>
   </Orta>
 )

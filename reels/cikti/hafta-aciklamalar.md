@@ -1,15 +1,15 @@
-# Pazartesiden pazartesiye: paylaşım metinleri (4 Aralık)
+# Pazartesiden pazartesiye: paylaşım metinleri (6 Aralık)
 
-Video `cikti/solfado-hafta.mp4` (40 sn), kapak `solfado-hafta-kapak.jpg`. Lansmandan önce paylaşılır.
+Video `cikti/solfado-hafta.mp4` (40 sn), kapak `solfado-hafta-kapak.jpg`. App Store'a çıkınca paylaşılır.
 
 ## Instagram (Reels)
 
-> Nota, ritim, kulak: bir haftada hepsi 🎹 Yakında App Store'da, takipte kal!
+> Nota, ritim, kulak: bir haftada hepsi 🎹 Şimdi App Store'da, bağlantı profilde.
 >
 > #solfado #solfej #notaokuma #müzikteorisi #müzikeğitimi #piyano
 
 ## TikTok
 
-> Bir haftada nota, ritim, kulak 🎹 Yakında App Store'da, takipte kal!
+> Bir haftada nota, ritim, kulak 🎹 Şimdi App Store'da, bağlantı profilde.
 >
 > #solfado #solfej #notaokuma #müzik #piyano
