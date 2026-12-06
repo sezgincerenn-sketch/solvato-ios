@@ -1,5 +1,5 @@
 // Tek karede Solfado: uygulamanın ne olduğunu ilk bakışta anlatan, merak uyandıran gönderi alternatifleri (1080×1350).
-// Beş yaklaşım: A tek cümle + büyük telefon, B soru kancası (gerçek soru ekranından porte), C "neler var" haritası,
+// App Store'a çıkınca paylaşılır. Beş yaklaşım: A tek cümle + büyük telefon, B soru kancası (gerçek soru ekranından porte), C "neler var" haritası,
 // D öğretmenle döngü (kod → pratik → rapor), E ders günü. Ekranlar uygulamanın gerçek görüntüleri (public/lansman).
 // Ortak parçalar Lansman.jsx'ten. Storyboard: 6 Aralık.
 import React from "react"
@@ -14,11 +14,11 @@ const Marka = ({ x = 70, y = 70 }) => (
   </>
 )
 
-/** "Yakında App Store'da" hapı (amber, tek vurgu) ve yanında takip çağrısı */
-const Yakinda = ({ x = 70, y, takip = true }) => (
+/** "Şimdi App Store'da" hapı (amber, tek vurgu) ve yanında cihazlar */
+const Magaza = ({ x = 70, y, takip = true }) => (
   <div style={{ position: "absolute", left: x, top: y, display: "flex", alignItems: "center", gap: 26 }}>
-    <div style={{ padding: "18px 34px", borderRadius: 999, background: M.amber, ...yaz(38, "#0F172A", { letterSpacing: "-0.01em" }) }}>Yakında App Store'da</div>
-    {takip && <div style={mono(26, M.etiket)}>TAKİPTE KAL</div>}
+    <div style={{ padding: "18px 34px", borderRadius: 999, background: M.amber, ...yaz(38, "#0F172A", { letterSpacing: "-0.01em" }) }}>Şimdi App Store'da</div>
+    {takip && <div style={mono(26, M.etiket)}>IPHONE VE IPAD</div>}
   </div>
 )
 
@@ -39,7 +39,7 @@ const A = () => (
       Müzik teorisi, <span style={{ color: M.mor400 }}>cebinde.</span>
     </div>
     <div style={{ position: "absolute", left: 70, width: 500, top: 640, ...govde(42) }}>Nota, ritim, kulak, akor: her gün birkaç soru. Öğretmeninle birlikte.</div>
-    <Yakinda y={1170} takip={false} />
+    <Magaza y={1170} takip={false} />
     <Telefon ekran="pratik" w={460} x={620} y={230} don={6} />
   </>
 )
@@ -54,7 +54,7 @@ const B = () => (
     <div style={{ position: "absolute", left: 70, top: 860, ...yaz(64, M.text, { letterSpacing: "-0.02em" }) }}>Cevabı yorumlara yaz 👇</div>
     <div style={{ position: "absolute", left: 70, width: 940, top: 960, ...govde(38) }}>Solfado'da her gün birkaç soru: nota, ritim, kulak, akor.</div>
     <Logo x={70} y={1150} boy={84} />
-    <Yakinda x={180} y={1155} takip={false} />
+    <Magaza x={180} y={1155} takip={false} />
   </>
 )
 
@@ -85,7 +85,7 @@ const C = () => (
       )
     })}
     <div style={{ position: "absolute", left: 0, right: 0, top: 1170, display: "flex", justifyContent: "center" }}>
-      <div style={{ padding: "18px 34px", borderRadius: 999, background: M.amber, ...yaz(38, "#0F172A", { letterSpacing: "-0.01em" }) }}>Yakında App Store'da</div>
+      <div style={{ padding: "18px 34px", borderRadius: 999, background: M.amber, ...yaz(38, "#0F172A", { letterSpacing: "-0.01em" }) }}>Şimdi App Store'da</div>
     </div>
   </>
 )
@@ -112,7 +112,7 @@ const D = () => (
       </React.Fragment>
     ))}
     <div style={{ position: "absolute", left: 70, width: 940, top: 1010, ...govde(38) }}>Solfado, piyano dersleri arasında müzik teorisi pratiği.</div>
-    <Yakinda y={1170} />
+    <Magaza y={1170} />
   </>
 )
 
@@ -124,7 +124,7 @@ const E = () => (
       Bu sefer <span style={{ color: M.mor400 }}>hazırsın.</span>
     </div>
     <div style={{ position: "absolute", left: 70, width: 500, top: 600, ...govde(40) }}>Öğretmeninin verdiği konuyu her gün birkaç soruyla çalış: nota, ritim, kulak, akor.</div>
-    <Yakinda y={1170} />
+    <Magaza y={1170} />
     <Telefon ekran="ilerleme" w={440} x={630} y={250} don={-6} />
   </>
 )
