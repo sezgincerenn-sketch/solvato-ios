@@ -50,9 +50,9 @@ ayarlar, öğrenci haftalık raporunu paylaşım menüsüyle öğretmenine gönd
 
 Yayın sonrası:
 
-- [ ] **Android, yayından sonra ilk iş** (Ceren, 3 Aralık). Aynı sunucu ve hesap. Başlamadan önce karar: Kotlin ile
-      native mi, `web-arsiv` dalındaki React kodu mu (o kod 27 Kasım'da kaldı; sonraki revizeler, widget ve İlerleme
-      düzeni onda yok). Google Play kapalı testi en az 12 kişi, 14 gün.
+- [ ] **Android, yayından sonra ilk iş** (Ceren, 3 Aralık). App Store'da yayında (6 Aralık). Karar (6 Aralık):
+      **Kotlin ile native**, iOS'la birebir; giriş Misafir + Google; tablet iPad düzeniyle; ana ekran widget'ı ilk
+      sürümde; Play kapalı testi (12 kişi, 14 gün) her şey bitince. Doküman `docs/ozellikler/android.md`.
 
 Sonraki adaylar:
 
