@@ -21,8 +21,10 @@ Claude Code'un bu repoda nasıl çalışacağı. Kodun yapısı `README.md`'de, 
 - **Uygulama native (Swift/SwiftUI, `ios-native/`)**; web görünümü ve üçüncü taraf kod yok. React web kodu (`src/`,
   Capacitor `ios/`) 27 Kasım'da main'den silindi; son hâli **`web-arsiv`** dalında. Kodda ve dokümanlarda geçen
   `src/...`, `scripts/altin.mjs`, `scripts/referans.mjs` gibi adlar o dalda. `web-arsiv` dalına commit atma.
-- `solvato-android`: dondurulmuş kopya; Android işi başlayana kadar **kod yazma**. Başlayınca web kodu `web-arsiv`
-  dalından alınır (Android'e özel parçalar, ör. geri tuşu, orada duruyor).
+- `solvato-android`: Android sürümü, **Kotlin + Jetpack Compose**, iOS'la birebir (`docs/ozellikler/android.md`;
+  kendi `CLAUDE.md`'si var). Eski React kopyası orada `react-arsiv` dalında. `SolvatoCore`'da bir kural ya da metin
+  değişirse Android `core`'daki karşılığı da değişir; ortak veri dosyaları (soru bankası, altın tablolar, `hukuk.json`,
+  `smufl.json`, yazı tipleri) Android'e oradaki `scripts/ortak-dosyalar.py` ile kopyalanır, elle düzenlenmez.
 - `solvato-admin`: analitik sunucusu, veritabanı ve admin paneli (1.1, `docs/PLAN.md`).
 - **`solvato` reposu yedek: ona hiçbir şekilde dokunma** (commit, push, dal, etiket yok). Bugünkü React sürümünün
   çalışan kopyası olarak olduğu gibi kalır. Değişiklikler yalnızca `solvato-ios` ve `solvato-android`'de.
