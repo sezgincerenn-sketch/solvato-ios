@@ -133,12 +133,12 @@ const E = () => (
 
 /** Altı özellik: başlık, tek satır, gerçek ekran ve kesitin başladığı yer (900 genişlikteki görüntüde y) */
 export const ALTI = [
-  { b: "Pratik", a: "Her gün birkaç soru: nota, ritim, kulak, akor", k: "Nota, ritim, kulak, akor", ekran: "pratik", sy: 250 },
-  { b: "Çalış", a: "Konuyu kartlarla öğren, kolay hatırla", k: "Kartlarla öğren, kolay hatırla", ekran: "calis", sy: 230 },
-  { b: "İlerleme", a: "Serin, haftan ve doğruluğun", k: "Serin ve doğruluğun", ekran: "ilerleme", sy: 260 },
-  { b: "Öğretmen kodu", a: "Ne çalışacağını öğretmenin seçer", k: "Ne çalışacağını o seçer", ekran: "kod", sy: 0 },
-  { b: "Haftalık rapor", a: "Tek dokunuşla öğretmeninde", k: "Tek dokunuşla öğretmeninde", ekran: "rapor", sy: 800 },
-  { b: "Oyunlar", a: "Ritmi tut, arkadaşına meydan oku", k: "Ritmi tut, meydan oku", ekran: "oyun", sy: 230 },
+  { b: "Pratik yap", a: "Her gün birkaç soru çöz: nota, ritim, kulak, akor", k: "Her gün birkaç soru çöz", ekran: "pratik", sy: 250 },
+  { b: "Çalış", a: "Konuyu kartlarla öğren, kolayca hatırla", k: "Konuyu kartlarla öğren", ekran: "calis", sy: 230 },
+  { b: "İlerlemeni gör", a: "Serini, haftanı ve doğruluğunu takip et", k: "Serini ve doğruluğunu takip et", ekran: "ilerleme", sy: 260 },
+  { b: "Öğretmeninden kod al", a: "Ne çalışacağını öğretmenin seçsin", k: "Ne çalışacağını o seçsin", ekran: "kod", sy: 0 },
+  { b: "Raporunu gönder", a: "Haftanın özetini tek dokunuşla öğretmenine gönder", k: "Özetini öğretmenine yolla", ekran: "rapor", sy: 800 },
+  { b: "Oyun oyna", a: "Ritmi tut, arkadaşına meydan oku", k: "Ritmi tut, arkadaşına meydan oku", ekran: "oyun", sy: 230 },
 ]
 
 /** Ekran penceresi: görüntünün tam genişliği w'ye sığar, sy'den başlayan h yüksekliği görünür */

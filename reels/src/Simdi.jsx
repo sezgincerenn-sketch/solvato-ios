@@ -30,14 +30,14 @@ const Cebinde = () => (
 )
 // MARK: Kaydırmalı gönderi (1080×1350, 8 kare: G, altı özellik listedeki sırayla, kapanış)
 
-/** Özellik kareleri: kapaktaki listeyle aynı sıra ve aynı adlar; tik + ad, açıklama, altta kadrajdan taşan telefon */
+/** Özellik kareleri: kapaktaki listeyle aynı sıra ve aynı adlar; tik + tam cümle, açıklama, altta kadrajdan taşan telefon */
 const DETAY = [
-  { ad: "Pratik", satir: "Her gün birkaç soru: nota, ritim, kulak, akor.", ekran: "pratik" },
-  { ad: "Çalış", satir: "Konuyu kartlarla öğren, kolay hatırla.", ekran: "calis" },
-  { ad: "İlerleme", satir: "Serin, haftan ve her konuda doğruluğun.", ekran: "ilerleme" },
-  { ad: "Öğretmen kodu", satir: "Ne çalışacağını öğretmenin seçer; kodu gir, pratiğe başla.", ekran: "kod" },
-  { ad: "Haftalık rapor", satir: "Haftanın özeti tek dokunuşla öğretmeninde.", ekran: "rapor", kay: 420 },
-  { ad: "Oyunlar", satir: "Ritmi tut, akorları bul. Kodu arkadaşına gönder, aynı soruları o da çözsün.", ekran: "oyun" },
+  { ad: "Pratik yap.", satir: "Her gün birkaç soru çöz: nota, ritim, kulak, akor.", ekran: "pratik" },
+  { ad: "Çalış.", satir: "Konuyu kartlarla öğren, kolay cümlelerle aklında tut.", ekran: "calis" },
+  { ad: "İlerlemeni gör.", satir: "Serini, haftanı ve her konudaki doğruluğunu takip et.", ekran: "ilerleme" },
+  { ad: "Öğretmeninden kod al.", satir: "Ne çalışacağını öğretmenin seçer; kodu gir, pratiğe başla.", ekran: "kod" },
+  { ad: "Raporunu gönder.", satir: "Haftanın özetini tek dokunuşla öğretmenine gönder.", ekran: "rapor", kay: 420 },
+  { ad: "Oyun oyna.", satir: "Ritmi tut, akorları bul. Kodu arkadaşına gönder, aynı soruları o da çözsün.", ekran: "oyun" },
 ]
 export const SIMDI_KARE = 2 + DETAY.length
 
@@ -61,13 +61,15 @@ export const SimdiKaydir = ({ no = 1 }) => {
     icerik = (
       <>
         <Marka />
-        <div style={{ position: "absolute", left: 66, top: 200, display: "flex", alignItems: "center", gap: 30 }}>
-          <div style={{ width: 96, height: 96, borderRadius: 99, background: M.mor600, display: "grid", placeItems: "center", ...yaz(58, "#FFFFFF", { letterSpacing: 0 }) }}>✓</div>
-          <div style={yaz(112)}>{d.ad}</div>
+        <div style={{ position: "absolute", left: 66, right: 60, top: 200, display: "flex", gap: 30 }}>
+          <div style={{ flex: "none", width: 92, height: 92, marginTop: 4, borderRadius: 99, background: M.mor600, display: "grid", placeItems: "center", ...yaz(56, "#FFFFFF", { letterSpacing: 0 }) }}>✓</div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+            <div style={yaz(100)}>{d.ad}</div>
+            <div style={govde(40)}>{d.satir}</div>
+          </div>
         </div>
-        <div style={{ position: "absolute", left: 70, right: 70, top: 345, ...govde(40) }}>{d.satir}</div>
         {/* Telefon büyük, ortada; alttan kadrajdan taşar */}
-        <Telefon ekran={d.ekran} w={560} x={260} y={500} kay={d.kay || 0} don={no % 2 ? 3 : -3} />
+        <Telefon ekran={d.ekran} w={540} x={270} y={d.ad.length > 17 ? 600 : 520} kay={d.kay || 0} don={no % 2 ? 3 : -3} />
       </>
     )
   } else {
@@ -93,8 +95,8 @@ export const SimdiHikaye = ({ yer = true }) => (
     <Baslik top={250} size={124} width={960}>
       <Cebinde />
     </Baslik>
-    <Liste top={620} ara={150} w={520} size={46} alt={30} />
-    <Telefon ekran="ana" w={390} x={665} y={610} don={4} />
+    <Liste top={620} ara={150} w={600} size={42} alt={30} />
+    <Telefon ekran="ana" w={380} x={672} y={610} don={4} />
     <Magaza y={1560} takip={false} />
     <Yer top={1690} h={110} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
   </Kabuk>
@@ -120,11 +122,11 @@ const Cebinde10 = () => {
       </div>
       <div style={{ position: "absolute", left: 66, top: 250, ...yaz(124), transform: `translateY(${(1 - a) * 60}px)`, opacity: Math.min(1, a * 1.5) }}>Müzik teorisi,</div>
       <div style={{ position: "absolute", left: 66, top: 372, ...yaz(124, M.mor400), transform: `translateY(${(1 - b) * 60}px) scale(${1 + 0.04 * nabiz(Math.max(0, f - 12))})`, transformOrigin: "left center", opacity: Math.min(1, b * 1.5) }}>cebinde.</div>
-      <Telefon ekran="ana" w={390} x={665} y={610 + (1 - t) * 1300} don={4} />
+      <Telefon ekran="ana" w={380} x={672} y={610 + (1 - t) * 1300} don={4} />
       <div style={{ opacity: interpolate(f, [SATIR_AN(5) + 12, SATIR_AN(5) + 20], [0, 1], cl) }}>
         <Magaza y={1560} takip={false} />
       </div>
-      <Liste top={620} ara={150} w={520} size={46} alt={30} gor={(i) => yay(f, SATIR_AN(i), 13)} />
+      <Liste top={620} ara={150} w={600} size={42} alt={30} gor={(i) => yay(f, SATIR_AN(i), 13)} />
     </AbsoluteFill>
   )
 }
