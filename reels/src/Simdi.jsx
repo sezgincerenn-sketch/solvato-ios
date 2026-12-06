@@ -3,7 +3,7 @@
 // uygulamanın gerçek görüntüleri (public/lansman). Müzik ses/simdi.py. 6 Aralık.
 import React from "react"
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion"
-import { M, cl, yaz, mono, govde, Kabuk, Logo, Ad, Solfie, Telefon, Yer, Konfeti, ReelsKapanis } from "./Lansman.jsx"
+import { M, cl, yaz, mono, govde, Kabuk, Logo, Ad, Solfie, Telefon, Yer, RENK, rastgele, ReelsKapanis } from "./Lansman.jsx"
 import { Marka, Magaza, ALTI } from "./Ozet.jsx"
 import { yay, nabiz, VURUS } from "./Hafta.jsx"
 
@@ -102,12 +102,37 @@ export const SimdiHikaye = ({ yer = true }) => (
   </Kabuk>
 )
 
-// MARK: Coşkulu hikâye (1080×1920): az yazı, üç telefon, konfeti
+// MARK: Coşkulu hikâye (1080×1920): az yazı, üç telefon, kadraja eşit yayılmış konfeti
+
+/** Durağan konfeti: kadraj ızgaraya bölünür, her hücreye bir parça (hafif kaydırılmış); `bos` dikdörtgenlerine düşenler çizilmez */
+const Serpinti = ({ W = 1080, H = 1920, adim = 120, bos = [] }) => {
+  const parcalar = []
+  let i = 0
+  for (let y = 0; y < H; y += adim)
+    for (let x = 0; x < W; x += adim) {
+      i++
+      const px = x + adim * (0.15 + 0.7 * rastgele(i, 1))
+      const py = y + adim * (0.15 + 0.7 * rastgele(i, 2))
+      if (bos.some(([x0, y0, x1, y1]) => px > x0 && px < x1 && py > y0 && py < y1)) continue
+      const r = 9 + 9 * rastgele(i, 4)
+      const renk = RENK[i % RENK.length]
+      parcalar.push(
+        <g key={i} transform={`translate(${px} ${py}) rotate(${(rastgele(i, 3) - 0.5) * 300})`}>
+          {i % 3 === 0 ? <circle r={r * 0.7} fill={renk} /> : <rect x={-r} y={-r * 0.35} width={r * 2} height={r * 0.7} rx={r * 0.3} fill={renk} />}
+        </g>,
+      )
+    }
+  return (
+    <svg width={W} height={H} style={{ position: "absolute", inset: 0 }}>
+      {parcalar}
+    </svg>
+  )
+}
 
 export const SimdiCoskuHikaye = ({ yer = true }) => (
   <Kabuk>
-    <Konfeti f={12} an={0} x={540} y={1000} n={80} guc={0.85} />
-    <Konfeti f={10} an={0} x={760} y={240} n={45} guc={0.45} />
+    {/* Yazıların altı boş kalır (okunurluk) */}
+    <Serpinti bos={[[50, 130, 200, 280], [50, 290, 1000, 660], [50, 660, 780, 800]]} />
     <Logo x={70} y={150} boy={110} />
     <div style={{ position: "absolute", left: 66, top: 300, ...yaz(176) }}>
       App Store'
@@ -115,9 +140,10 @@ export const SimdiCoskuHikaye = ({ yer = true }) => (
       <span style={{ color: M.mor400 }}>dayız!</span>
     </div>
     <div style={{ position: "absolute", left: 72, top: 670, ...govde(44) }}>Müzik teorisi, cebinde.</div>
-    <Telefon ekran="ilerleme" w={360} x={20} y={880} don={-10} />
-    <Telefon ekran="oyun" w={360} x={700} y={880} don={10} />
-    <Telefon ekran="pratik" w={430} x={325} y={800} />
+    <div style={{ position: "absolute", left: 74, top: 740, ...mono(24, M.ikincil) }}>IPHONE VE IPAD · ÜCRETSİZ · REKLAMSIZ</div>
+    <Telefon ekran="ilerleme" w={360} x={20} y={900} don={-10} />
+    <Telefon ekran="oyun" w={360} x={700} y={900} don={10} />
+    <Telefon ekran="pratik" w={430} x={325} y={830} />
     <Yer top={1700} h={120} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
   </Kabuk>
 )

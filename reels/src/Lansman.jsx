@@ -56,8 +56,8 @@ export const Yer = ({ top, h, yazi, goster }) =>
   ) : null
 
 /** Konfeti: marka renklerinde yuvarlak ve şerit parçalar; `an` karesinde (x, y)'den patlar, yerçekimiyle düşer, `bitis` sn'de söner */
-const RENK = ["#8B5CF6", "#7C3AED", "#FBBF24", "#C4B5FD", "#F59E0B", "#A78BFA"]
-const rastgele = (i, k) => {
+export const RENK = ["#8B5CF6", "#7C3AED", "#FBBF24", "#C4B5FD", "#F59E0B", "#A78BFA"]
+export const rastgele = (i, k) => {
   const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453
   return x - Math.floor(x)
 }
