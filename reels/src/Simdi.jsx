@@ -3,7 +3,7 @@
 // uygulamanın gerçek görüntüleri (public/lansman). Müzik ses/simdi.py. 6 Aralık.
 import React from "react"
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion"
-import { M, cl, yaz, mono, govde, Kabuk, Logo, Ad, Solfie, Telefon, Yer, ReelsKapanis } from "./Lansman.jsx"
+import { M, cl, yaz, mono, govde, Kabuk, Logo, Ad, Solfie, Telefon, Yer, Konfeti, ReelsKapanis } from "./Lansman.jsx"
 import { Marka, Magaza, ALTI } from "./Ozet.jsx"
 import { yay, nabiz, VURUS } from "./Hafta.jsx"
 
@@ -99,6 +99,26 @@ export const SimdiHikaye = ({ yer = true }) => (
     <Telefon ekran="ana" w={380} x={672} y={610} don={4} />
     <Magaza y={1560} takip={false} />
     <Yer top={1690} h={110} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
+  </Kabuk>
+)
+
+// MARK: Coşkulu hikâye (1080×1920): az yazı, üç telefon, konfeti
+
+export const SimdiCoskuHikaye = ({ yer = true }) => (
+  <Kabuk>
+    <Konfeti f={12} an={0} x={540} y={1000} n={80} guc={0.85} />
+    <Konfeti f={10} an={0} x={760} y={240} n={45} guc={0.45} />
+    <Logo x={70} y={150} boy={110} />
+    <div style={{ position: "absolute", left: 66, top: 300, ...yaz(176) }}>
+      App Store'
+      <br />
+      <span style={{ color: M.mor400 }}>dayız!</span>
+    </div>
+    <div style={{ position: "absolute", left: 72, top: 670, ...govde(44) }}>Müzik teorisi, cebinde.</div>
+    <Telefon ekran="ilerleme" w={360} x={20} y={880} don={-10} />
+    <Telefon ekran="oyun" w={360} x={700} y={880} don={10} />
+    <Telefon ekran="pratik" w={430} x={325} y={800} />
+    <Yer top={1700} h={120} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
   </Kabuk>
 )
 

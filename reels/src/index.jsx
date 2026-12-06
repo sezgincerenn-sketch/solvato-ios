@@ -9,7 +9,7 @@ import { Tanitim, TANITIM_SURE } from "./Tanitim.jsx"
 import { Hafta, HAFTA_SURE } from "./Hafta.jsx"
 import { Hikaye, Kaydir, LansmanReels, LANSMAN_SURE } from "./Lansman.jsx"
 import { Ozet } from "./Ozet.jsx"
-import { SimdiKaydir, SimdiHikaye, SimdiReels, SIMDI_KARE, SIMDI_SURE } from "./Simdi.jsx"
+import { SimdiKaydir, SimdiHikaye, SimdiCoskuHikaye, SimdiReels, SIMDI_KARE, SIMDI_SURE } from "./Simdi.jsx"
 
 const Root = () => (
   <>
@@ -23,6 +23,7 @@ const Root = () => (
     {["A", "B", "C", "D", "E", "F", "G", "H"].map((s) => <Still key={s} id={`Ozet${s}`} component={Ozet} defaultProps={{ s }} width={1080} height={1350} />)}
     <Composition id="SimdiReels" component={SimdiReels} durationInFrames={SIMDI_SURE} fps={30} width={1080} height={1920} />
     <Still id="SimdiHikaye" component={SimdiHikaye} width={1080} height={1920} />
+    <Still id="SimdiCoskuHikaye" component={SimdiCoskuHikaye} width={1080} height={1920} />
     {[...Array(SIMDI_KARE)].map((_, i) => <Still key={i} id={`SimdiKaydir${i + 1}`} component={SimdiKaydir} defaultProps={{ no: i + 1 }} width={1080} height={1350} />)}
   </>
 )

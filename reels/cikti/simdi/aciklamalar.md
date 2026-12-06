@@ -17,6 +17,8 @@ etiketiyle (`ct=instagram`, `ct=tiktok`).
 
 ## Story
 
+İki seçenek: `solfado-simdi-story.png` (liste) ve `solfado-simdi-story-coskulu.png` ("App Store'dayız!", üç telefon, konfeti).
+
 Alttaki boşluğa **Bağlantı** çıkartması: `[bağlantı]?ct=instagram`, yazısı "Solfado'yu indir".
 
 ## Reels (Instagram)
