@@ -1,7 +1,7 @@
 # Şimdi App Store'da: paylaşım metinleri (6 Aralık)
 
-Dosyalar: `cikti/solfado-simdi.mp4` (Reels, 14 sn, kapak `solfado-simdi-kapak.jpg`), `solfado-simdi-story.png`
-(Story), `solfado-simdi-1…7.png` (kaydırmalı gönderi, sırayla). App Store'a çıkınca paylaşılır; bağlantı kanal
+Dosyalar: `cikti/solfado-simdi.mp4` (Reels, 10 sn, kapak `solfado-simdi-kapak.jpg`), `solfado-simdi-story.png`
+(Story), `solfado-simdi-1…6.png` (kaydırmalı gönderi, sırayla). App Store'a çıkınca paylaşılır; bağlantı kanal
 etiketiyle (`ct=instagram`, `ct=tiktok`).
 
 ## Kaydırmalı gönderi (Instagram)
@@ -9,7 +9,7 @@ etiketiyle (`ct=instagram`, `ct=tiktok`).
 > Müzik teorisi, cebinde 🎹
 >
 > Solfado şimdi App Store'da. Nota, ritim, kulak, akor: her gün birkaç soru. Kartlarla çalış, ilerlemeni gör,
-> istersen öğretmeninle bağlan. Kaydır, hepsine bak.
+> istersen öğretmeninle bağlan, oyun oyna. Kaydır, hepsine bak.
 >
 > iPhone ve iPad'de, ücretsiz ve reklamsız. Bağlantı profilde.
 >

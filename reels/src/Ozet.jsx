@@ -132,7 +132,7 @@ const E = () => (
 // MARK: Tüm özellikler tek karede (6 Aralık): F ızgara, G liste + telefon, H ana sayfa çevresinde ekran kartları
 
 /** Altı özellik: başlık, tek satır, gerçek ekran ve kesitin başladığı yer (900 genişlikteki görüntüde y) */
-const ALTI = [
+export const ALTI = [
   { b: "Pratik", a: "Her gün birkaç soru: nota, ritim, kulak, akor", k: "Nota, ritim, kulak, akor", ekran: "pratik", sy: 250 },
   { b: "Çalış", a: "Konuyu kartlarla öğren, kolay hatırla", k: "Kartlarla öğren, kolay hatırla", ekran: "calis", sy: 230 },
   { b: "İlerleme", a: "Serin, haftan ve doğruluğun", k: "Serin ve doğruluğun", ekran: "ilerleme", sy: 260 },
