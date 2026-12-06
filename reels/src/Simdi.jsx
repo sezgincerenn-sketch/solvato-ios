@@ -48,7 +48,7 @@ const NelerVar = () => (
 
 // MARK: Kaydırmalı gönderi (1080×1350, 7 kare)
 
-/** Özellik kareleri: A düzeni (solda cümle, sağda kadrajdan taşan telefon) */
+/** Özellik kareleri: üstte boydan boya cümle ve satır, altta kadrajdan taşan büyük telefon */
 const DETAY = [
   { kelime: "Çalış.", satir: "Konuyu kartlarla öğren, kolay hatırla.", ekran: "calis" },
   { kelime: "İlerlemeni gör.", satir: "Serin, haftan ve her konuda doğruluğun.", ekran: "ilerleme" },
@@ -64,13 +64,13 @@ export const SimdiKaydir = ({ no = 1 }) => {
     icerik = (
       <>
         <Marka />
-        <Baslik top={250}>
+        <Baslik top={230} size={128} width={560}>
           <Cebinde />
         </Baslik>
-        <div style={{ position: "absolute", left: 70, width: 500, top: 640, ...govde(42) }}>Nota, ritim, kulak, akor: her gün birkaç soru. Öğretmeninle birlikte.</div>
+        <div style={{ position: "absolute", left: 70, width: 440, top: 860, ...govde(42) }}>Nota, ritim, kulak, akor: her gün birkaç soru. Öğretmeninle birlikte.</div>
         <Magaza y={1170} takip={false} />
         <div style={{ position: "absolute", left: 520, top: 1192, ...mono(28) }}>KAYDIR →</div>
-        <Telefon ekran="pratik" w={460} x={620} y={230} don={6} />
+        <Telefon ekran="pratik" w={460} x={640} y={210} don={6} />
       </>
     )
   } else if (no === 2) {
@@ -85,14 +85,16 @@ export const SimdiKaydir = ({ no = 1 }) => {
     )
   } else if (no < SIMDI_KARE) {
     const d = DETAY[no - 3]
+    const uzun = d.kelime.length > 20
     icerik = (
       <>
         <Marka />
-        <Baslik top={250} size={boyut(d.kelime)} width={540}>
+        <Baslik top={200} size={uzun ? 92 : 112} width={940}>
           {d.kelime}
         </Baslik>
-        <div style={{ position: "absolute", left: 70, width: 490, top: d.kelime.length > 20 ? 640 : 520, ...govde(42) }}>{d.satir}</div>
-        <Telefon ekran={d.ekran} w={460} x={620} y={230} don={no % 2 ? 6 : -6} />
+        <div style={{ position: "absolute", left: 70, right: 70, top: uzun ? 420 : 340, ...govde(40) }}>{d.satir}</div>
+        {/* Telefon büyük, ortada; alttan kadrajdan taşar (ekranın üst kısmı görünür) */}
+        <Telefon ekran={d.ekran} w={560} x={260} y={uzun ? 560 : 500} don={no % 2 ? 3 : -3} />
       </>
     )
   } else {
