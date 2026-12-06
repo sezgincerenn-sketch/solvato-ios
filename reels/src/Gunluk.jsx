@@ -105,11 +105,6 @@ const SERI = {
         <Satir top={730}>iPhone ve iPad'de.</Satir>
         <Magaza y={880} takip={false} />
         <Yer top={1020} h={160} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
-        <div style={{ position: "absolute", left: 72, right: 72, top: 1320, ...govde(42) }}>
-          <span style={mono(26)}>YARIN</span>
-          <br />
-          Hesap açmam gerekiyor mu?
-        </div>
       </>
     ),
   ],
