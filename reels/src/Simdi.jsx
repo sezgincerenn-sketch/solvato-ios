@@ -7,6 +7,9 @@ import { M, cl, yaz, mono, govde, Kabuk, Logo, Ad, Solfie, Telefon, Konfeti, Yer
 import { Marka, Magaza, OGELER } from "./Ozet.jsx"
 import { yay, nabiz, VURUS } from "./Hafta.jsx"
 
+/** iPad karesinde gösterilen ekran (ana sayfa görüntüsü gelene kadar İlerleme) */
+const IPAD_EKRAN = "ipad-ilerleme"
+
 /** iPad çerçevesi: gerçek iPad ekran görüntüsü (public/lansman/ipad-*.jpg, 1200 × 1565, durum çubuğu kırpılmış) */
 const Tablet = ({ ekran, w, x, y, don = 0 }) => {
   const pad = w * 0.028
@@ -114,11 +117,12 @@ export const SimdiKaydir = ({ no = 1 }) => {
       <>
         <Marka />
         <Baslik top={200} size={112} width={940}>
-          iPad'de de.
+          iPhone ve iPad'de.
         </Baslik>
-        <div style={{ position: "absolute", left: 70, right: 70, top: 340, ...govde(40) }}>Aynı uygulama, geniş ekran: ilerlemen tek bakışta.</div>
-        <Tablet ekran="ipad-ilerleme" w={800} x={70} y={480} />
-        <Telefon ekran="pratik" w={280} x={760} y={700} don={5} />
+        <div style={{ position: "absolute", left: 70, right: 70, top: 340, ...govde(40) }}>Telefonda da tablette de aynı Solfado.</div>
+        {/* İki cihaz eşit ağırlıkta: yan yana, aynı yükseklikte, alt kenarları hizalı */}
+        <Tablet ekran={IPAD_EKRAN} w={560} x={70} y={490} />
+        <Telefon ekran="ana" w={350} x={660} y={512} />
       </>
     )
   } else {
