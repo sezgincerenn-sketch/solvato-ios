@@ -1,0 +1,263 @@
+<title>Solfado paylaşım takvimi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: Ceren'in haftalık iş listesi, telefondan tiklenir
+   IDEA Instagram profilinin öne çıkanlar halkaları + uygulamadaki seri haftası
+   PICTURE öne çıkan hikâye halkaları (paylaştıkça dolar) ve günlük seri şeridi
+   COLOUR açık zemin, koyu lacivert yazı, mor (#7C3AED) ana renk, amber tek vurgu (bugün)
+   TYPE Outfit 800 başlık + Outfit metin, tarihler JetBrains Mono
+   LAYOUT üstte mor bant: başlık, sayaç, halkalar, şerit; altında haftalar, gün başına asılı tarih */
+:root{color-scheme:light dark;--bg:light-dark(#F8FAFC,#0C0717);--ink:light-dark(#0F172A,#F5F3FF);--ink2:light-dark(#334155,#C4B5FD);--mor:light-dark(#7C3AED,#A78BFA);--mor-d:light-dark(#6D28D9,#C4B5FD);--isik:light-dark(#EDE9FE,#1E1038);--kart:light-dark(#FFFFFF,#150C26);--cizgi:light-dark(#E2E8F0,#2A1C45);--amber:#FBBF24;--amber-y:light-dark(#B45309,#FBBF24);--bos:light-dark(#E9E5F5,#24173D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+.ust{background:var(--isik);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(24px,4vw,48px))}
+.bas{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px}
+h1{font-weight:800;font-size:clamp(34px,6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.alt{color:var(--ink2);font-weight:500;margin:6px 0 0}
+.sayac{text-align:right}
+.sayac b{font-size:clamp(40px,7vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--mor)}
+.sayac span{display:block;color:var(--ink2);font-weight:600}
+.halkalar{display:flex;gap:clamp(10px,2.4vw,26px);overflow-x:auto;padding:24px 2px 6px;scrollbar-width:none}
+.halka{flex:none;width:clamp(72px,11vw,96px);text-align:center;font-weight:600;font-size:14px}
+.halka .h{aspect-ratio:1;border-radius:50%;padding:4px;background:conic-gradient(var(--mor) calc(var(--p)*1turn),var(--bos) 0)}
+.halka .i{width:100%;height:100%;border-radius:50%;background:var(--kart);border:3px solid var(--isik);display:grid;place-items:center;font-weight:800;font-size:clamp(17px,2.6vw,22px);color:var(--mor-d)}
+.halka small{display:block;color:var(--ink2);font-weight:500;font-family:"JetBrains Mono",monospace;font-size:13px}
+.serit{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;margin-top:20px}
+.serit i{height:28px;border-radius:6px;background:var(--bos);position:relative}
+.serit i.y{background:color-mix(in srgb,var(--mor) 45%,var(--bos))}
+.serit i.t{background:var(--mor)}
+.serit i.b{outline:3px solid var(--amber);outline-offset:1px}
+.serit-alt{display:flex;justify-content:space-between;font:500 13px "JetBrains Mono",monospace;color:var(--ink2);margin-top:6px}
+.filtre{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.filtre button{font:600 15px Outfit,sans-serif;color:var(--ink);background:var(--kart);border:1px solid var(--cizgi);border-radius:99px;padding:9px 16px;min-height:44px;cursor:pointer}
+.filtre button[aria-pressed=true]{background:var(--mor);border-color:var(--mor);color:#fff}
+.durum{font-size:14px;color:var(--ink2);margin:4px 0 0}
+h2{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:36px 0 4px}
+h2 small{font-weight:500;font-size:16px;color:var(--ink2);margin-left:8px}
+.gun{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--cizgi)}
+.tarih{font-family:"JetBrains Mono",monospace;font-weight:500;color:var(--ink2);font-size:13px;line-height:1.2}
+.tarih b{display:block;font:800 34px/1 Outfit,sans-serif;color:var(--ink);letter-spacing:-.02em}
+.gun.bugun .tarih b{color:var(--amber-y)}
+.bugun-et{display:inline-block;margin-top:6px;background:var(--amber);color:#3B2400;font:700 12px Outfit,sans-serif;border-radius:99px;padding:2px 8px}
+.ogeler{display:grid;gap:8px}
+.oge{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:10px 14px 10px 8px}
+.oge.ok{opacity:.55}
+.oge.ok .ad{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--mor)}
+.tik{width:44px;height:44px;border:0;background:none;padding:8px;cursor:pointer}
+.tik span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2.5px solid var(--mor);color:#fff;font-weight:800;font-size:16px}
+.ok .tik span{background:var(--mor)}
+.tik:focus-visible{outline:3px solid var(--amber);border-radius:12px}
+.ust-s{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:9px}
+.tur{font:700 12px Outfit,sans-serif;border-radius:99px;padding:2px 9px;color:#fff}
+.tur.story{background:#7C3AED}.tur.post{background:#0F766E}.tur.reels{background:#BE185D}
+.etk{font:600 12px Outfit,sans-serif;color:var(--mor-d);border:1px solid var(--cizgi);border-radius:99px;padding:1px 8px}
+.hazir{font:700 12px Outfit,sans-serif;color:var(--amber-y)}
+.ad{font-weight:700;font-size:17px;line-height:1.3;margin-top:4px}
+.det{color:var(--ink2);font-size:15px;line-height:1.45;margin-top:2px}
+.kc,.yon{font-size:15px;line-height:1.45;margin-top:4px}
+.kc b,.yon b{font-weight:700;color:var(--mor-d);margin-right:4px}
+.yon b{color:var(--amber-y)}
+.havuz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin-top:12px}
+.havuz div{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:14px 16px}
+.havuz b{display:block;font-size:17px}
+.havuz p{margin:4px 0 0;color:var(--ink2);font-size:15px}
+.kural{margin-top:12px;padding-left:20px;color:var(--ink2)}
+.kural li{margin:4px 0}
+.son{border-top:1px solid var(--cizgi);color:var(--ink2);font-size:14px}
+@media(max-width:600px){.gun{grid-template-columns:48px minmax(0,1fr);gap:10px}.tarih b{font-size:28px}.serit{gap:2px}.serit i{height:22px;border-radius:4px}.sayac{text-align:left}}
+@media(prefers-reduced-motion:no-preference){.halka .h{transition:background .4s}}
+</style>
+
+<header class="band ust"><div class="wrap">
+  <div class="bas">
+    <div><h1>Paylaşım takvimi</h1><p class="alt">7 Aralık – 16 Ocak · günde bir Story: bir gün uygulamayı anlatan, ertesi gün mini ders, soru ya da oyun. Haftada 1–2 post ve 1–2 Reels.</p></div>
+    <div class="sayac"><b id="sayi">0/0</b><span>paylaşıldı</span></div>
+  </div>
+  <div class="halkalar" id="halkalar" aria-label="Öne çıkan hikâyeler"></div>
+  <div class="serit" id="serit" aria-label="Günlük ilerleme"></div>
+  <div class="serit-alt"><span>7 ARALIK</span><span>27 ARALIK</span><span>16 OCAK</span></div>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <div class="filtre" id="filtre"></div>
+  <p class="durum" id="durum">Tikler yükleniyor…</p>
+  <div id="haftalar"></div>
+
+  <h2>Fikir havuzu <small>takvime henüz alınmadı</small></h2>
+  <div class="havuz">
+    <div><b>Reels · Seri meydan okuması</b><p>Aynı kategoriden 5 soru, hızlanan tempo. "5/5 yapan yorumda 🔥 bıraksın." Gerçek tur ekranı kaydı.</p></div>
+    <div><b>Story · Sizden gelenler</b><p>Soru kutusundan gelen notalar ("Fa4'te takılıyorum") Reels'e dönüşür.</p></div>
+    <div><b>Post · Öğretmen kodu duyurusu</b><p>Öğretmenlere ayda bir: kodu nasıl hazırlarlar, raporu nasıl alırlar.</p></div>
+  </div>
+
+  <h2>Her içerikte</h2>
+  <ul class="kural">
+    <li>Önce storyboard, onaydan sonra üretim.</li>
+    <li>Soru metni ve şıklar uygulamanın soru bankasından birebir; kategori adı üstte küçük etikette.</li>
+    <li>Kapanış: "Daha fazlası Solfado'da: her gün yeni sorular. Bağlantı profilde." Story'lerde App Store bağlantı çıkartması.</li>
+    <li>Cevap hep aynı içerikte, hemen sonraki karede. Sayı, yorum ya da başarı oranı uydurulmaz.</li>
+    <li>İlk kare dikkat çeker (kanca), son kare indirmeye yönlendirir; ikisi her öğede yazılı.</li>
+    <li>Mini derslerin adı ve cümlesi uygulamadaki Çalış kartlarından birebir.</li>
+    <li>Öğretici Story'ler bitince ilgili öne çıkan hikâyeye eklenir.</li>
+  </ul>
+</div></main>
+<footer class="band son"><div class="wrap">"Hazır" etiketi içerik üretilip sana gönderildiğinde görünür. Tik attığın her şey kaydedilir; başka cihazdan açınca da görünür.</div></footer>
+
+<script>
+{
+const GRUP = ["Başla","Pratik","Çalış","İlerleme","Öğretmen","Oyunlar","SSS"]
+const OGRETICI = [
+  [0,"Solfado nedir? Kimin için?","Piyano öğrencileri için günlük pratik aracı; öğretmenle birlikte kullanılır."],
+  [0,"Hesap açmam gerekiyor mu?","Misafir olarak hemen başla ya da Apple veya Google ile hesap aç."],
+  [0,"İlk gün ne yapmalıyım?","Seviyeni seç (Başlangıç, Orta, İleri), günlük hedefini belirle, ilk turu çöz."],
+  [1,"Pratik nasıl yapılır?","Günlük tur, sorular, doğru ve yanlış cevaplar."],
+  [1,"Hangi konular var?","8 kategori: Sol Anahtarı, Fa Anahtarı, Ritim & Ölçü, Nota Yazımı, Diyez & Bemol, Akor, Kulak, Müzik Terimleri."],
+  [1,"Günlük hedef ve seri nasıl işler?","10, 20 ya da 30 soru; hedefi tamamladığın her gün seri 1 artar, bir gün atlarsan yeniden başlar."],
+  [2,"Çalış bölümünde ne var?","Konu kartları ve Kolay hatırla cümleleri."],
+  [2,"Kaldığın yer ve arama","Aradığın konuyu bul, kaldığın yerden devam et."],
+  [3,"İlerleme ekranı nasıl okunur?","Bu hafta, Bu ay, Tümü; doğruluk ve konular."],
+  [3,"Zorlandığın notalar ve son turlar","Hangi notada takıldığını gör, ona çalış."],
+  [3,"XP ve ünvanlar nedir?","Çırak, Porte Gezgini, Ritim Tutan… Efsane."],
+  [4,"Öğretmen kodu nedir, nasıl girilir?","6 haneli kodu gir, öğretmeninin seçtiği konularla pratik yap."],
+  [4,"Öğretmenler kodu nasıl hazırlar?","Konu, anahtar ve seviye seçimi."],
+  [4,"Haftalık rapor nasıl gönderilir?","Profil'de tek dokunuşla, paylaşım menüsünden."],
+  [5,"Ritmi Tut nasıl oynanır?","Ana sayfada Ritim kartının altında."],
+  [5,"Arkadaşına meydan oku","Kodu gönder, aynı soruları o da çözsün."],
+  [5,"Akor düellosu","Aynı cihazda iki kişi."],
+  [6,"Widget ve kilit ekranı","Serin ve günlük hedefin ana ekranında."],
+  [6,"iPad'de de var mı? Ücretli mi? Reklam var mı?","iPhone ve iPad; ücretsiz ve reklamsız."]
+]
+// Mini ders: uygulamadaki Çalış kartlarının adları ve alt satırları birebir; sonunda "Şimdi sen dene" sorusu, cevap aynı Story'nin sonraki karesinde
+const MINI = [
+  ["Kolay hatırla: Sol anahtarı","Misafir Sola Silgiyi Reçele Fırlattı","Sol anahtarında çizgideki notaları tek cümleyle ezberle.","Bu çizgideki nota hangisi?"],
+  ["Nota değerleri","Birlik, ikilik, dörtlük… kaç vuruş?","Bir birlik kaç dörtlük eder? Tek karede gör.","Bir ikilik kaç vuruş sürer?"],
+  ["Diyez ve bemol","Siyah tuşlar, ♯ ve ♭ sırası","Siyah tuşların iki adı var. Neden?","Fa♯ ile hangi nota aynı tuşta?"],
+  ["Çizgideki Notalar","Sol anahtarında beş çizgi","Beş çizgi, beş nota: aşağıdan yukarı oku.","Üçüncü çizgideki nota hangisi?"],
+  ["Sus işaretleri","Her notanın aynı süren bir susu var","Müzikte sessizlik de yazılır.","Bu sus kaç vuruş sürer?"],
+  ["Kolay hatırla: Fa anahtarı","Solucan Simit, Reçel, Fasulye, Lahana yedi","Fa anahtarı zor değil, bir cümlesi var.","Fa anahtarında bu nota hangisi?"],
+  ["Aralıktaki Notalar","Çizgilerin arasındaki dört nota","Aralıklardaki dört nota bir kelime gibi okunur.","İkinci aralıktaki nota hangisi?"],
+  ["Noktalı notalar","Nokta, notaya yarısı kadar süre ekler","O küçük nokta notayı uzatır. Ne kadar?","Noktalı ikilik kaç vuruş?"],
+  ["Majör ve minör nasıl kurulur","Yarım ses sayarak akor formülleri","Mutlu ve hüzünlü akor arasındaki fark tek bir tuş.","Do majörden Do minöre hangi nota değişir?"]
+]
+const TEST = [["Sol Anahtarı","Bu nota hangisi?"],["Kulak","Önce Do, sonra bir nota: hangisi? (sesli)"],["Akor","Klavyede basılı akor hangisi?"]]
+const ANKET = ["Hangisi daha zor? Sol anahtarı / Fa anahtarı","Hangisi daha zor? Ek çizgiler / Diyezler","Hangisini daha çok seviyorsun? Ritim / Kulak"]
+const KUTU = ["En çok hangi notada takılıyorsun?","Hangi konuyu anlatalım?","Pratikte en sevdiğin kategori hangisi?"]
+const RITIM = ["Ritmi Tut'ta kaç vuruş tutabildin?","Bu ritmi tutabilir misin?","Haftanın Ritmi Tut meydan okuması"]
+const POST = {
+  "2026-12-08":["lansman","Şimdi App Store'da: 8 kareli tanıtım","Lansman seti, hazır: kapak, altı özellik, kapanış.","","İndir: bağlantı profilde."],
+  "2026-12-13":["notalar","Bu notaları okuyabilir misin?","Her karede bir nota, cevabı hemen sonraki karede. Son kare: \"Kaç doğru? Yoruma yaz.\"","Kapak: \"5 nota. Hepsini okuyabilen yorumda 🎹 bıraksın.\"","Her gün yeni sorular Solfado'da: bağlantı profilde."],
+  "2026-12-22":["degerler","Nota değerleri, tek bakışta","Öğretici: birlikten onaltılığa her nota ve susu, kaç vuruş sürdüğü. Kaydedilecek bir kart.","Kapak: \"Kaydet, derste lazım olacak.\"","Kartlarla çalış, Pratik'te dene: Solfado, bağlantı profilde."],
+  "2026-12-17":["seviye","Seviye testi","Başlangıç, Orta, İleri; her seviyeden 2 soru, cevaplar sonraki karede.","Kapak: \"Hangi seviyedesin? 6 soruda öğren.\"","Seviyeni Solfado'da seç, sorular sana göre gelsin."],
+  "2026-12-27":["bilmece-1","Tek kare bilmece","Tek görselde bir soru, cevap sabitlenmiş yorumda (aynı gün).","\"Bunu 2 saniyede bilebilir misin?\"","Cevabı yorumda; daha fazlası Solfado'da."],
+  "2026-12-31":["karistirilan","En çok karıştırılanlar","Öğretici: ek çizgiler, Fa anahtarı, diyez ve bemol; her karede bir ikili ve Kolay hatırla cümlesi.","Kapak: \"Bu ikisini hep karıştırıyorsan yalnız değilsin.\"","Zorlandığın notaları Solfado gösterir; bağlantı profilde."],
+  "2027-01-06":["major-minor","Majör ve minör nasıl kurulur","Öğretici: yarım ses sayarak iki formül, klavyede gösterim, sonda bir deneme sorusu.","Kapak: \"Mutlu ve hüzünlü akorun farkı tek tuş.\"","Akor kartları Solfado'da: bağlantı profilde."],
+  "2027-01-10":["ogretmen","Öğrencine bu soruyu sor","Öğretmenlere: bir soru ve öğretmen kodunun kısa tanıtımı.","Kapak: \"Öğretmenler, ödevi bir kodla verin.\"","Öğretmen kodu Solfado'da, ücretsiz."],
+  "2027-01-14":["bilmece-2","Tek kare bilmece","Tek görselde bir soru, cevap sabitlenmiş yorumda (aynı gün).","\"Bunu 2 saniyede bilebilir misin?\"","Cevabı yorumda; daha fazlası Solfado'da."]
+}
+const REELS = {
+  "2026-12-11":["3-saniye","3 saniyede bil","Porte üzerinde 3 nota, geri sayım, cevap; gittikçe zorlaşır.","\"3 notayı 3 saniyede okuyabilir misin?\"","\"Kaç tanesini bildin? Her gün yeni sorular Solfado'da.\""],
+  "2026-12-15":["ritmi-tut","Ritmi tutabilir misin?","Ritmi Tut oyununun gerçek ekran kaydı, sesli: ritim hızlanır, vuruşlar ekranda.","\"Bu ritmi sonuna kadar tutabilir misin?\" (ilk saniyede oyun ekranı)","\"Sen de dene: Ritmi Tut, Solfado'da. Arkadaşını etiketle.\""],
+  "2026-12-19":["kulak","Kulak testi","Önce Do çalar, sonra bir nota: \"Hangisi?\" Cevap 3 sn sonra.","\"Kulağın ne kadar iyi? Sesi aç.\"","\"Kulak pratiği her gün Solfado'da.\""],
+  "2026-12-24":["sol-15","Sol anahtarı notalarını 15 saniyede öğren","Öğretici: Kolay hatırla cümlesi notalarla birlikte, her kelimede bir nota yanar.","\"Notaları ezberlemenin en kolay yolu.\"","\"Kartlar ve pratik Solfado'da. Kaydet, sonra dene.\""],
+  "2026-12-29":["akor","Akoru bil","Klavyede basılı tuşlar yanar: \"Bu akor hangisi?\" Cevap 3 sn sonra.","\"Bu akoru duyar duymaz bilen var mı?\"","\"Akor pratiği Solfado'da, ücretsiz.\""],
+  "2027-01-03":["hata","Hata nerede?","Dört porte, A–D: \"Diyez hangisinde doğru yazılmış?\" Cevap 3 sn sonra.","\"Bu dört porteden biri doğru. Hangisi?\"","\"Nota Yazımı soruları Solfado'da.\""],
+  "2027-01-08":["ritmi-say","Ritmi say","Bir ölçü ve metronom: \"Bu ölçüye kaç sekizlik sığar?\" Cevap 3 sn sonra.","\"Saymadan bilebilir misin?\"","\"Ritim & Ölçü pratiği Solfado'da.\""],
+  "2027-01-12":["terim","Terim mi, yemek mi?","\"Rallentando ne demek?\" 3 şık, biri esprili. Cevap 3 sn sonra.","\"Rallentando: tatlı mı, müzik terimi mi?\"","\"Müzik Terimleri kartları Solfado'da.\""]
+}
+const GUNAD = ["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"]
+const AY = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"]
+const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")
+// Günde tek Story: uygulamayı anlatan Story'lerle (öne çıkanlar) mini ders, anket, soru, Ritmi Tut ve soru kutusu sırayla
+const MI = i => { const [a,alt,kc,s] = MINI[i]; return {etk:"Mini ders + test", ad:a+": "+alt, det:"1–2 karede konu, sonra \"Şimdi sen dene: "+s+"\" (test çıkartması), cevap sonraki karede.", kanca:kc, yon:"\"Bu kart Solfado'da Çalış bölümünde.\""} }
+const AN = i => ({etk:"Anket", ad:ANKET[i], det:"İkinci karede kısa bilgi; sonuç bir sonraki içeriğin konusunu belirler.", yon:"\"İkisini de Solfado'da çalış.\""})
+const TE = i => { const [c,s] = TEST[i]; return {etk:"Test", ad:c+": "+s, det:"3 şık, cevap sonraki karede.", yon:"\"Her gün yeni sorular Solfado'da.\""} }
+const RI = i => ({etk:"Ritmi Tut", ad:RITIM[i], det:"Oyunun kısa ekran kaydı ve kaydırma çubuğu (\"Kaç vuruş tutarsın?\"); \"Arkadaşını etiketle\".", yon:"\"Ritmi Tut, Solfado'da.\""})
+const KU = i => ({etk:"Soru kutusu", ad:KUTU[i], det:"Gelen cevaplar sonraki mini derslerin ve Reels'lerin konusu olur.", yon:""})
+const ETK = [AN(0),MI(0),TE(0),RI(0),MI(1),KU(0),MI(2),AN(1),MI(3),TE(1),RI(1),MI(4),KU(1),MI(5),AN(2),MI(6),TE(2),RI(2),MI(7),KU(2),MI(8)].map((e,i) => ({id:"etk-"+(i+1), tur:"story", ...e}))
+const OGR = OGRETICI.map(([g,a,t],i) => ({id:"ogr-"+(i+1), tur:"story", grup:g, ad:a, det:t}))
+const SIRA = [OGR[0], {id:"liste", tur:"story", ad:"Şimdi App Store'da: liste Story'si", det:"Hazır. App Store bağlantı çıkartmasıyla."}]
+for (let i = 0; i < Math.max(OGR.length, ETK.length); i++) { if (ETK[i]) SIRA.push(ETK[i]); if (OGR[i+1]) SIRA.push(OGR[i+1]) }
+const GUNLER = []
+for (let i = 0; i < SIRA.length; i++) {
+  const d = new Date(2026, 11, 7 + i), k = iso(d), w = d.getDay(), o = []
+  if (POST[k]) { const [id,a,t,kc,y] = POST[k]; o.push({id:"p-"+id, tur:"post", ad:a, det:t, kanca:kc, yon:y}) }
+  if (REELS[k]) { const [id,a,t,kc,y] = REELS[k]; o.push({id:"r-"+id, tur:"reels", ad:a, det:t, kanca:kc, yon:y}) }
+  o.push(SIRA[i])
+  GUNLER.push({k, d, w, o})
+}
+const SON = GUNLER[GUNLER.length-1].d
+const tarihAd = d => d.getDate()+" "+AY[d.getMonth()]
+const TUM = GUNLER.flatMap(g => g.o)
+let durum = {}, filtre = "tum", db = null
+const ETIKET = {story:"Story", post:"Post", reels:"Reels"}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]))
+const bugun = iso(new Date())
+const $ = id => document.getElementById(id)
+
+function filtreCiz() {
+  const F = [["tum","Tümü"],["kalan","Kalanlar"],["story","Story"],["post","Post"],["reels","Reels"]]
+  $("filtre").innerHTML = F.map(([k,a]) => `<button data-f="${k}" aria-pressed="${filtre===k}">${a}</button>`).join("")
+}
+function ciz() {
+  const ok = o => !!durum[o.id]?.paylasildi
+  $("sayi").textContent = TUM.filter(ok).length + "/" + TUM.length
+  $("halkalar").innerHTML = GRUP.map((g, i) => {
+    const s = TUM.filter(o => o.grup === i), p = s.filter(ok).length
+    return `<div class="halka"><div class="h" style="--p:${s.length ? p/s.length : 0}"><div class="i">${p}/${s.length}</div></div>${g}<small>öne çıkan</small></div>`
+  }).join("")
+  $("serit").style.setProperty("--n", GUNLER.length)
+  $("serit").innerHTML = GUNLER.map(g => {
+    const p = g.o.filter(ok).length, c = p === g.o.length ? "t" : p ? "y" : ""
+    return `<i class="${c}${g.k===bugun?" b":""}" title="${tarihAd(g.d)}: ${p}/${g.o.length}"></i>`
+  }).join("")
+  let html = ""
+  for (let h = 0; h*7 < GUNLER.length; h++) {
+    const hg = GUNLER.slice(h*7, h*7+7)
+    const gs = hg.map(g => {
+      const o = g.o.filter(x => filtre==="tum" || (filtre==="kalan" ? !ok(x) : x.tur===filtre))
+      if (!o.length) return ""
+      return `<div class="gun${g.k===bugun?" bugun":""}"><div class="tarih"><b>${g.d.getDate()}</b>${GUNAD[g.w]}${g.k===bugun?'<span class="bugun-et">Bugün</span>':""}</div><div class="ogeler">${o.map(x => `
+        <div class="oge${ok(x)?" ok":""}"><button class="tik" data-id="${x.id}" aria-pressed="${ok(x)}" aria-label="Paylaşıldı: ${esc(x.ad)}"><span>${ok(x)?"✓":""}</span></button>
+        <div><div class="ust-s"><span class="tur ${x.tur}">${ETIKET[x.tur]}</span>${x.grup!=null?`<span class="etk">Öne çıkan: ${GRUP[x.grup]}</span>`:""}${x.etk?`<span class="etk">${x.etk}</span>`:""}${durum[x.id]?.hazir?'<span class="hazir">● Hazır</span>':""}</div>
+        <div class="ad">${esc(x.ad)}</div>${x.kanca?`<div class="kc"><b>Kanca</b> ${esc(x.kanca)}</div>`:""}<div class="det">${esc(x.det)}</div>${x.yon?`<div class="yon"><b>İndir'e yönlendirme</b> ${esc(x.yon)}</div>`:""}</div></div>`).join("")}</div></div>`
+    }).join("")
+    html += `<h2>${h+1}. hafta <small>${tarihAd(hg[0].d)} – ${tarihAd(hg[hg.length-1].d)}</small></h2>` + (gs || `<p class="durum">Bu filtrede bu hafta bir şey kalmadı.</p>`)
+  }
+  $("haftalar").innerHTML = html
+}
+function yerelYukle() { try { durum = JSON.parse(localStorage.getItem("solfado_takvim") || "{}") } catch (e) { durum = {} } }
+function yerelYaz() { try { localStorage.setItem("solfado_takvim", JSON.stringify(durum)) } catch (e) {} }
+
+$("filtre").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; filtre = b.dataset.f; filtreCiz(); ciz() })
+$("haftalar").addEventListener("click", async e => {
+  const b = e.target.closest(".tik"); if (!b) return
+  const id = b.dataset.id, onceki = durum[id] || {}
+  const yeni = {...onceki, paylasildi: !onceki.paylasildi, t: Date.now()}
+  durum = {...durum, [id]: yeni}; ciz()
+  if (db) {
+    try { await db.collection("durum").doc(id).set(yeni); $("durum").textContent = "Kaydedildi." }
+    catch (err) { durum = {...durum, [id]: onceki}; ciz(); $("durum").textContent = "Kaydedilemedi; bu sayfada değişiklik yapma iznin olmayabilir." }
+  } else yerelYaz()
+})
+
+filtreCiz(); yerelYukle(); ciz()
+const sure = setTimeout(() => { if (!db) $("durum").textContent = "Paylaşılan kayda ulaşılamadı; tikler yalnız bu cihazda tutuluyor." }, 10000)
+;(async () => {
+  const d = await window.claude?.use?.("db").catch(() => null)
+  if (!d) { clearTimeout(sure); $("durum").textContent = "Tikler yalnız bu cihazda tutuluyor."; return }
+  db = d
+  db.collection("durum").onSnapshot(s => {
+    clearTimeout(sure)
+    const yeni = {}
+    s.docs.forEach(x => { yeni[x.id] = x.data() || {} })
+    durum = yeni; ciz()
+    $("durum").textContent = "Tik attığın her şey kaydediliyor."
+  }, () => { clearTimeout(sure); $("durum").textContent = "Kayıtlar okunamadı; sayfayı yeniden aç." })
+})()
+}
+</script>

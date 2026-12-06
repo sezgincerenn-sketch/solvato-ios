@@ -53,6 +53,8 @@ Yayın sonrası:
 - [ ] **Android, yayından sonra ilk iş** (Ceren, 3 Aralık). App Store'da yayında (6 Aralık). Karar (6 Aralık):
       **Kotlin ile native**, iOS'la birebir; giriş Misafir + Google; tablet iPad düzeniyle; ana ekran widget'ı ilk
       sürümde; Play kapalı testi (12 kişi, 14 gün) her şey bitince. Doküman `docs/ozellikler/android.md`.
+      Durum (6 Aralık): A0 (repo, Gradle, CI) ve A1 (çekirdek Kotlin'de, iOS'un bütün testleri geçiyor) bitti;
+      sırada A2 (tasarım sistemi, sekmeler, gezinme).
 
 Sonraki adaylar:
 
