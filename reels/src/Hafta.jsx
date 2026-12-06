@@ -289,7 +289,7 @@ const Kapanis = () => {
       <div style={{ position: "absolute", left: 70, top: 930, ...yaz(230), opacity: o(12) }}>
         Solf<span style={{ color: M.mor400 }}>ado</span>
       </div>
-      <div style={{ position: "absolute", left: 80, top: 1200, ...yaz(64, M.text, { letterSpacing: "-0.02em" }), opacity: o(24) }}>Şimdi App Store'da.</div>
+      <div style={{ position: "absolute", left: 80, top: 1200, ...yaz(64, M.text, { letterSpacing: "-0.02em" }), opacity: o(24) }}>Çok yakında App Store'da</div>
       <div style={{ position: "absolute", left: 80, top: 1290, ...mono(26, M.ikincil), opacity: o(34) }}>IPHONE VE IPAD · ÜCRETSİZ · REKLAMSIZ</div>
     </AbsoluteFill>
   )
