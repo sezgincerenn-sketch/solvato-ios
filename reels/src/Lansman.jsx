@@ -8,17 +8,17 @@ import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, static
 import { logoMark, solfie } from "../../scripts/reels/marka.mjs"
 import { TEMA, fonts, yay, nabiz, VURUS } from "./Hafta.jsx"
 
-const M = TEMA.acik
-const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
-const yaz = (size, renk = M.text, extra = {}) => ({ fontFamily: "Outfit", fontWeight: 800, fontSize: size, lineHeight: 0.98, letterSpacing: "-0.035em", color: renk, ...extra })
-const mono = (size, renk = M.etiket) => ({ fontFamily: "Mono", fontWeight: 500, fontSize: size, letterSpacing: "0.16em", color: renk })
-const govde = (size, renk = M.ikincil) => ({ fontFamily: "Outfit", fontWeight: 600, fontSize: size, lineHeight: 1.25, color: renk })
+export const M = TEMA.acik
+export const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
+export const yaz = (size, renk = M.text, extra = {}) => ({ fontFamily: "Outfit", fontWeight: 800, fontSize: size, lineHeight: 0.98, letterSpacing: "-0.035em", color: renk, ...extra })
+export const mono = (size, renk = M.etiket) => ({ fontFamily: "Mono", fontWeight: 500, fontSize: size, letterSpacing: "0.16em", color: renk })
+export const govde = (size, renk = M.ikincil) => ({ fontFamily: "Outfit", fontWeight: 600, fontSize: size, lineHeight: 1.25, color: renk })
 
 // MARK: Ortak parçalar
 
 const Zemin = () => <AbsoluteFill style={{ background: `radial-gradient(120% 60% at 50% 0%, ${M.isik} 0%, ${M.bgDeep} 62%)` }} />
 
-const Kabuk = ({ children }) => (
+export const Kabuk = ({ children }) => (
   <AbsoluteFill style={{ background: M.bgDeep }}>
     <style>{fonts}</style>
     <Zemin />
@@ -26,9 +26,9 @@ const Kabuk = ({ children }) => (
   </AbsoluteFill>
 )
 
-const Logo = ({ x, y, boy = 150, s = 1 }) => <div style={{ position: "absolute", left: x, top: y, transform: `scale(${s})`, transformOrigin: "left center" }} dangerouslySetInnerHTML={{ __html: logoMark(boy) }} />
-const Solfie = ({ x, y, boy = 360, poz = "cheer", style }) => <div style={{ position: "absolute", left: x, top: y, ...style }} dangerouslySetInnerHTML={{ __html: solfie(boy, poz) }} />
-const Ad = ({ x, y, size }) => (
+export const Logo = ({ x, y, boy = 150, s = 1 }) => <div style={{ position: "absolute", left: x, top: y, transform: `scale(${s})`, transformOrigin: "left center" }} dangerouslySetInnerHTML={{ __html: logoMark(boy) }} />
+export const Solfie = ({ x, y, boy = 360, poz = "cheer", style }) => <div style={{ position: "absolute", left: x, top: y, ...style }} dangerouslySetInnerHTML={{ __html: solfie(boy, poz) }} />
+export const Ad = ({ x, y, size }) => (
   <div style={{ position: "absolute", left: x, top: y, ...yaz(size) }}>
     Solf<span style={{ color: M.mor400 }}>ado</span>
   </div>
@@ -48,7 +48,7 @@ const Hap = ({ children, vurgu = false, size = 52, s = 1, soluk = false, style }
 )
 
 /** Storyboard'da Instagram çıkartmalarının yeri (son çıktıda yok) */
-const Yer = ({ top, h, yazi, goster }) =>
+export const Yer = ({ top, h, yazi, goster }) =>
   goster ? (
     <div style={{ position: "absolute", left: 140, right: 140, top, height: h, borderRadius: 40, border: `5px dashed ${M.mor400}`, display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", padding: 30, ...mono(30, M.etiket), letterSpacing: "0.06em", lineHeight: 1.4 }}>
       {yazi}
@@ -56,12 +56,12 @@ const Yer = ({ top, h, yazi, goster }) =>
   ) : null
 
 /** Konfeti: marka renklerinde yuvarlak ve şerit parçalar; `an` karesinde (x, y)'den patlar, yerçekimiyle düşer, `bitis` sn'de söner */
-const RENK = ["#8B5CF6", "#7C3AED", "#FBBF24", "#C4B5FD", "#F59E0B", "#A78BFA"]
-const rastgele = (i, k) => {
+export const RENK = ["#8B5CF6", "#7C3AED", "#FBBF24", "#C4B5FD", "#F59E0B", "#A78BFA"]
+export const rastgele = (i, k) => {
   const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453
   return x - Math.floor(x)
 }
-const Konfeti = ({ f, an = 0, x = 540, y = 700, n = 70, guc = 1, bitis = 2.8, W = 1080, H = 1920 }) => {
+export const Konfeti = ({ f, an = 0, x = 540, y = 700, n = 70, guc = 1, bitis = 2.8, W = 1080, H = 1920 }) => {
   const t = (f - an) / 30
   if (t < 0) return null
   return (
@@ -87,11 +87,11 @@ const Konfeti = ({ f, an = 0, x = 540, y = 700, n = 70, guc = 1, bitis = 2.8, W 
 
 // MARK: Telefon (gerçek ekran görüntüsü ya da kayıt)
 
-/** Ekran oranı: görüntüler 900 × 1873 (durum çubuğu kırpılmış) */
-const ORAN = 1873 / 900
+/** Ekran oranı: görüntüler 900 × 1861 (durum çubuğu kırpılmış) */
+export const ORAN = 1861 / 900
 
-/** Telefon: koyu çerçeve, yuvarlak ekran; içinde gerçek ekran (`ekran` görüntü adı ya da `video`). `yakin` hafif yakınlaşma. */
-const Telefon = ({ ekran, video, w, x, y, don = 0, s = 1, yakin = 0, golge = true }) => {
+/** Telefon: koyu çerçeve, yuvarlak ekran; içinde gerçek ekran (`ekran` görüntü adı ya da `video`). `yakin` hafif yakınlaşma, `kay` ekranı yukarı kaydırır (900 genişlikteki görüntüde px). */
+export const Telefon = ({ ekran, video, w, x, y, don = 0, s = 1, yakin = 0, kay = 0, golge = true }) => {
   const pad = w * 0.035
   return (
     <div
@@ -105,7 +105,7 @@ const Telefon = ({ ekran, video, w, x, y, don = 0, s = 1, yakin = 0, golge = tru
         {video ? (
           <OffthreadVideo src={staticFile(`lansman/${video}`)} muted style={{ width: "100%", height: "100%", objectFit: "cover" }} />
         ) : (
-          <Img src={staticFile(`lansman/${ekran}.jpg`)} style={{ width: "100%", display: "block", transform: `scale(${1 + yakin})`, transformOrigin: "50% 20%" }} />
+          <Img src={staticFile(`lansman/${ekran}.jpg`)} style={{ width: "100%", display: "block", marginTop: (-kay * (w - 2 * pad)) / 900, transform: `scale(${1 + yakin})`, transformOrigin: "50% 20%" }} />
         )}
       </div>
     </div>
@@ -245,7 +245,7 @@ const OzellikSahne = ({ o, i }) => {
   )
 }
 
-const ReelsKapanis = () => {
+export const ReelsKapanis = () => {
   const f = useCurrentFrame()
   const o = (a) => interpolate(f, [a, a + 8], [0, 1], cl)
   const zipla = f >= 15 ? -26 * nabiz(f) : 0

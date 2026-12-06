@@ -1,13 +1,15 @@
 // Remotion giriş noktası: Reels kompozisyonlarını kaydeder (render.mjs bunları çizer).
 // Kompozisyonlar: Yakinda (9 sn, gerçek ekrandan beş yakın plan + logo), Tanitim (35 sn, minimal tipografi + iki stok çekim),
 // Hafta (40 sn, marka kimliğiyle: pazartesiden pazartesiye, her gün bir özellik), Lansman (App Store çıkışı: hikâye,
-// kaydırmalı gönderi 1–8, Reels 22 sn).
+// kaydırmalı gönderi 1–8, Reels 24 sn), Ozet A–E (tek karede uygulama, gönderi alternatifleri), Simdi (A + C'den kaydırmalı 1–7, hikâye, Reels 14 sn).
 import { registerRoot, Composition, Still } from "remotion"
 import React from "react"
 import { Yakinda, YAKINDA_SURE } from "./Yakinda.jsx"
 import { Tanitim, TANITIM_SURE } from "./Tanitim.jsx"
 import { Hafta, HAFTA_SURE } from "./Hafta.jsx"
 import { Hikaye, Kaydir, LansmanReels, LANSMAN_SURE } from "./Lansman.jsx"
+import { Ozet } from "./Ozet.jsx"
+import { SimdiKaydir, SimdiHikaye, SimdiCoskuHikaye, SimdiReels, SIMDI_KARE, SIMDI_SURE } from "./Simdi.jsx"
 
 const Root = () => (
   <>
@@ -18,6 +20,11 @@ const Root = () => (
     <Composition id="LansmanReels" component={LansmanReels} durationInFrames={LANSMAN_SURE} fps={30} width={1080} height={1920} />
     <Still id="Hikaye" component={Hikaye} width={1080} height={1920} />
     {[1, 2, 3, 4, 5, 6, 7, 8].map((no) => <Still key={no} id={`Kaydir${no}`} component={Kaydir} defaultProps={{ no }} width={1080} height={1350} />)}
+    {["A", "B", "C", "D", "E", "F", "G", "H"].map((s) => <Still key={s} id={`Ozet${s}`} component={Ozet} defaultProps={{ s }} width={1080} height={1350} />)}
+    <Composition id="SimdiReels" component={SimdiReels} durationInFrames={SIMDI_SURE} fps={30} width={1080} height={1920} />
+    <Still id="SimdiHikaye" component={SimdiHikaye} width={1080} height={1920} />
+    <Still id="SimdiCoskuHikaye" component={SimdiCoskuHikaye} width={1080} height={1920} />
+    {[...Array(SIMDI_KARE)].map((_, i) => <Still key={i} id={`SimdiKaydir${i + 1}`} component={SimdiKaydir} defaultProps={{ no: i + 1 }} width={1080} height={1350} />)}
   </>
 )
 registerRoot(Root)
