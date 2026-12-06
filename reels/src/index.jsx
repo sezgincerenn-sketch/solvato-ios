@@ -20,7 +20,7 @@ const Root = () => (
     <Composition id="LansmanReels" component={LansmanReels} durationInFrames={LANSMAN_SURE} fps={30} width={1080} height={1920} />
     <Still id="Hikaye" component={Hikaye} width={1080} height={1920} />
     {[1, 2, 3, 4, 5, 6, 7, 8].map((no) => <Still key={no} id={`Kaydir${no}`} component={Kaydir} defaultProps={{ no }} width={1080} height={1350} />)}
-    {["A", "B", "C", "D", "E"].map((s) => <Still key={s} id={`Ozet${s}`} component={Ozet} defaultProps={{ s }} width={1080} height={1350} />)}
+    {["A", "B", "C", "D", "E", "F", "G", "H"].map((s) => <Still key={s} id={`Ozet${s}`} component={Ozet} defaultProps={{ s }} width={1080} height={1350} />)}
     <Composition id="SimdiReels" component={SimdiReels} durationInFrames={SIMDI_SURE} fps={30} width={1080} height={1920} />
     <Still id="SimdiHikaye" component={SimdiHikaye} width={1080} height={1920} />
     {[...Array(SIMDI_KARE)].map((_, i) => <Still key={i} id={`SimdiKaydir${i + 1}`} component={SimdiKaydir} defaultProps={{ no: i + 1 }} width={1080} height={1350} />)}

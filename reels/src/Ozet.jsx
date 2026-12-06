@@ -129,7 +129,91 @@ const E = () => (
   </>
 )
 
-const SECENEK = { A, B, C, D, E }
+// MARK: Tüm özellikler tek karede (6 Aralık): F ızgara, G liste + telefon, H ana sayfa çevresinde ekran kartları
+
+/** Altı özellik: başlık, tek satır, gerçek ekran ve kesitin başladığı yer (900 genişlikteki görüntüde y) */
+const ALTI = [
+  { b: "Pratik", a: "Her gün birkaç soru: nota, ritim, kulak, akor", k: "Nota, ritim, kulak, akor", ekran: "pratik", sy: 250 },
+  { b: "Çalış", a: "Konuyu kartlarla öğren, kolay hatırla", k: "Kartlarla öğren, kolay hatırla", ekran: "calis", sy: 230 },
+  { b: "İlerleme", a: "Serin, haftan ve doğruluğun", k: "Serin ve doğruluğun", ekran: "ilerleme", sy: 260 },
+  { b: "Öğretmen kodu", a: "Ne çalışacağını öğretmenin seçer", k: "Ne çalışacağını o seçer", ekran: "kod", sy: 0 },
+  { b: "Haftalık rapor", a: "Tek dokunuşla öğretmeninde", k: "Tek dokunuşla öğretmeninde", ekran: "rapor", sy: 800 },
+  { b: "Oyunlar", a: "Ritmi tut, arkadaşına meydan oku", k: "Ritmi tut, meydan oku", ekran: "oyun", sy: 230 },
+]
+
+/** Ekran penceresi: görüntünün tam genişliği w'ye sığar, sy'den başlayan h yüksekliği görünür */
+const Pencere = ({ ekran, sy, x, y, w, h, r = 30 }) => (
+  <div style={{ position: "absolute", left: x, top: y, width: w, height: h, borderRadius: r, overflow: "hidden", background: "#080F1E", boxShadow: "0 24px 50px rgba(46,16,101,.22), 0 0 0 3px rgba(124,58,237,.35)" }}>
+    <Img src={staticFile(`lansman/${ekran}.jpg`)} style={{ position: "absolute", width: w, left: 0, top: (-sy * w) / 900 }} />
+  </div>
+)
+
+const F = () => (
+  <>
+    <div style={{ position: "absolute", left: 60, top: 64, ...yaz(80) }}>
+      Solfado'da <span style={{ color: M.mor400 }}>neler var?</span>
+    </div>
+    <div style={{ position: "absolute", left: 62, top: 162, ...govde(34) }}>Piyano öğrencileri için müzik teorisi pratiği</div>
+    {ALTI.map((o, i) => {
+      const x = 60 + (i % 3) * 330
+      const y = 250 + Math.floor(i / 3) * 470
+      return (
+        <React.Fragment key={o.b}>
+          <Pencere ekran={o.ekran} sy={o.sy} x={x} y={y} w={300} h={290} />
+          <div style={{ position: "absolute", left: x, width: 300, top: y + 306, ...yaz(38, M.text, { letterSpacing: "-0.02em", lineHeight: 1.05 }) }}>{o.b}</div>
+          <div style={{ position: "absolute", left: x, width: 300, top: y + 352, ...govde(26) }}>{o.a}</div>
+        </React.Fragment>
+      )
+    })}
+    <Magaza y={1200} />
+  </>
+)
+
+const G = () => (
+  <>
+    <Marka />
+    <div style={{ position: "absolute", left: 66, width: 600, top: 200, ...yaz(86) }}>
+      Müzik teorisi, <span style={{ color: M.mor400 }}>cebinde.</span>
+    </div>
+    {ALTI.map((o, i) => (
+      <div key={o.b} style={{ position: "absolute", left: 70, width: 500, top: 440 + i * 112, display: "flex", gap: 22 }}>
+        <div style={{ flex: "none", width: 44, height: 44, marginTop: 2, borderRadius: 99, background: M.mor600, color: "#FFFFFF", display: "grid", placeItems: "center", ...yaz(26, "#FFFFFF", { letterSpacing: 0 }) }}>✓</div>
+        <div>
+          <div style={yaz(42, M.text, { letterSpacing: "-0.02em", lineHeight: 1.05 })}>{o.b}</div>
+          <div style={{ ...govde(28), marginTop: 6 }}>{o.k}</div>
+        </div>
+      </div>
+    ))}
+    <Magaza y={1170} takip={false} />
+    <Telefon ekran="ana" w={410} x={650} y={260} don={5} />
+  </>
+)
+
+const H = () => (
+  <>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 64, textAlign: "center", ...yaz(80) }}>
+      Solfado'da <span style={{ color: M.mor400 }}>neler var?</span>
+    </div>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 162, textAlign: "center", ...govde(34) }}>Piyano öğrencileri için müzik teorisi pratiği</div>
+    <Telefon ekran="ana" w={360} x={360} y={260} />
+    {ALTI.map((o, i) => {
+      const sag = i >= 3
+      const x = sag ? 760 : 60
+      const y = 250 + (i % 3) * 310
+      return (
+        <React.Fragment key={o.b}>
+          <Pencere ekran={o.ekran} sy={o.sy} x={x} y={y} w={260} h={200} r={24} />
+          <div style={{ position: "absolute", left: x, width: 260, top: y + 214, textAlign: "center", ...yaz(32, M.text, { letterSpacing: "-0.02em", lineHeight: 1.05 }) }}>{o.b}</div>
+        </React.Fragment>
+      )
+    })}
+    <div style={{ position: "absolute", left: 0, right: 0, top: 1210, display: "flex", justifyContent: "center" }}>
+      <div style={{ padding: "18px 34px", borderRadius: 999, background: M.amber, ...yaz(38, "#0F172A", { letterSpacing: "-0.01em" }) }}>Şimdi App Store'da</div>
+    </div>
+  </>
+)
+
+const SECENEK = { A, B, C, D, E, F, G, H }
 export const Ozet = ({ s = "A" }) => {
   const Icerik = SECENEK[s]
   return (
