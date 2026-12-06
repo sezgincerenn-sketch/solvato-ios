@@ -26,7 +26,7 @@ const Harita = ({ pw, py, satir, ara, gor = () => 1, telefonKay = 0, kw = 280, b
           >
             <div style={yaz(42, M.text, { letterSpacing: "-0.02em", lineHeight: 1.05 })}>{b}</div>
             <div style={{ ...govde(30), marginTop: 10 }}>{a}</div>
-            <div style={{ position: "absolute", top: 18, [sag ? "left" : "right"]: -40, width: 16, height: 16, borderRadius: 99, background: i === 0 ? M.amber : M.mor400 }} />
+            <div style={{ position: "absolute", top: 18, [sag ? "left" : "right"]: -40, width: 16, height: 16, borderRadius: 99, background: M.mor400 }} />
           </div>
         )
       })}
