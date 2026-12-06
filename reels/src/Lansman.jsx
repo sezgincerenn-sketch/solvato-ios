@@ -48,7 +48,7 @@ const Hap = ({ children, vurgu = false, size = 52, s = 1, soluk = false, style }
 )
 
 /** Storyboard'da Instagram çıkartmalarının yeri (son çıktıda yok) */
-const Yer = ({ top, h, yazi, goster }) =>
+export const Yer = ({ top, h, yazi, goster }) =>
   goster ? (
     <div style={{ position: "absolute", left: 140, right: 140, top, height: h, borderRadius: 40, border: `5px dashed ${M.mor400}`, display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", padding: 30, ...mono(30, M.etiket), letterSpacing: "0.06em", lineHeight: 1.4 }}>
       {yazi}
@@ -245,7 +245,7 @@ const OzellikSahne = ({ o, i }) => {
   )
 }
 
-const ReelsKapanis = () => {
+export const ReelsKapanis = () => {
   const f = useCurrentFrame()
   const o = (a) => interpolate(f, [a, a + 8], [0, 1], cl)
   const zipla = f >= 15 ? -26 * nabiz(f) : 0

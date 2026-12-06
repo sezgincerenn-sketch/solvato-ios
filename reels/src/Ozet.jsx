@@ -7,7 +7,7 @@ import { Img, staticFile } from "remotion"
 import { M, yaz, mono, govde, Kabuk, Logo, Ad, Telefon } from "./Lansman.jsx"
 
 /** Üstte küçük logo + ad */
-const Marka = ({ x = 70, y = 70 }) => (
+export const Marka = ({ x = 70, y = 70 }) => (
   <>
     <Logo x={x} y={y} boy={84} />
     <Ad x={x + 104} y={y + 8} size={64} />
@@ -15,7 +15,7 @@ const Marka = ({ x = 70, y = 70 }) => (
 )
 
 /** "Şimdi App Store'da" hapı (amber, tek vurgu) ve yanında cihazlar */
-const Magaza = ({ x = 70, y, takip = true }) => (
+export const Magaza = ({ x = 70, y, takip = true }) => (
   <div style={{ position: "absolute", left: x, top: y, display: "flex", alignItems: "center", gap: 26 }}>
     <div style={{ padding: "18px 34px", borderRadius: 999, background: M.amber, ...yaz(38, "#0F172A", { letterSpacing: "-0.01em" }) }}>Şimdi App Store'da</div>
     {takip && <div style={mono(26, M.etiket)}>IPHONE VE IPAD</div>}
@@ -58,7 +58,7 @@ const B = () => (
   </>
 )
 
-const OGELER = [
+export const OGELER = [
   ["Pratik", "Her gün birkaç soru"],
   ["Çalış", "Konuyu kartlarla öğren"],
   ["İlerleme", "Serin ve doğruluğun"],
