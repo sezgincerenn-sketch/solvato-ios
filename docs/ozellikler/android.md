@@ -86,6 +86,9 @@ paylaşımı ve ana ekran widget'ı.
 - **Ortak veri dosyaları** iOS'tan kopyalanır ve bir betikle eşit tutulur: altın tablolar (`Fixtures/altin/`),
   `soru-bankasi.json`, `smufl.json`, `senaryolar.json`, `tokens.json`, `icons.json`, `ses.json`, `hukuk.json`, yazı
   tipleri (Bravura, Outfit, JetBrains Mono). CI, kopyaların `solvato-ios` `main` ile aynı olduğunu denetler.
+- **Müzik terimi yazı tipi**: iOS'taki Times New Roman Android'de yok; yerine onun açık lisanslı, aynı ölçülü karşılığı
+  Liberation Serif italik (yalnız Android'de; lisansı `solvato-android` `hukuk-android.json`, Lisanslar sayfasında
+  listenin sonunda). Karar: Ceren, 6 Aralık ("hangisi uygunsa").
 - **Depolama**: anahtar adları ve JSON biçimi iOS ile aynı (adlar yeniden adlandırılmaz; yeni anahtar `solvato_`
   önekiyle).
 - **Ekran görüntüleri**: Robolectric + Roborazzi ile Linux'ta (emülatörsüz), iOS'taki test senaryolarıyla aynı adlar;
