@@ -99,6 +99,10 @@ ana sayfa) üzerine kurulu set: `src/Simdi.jsx`, müzik `ses/simdi.py`. Kaydırm
 `cikti/simdi/solfado-simdi-1…8.png` (G, altı özellik listedeki sırayla, kapanış), Story `solfado-simdi-story.png`, Reels
 `cikti/solfado-simdi.mp4` (10 sn: özellikler vuruşla tiklenir, kapanış). Metinler `cikti/simdi/aciklamalar.md`.
 
+Lansman haftası (6 Aralık, uygulama App Store'da): 1. gün Reels (`solfado-simdi.mp4`) ve coşkulu Story paylaşıldı,
+profil bağlantısı App Store'a gidiyor. 2–3 gün sonra 8 karelik kaydırmalı gönderi ve listeli Story. 24 sn'lik
+"App Store'dayız!" seti (`cikti/lansman/`) kullanılmadı; istenirse sonra hatırlatma olarak.
+
 ## Araçlar
 
 | Araç                     | Ne için                                       | Not                                                    |
