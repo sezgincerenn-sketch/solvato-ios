@@ -114,21 +114,24 @@ paylaşımı ve ana ekran widget'ı.
 
 ## Bilinçli farklar (iOS'a göre)
 
-| Konu              | Android                                                                  |
-| ----------------- | ------------------------------------------------------------------------ |
-| Giriş             | Apple ile giriş yok; karşılama ekranında not (Ceren, 6 Aralık)           |
-| Widget            | Yalnız ana ekran; kilit ekranı widget'ı yok                              |
-| Geri              | Sistem geri tuşu ve hareketi (yukarıdaki kurallar)                       |
-| Mağaza bağlantısı | Paylaşım metinlerinde Google Play                                        |
-| Bildirim          | Android 13+ izin akışı ve kapalı izin notu                               |
-| Platform metni    | "iPad'inde" → "tabletinde"; Ayarlar'daki sürüm satırı aynı ("Sürüm 1.0") |
+| Konu              | Android                                                                                               |
+| ----------------- | ----------------------------------------------------------------------------------------------------- |
+| Giriş             | Apple ile giriş yok; karşılama ekranında not (Ceren, 6 Aralık)                                        |
+| Widget            | Yalnız ana ekran; kilit ekranı widget'ı yok                                                           |
+| Geri              | Sistem geri tuşu ve hareketi (yukarıdaki kurallar)                                                    |
+| Mağaza bağlantısı | Paylaşım metinlerinde Google Play                                                                     |
+| Bildirim          | Android 13+ izin akışı ve kapalı izin notu                                                            |
+| Platform metni    | "iPad'inde" → "tabletinde"; Ayarlar'daki sürüm satırı aynı ("Sürüm 1.0")                              |
+| Saat seçici       | Hatırlatma saati Android'in kendi saat seçicisiyle (24 saat), iOS'taki çark değil (Ceren, 7 Aralık)   |
+| Widget önerisi    | "Nasıl eklenir?" penceresi Android adımlarıyla (ana ekrana basılı tut → Widget'lar) (Ceren, 7 Aralık) |
 
 ## Google Play hazırlığı
 
 - **Ceren'in yapacakları** (adım adım rehberle):
   1. Google Play Console geliştirici hesabı (25 dolar, kimlik doğrulaması).
-  2. Google Cloud'da (iOS'taki projede) Android OAuth istemcisi: paket adı `com.solvato.app` ve imza parmak izi (ben
-     veririm).
+  2. Google Cloud'da (iOS'taki projede) iki OAuth istemcisi: **Web uygulaması** (kimliği uygulamaya ve sunucuya
+     `GOOGLE_WEB_CLIENT_ID` olarak girer) ve **Android** (paket adı `com.solvato.app`, Play Console'daki imza SHA-1
+     parmak izi).
   3. Play Console'da API erişimi için hizmet hesabı; anahtarı GitHub sırrı olarak (CI dahili teste yükleyebilsin).
   4. Mağaza kaydı: ad "Solfado: Nota Okuma", kısa açıklama, uzun açıklama, simge, öne çıkan görsel (1024×500), telefon
      ve tablet ekran görüntüleri (hazırlarım).
