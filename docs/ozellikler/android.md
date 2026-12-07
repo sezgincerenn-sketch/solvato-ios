@@ -109,8 +109,10 @@ paylaşımı ve ana ekran widget'ı.
 - **Admin paneli**: üstte platform süzgeci (Hepsi / iOS / Android); "Cihaz" bölümünde iOS sürümü yerine Android için
   Android sürümü. Kullanım verisi zaten `platform: android` kabul ediyor.
 - **Hesap silme sayfası** (Google Play şartı: hesap açılabilen uygulamada web'den silme isteği bağlantısı): sitede
-  `/hesap-silme/` sayfası; uygulamadaki Hesabı sil adımlarını ve solfado.destek@gmail.com'a yazarak silme isteğini
-  anlatır. Metin `hukuk.json`'a eklenir, site oradan üretir.
+  `/hesap-silme/` sayfası; uygulamadaki Hesabı sil adımlarını anlatır ve sayfada Google ya da Apple ile giriş yapılarak
+  hesap silinir (Ceren'in kararı, 7 Aralık: sunucu e-posta saklamadığı için e-postayla gelen istek bir hesaba
+  bağlanamaz). Tarayıcıdaki kimlik belgesi sunucunun `POST /web/delete` yoluna gider. Metin `scripts/site.mjs`'te;
+  düğmeler `site/ayarlar.json`'daki `googleWebClientId` / `appleServicesId` doluysa görünür.
 
 ## Bilinçli farklar (iOS'a göre)
 
