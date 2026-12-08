@@ -1,5 +1,8 @@
 {
   "gelistirici": "Ceren Sezgin Kahraman",
   "eposta": "solfado.destek@gmail.com",
-  "guncelleme": "28 Kasım 2026"
+  "guncelleme": "28 Kasım 2026",
+  "sunucu": "https://solvato.solfado.workers.dev",
+  "googleWebClientId": "",
+  "appleServicesId": ""
 }

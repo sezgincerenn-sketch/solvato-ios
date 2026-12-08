@@ -161,6 +161,7 @@ ios-native/
   (`AnalyticsService`: açılışta ve arka plana geçerken en çok 200'lük partiler; ağ yalnız `AnalyticsNetwork.swift`'te).
   Tanıtımda Ayarların'ın altında Gizlilik kartı, Ayarlar › Diğer'de "Kullanım verisi paylaş"; güncellemeyle gelen
   kullanıcıya Ana sayfada bir kez bildirim, görünmeden hiçbir şey gitmez. UI test senaryolarında hiçbir şey kaydedilmez.
+  1.0.1'den `open` olayında ünvan ve toplam XP de gider; admin panelinde "Ünvanlar" bölümü (`docs/ozellikler/panel-unvan.md`).
 - **Mesaj alanı (soru ve akor turu, `docs/ozellikler/kullanici-testi-revize-2.md` §2):** soru kartının boyu cevaptan
   ve ipucundan bağımsız; kartın hemen altında yüksekliği ayrılmış tek alan (`UI/QuizMessageArea`): cevaptan önce ipucu,
   doğruda "Doğru! Bu nota Sol", yanlışta "Senin cevabın: Fa · Doğru cevap: Sol" ve açıklama, süre dolunca "Süre doldu ·
