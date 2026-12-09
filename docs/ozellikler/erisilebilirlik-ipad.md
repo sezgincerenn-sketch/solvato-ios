@@ -65,16 +65,17 @@ aynı kalır. Değişiklikler yalnız bu ayarlar açıkken görünür (bilinçli
 ### 4. Performans (her derlemede otomatik)
 
 GitHub Actions her `main` gönderiminde simülatörde ölçer; sonuçlar `ekranlar` dalında `performans.md` tablosunda
-(tarih, commit, değer, sınır). Sınır aşılırsa iş kırmızı olur ve tabloda işaretlenir; TestFlight yine elle başlatılır.
+(tarih, commit, değer, sınır). Değer, denemelerin ortancasıdır (ortadaki değer; 9 Aralık'tan önce ortalamaydı ve
+simülatörün tek bir takılması sonucu bozuyordu; Ceren, 9 Aralık). Sınır aşılırsa iş kırmızı olur ve tabloda işaretlenir; TestFlight yine elle başlatılır.
 
-| Ölçüm                                 | Sınır (simülatörde)          |
-| ------------------------------------- | ---------------------------- |
-| Soğuk açılış (ilk kareye kadar)       | 4 sn                         |
-| Pratik ↔ İlerleme sekme geçişi        | 0,3 sn                       |
-| Bellek (10 soruluk tur boyunca, tepe) | 150 MB                       |
-| Pratik ve İlerleme kaydırma           | takılan kare oranı %1'den az |
-| Uygulama boyutu (TestFlight paketi)   | 25 MB                        |
-| Ritmi Tut dokunuş gecikmesi (ölçülen) | bugünkü değerden kötü değil  |
+| Ölçüm                                 | Sınır (simülatörde)           |
+| ------------------------------------- | ----------------------------- |
+| Soğuk açılış (ilk kareye kadar)       | 8 sn (27 Kasım–9 Aralık 4 sn) |
+| Pratik ↔ İlerleme sekme geçişi        | 0,3 sn                        |
+| Bellek (10 soruluk tur boyunca, tepe) | 150 MB                        |
+| Pratik ve İlerleme kaydırma           | takılan kare oranı %1'den az  |
+| Uygulama boyutu (TestFlight paketi)   | 25 MB                         |
+| Ritmi Tut dokunuş gecikmesi (ölçülen) | bugünkü değerden kötü değil   |
 
 Sınırlar ilk ölçümden sonra gerçek değerlere göre Ceren'e sorularak sıkılaştırılabilir.
 
