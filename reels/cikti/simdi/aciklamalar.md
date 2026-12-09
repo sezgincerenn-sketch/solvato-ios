@@ -4,16 +4,22 @@ Dosyalar: `cikti/solfado-simdi.mp4` (Reels, 10 sn, kapak `solfado-simdi-kapak.jp
 (Story), `solfado-simdi-1…8.png` (kaydırmalı gönderi, sırayla). App Store'a çıkınca paylaşılır; bağlantı kanal
 etiketiyle (`ct=instagram`, `ct=tiktok`).
 
-## Kaydırmalı gönderi (Instagram)
+## Kaydırmalı gönderi (Instagram, 8 Aralık)
 
-> Müzik teorisi, cebinde 🎹
+> Müzik teorisi, cebinde 🎹 Solfado şimdi App Store'da.
 >
-> Solfado şimdi App Store'da. Nota, ritim, kulak, akor: her gün birkaç soru. Kartlarla çalış, ilerlemeni gör,
-> istersen öğretmeninle bağlan, oyun oyna. Kaydır, hepsine bak.
+> Kaydır, neler var gör:
 >
-> iPhone ve iPad'de, ücretsiz ve reklamsız. Bağlantı profilde.
+> ✓ Pratik yap: her gün birkaç soru çöz; nota, ritim, kulak, akor.
+> ✓ Çalış: konuyu kartlarla öğren, kolay cümlelerle aklında tut.
+> ✓ İlerlemeni gör: serini, haftanı ve her konudaki doğruluğunu takip et.
+> ✓ Öğretmeninden kod al: ne çalışacağını öğretmenin seçer, kodu gir, pratiğe başla.
+> ✓ Raporunu gönder: haftanın özetini tek dokunuşla öğretmenine ilet.
+> ✓ Oyun oyna: ritmi tut, akorları bul, arkadaşına meydan oku.
 >
-> #solfado #solfej #müzikteorisi #notaokuma #müzikeğitimi #piyano #konservatuvar
+> iPhone ve iPad'de, ücretsiz ve reklamsız. İndirmek için bağlantı profilde.
+>
+> #solfej #müzikteorisi #notaokuma #piyano #müzikeğitimi
 
 ## Story
 
