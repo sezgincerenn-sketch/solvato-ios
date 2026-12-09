@@ -13,8 +13,9 @@ from pathlib import Path
 
 # (test adı, ölçü adında geçen, tablo başlığı, birim dönüştürme, birim yazısı, sınır)
 METRICS = [
-    # Simülatör sınırı 4 sn (Ceren, 27 Kasım): bulut Mac simülatörü telefondan yavaş; yavaşlamayı yakalamak için
-    ("testSogukAcilis", "AppLaunch", "Soğuk açılış", lambda v, u: v, "sn", 4.0),
+    # Simülatör sınırı 8 sn (Ceren, 9 Aralık; 27 Kasım'da 4 sn): bulut Mac'in hızı günden güne değişiyor, aynı uygulama
+    # 3–7 sn ölçülüyor. 8 sn yalnız büyük bir yavaşlamayı (açılışın iki katına çıkması) yakalar.
+    ("testSogukAcilis", "AppLaunch", "Soğuk açılış", lambda v, u: v, "sn", 8.0),
     ("testSekmeGecisi", "sekme", "Sekme geçişi", lambda v, u: v, "sn", 0.3),
     ("testBellekTur", "Memory Peak Physical", "Bellek (tur, tepe)", lambda v, u: v / 1024 if "kB" in u else v, "MB", 150),
     # Kaydırmada takılan kare oranı simülatörde gelmiyor (27 Kasım); cihazda elle bakılır
