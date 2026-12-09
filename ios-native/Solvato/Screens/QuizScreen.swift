@@ -261,6 +261,8 @@ struct QuizScreen: View {
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityFocused($questionFocused)
         }
+        // Sola dayalı (web ve Android gibi); kaydırmasız düzende üstteki VStack ortalamasın (Ceren, 9 Aralık)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     // MARK: Soru kartı
