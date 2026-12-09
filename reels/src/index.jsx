@@ -10,6 +10,7 @@ import { Hafta, HAFTA_SURE } from "./Hafta.jsx"
 import { Hikaye, Kaydir, LansmanReels, LANSMAN_SURE } from "./Lansman.jsx"
 import { Ozet } from "./Ozet.jsx"
 import { GunlukKare, GUNLUK } from "./Gunluk.jsx"
+import { Kapak, KAPAKLAR } from "./Kapak.jsx"
 import { SimdiKaydir, SimdiHikaye, SimdiCoskuHikaye, SimdiReels, SIMDI_KARE, SIMDI_SURE } from "./Simdi.jsx"
 
 const Root = () => (
@@ -24,6 +25,7 @@ const Root = () => (
     {["A", "B", "C", "D", "E", "F", "G", "H"].map((s) => <Still key={s} id={`Ozet${s}`} component={Ozet} defaultProps={{ s }} width={1080} height={1350} />)}
     <Composition id="SimdiReels" component={SimdiReels} durationInFrames={SIMDI_SURE} fps={30} width={1080} height={1920} />
     {Object.entries(GUNLUK).flatMap(([seri, n]) => [...Array(n)].map((_, i) => <Still key={seri + i} id={`Gunluk-${seri}-${i + 1}`} component={GunlukKare} defaultProps={{ seri, no: i + 1 }} width={1080} height={1920} />))}
+    {KAPAKLAR.map((ad) => <Still key={ad} id={`Kapak-${ad}`} component={Kapak} defaultProps={{ ad }} width={1080} height={1920} />)}
     <Still id="SimdiHikaye" component={SimdiHikaye} width={1080} height={1920} />
     <Still id="SimdiCoskuHikaye" component={SimdiCoskuHikaye} width={1080} height={1920} />
     {[...Array(SIMDI_KARE)].map((_, i) => <Still key={i} id={`SimdiKaydir${i + 1}`} component={SimdiKaydir} defaultProps={{ no: i + 1 }} width={1080} height={1350} />)}
