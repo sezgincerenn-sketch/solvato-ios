@@ -161,7 +161,7 @@ const RITIM = ["Ritmi Tut'ta kaç vuruş tutabildin?","Bu ritmi tutabilir misin?
 // Seriler: her biri sabit bir günde döner, takipçi "Cuma yine soru var" diye bekler
 const SERILER = [
   ["Kaç tane bildin?","Reels · her Cuma","5 soru: her biri 3 sn bekler, cevap hemen arkasından. Sonda \"Kaç tane bildin? Yoruma yaz.\" Sırayla nota, kulak, akor, ritim, terim."],
-  ["Ritimle oku","Reels · iki haftada bir Pazartesi","Şehir adlarıyla ritim: Van, Tatvan, Ankara, Gelibolu. Hece hece söylenir, ritim porteye yazılır, metronomla birlikte okunur."],
+  ["Ritimle oku","Reels · iki haftada bir Pazartesi","Kelimelerle ritim: Van (dörtlük), Tatvan (2 sekizlik), Ankara (sekizlik + 2 onaltılık), Karaman (2 onaltılık + sekizlik), Gelibolu (4 onaltılık), Terazi (onaltılık + sekizlik + onaltılık). Hece hece söylenir, porteye yazılır, metronomla okunur."],
   ["Ekrandan","Reels · iki haftada bir Pazartesi","Uygulamanın gerçek ekran kaydı: bir pratik turu, Ritmi Tut, Akor düellosu. Kayıt iPhone ekran kaydıyla alınır."],
   ["Bunu biliyor muydun?","Post · iki haftada bir","Merak uyandıran, doğruluğu kontrol edilmiş müzik bilgisi; kaydırmalı, son kare uygulamaya bağlanır."],
   ["Neden piyano?","Post · iki haftada bir","Piyano çalmanın ve müzik öğrenmenin kazandırdıkları; sayı ve araştırma uydurmadan, sade cümlelerle."],
@@ -182,15 +182,15 @@ const POST = {
 }
 const REELS = {
   "2026-12-11":["bildin-1","Kaç tane bildin?","#1 Nota","5 nota, gittikçe zorlaşır (ek çizgiler, Fa anahtarı). Her soruda 3 sn bekleme, cevap hemen arkasından.","\"5 nota, 3'er saniye. Kaç tanesini bilirsin?\"","\"Kaç tane bildin? Yoruma yaz. Her Cuma yeni 5 soru.\""],
-  "2026-12-14":["ritim-1","Ritimle oku","#1 Van, Tatvan","Van = dörtlük, Tat-van = iki sekizlik. Hece hece söylenir, porteye yazılır, metronomla okunur; sonda karışık bir ölçü.","\"Şehir adlarıyla ritim okumayı denedin mi?\"","\"Ritim pratiği Solfado'da. Takip et, sırada Ankara ve Gelibolu.\""],
+  "2026-12-14":["ritim-1","Ritimle oku","#1 Van, Tatvan","Van = 1 dörtlük (tek vuruş), Tat-van = 2 sekizlik (iki eşit yarım vuruş). Hece hece söylenir, porteye yazılır, metronomla okunur; sonda ikisinden bir ölçü.","\"Şehir adlarıyla ritim okumayı denedin mi?\"","\"Ritim pratiği Solfado'da. Takip et, sırada Ankara, Karaman ve Gelibolu.\""],
   "2026-12-18":["bildin-2","Kaç tane bildin?","#2 Kulak (sesli)","Önce Do, sonra bir nota; 5 kez. 3 sn bekleme, cevap arkasından.","\"Sesi aç. Kulağın ne kadar iyi?\"","\"Kaç tane bildin? Kulak pratiği her gün Solfado'da.\""],
   "2026-12-21":["ekran-1","Ekrandan","#1 Bir pratik turu","Gerçek ekran kaydı, hızlandırılmış: tur başlar, sorular, doğru ve yanlışlar, tur sonucu ve seri.","\"Günde 3 dakika böyle geçiyor.\"","\"Sen de dene: Solfado, bağlantı profilde.\""],
   "2026-12-25":["bildin-3","Kaç tane bildin?","#3 Akor","Klavyede basılı tuşlar yanar ve akor çalar; 5 akor. 3 sn bekleme, cevap arkasından.","\"Bu akorları duyar duymaz bilir misin?\"","\"Kaç tane bildin? Akor kartları Solfado'da.\""],
-  "2026-12-28":["ritim-2","Ritimle oku","#2 Ankara, Gelibolu","An-ka-ra ve Ge-li-bo-lu ritimleri, önceki ikisiyle birlikte bir ölçü.","\"Gelibolu'yu ritimle söyleyebilir misin?\"","\"Ritim pratiği Solfado'da. Arkadaşını etiketle.\""],
+  "2026-12-28":["ritim-2","Ritimle oku","#2 Ankara, Karaman, Gelibolu","An-ka-ra = sekizlik + 2 onaltılık (ilk hece uzun), Ka-ra-man = 2 onaltılık + sekizlik (son hece uzun), Ge-li-bo-lu = 4 onaltılık. Sonda Van ve Tatvan'la karışık bir ölçü.","\"Ankara ile Karaman'ın ritmi aynı mı?\"","\"Ritim pratiği Solfado'da. Arkadaşını etiketle.\""],
   "2026-12-31":["yilbasi","Yılbaşı","Bu melodi hangi yılbaşı şarkısı?","Porteye yazılmış tanıdık bir yılbaşı ezgisi (telifsiz, ör. Jingle Bells), önce sessiz okunur, 3 sn sonra çalar.","\"Notalardan okuyabilen var mı?\"","\"Yeni yılda her gün bir tur: Solfado. Mutlu yıllar!\""],
   "2027-01-04":["ekran-2","Ekrandan","#2 Ritmi Tut","Oyunun gerçek ekran kaydı, sesli: ritim hızlanır, vuruşlar ekranda.","\"Bu ritmi sonuna kadar tutabilir misin?\"","\"Ritmi Tut Solfado'da. En yüksek puanını yorumla.\""],
   "2027-01-08":["bildin-4","Kaç tane bildin?","#4 Ritim","5 ölçü: \"Bu ölçüde kaç vuruş var?\", \"Hangi nota eksik?\". 3 sn bekleme, cevap arkasından.","\"Saymadan bilebilir misin?\"","\"Kaç tane bildin? Ritim & Ölçü pratiği Solfado'da.\""],
-  "2027-01-11":["ritim-3","Ritimle oku","#3 Sen oku","Dört şehirden kurulmuş iki ölçü ekranda, önce sessiz bekler (\"Kendin oku\"), sonra metronomla doğrusu.","\"Bu iki ölçüyü ilk seferde okuyabilir misin?\"","\"Yorumda kendi şehrinle bir ritim yaz.\""],
+  "2027-01-11":["ritim-3","Ritimle oku","#3 Terazi ve sen oku","Te-ra-zi = onaltılık + sekizlik + onaltılık (ortadaki hece uzun, senkoplu). Sonra altı kelimeden kurulmuş iki ölçü önce sessiz bekler (\"Kendin oku\"), ardından metronomla doğrusu.","\"Bu iki ölçüyü ilk seferde okuyabilir misin?\"","\"Yorumda kendi şehrinle bir ritim yaz.\""],
   "2027-01-13":["ekran-3","Ekrandan","#3 Akor düellosu","Aynı telefonda iki kişi: ekran kaydı, kim önce bulacak.","\"Aynı telefonda iki kişi, tek kazanan.\"","\"Akor düellosu Solfado'da. Kimi davet ediyorsun?\""],
   "2027-01-15":["bildin-5","Kaç tane bildin?","#5 Müzik terimleri","Allegro, Rallentando, Forte… 5 terim, 3 şık; 3 sn bekleme, cevap arkasından.","\"Bu terimlerin hepsini bilen müzisyendir.\"","\"Kaç tane bildin? Müzik Terimleri kartları Solfado'da.\""]
 }

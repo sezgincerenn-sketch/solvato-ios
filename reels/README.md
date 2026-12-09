@@ -103,6 +103,17 @@ Lansman haftası (6 Aralık, uygulama App Store'da): 1. gün Reels (`solfado-sim
 profil bağlantısı App Store'a gidiyor. 2–3 gün sonra 8 karelik kaydırmalı gönderi ve listeli Story. 24 sn'lik
 "App Store'dayız!" seti (`cikti/lansman/`) kullanılmadı; istenirse sonra hatırlatma olarak.
 
+## Ritimle oku (Ceren'in eşleşmesi, 9 Aralık)
+
+| Kelime   | Nota değerleri                   | Okunuş                                  |
+| -------- | -------------------------------- | --------------------------------------- |
+| Van      | 1 dörtlük                        | Tek vuruş (Van)                         |
+| Tatvan   | 2 sekizlik                       | İki eşit yarım vuruş (Tat-van)          |
+| Ankara   | 1 sekizlik + 2 onaltılık         | İlk hece uzun (An-ka-ra)                |
+| Karaman  | 2 onaltılık + 1 sekizlik         | Son hece uzun (Ka-ra-man)               |
+| Gelibolu | 4 onaltılık                      | Dört eşit, hızlı (Ge-li-bo-lu)          |
+| Terazi   | onaltılık + sekizlik + onaltılık | Ortadaki hece uzun, senkoplu (Te-ra-zi) |
+
 ## Araçlar
 
 | Araç                     | Ne için                                       | Not                                                    |
