@@ -1,0 +1,134 @@
+Application, 0x11753cdc0, pid: 2028, label: 'Solfado' <App element pid: 2028>
+  Window (Main), 0x11753cf00, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 2028, elementOrHash.elementID: 4390930432.3>
+    Other, 0x11753d040, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 2028, elementOrHash.elementID: 4405700096.4>
+      Other, 0x11753d180, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 2028, elementOrHash.elementID: 4405456768.5>
+        Other, 0x11753d2c0, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 2028, elementOrHash.elementID: 4405677120.6>
+          Other, 0x11753d400, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 2028, elementOrHash.elementID: 4390929408.7>
+            Other, 0x11753d540, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 2028, elementOrHash.elementID: 4405065280.8>
+              Other, 0x11753d680, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 2028, elementOrHash.elementID: 4405680704.9>
+                Other, 0x11753d7c0, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 2028, elementOrHash.elementID: 4391043072.11>
+                  Other, 0x11753d900, {{0.0, 32.0}, {1032.0, 44.0}} <AX element pid: 2028, elementOrHash.elementID: 4391043968.13>
+                    Button, 0x11753da40, {{337.8, 36.0}, {108.5, 36.0}}, identifier: 'house', label: 'Ana sayfa', Selected <AX element pid: 2028, elementOrHash.elementID: 4407219456.15>
+                      Button, 0x11753db80, {{337.8, 36.0}, {108.5, 36.0}}, identifier: 'house', label: 'Ana sayfa', Selected <AX element pid: 2028, elementOrHash.elementID: 4480252416.20>
+                    Button, 0x11753dcc0, {{446.2, 36.0}, {94.5, 36.0}}, identifier: 'chart.bar', label: 'İlerleme' <AX element pid: 2028, elementOrHash.elementID: 4407220224.16>
+                      Button, 0x11753de00, {{446.2, 36.0}, {94.5, 36.0}}, identifier: 'chart.bar', label: 'İlerleme' <AX element pid: 2028, elementOrHash.elementID: 4481449984.21>
+                    Button, 0x11753df40, {{540.8, 36.0}, {80.5, 36.0}}, identifier: 'book', label: 'Öğren' <AX element pid: 2028, elementOrHash.elementID: 4407220992.17>
+                      Button, 0x11753e080, {{540.8, 36.0}, {80.5, 36.0}}, identifier: 'book', label: 'Öğren' <AX element pid: 2028, elementOrHash.elementID: 4481451520.22>
+                    Button, 0x11753e1c0, {{621.2, 36.0}, {73.0, 36.0}}, identifier: 'person', label: 'Profil' <AX element pid: 2028, elementOrHash.elementID: 4407221760.18>
+                      Button, 0x11753e300, {{621.2, 36.0}, {73.0, 36.0}}, identifier: 'person', label: 'Profil' <AX element pid: 2028, elementOrHash.elementID: 4481453056.23>
+                Other, 0x11753e440, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 2028, elementOrHash.elementID: 4405705216.12>
+                  Other, 0x11753e580, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 2028, elementOrHash.elementID: 4404563008.14>
+                    Other, 0x11753f980, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 2028, elementOrHash.elementID: 4390937600.19>
+                      Other, 0x11753fac0, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 2028, elementOrHash.elementID: 4405116928.24>
+                        Other, 0x11753fc00, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 2028, elementOrHash.elementID: 4405120512.25>
+                          Other, 0x11753fd40, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 2028, elementOrHash.elementID: 4405058560.26>
+                            Other, 0x11753fe80, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 2028, elementOrHash.elementID: 4405059008.27>
+                              Other, 0x106a170c0, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 2028, elementOrHash.elementID: 4405068224.29>
+                                Other, 0x106a17200, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 2028, elementOrHash.elementID: 4481552768.31>
+                                  Other, 0x106a17340, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 2028, elementOrHash.elementID: 4405222848.32>
+                                    ScrollView, 0x106a17480, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 2028, elementOrHash.elementID: 4406607872.33>
+                                      Other, 0x106a175c0, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 2028, elementOrHash.elementID: 4405057664.34>
+                                        Other, 0x106a17700, {{0.0, 0.0}, {1032.0, 140.8}} <AX element pid: 2028, elementOrHash.elementID: 4405070912.37>
+                                      Other, 0x106a17840, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 2028, elementOrHash.elementID: 4405057216.35>
+                                      Other, 0x106a17980, {{0.0, 96.0}, {1032.0, 941.0}} <AX element pid: 2028, elementOrHash.elementID: 4656377344.36>
+                                        StaticText, 0x106a17ac0, {{16.0, 122.2}, {132.0, 31.5}}, label: 'Solfado' <AX element pid: 2028, elementOrHash.elementID: 4405218816.38>
+                                          Other, 0x106a17c00, {{16.0, 123.0}, {30.0, 30.0}} <AX element pid: 2028, elementOrHash.elementID: 4405217024.51>
+                                          StaticText, 0x106a17d40, {{55.0, 122.2}, {46.0, 31.5}}, label: 'Solf' <AX element pid: 2028, elementOrHash.elementID: 4405217472.52>
+                                          StaticText, 0x106a17e80, {{102.0, 122.2}, {46.0, 31.5}}, label: 'ado' <AX element pid: 2028, elementOrHash.elementID: 4405217920.53>
+                                        Button, 0x1175f8000, {{840.5, 120.0}, {58.5, 36.0}}, label: '4 gün seri' <AX element pid: 2028, elementOrHash.elementID: 4405220160.39>
+                                          Other, 0x1175f8140, {{853.6, 130.2}, {11.8, 15.5}} <AX element pid: 2028, elementOrHash.elementID: 4405219264.54>
+                                          StaticText, 0x1175f8280, {{840.5, 120.0}, {58.5, 36.0}}, label: '4' <AX element pid: 2028, elementOrHash.elementID: 4405219712.55>
+                                        Button, 0x1175f83c0, {{907.0, 120.0}, {109.0, 36.0}}, label: '1270 XP, 5. ünvan: Porte Gezgini. Profili aç' <AX element pid: 2028, elementOrHash.elementID: 4405221952.40>
+                                          StaticText, 0x1175f8500, {{922.0, 129.0}, {8.0, 18.0}}, label: '5' <AX element pid: 2028, elementOrHash.elementID: 4405221056.56>
+                                          StaticText, 0x1175f8640, {{945.0, 128.8}, {59.0, 18.5}}, label: '1270 XP' <AX element pid: 2028, elementOrHash.elementID: 4405221504.57>
+                                        StaticText, 0x1175f8780, {{18.0, 172.0}, {147.5, 25.5}}, label: 'Günaydın, Deniz' <AX element pid: 2028, elementOrHash.elementID: 4405118720.41>
+                                        Button, 0x1175f88c0, {{16.0, 209.5}, {1000.0, 117.0}}, label: 'Seviye: Orta. Ayarları aç' <AX element pid: 2028, elementOrHash.elementID: 4405125888.42>
+                                          StaticText, 0x1175f8a00, {{32.0, 225.5}, {47.5, 15.5}}, label: 'SEVİYE' <AX element pid: 2028, elementOrHash.elementID: 4405119168.58>
+                                          StaticText, 0x1175f8b40, {{32.0, 241.0}, {44.0, 25.5}}, label: 'Orta' <AX element pid: 2028, elementOrHash.elementID: 4405120960.59>
+                                          Other, 0x1175f8c80, {{812.0, 234.5}, {174.5, 23.5}}, label: '3 seviyeden 2.' <AX element pid: 2028, elementOrHash.elementID: 4405124544.60>
+                                            StaticText, 0x1175f8dc0, {{822.0, 238.2}, {54.0, 15.5}}, label: 'Başlangıç' <AX element pid: 2028, elementOrHash.elementID: 4405122752.79>
+                                            StaticText, 0x1175f8f00, {{902.0, 238.2}, {27.0, 15.5}}, label: 'Orta' <AX element pid: 2028, elementOrHash.elementID: 4405123200.80>
+                                            StaticText, 0x1175f9040, {{955.0, 238.2}, {21.5, 15.5}}, label: 'İleri' <AX element pid: 2028, elementOrHash.elementID: 4405123648.81>
+                                          StaticText, 0x1175f9180, {{994.5, 233.2}, {5.5, 25.5}}, label: '›' <AX element pid: 2028, elementOrHash.elementID: 4405124992.61>
+                                          StaticText, 0x1175f92c0, {{32.0, 292.5}, {232.5, 18.0}}, label: 'İleri seviyesine: 31/50 soru · %84 doğru' <AX element pid: 2028, elementOrHash.elementID: 4405125440.62>
+                                        StaticText, 0x1175f9400, {{36.0, 360.0}, {46.0, 15.5}}, label: 'BUGÜN' <AX element pid: 2028, elementOrHash.elementID: 4405126784.43>
+                                        StaticText, 0x1175f9540, {{920.0, 358.5}, {76.0, 18.5}}, label: '8/20 soru' <AX element pid: 2028, elementOrHash.elementID: 4405127232.44>
+                                        Other, 0x1175f9680, {{36.0, 385.0}, {960.0, 10.0}}, label: '20 soruluk hedefin 8 sorusu çözüldü' <AX element pid: 2028, elementOrHash.elementID: 4405121856.45>
+                                        StaticText, 0x1175f97c0, {{36.0, 403.0}, {290.5, 18.0}}, label: 'Hedefi tamamlayınca serin +1 olur · 12 soru kaldı' <AX element pid: 2028, elementOrHash.elementID: 4405127680.46>
+                                        Button, 0x1175f9900, {{36.0, 437.0}, {960.0, 68.5}}, label: 'Devam et, Karma · 10 soru · ~3 dk' <AX element pid: 2028, elementOrHash.elementID: 4405129472.47>
+                                          StaticText, 0x1175f9a40, {{52.0, 451.0}, {71.5, 20.5}}, label: 'Devam et' <AX element pid: 2028, elementOrHash.elementID: 4405128128.63>
+                                          StaticText, 0x1175f9b80, {{52.0, 473.5}, {135.0, 18.0}}, label: 'Karma · 10 soru · ~3 dk' <AX element pid: 2028, elementOrHash.elementID: 4405128576.64>
+                                          Other, 0x1175f9cc0, {{940.0, 451.5}, {40.0, 40.0}} <AX element pid: 2028, elementOrHash.elementID: 4405129024.65>
+                                        Button, 0x1175f9e00, {{16.0, 541.5}, {1000.0, 56.0}}, label: 'Oyunlar, Meydan okuma ve düello, Bugün 7/10' <AX element pid: 2028, elementOrHash.elementID: 4405131712.48>
+                                          Other, 0x1175f9f40, {{41.0, 562.5}, {14.1, 14.9}} <AX element pid: 2028, elementOrHash.elementID: 4405129920.66>
+                                          StaticText, 0x1175fa080, {{78.0, 551.5}, {60.5, 20.5}}, label: 'Oyunlar' <AX element pid: 2028, elementOrHash.elementID: 4405130368.67>
+                                          StaticText, 0x1175fa1c0, {{78.0, 572.0}, {130.5, 15.5}}, label: 'Meydan okuma ve düello' <AX element pid: 2028, elementOrHash.elementID: 4405130816.68>
+                                          StaticText, 0x1175fa300, {{931.5, 561.8}, {60.5, 15.5}}, label: 'Bugün 7/10' <AX element pid: 2028, elementOrHash.elementID: 4405131264.69>
+                                        StaticText, 0x1175fa440, {{16.0, 617.5}, {149.0, 15.5}}, label: 'PRATİK KATEGORİLERİ' <AX element pid: 2028, elementOrHash.elementID: 4405132160.49>
+                                        Other, 0x1175fa580, {{16.0, 645.0}, {1000.0, 368.0}} <AX element pid: 2028, elementOrHash.elementID: 4405216128.50>
+                                          Button, 0x1175fa6c0, {{16.0, 645.0}, {494.0, 64.0}}, label: 'Sol Anahtarı, Sağ el notaları, Yüzde 83 doğru' <AX element pid: 2028, elementOrHash.elementID: 4405167424.70>
+                                            Other, 0x1175fa800, {{48.5, 665.0}, {11.0, 24.0}} <AX element pid: 2028, elementOrHash.elementID: 4405132608.82>
+                                            StaticText, 0x1175fa940, {{90.0, 656.8}, {90.0, 20.5}}, label: 'Sol Anahtarı' <AX element pid: 2028, elementOrHash.elementID: 4405048448.83>
+                                            StaticText, 0x1175faa80, {{90.0, 679.2}, {89.5, 18.0}}, label: 'Sağ el notaları' <AX element pid: 2028, elementOrHash.elementID: 4405067072.84>
+                                            Other, 0x1175fabc0, {{428.5, 657.5}, {39.0, 39.0}}, label: 'Yüzde 83 doğru' <AX element pid: 2028, elementOrHash.elementID: 4405166528.85>
+                                              StaticText, 0x1175fad00, {{438.0, 670.0}, {20.0, 14.0}}, label: '%83' <AX element pid: 2028, elementOrHash.elementID: 4405166080.127>
+                                            Other, 0x1175fae40, {{486.1, 673.2}, {5.8, 7.5}} <AX element pid: 2028, elementOrHash.elementID: 4405166976.86>
+                                          Button, 0x1175faf80, {{522.0, 645.0}, {494.0, 64.0}}, label: 'Fa Anahtarı, Sol el notaları, Yüzde 71 doğru' <AX element pid: 2028, elementOrHash.elementID: 4405171008.71>
+                                            Other, 0x1175fb0c0, {{553.5, 665.0}, {13.0, 24.0}} <AX element pid: 2028, elementOrHash.elementID: 4405167872.87>
+                                            StaticText, 0x1175fb200, {{596.0, 656.8}, {86.5, 20.5}}, label: 'Fa Anahtarı' <AX element pid: 2028, elementOrHash.elementID: 4405168320.88>
+                                            StaticText, 0x1175fb340, {{596.0, 679.2}, {84.0, 18.0}}, label: 'Sol el notaları' <AX element pid: 2028, elementOrHash.elementID: 4405169216.89>
+                                            Other, 0x1175fb480, {{934.5, 657.5}, {39.0, 39.0}}, label: 'Yüzde 71 doğru' <AX element pid: 2028, elementOrHash.elementID: 4405170112.90>
+                                              StaticText, 0x1175fb5c0, {{945.2, 670.0}, {17.5, 14.0}}, label: '%71' <AX element pid: 2028, elementOrHash.elementID: 4405169664.128>
+                                            Other, 0x1175fb700, {{992.1, 673.2}, {5.8, 7.5}} <AX element pid: 2028, elementOrHash.elementID: 4405170560.91>
+                                          Button, 0x1175fb840, {{16.0, 721.0}, {494.0, 64.0}}, label: '♯, Diyez & Bemol, Siyah tuşlar: ♯ yukarı, ♭ aşağı, Yüzde 50 doğru' <AX element pid: 2028, elementOrHash.elementID: 4405175040.72>
+                                            StaticText, 0x1175fb980, {{44.0, 740.2}, {20.0, 25.5}}, label: '♯' <AX element pid: 2028, elementOrHash.elementID: 4405171456.92>
+                                            StaticText, 0x1175fbac0, {{90.0, 732.8}, {102.5, 20.5}}, label: 'Diyez & Bemol' <AX element pid: 2028, elementOrHash.elementID: 4405172352.93>
+                                            StaticText, 0x1175fbc00, {{90.0, 755.2}, {191.0, 18.0}}, label: 'Siyah tuşlar: ♯ yukarı, ♭ aşağı' <AX element pid: 2028, elementOrHash.elementID: 4405172800.94>
+                                            Other, 0x1175fbd40, {{428.5, 733.5}, {39.0, 39.0}}, label: 'Yüzde 50 doğru' <AX element pid: 2028, elementOrHash.elementID: 4405173696.95>
+                                              StaticText, 0x1175fbe80, {{437.2, 746.0}, {21.5, 14.0}}, label: '%50' <AX element pid: 2028, elementOrHash.elementID: 4405173248.129>
+                                            Other, 0x117600000, {{486.1, 749.2}, {5.8, 7.5}} <AX element pid: 2028, elementOrHash.elementID: 4405174144.96>
+                                          Button, 0x117600140, {{522.0, 721.0}, {494.0, 64.0}}, label: 'Akor, Tanı, tuşlara bas, Yüzde 60 doğru' <AX element pid: 2028, elementOrHash.elementID: 4405179072.73>
+                                            Other, 0x117600280, {{550.9, 745.8}, {18.1, 14.5}} <AX element pid: 2028, elementOrHash.elementID: 4405175936.97>
+                                            StaticText, 0x1176003c0, {{596.0, 732.8}, {36.0, 20.5}}, label: 'Akor' <AX element pid: 2028, elementOrHash.elementID: 4405176384.98>
+                                            StaticText, 0x117600500, {{596.0, 755.2}, {101.0, 18.0}}, label: 'Tanı, tuşlara bas' <AX element pid: 2028, elementOrHash.elementID: 4405176832.99>
+                                            Other, 0x117600640, {{934.5, 733.5}, {39.0, 39.0}}, label: 'Yüzde 60 doğru' <AX element pid: 2028, elementOrHash.elementID: 4405178176.100>
+                                              StaticText, 0x117600780, {{943.2, 746.0}, {21.5, 14.0}}, label: '%60' <AX element pid: 2028, elementOrHash.elementID: 4405177280.130>
+                                            Other, 0x1176008c0, {{992.1, 749.2}, {5.8, 7.5}} <AX element pid: 2028, elementOrHash.elementID: 4405178624.101>
+                                          Button, 0x117600a00, {{16.0, 797.0}, {494.0, 64.0}}, label: '♩, Ritim & Ölçü, Nota değerleri, ölçüler, Yüzde 78 doğru' <AX element pid: 2028, elementOrHash.elementID: 4405183360.74>
+                                            StaticText, 0x117600b40, {{44.0, 816.2}, {20.0, 25.5}}, label: '♩' <AX element pid: 2028, elementOrHash.elementID: 4405179520.102>
+                                            StaticText, 0x117600c80, {{90.0, 808.8}, {88.0, 20.5}}, label: 'Ritim & Ölçü' <AX element pid: 2028, elementOrHash.elementID: 4405179968.103>
+                                            StaticText, 0x117600dc0, {{90.0, 831.2}, {138.5, 18.0}}, label: 'Nota değerleri, ölçüler' <AX element pid: 2028, elementOrHash.elementID: 4405180416.104>
+                                            Other, 0x117600f00, {{428.5, 809.5}, {39.0, 39.0}}, label: 'Yüzde 78 doğru' <AX element pid: 2028, elementOrHash.elementID: 4405181760.105>
+                                              StaticText, 0x117601040, {{438.2, 822.0}, {19.5, 14.0}}, label: '%78' <AX element pid: 2028, elementOrHash.elementID: 4405181312.131>
+                                            Other, 0x117601180, {{486.1, 825.2}, {5.8, 7.5}} <AX element pid: 2028, elementOrHash.elementID: 4405182912.106>
+                                          Button, 0x1176012c0, {{522.0, 797.0}, {494.0, 64.0}}, label: 'Ritmi Tut, Metronomla dokunarak çal, Yüzde 78 doğru' <AX element pid: 2028, elementOrHash.elementID: 4405186944.75>
+                                            Other, 0x117601400, {{550.9, 819.9}, {18.1, 18.2}} <AX element pid: 2028, elementOrHash.elementID: 4405183808.107>
+                                            StaticText, 0x117601540, {{596.0, 808.8}, {64.5, 20.5}}, label: 'Ritmi Tut' <AX element pid: 2028, elementOrHash.elementID: 4405184256.108>
+                                            StaticText, 0x117601680, {{596.0, 831.2}, {167.0, 18.0}}, label: 'Metronomla dokunarak çal' <AX element pid: 2028, elementOrHash.elementID: 4405184704.109>
+                                            Other, 0x1176017c0, {{934.5, 809.5}, {39.0, 39.0}}, label: 'Yüzde 78 doğru' <AX element pid: 2028, elementOrHash.elementID: 4405185600.110>
+                                              StaticText, 0x117601900, {{944.2, 822.0}, {19.5, 14.0}}, label: '%78' <AX element pid: 2028, elementOrHash.elementID: 4405185152.132>
+                                            Other, 0x117601a40, {{992.1, 825.2}, {5.8, 7.5}} <AX element pid: 2028, elementOrHash.elementID: 4405186048.111>
+                                          Button, 0x117601b80, {{16.0, 873.0}, {494.0, 64.0}}, label: 'Kulak, Dinle, notayı ve akoru bul, Yüzde 67 doğru' <AX element pid: 2028, elementOrHash.elementID: 4405190528.76>
+                                            Other, 0x117601cc0, {{44.0, 897.8}, {19.3, 14.5}} <AX element pid: 2028, elementOrHash.elementID: 4405187392.112>
+                                            StaticText, 0x117601e00, {{90.0, 884.8}, {40.5, 20.5}}, label: 'Kulak' <AX element pid: 2028, elementOrHash.elementID: 4405187840.113>
+                                            StaticText, 0x117601f40, {{90.0, 907.2}, {154.5, 18.0}}, label: 'Dinle, notayı ve akoru bul' <AX element pid: 2028, elementOrHash.elementID: 4405188288.114>
+                                            Other, 0x117602080, {{428.5, 885.5}, {39.0, 39.0}}, label: 'Yüzde 67 doğru' <AX element pid: 2028, elementOrHash.elementID: 4405189632.115>
+                                              StaticText, 0x1176021c0, {{438.2, 898.0}, {19.5, 14.0}}, label: '%67' <AX element pid: 2028, elementOrHash.elementID: 4405189184.133>
+                                            Other, 0x117602300, {{486.1, 901.2}, {5.8, 7.5}} <AX element pid: 2028, elementOrHash.elementID: 4405190080.116>
+                                          Button, 0x117602440, {{522.0, 873.0}, {494.0, 64.0}}, label: '✎, Nota Yazımı, Hangisi doğru yazılmış?, Henüz çözülmedi' <AX element pid: 2028, elementOrHash.elementID: 4405195456.77>
+                                            StaticText, 0x117602580, {{550.8, 892.2}, {18.5, 25.5}}, label: '✎' <AX element pid: 2028, elementOrHash.elementID: 4405190976.117>
+                                            StaticText, 0x1176026c0, {{596.0, 884.8}, {86.0, 20.5}}, label: 'Nota Yazımı' <AX element pid: 2028, elementOrHash.elementID: 4405191872.118>
+                                            StaticText, 0x117602800, {{596.0, 907.2}, {144.5, 18.0}}, label: 'Hangisi doğru yazılmış?' <AX element pid: 2028, elementOrHash.elementID: 4405192320.119>
+                                            Other, 0x117602940, {{934.5, 885.5}, {39.0, 39.0}}, label: 'Henüz çözülmedi' <AX element pid: 2028, elementOrHash.elementID: 4405194112.120>
+                                              StaticText, 0x117602a80, {{950.2, 896.8}, {7.5, 16.5}}, label: '–' <AX element pid: 2028, elementOrHash.elementID: 4405193216.134>
+                                            Other, 0x117602bc0, {{992.1, 901.2}, {5.8, 7.5}} <AX element pid: 2028, elementOrHash.elementID: 4405195008.121>
+                                          Button, 0x117602d00, {{16.0, 949.0}, {494.0, 64.0}}, label: '𝄆, Müzik Terimleri, Dinamik, tempo, artikülasyon, Yüzde 70 doğru' <AX element pid: 2028, elementOrHash.elementID: 4405215680.78>
+                                            StaticText, 0x117602e40, {{49.5, 968.2}, {9.0, 25.5}}, label: '𝄆' <AX element pid: 2028, elementOrHash.elementID: 4405195904.122>
+                                            StaticText, 0x117602f80, {{90.0, 960.8}, {109.5, 20.5}}, label: 'Müzik Terimleri' <AX element pid: 2028, elementOrHash.elementID: 4405196352.123>
+                                            StaticText, 0x1176030c0, {{90.0, 983.2}, {181.0, 18.0}}, label: 'Dinamik, tempo, artikülasyon' <AX element pid: 2028, elementOrHash.elementID: 4405196800.124>
+                                            Other, 0x117603200, {{428.5, 961.5}, {39.0, 39.0}}, label: 'Yüzde 70 doğru' <AX element pid: 2028, elementOrHash.elementID: 4405197696.125>
+                                              StaticText, 0x117603340, {{437.5, 974.0}, {21.0, 14.0}}, label: '%70' <AX element pid: 2028, elementOrHash.elementID: 4405197248.135>
+                                            Other, 0x117603480, {{486.1, 977.2}, {5.8, 7.5}} <AX element pid: 2028, elementOrHash.elementID: 4405215232.126>
+                            Other, 0x1176035c0, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 2028, elementOrHash.elementID: 4656378880.28>
+                              Other, 0x117603700, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 2028, elementOrHash.elementID: 4656380928.30>
+              Other, 0x117603840, {{0.0, 1300.0}, {1032.0, 56.0}} <AX element pid: 2028, elementOrHash.elementID: 4405064832.10>

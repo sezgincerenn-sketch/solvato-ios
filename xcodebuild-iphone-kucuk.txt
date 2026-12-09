@@ -1,0 +1,44 @@
+/Users/runner/work/solvato-ios/solvato-ios/ios-native/SolvatoUITests/UITestSupport.swift:50: error: -[SolvatoUITests.ScreenshotTests testSoruKonular] : Failed to get screenshot: Timed out while requesting screenshot.
+objc[37685]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x106dac310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x106e54398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Test Case '-[SolvatoUITests.ScreenshotTests testSoruKonular]' failed (273.057 seconds).
+── son satırlar ──
+    t =   184.23s Find the "♯, Diyez & Bemol, Siyah tuşlar: ♯ yukarı, ♭ aşağı, Yüzde 50 doğru" Button
+    t =   184.51s Checking existence of `"♯, Diyez & Bemol, Siyah tuşlar: ♯ yukarı, ♭ aşağı, Yüzde 50 doğru" Button`
+    t =   184.91s Find the "♯, Diyez & Bemol, Siyah tuşlar: ♯ yukarı, ♭ aşağı, Yüzde 50 doğru" Button
+    t =   185.26s Checking existence of `"♯, Diyez & Bemol, Siyah tuşlar: ♯ yukarı, ♭ aşağı, Yüzde 50 doğru" Button`
+    t =   185.42s Find the "♯, Diyez & Bemol, Siyah tuşlar: ♯ yukarı, ♭ aşağı, Yüzde 50 doğru" Button
+    t =   185.68s Checking existence of `"♯, Diyez & Bemol, Siyah tuşlar: ♯ yukarı, ♭ aşağı, Yüzde 50 doğru" Button`
+    t =   185.81s Find the "♯, Diyez & Bemol, Siyah tuşlar: ♯ yukarı, ♭ aşağı, Yüzde 50 doğru" Button
+    t =   186.03s Tap "♯, Diyez & Bemol, Siyah tuşlar: ♯ yukarı, ♭ aşağı, Yüzde 50 doğru" Button
+    t =   186.03s     Wait for com.solvato.app to idle
+    t =   186.03s     Find the "♯, Diyez & Bemol, Siyah tuşlar: ♯ yukarı, ♭ aşağı, Yüzde 50 doğru" Button
+    t =   186.21s     Check for interrupting elements affecting "♯, Diyez & Bemol, Siyah tuşlar: ♯ yukarı, ♭ aşağı, Yüzde 50 doğru" Button
+    t =   186.31s     Synthesize event
+    t =   186.63s     Wait for com.solvato.app to idle
+    t =   204.01s Waiting 5.0s for "Turdan çık" Button to exist
+    t =   205.06s     Checking `Expect predicate `existsNoRetry == 1` for object "Turdan çık" Button`
+    t =   205.07s         Checking existence of `"Turdan çık" Button`
+    t =   209.33s         Capturing element debug description
+    t =   209.34s     Checking existence of `"Turdan çık" Button`
+/Users/runner/work/solvato-ios/solvato-ios/ios-native/SolvatoUITests/UITestSupport.swift:50: error: -[SolvatoUITests.ScreenshotTests testSoruKonular] : Failed to get screenshot: Timed out while requesting screenshot.
+    t =   272.64s Tear Down
+Test Case '-[SolvatoUITests.ScreenshotTests testSoruKonular]' failed (273.057 seconds).
+Test Suite 'ScreenshotTests' failed at 2026-12-09 18:33:26.063.
+	 Executed 2 tests, with 1 failure (0 unexpected) in 808.032 (808.048) seconds
+Test Suite 'SolvatoUITests.xctest' failed at 2026-12-09 18:33:26.063.
+	 Executed 2 tests, with 1 failure (0 unexpected) in 808.032 (808.048) seconds
+Test Suite 'Selected tests' failed at 2026-12-09 18:33:26.064.
+	 Executed 2 tests, with 1 failure (0 unexpected) in 808.032 (808.052) seconds
+2026-12-09 18:34:44.335 xcodebuild[28254:86248] [MT] IDETestOperationsObserverDebug: 1470.110 elapsed -- Testing started completed.
+2026-12-09 18:34:44.336 xcodebuild[28254:86248] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-09 18:34:44.336 xcodebuild[28254:86248] [MT] IDETestOperationsObserverDebug: 1470.110 sec, +1470.110 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/solvato-ios/solvato-ios/build/ui-iphone-kucuk.xcresult
+
+Failing tests:
+	ScreenshotTests.testSoruKonular()
+
+** TEST EXECUTE FAILED **
+
+Testing started

@@ -1,0 +1,1 @@
+ScreenshotTests / testSoru(): ScreenshotTests.swift:216: XCTAssertTrue failed - soru-nota: soru açılmadı

@@ -1,0 +1,44 @@
+/Users/runner/work/solvato-ios/solvato-ios/ios-native/SolvatoUITests/ScreenshotTests.swift:216: error: -[SolvatoUITests.ScreenshotTests testSoru] : XCTAssertTrue failed - soru-nota: soru açılmadı
+objc[99072]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10a6f8310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a7a0398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Test Case '-[SolvatoUITests.ScreenshotTests testSoru]' failed (145.322 seconds).
+── son satırlar ──
+    t =   400.09s Find the "Kulak, Dinle, notayı ve akoru bul, Yüzde 67 doğru" Button
+    t =   401.78s Checking existence of `"Kulak, Dinle, notayı ve akoru bul, Yüzde 67 doğru" Button`
+    t =   402.98s Find the "Kulak, Dinle, notayı ve akoru bul, Yüzde 67 doğru" Button
+    t =   406.02s Checking existence of `"Kulak, Dinle, notayı ve akoru bul, Yüzde 67 doğru" Button`
+    t =   407.55s Find the "Kulak, Dinle, notayı ve akoru bul, Yüzde 67 doğru" Button
+    t =   409.24s Checking existence of `"Kulak, Dinle, notayı ve akoru bul, Yüzde 67 doğru" Button`
+    t =   411.40s Find the "Kulak, Dinle, notayı ve akoru bul, Yüzde 67 doğru" Button
+    t =   412.55s Tap "Kulak, Dinle, notayı ve akoru bul, Yüzde 67 doğru" Button
+    t =   412.55s     Wait for com.solvato.app to idle
+    t =   412.56s     Find the "Kulak, Dinle, notayı ve akoru bul, Yüzde 67 doğru" Button
+    t =   413.03s     Check for interrupting elements affecting "Kulak, Dinle, notayı ve akoru bul, Yüzde 67 doğru" Button
+    t =   413.17s         Wait for com.apple.springboard to idle
+    t =   413.25s     Synthesize event
+    t =   413.62s     Wait for com.solvato.app to idle
+    t =   413.77s Waiting 5.0s for "Turdan çık" Button to exist
+    t =   414.83s     Checking `Expect predicate `existsNoRetry == 1` for object "Turdan çık" Button`
+    t =   414.83s         Checking existence of `"Turdan çık" Button`
+    t =   415.90s Added attachment named 'soru-kulak-acik'
+    t =   415.90s Terminate com.solvato.app:14730
+    t =   417.04s Tear Down
+Test Case '-[SolvatoUITests.ScreenshotTests testSoruKonular]' passed (418.911 seconds).
+Test Suite 'ScreenshotTests' failed at 2026-12-09 19:00:31.510.
+	 Executed 2 tests, with 1 failure (0 unexpected) in 564.233 (564.240) seconds
+Test Suite 'SolvatoUITests.xctest' failed at 2026-12-09 19:00:31.519.
+	 Executed 2 tests, with 1 failure (0 unexpected) in 564.233 (564.249) seconds
+Test Suite 'Selected tests' failed at 2026-12-09 19:00:31.520.
+	 Executed 2 tests, with 1 failure (0 unexpected) in 564.233 (564.250) seconds
+2026-12-09 19:01:23.494 xcodebuild[80766:226664] [MT] IDETestOperationsObserverDebug: 1192.008 elapsed -- Testing started completed.
+2026-12-09 19:01:23.497 xcodebuild[80766:226664] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-09 19:01:23.497 xcodebuild[80766:226664] [MT] IDETestOperationsObserverDebug: 1192.009 sec, +1192.009 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/solvato-ios/solvato-ios/build/ui-ipad.xcresult
+
+Failing tests:
+	ScreenshotTests.testSoru()
+
+** TEST EXECUTE FAILED **
+
+Testing started
