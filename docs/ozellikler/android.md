@@ -129,7 +129,7 @@ paylaşımı ve ana ekran widget'ı.
 
 ## Google Play hazırlığı
 
-- **Ceren'in yapacakları** (adım adım rehberle):
+- **Ceren'in yapacakları** (adım adım rehber: `docs/PLAY-REHBERI.md`; görseller `solvato-android/magaza/`):
   1. Google Play Console geliştirici hesabı (25 dolar, kimlik doğrulaması).
   2. Google Cloud'da (iOS'taki projede) iki OAuth istemcisi: **Web uygulaması** (kimliği uygulamaya ve sunucuya
      `GOOGLE_WEB_CLIENT_ID` olarak girer) ve **Android** (paket adı `com.solvato.app`, Play Console'daki imza SHA-1
