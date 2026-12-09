@@ -1,11 +1,12 @@
 // Günlük Story'ler (1080×1920, açık tema): paylaşım takvimindeki öğretici ve etkileşim Story'leri. Her Story birkaç kare;
 // kareler `GunlukKare` ile `seri` + `no` seçilerek çizilir. Ekranlar uygulamanın gerçek görüntüleri (public/lansman),
 // Kolay hatırla cümleleri uygulamanın Çalış kartlarından birebir. Kesik çizgili kutular Instagram çıkartmalarının yeri
-// (storyboard'da görünür, son çıktıda `yer: false`). 6 Aralık.
+// (storyboard'da görünür, son çıktıda `yer: false`). 6 Aralık; 10–12 Aralık Story'leri 10 Aralık.
 import React from "react"
 import { M, yaz, mono, govde, Kabuk, Solfie, Telefon, Yer } from "./Lansman.jsx"
 import { Marka, Magaza } from "./Ozet.jsx"
 import { Glif } from "./Hafta.jsx"
+import { NotaPorte } from "./Bildin.jsx"
 
 /** Üstte marka ve küçük etiket (öne çıkan grup ya da çıkartma türü) */
 const Ust = ({ etiket }) => (
@@ -151,6 +152,164 @@ const SERI = {
           Bu kartlar Solfado'da, <span style={{ color: M.mor600 }}>Çalış</span> bölümünde.
         </Satir>
         <Yer top={1695} h={90} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
+      </>
+    ),
+  ],
+  /** 10 Aralık, öğretici (öne çıkan: Başla): Hesap açmam gerekiyor mu? Metinler uygulamanın karşılama ve hesap ekranlarından */
+  hesap: [
+    () => (
+      <>
+        <Ust etiket="BAŞLA · 2" />
+        <Baslik top={400} size={120}>
+          Hesap açmam
+          <br />
+          gerekiyor mu?
+        </Baslik>
+        <Satir top={680} size={56}>
+          Kısa cevap: <span style={{ color: M.mor600 }}>hayır.</span>
+        </Satir>
+        <Telefon ekran="karsilama" w={560} x={260} y={860} don={-3} />
+      </>
+    ),
+    () => (
+      <>
+        <Ust etiket="BAŞLA · 2" />
+        <Baslik top={400} size={104}>
+          İki yol var.
+        </Baslik>
+        <Kart top={560} h={400}>
+          <KartAd>Misafir olarak devam et</KartAd>
+          <div style={{ position: "absolute", left: 52, right: 50, top: 130, ...govde(42) }}>Girişsiz başlarsın; ilerlemen bu cihazda tutulur. Uygulamanın her şeyi açık.</div>
+        </Kart>
+        <Kart top={990} h={470}>
+          <KartAd>Apple ya da Google ile</KartAd>
+          <div style={{ position: "absolute", left: 52, right: 50, top: 130, ...govde(42) }}>Hesap açarsan iPad'inde ya da yeni telefonunda kaldığın yerden devam edersin.</div>
+          <div style={{ position: "absolute", left: 52, right: 50, top: 330, ...govde(32, M.mor600) }}>Hesap açmak için 13 yaşında olmalısın.</div>
+        </Kart>
+        <Satir top={1500} size={36}>
+          Sonra açmak istersen: Ayarlar › Hesap.
+        </Satir>
+      </>
+    ),
+    ({ yer }) => (
+      <>
+        <Ust etiket="BAŞLA · 2" />
+        <Baslik top={400} size={112}>
+          İndir,
+          <br />
+          hemen başla.
+        </Baslik>
+        <Magaza y={700} takip={false} />
+        <Yer top={850} h={150} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
+        <Telefon ekran="tanitim-hazir" w={500} x={290} y={1060} don={3} />
+      </>
+    ),
+  ],
+  /** 11 Aralık, mini ders (Kolay hatırla: Sol anahtarı) + test; cevap üçüncü karede */
+  hatirla: [
+    () => (
+      <>
+        <Ust etiket="KOLAY HATIRLA" />
+        <Baslik top={380} size={96}>
+          Çizgideki notaları
+          <br />
+          <span style={{ color: M.mor400 }}>tek cümleyle</span> ezberle.
+        </Baslik>
+        <Kart top={660} h={640}>
+          <KartAd>Sol anahtarı · çizgiler</KartAd>
+          <div style={{ position: "absolute", left: 52, right: 40, top: 116, ...yaz(54, M.text, { letterSpacing: "-0.01em", lineHeight: 1.2 }) }}>
+            {[["Mi", "safir"], ["Sol", "a"], ["Si", "lgiyi"], ["Re", "çele"], ["F", "ırlattı"]].map(([a, b], i) => (
+              <span key={i}>
+                <span style={{ color: M.mor600 }}>{a}</span>
+                <span style={{ fontWeight: 600, color: M.ikincil }}>{b}</span>{" "}
+              </span>
+            ))}
+          </div>
+          <Porte x={50} y={300} w={880} sp={40} anahtar="sol" adlar />
+        </Kart>
+        <Satir top={1340} size={42}>
+          Alttan yukarı, her kelime bir çizgi: Mi, Sol, Si, Re, Fa.
+        </Satir>
+      </>
+    ),
+    ({ yer }) => (
+      <>
+        <Ust etiket="ŞİMDİ SEN DENE" />
+        <Baslik top={400} size={112}>
+          Bu çizgideki
+          <br />
+          nota hangisi?
+        </Baslik>
+        <Kart top={700} h={560}>
+          <NotaPorte x={60} y={40} w={840} sp={64} anahtar="sol" basamak={6} />
+        </Kart>
+        <Yer top={1300} h={240} yazi="TEST ÇIKARTMASI: Mi / Si / Re (doğru: Re)" goster={yer} />
+      </>
+    ),
+    ({ yer }) => (
+      <>
+        <Ust etiket="CEVAP" />
+        <Baslik top={400} size={130}>
+          Cevap: <span style={{ color: M.amberYazi }}>Re.</span>
+        </Baslik>
+        <Kart top={620} h={560}>
+          <NotaPorte x={60} y={40} w={840} sp={64} anahtar="sol" basamak={6} renk={M.amberYazi} />
+        </Kart>
+        <Satir top={1220} size={44}>
+          Alttan dördüncü çizgi: <span style={{ color: M.mor600 }}>Re</span>çele, yani Re.
+        </Satir>
+        <Satir top={1340} size={38}>
+          Bu kart Solfado'da, Çalış bölümünde.
+        </Satir>
+        <Yer top={1450} h={140} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
+      </>
+    ),
+  ],
+  /** 12 Aralık, öğretici (öne çıkan: Başla): İlk gün ne yapmalıyım? Ekranlar tanıtımdan, metinler uygulamadan */
+  ilkgun: [
+    () => (
+      <>
+        <Ust etiket="BAŞLA · 3" />
+        <Baslik top={400} size={120}>
+          İlk gün ne
+          <br />
+          yapmalıyım?
+        </Baslik>
+        <Satir top={680} size={56}>
+          Üç adımda başla.
+        </Satir>
+        <Telefon ekran="tanitim-deneme" w={560} x={260} y={860} don={-3} />
+      </>
+    ),
+    ...[
+      ["ADIM 1", "Kendini tanıt.", "Hangi anahtarı okuduğunu ve piyanoda nerede olduğunu seç. Sorular buna göre gelir.", "tanitim-ayarlar"],
+      ["ADIM 2", "Günlük hedefini seç.", "10, 20 ya da 30 soru. Hedefini tamamladığın her gün serin 1 artar.", "ana"],
+    ].map(([etiket, baslik, satir, ekran]) => () => (
+      <>
+        <Ust etiket="BAŞLA · 3" />
+        <div style={{ position: "absolute", left: 72, top: 400, ...mono(30, M.amberYazi) }}>{etiket}</div>
+        <Baslik top={450} size={100}>
+          {baslik}
+        </Baslik>
+        <Satir top={590} size={42}>
+          {satir}
+        </Satir>
+        <Telefon ekran={ekran} w={560} x={260} y={880} don={3} />
+      </>
+    )),
+    ({ yer }) => (
+      <>
+        <Ust etiket="BAŞLA · 3" />
+        <div style={{ position: "absolute", left: 72, top: 400, ...mono(30, M.amberYazi) }}>ADIM 3</div>
+        <Baslik top={450} size={100}>
+          İlk turunu çöz.
+        </Baslik>
+        <Satir top={590} size={42}>
+          Günde 10 soru yeter. Doğru cevapladıkça yeni sorular açılır.
+        </Satir>
+        <Magaza y={800} takip={false} />
+        <Yer top={950} h={150} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
+        <Telefon ekran="pratik" w={500} x={290} y={1160} don={-3} />
       </>
     ),
   ],
