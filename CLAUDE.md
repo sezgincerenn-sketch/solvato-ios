@@ -43,6 +43,10 @@ Claude Code'un bu repoda nasıl çalışacağı. Kodun yapısı `README.md`'de, 
   `main`e gönderince GitHub Actions görüntüleri, performans tablosunu ve erişilebilirlik denetimini `ekranlar` dalına
   koyar (seçim `ios-native/ui-testleri.txt`, yalnız değişen ekranların testleri). TestFlight: GitHub Actions
   `testflight.yml` (`mcp__github__actions_run_trigger`, ref `main`). Codemagic kullanılmaz.
+- **App Store'da yayında olan derleme: 2045** (1.0, commit `b6dae6b`, 3 Aralık; Ceren, 9 Aralık). Sonraki
+  derlemeler (2046 = 1.0.1 kullanım verisi, 2047…) yalnız TestFlight'ta. Yayındaki sürümün davranışını sorarken,
+  hata ararken ya da "kullanıcılar ne görüyor" derken 2045'e bak (`git show b6dae6b:…`); yeni sürüm mağazaya
+  gönderilince bu satırı güncelle.
 - Bir özellik bitince main'e göndermeden önce **`inceleyici`** ajanına dokümana göre inceletebilirsin; yalnız doğruluk
   bulgularını düzelt.
 - Kanıtla konuş: "geçti" deme, komutu ve sonucunu ya da ekran görüntüsünü göster.
