@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 # Performans tablosu (0.8, docs/ozellikler/erisilebilirlik-ipad.md §4): PerformanceTests'in xcodebuild çıktısındaki
-# "measured [ad, birim] average: değer" satırlarını okur, ölçümü sınırla karşılaştırır, `ekranlar` dalındaki
+# "measured [ad, birim] average: değer … values: [...]" satırlarını okur, ölçümü sınırla karşılaştırır, `ekranlar` dalındaki
 # performans.md'ye en üste bir satır ekler (eski satırlar korunur). Sınır aşıldıysa ikinci çıktı dosyasına not yazar,
 # iş sonunda kırmızı olur (.github/workflows/native-ekranlar.yml).
+# Ölçüm, denemelerin ortancasıdır (ortadaki değer; Ceren, 9 Aralık): bulut simülatörü beş denemeden birinde
+# takılıp 30 sn'yi aşabiliyor, ortalama bu tek denemeyle sınırı geçiyordu. Değerler yoksa ortalama kullanılır.
 #   python3 scripts/native-performans.py <xcodebuild günlüğü> <eski performans.md|-> <yeni performans.md> <aşım dosyası> <commit>
 import datetime
 import re
@@ -17,7 +19,21 @@ METRICS = [
     ("testBellekTur", "Memory Peak Physical", "Bellek (tur, tepe)", lambda v, u: v / 1024 if "kB" in u else v, "MB", 150),
     # Kaydırmada takılan kare oranı simülatörde gelmiyor (27 Kasım); cihazda elle bakılır
 ]
-LINE = re.compile(r"Test Case '-\[\S+ (\w+)\]' measured \[([^,\]]+), ([^\]]+)\] average: ([0-9.]+)")
+LINE = re.compile(
+    r"Test Case '-\[\S+ (\w+)\]' measured \[([^,\]]+), ([^\]]+)\] average: ([0-9.]+)(?:.*?values: \[([^\]]*)\])?"
+)
+
+
+def median(average: str, values: str) -> float:
+    """Denemelerin ortancası; değer listesi okunamazsa ortalama"""
+    try:
+        xs = sorted(float(x) for x in values.split(","))
+    except ValueError:
+        xs = []
+    if not xs:
+        return float(average)
+    mid = len(xs) // 2
+    return xs[mid] if len(xs) % 2 else (xs[mid - 1] + xs[mid]) / 2
 
 
 def fmt(v: float, unit: str) -> str:
@@ -30,10 +46,11 @@ def main() -> int:
     log, old, new, flag, commit = sys.argv[1:6]
     text = Path(log).read_text(encoding="utf-8", errors="replace") if Path(log).exists() else ""
     found: dict[str, tuple[float, str]] = {}
-    for test, label, unit, value in LINE.findall(text):
+    for test, label, unit, average, values in LINE.findall(text):
+        value = median(average, values)
         for t, key, title, conv, u, limit in METRICS:
             if t == test and key.lower() in label.lower():
-                found[title] = (conv(float(value), unit), u)
+                found[title] = (conv(value, unit), u)
     rows_old = []
     if old != "-" and Path(old).exists():
         rows_old = [l for l in Path(old).read_text(encoding="utf-8").splitlines() if l.startswith("| 20")]
@@ -61,7 +78,8 @@ def main() -> int:
         "# Native performans ölçümleri",
         "",
         "GitHub Actions her `ios-native` gönderiminde iPhone simülatöründe ölçer (SolvatoUITests/PerformanceTests).",
-        "En yeni ölçüm en üstte; 🔴 sınırı aşan değer (iş kırmızı olur). Sınırlar: docs/ozellikler/erisilebilirlik-ipad.md.",
+        "En yeni ölçüm en üstte; değer denemelerin ortancası (9 Aralık'tan önce ortalama). 🔴 sınırı aşan değer (iş kırmızı",
+        "olur). Sınırlar: docs/ozellikler/erisilebilirlik-ipad.md.",
         "Uygulama boyutu TestFlight koşusunun özetinde; kaydırma takılması ve Ritmi Tut dokunuş gecikmesi cihazda elle ölçülür.",
         "",
         head,

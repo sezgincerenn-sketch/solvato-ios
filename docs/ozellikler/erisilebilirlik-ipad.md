@@ -65,7 +65,8 @@ aynı kalır. Değişiklikler yalnız bu ayarlar açıkken görünür (bilinçli
 ### 4. Performans (her derlemede otomatik)
 
 GitHub Actions her `main` gönderiminde simülatörde ölçer; sonuçlar `ekranlar` dalında `performans.md` tablosunda
-(tarih, commit, değer, sınır). Sınır aşılırsa iş kırmızı olur ve tabloda işaretlenir; TestFlight yine elle başlatılır.
+(tarih, commit, değer, sınır). Değer, denemelerin ortancasıdır (ortadaki değer; 9 Aralık'tan önce ortalamaydı ve
+simülatörün tek bir takılması sonucu bozuyordu; Ceren, 9 Aralık). Sınır aşılırsa iş kırmızı olur ve tabloda işaretlenir; TestFlight yine elle başlatılır.
 
 | Ölçüm                                 | Sınır (simülatörde)          |
 | ------------------------------------- | ---------------------------- |
