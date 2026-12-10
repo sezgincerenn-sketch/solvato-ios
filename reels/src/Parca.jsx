@@ -1,17 +1,20 @@
 // "Haftanın parçası" serisi (Reels, 1080×1920, her Cumartesi): Ceren'in çaldığı parça, yüz görünmeden ellere kırpılmış
-// video (public/parca/parca-<no>.mp4, ses videonun kendisi). Üstte seri adı, altta kısa satır; son 4 sn'de Solfado
-// kapanışı. Parçanın adı ve bestecisi ekranda değil, açıklamada (Ceren'in isteği). 10 Aralık.
+// video (public/parca/parca-<no>.mp4, ses videonun kendisi). Parça baştan sona çalınır (Ceren'in isteği); video bitince
+// son kare 4 sn durur ve Solfado kapanışı gelir. Üstte seri adı, altta kısa satır. Parçanın adı ve bestecisi ekranda değil, açıklamada (Ceren'in isteği). 10 Aralık.
 import React from "react"
 import { AbsoluteFill, OffthreadVideo, interpolate, staticFile, useCurrentFrame } from "remotion"
 import { M, cl, yaz, mono, govde, Kabuk } from "./Lansman.jsx"
 import { Marka, Magaza } from "./Ozet.jsx"
 import { yay } from "./Hafta.jsx"
 
-export const PARCA_SURE = 27 * 30
-const KAPANIS_AN = 23 * 30
+// Parça başına: sure = videonun toplam kare sayısı (son kare 4 sn uzatılmış), kapanis = kapanışın başladığı kare
+// (son akorun sönümü). Yeni parça eklenince buraya bir satır.
+export const PARCALAR = { 1: { sure: 4212, kapanis: 3990 } }
+export const parcaSure = ({ props }) => ({ durationInFrames: PARCALAR[props.no].sure })
 
 export const ParcaReels = ({ no = 1 }) => {
   const f = useCurrentFrame()
+  const KAPANIS_AN = PARCALAR[no].kapanis
   const o = (a, b = 10) => interpolate(f, [a, a + b], [0, 1], cl)
   const son = o(KAPANIS_AN, 14)
   return (
