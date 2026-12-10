@@ -77,7 +77,7 @@ h2 small{font-weight:500;font-size:16px;color:var(--ink2);margin-left:8px}
 
 <header class="band ust"><div class="wrap">
   <div class="bas">
-    <div><h1>Paylaşım takvimi</h1><p class="alt">7 Aralık – 17 Ocak · günde bir Story; her Cuma "Kaç tane bildin?", her Cumartesi "Haftanın parçası", Pazartesileri ritim ya da ekran kaydı Reels'i, haftada iki post.</p></div>
+    <div><h1>Paylaşım takvimi</h1><p class="alt">7 Aralık – 17 Ocak · günde bir Story; her Cuma "Kaç tane bildin?", ayda bir "Ayın parçası", Pazartesileri ritim ya da ekran kaydı Reels'i, haftada iki post.</p></div>
     <div class="sayac"><b id="sayi">0/0</b><span>paylaşıldı</span></div>
   </div>
   <div class="halkalar" id="halkalar" aria-label="Öne çıkan hikâyeler"></div>
@@ -166,7 +166,7 @@ const SERILER = [
   ["Bunu biliyor muydun?","Post · iki haftada bir","Merak uyandıran, doğruluğu kontrol edilmiş müzik bilgisi; kaydırmalı, son kare uygulamaya bağlanır."],
   ["Neden piyano?","Post · iki haftada bir","Piyano çalmanın ve müzik öğrenmenin kazandırdıkları; sayı ve araştırma uydurmadan, sade cümlelerle."],
   ["Kaydet","Post · ayda 2","Derste işe yarayan tek bakışta kartlar: nota değerleri, majör ve minör. \"Kaydet\" çağrısıyla."],
-  ["Haftanın parçası","Reels · her Cumartesi","Ceren'in çaldığı bir parça, yüz görünmeden ellerden. Üstte parçanın adı, bestecisi ve seviyesi; son 3 sn \"Bu parçayı çalmak için önce notaları okumak gerek. Solfado'da her gün birkaç dakika.\" Video en geç Perşembe gönderilir."],
+  ["Ayın parçası","Reels · ayda bir (Cumartesi)","Ceren'in çaldığı bir parça baştan sona, yüz görünmeden ellerden. Parçanın adı ve bestecisi açıklamada; sonda \"Bu parçayı çalmak için önce notaları okumak gerek. Solfado'da her gün birkaç dakika.\" Videolar Drive klasöründe."],
   ["Kolay hatırla","Story · mini ders","Uygulamadaki Çalış kartları: 1–2 karede konu, \"Şimdi sen dene\" sorusu, cevap sonraki karede."]
 ]
 const POST = {
@@ -194,11 +194,8 @@ const REELS = {
   "2027-01-11":["ritim-3","Ritimle oku","#3 Terazi ve sen oku","Te-ra-zi = onaltılık + sekizlik + onaltılık (ortadaki hece uzun, senkoplu). Sonra altı kelimeden kurulmuş iki ölçü önce sessiz bekler (\"Kendin oku\"), ardından metronomla doğrusu.","\"Bu iki ölçüyü ilk seferde okuyabilir misin?\"","\"Yorumda kendi şehrinle bir ritim yaz.\""],
   "2027-01-13":["ekran-3","Ekrandan","#3 Akor düellosu","Aynı telefonda iki kişi: ekran kaydı, kim önce bulacak.","\"Aynı telefonda iki kişi, tek kazanan.\"","\"Akor düellosu Solfado'da. Kimi davet ediyorsun?\""],
   "2027-01-15":["bildin-5","Kaç tane bildin?","#5 Müzik terimleri","Allegro, Rallentando, Forte… 5 terim, 3 şık; 3 sn bekleme, cevap arkasından.","\"Bu terimlerin hepsini bilen müzisyendir.\"","\"Kaç tane bildin? Müzik Terimleri kartları Solfado'da.\""],
-  "2026-12-19":["parca-1","Haftanın parçası","#1","Parça: Ceren seçer (eski besteciler ya da halk ezgisi, telif sorunu olmasın). En güzel 20–30 sn; üstte ad, besteci, seviye.","İlk saniyede ellerin ve ilk akor; yazı: \"Haftanın parçası\"","\"Bu parçayı çalmak için önce notaları okumak gerek. Solfado'da her gün birkaç dakika.\""],
-  "2026-12-26":["parca-2","Haftanın parçası","#2","Parça: Ceren seçer (eski besteciler ya da halk ezgisi, telif sorunu olmasın). En güzel 20–30 sn; üstte ad, besteci, seviye.","İlk saniyede ellerin ve ilk akor; yazı: \"Haftanın parçası\"","\"Bu parçayı çalmak için önce notaları okumak gerek. Solfado'da her gün birkaç dakika.\""],
-  "2027-01-02":["parca-3","Haftanın parçası","#3","Parça: Ceren seçer (eski besteciler ya da halk ezgisi, telif sorunu olmasın). En güzel 20–30 sn; üstte ad, besteci, seviye.","İlk saniyede ellerin ve ilk akor; yazı: \"Haftanın parçası\"","\"Bu parçayı çalmak için önce notaları okumak gerek. Solfado'da her gün birkaç dakika.\""],
-  "2027-01-09":["parca-4","Haftanın parçası","#4","Parça: Ceren seçer (eski besteciler ya da halk ezgisi, telif sorunu olmasın). En güzel 20–30 sn; üstte ad, besteci, seviye.","İlk saniyede ellerin ve ilk akor; yazı: \"Haftanın parçası\"","\"Bu parçayı çalmak için önce notaları okumak gerek. Solfado'da her gün birkaç dakika.\""],
-  "2027-01-16":["parca-5","Haftanın parçası","#5","Parça: Ceren seçer (eski besteciler ya da halk ezgisi, telif sorunu olmasın). En güzel 20–30 sn; üstte ad, besteci, seviye.","İlk saniyede ellerin ve ilk akor; yazı: \"Haftanın parçası\"","\"Bu parçayı çalmak için önce notaları okumak gerek. Solfado'da her gün birkaç dakika.\""]
+  "2026-12-19":["parca-1","Ayın parçası","#1","Ceren'in çaldığı parça baştan sona, yüz görünmeden ellerden. Parçanın adı ve bestecisi açıklamada (Ceren yazar).","İlk saniyede ellerin ve ilk akor; yazı: \"Ayın parçası\"","\"Bu parçayı çalmak için önce notaları okumak gerek. Solfado'da her gün birkaç dakika.\""],
+  "2027-01-16":["parca-5","Ayın parçası","#2","Ceren'in çaldığı parça baştan sona, yüz görünmeden ellerden. Parçanın adı ve bestecisi açıklamada (Ceren yazar).","İlk saniyede ellerin ve ilk akor; yazı: \"Ayın parçası\"","\"Bu parçayı çalmak için önce notaları okumak gerek. Solfado'da her gün birkaç dakika.\""]
 }
 const GUNAD = ["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"]
 const AY = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"]
