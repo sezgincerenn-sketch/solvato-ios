@@ -83,18 +83,60 @@ Play'e gönderilen her paket bu anahtarla imzalanır. Bilgisayar gerekmez; GitHu
 
 Play Console → **Büyüme › Mağazada görünme › Ana mağaza girişi**:
 
-| Alan                            | Yaz / yükle                                                                                                                                  |
-| ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Uygulama adı                    | Solfado: Nota Okuma                                                                                                                          |
-| Kısa açıklama                   | Piyano için nota okuma pratiği: porte, ritim, akor ve kulak. Reklamsız. (71/80)                                                              |
-| Tam açıklama                    | App Store'daki açıklamanın aynısı; "iPhone ve iPad" geçen yerleri "telefon ve tablet" yap. Apple ile girişten söz ediyorsa "Google ile" yap. |
-| Uygulama simgesi                | `solvato-android` › `magaza/play-simge.png` (512×512)                                                                                        |
-| Öne çıkan görsel                | `magaza/one-cikan.png` (1024×500)                                                                                                            |
-| Telefon ekran görüntüleri       | `magaza/telefon/` içindeki 9 dosya, sırayla (1–9)                                                                                            |
-| 10 inç tablet ekran görüntüleri | `magaza/tablet/` içindeki 9 dosya. 7 inç tablet için de aynıları yüklenebilir                                                                |
+| Alan                            | Yaz / yükle                                                                                                       |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Uygulama adı                    | Solfado: Nota Okuma                                                                                               |
+| Kısa açıklama                   | Nota okuma, ritim, kulak ve akor pratiği; her gün birkaç dakikalık turlarla. (76/80, App Store tanıtım metninden) |
+| Tam açıklama                    | Aşağıdaki "Tam açıklama" metni (App Store açıklamasının Android karşılığı; anahtar kelimeler içinde)              |
+| Uygulama simgesi                | `solvato-android` › `magaza/play-simge.png` (512×512)                                                             |
+| Öne çıkan görsel                | `magaza/one-cikan.png` (1024×500)                                                                                 |
+| Telefon ekran görüntüleri       | `magaza/telefon/` içindeki 9 dosya, sırayla (1–9)                                                                 |
+| 10 inç tablet ekran görüntüleri | `magaza/tablet/` içindeki 9 dosya. 7 inç tablet için de aynıları yüklenebilir                                     |
 
-Dosyaları GitHub'da açıp **Download raw** ile telefona indirebilirsin. App Store açıklamasını Claude'a yapıştırırsan
-Android için düzenleyip karakter sınırına (4000) göre kontrol eder.
+### Tam açıklama
+
+Play'de anahtar kelime kutusu yok; App Store'daki kelimeler (nota, okuma, piyano, solfej, ritim, müzik, teori, porte,
+sol anahtarı, fa anahtarı, kulak, akor, deşifre, ders) metnin içinde. Ceren, 9 Aralık. Yalnız uygulamada olan
+özellikler yazılır; "çocuklar için" denmez.
+
+```text
+Solfado, piyano öğrencileri için nota okuma, ritim, kulak ve akor pratiği. Her gün birkaç dakikalık, 10 soruluk turlarla porteyi okumayı alışkanlık hâline getir: öğretmeninle birlikte çalış, zorlandığın notaları tekrar et, serini koru. Dersin yerini almaz, derse hazırlanmanı kolaylaştırır.
+
+NE ÇALIŞIRSIN
+• Sol anahtarı ve fa anahtarı notaları: porteye bak, piyanoda tuşu bul
+• Diyez ve bemol, ek çizgiler
+• Ritim ve ölçü: nota değerleri, sus işaretleri, noktalı notalar
+• Ritmi Tut: metronomla dinle, ritmi dokunarak çal
+• Akorlar: majör ve minör akorları tanı, tuşlarını bas
+• Kulak: duyduğun notayı ve akoru bul
+• Müzik terimleri: dinamikler, tempo, artikülasyon
+• Nota yazımı
+
+ADIM ADIM ÖĞREN
+Öğren sekmesinde notalardan akorlara kısa dersler var. Başlangıç, Orta ve İleri seviyeler; seviyen yükseldikçe yeni sorular açılır. Deşifre becerin her turla biraz daha hızlanır.
+
+İLERLEMENİ GÖR
+Günlük hedef, seri, XP ve 15 ünvan. İlerleme sayfasında doğruluk oranın, zorlandığın notalar ve haftalık özetin var.
+
+OYUNLAR
+• Günün meydan okuması: herkese aynı 10 soru
+• Arkadaşına meydan oku: kodu gönder, aynı soruları o da çözsün
+• Akor düellosu: iki kişi tek telefonda, akoru ilk bulan kazanır
+
+ÖĞRETMENİNLE BİRLİKTE
+Öğretmenin hangi notaları ve hangi seviyede çalışacağını bir kodla gönderir; kodu girince uygulama o ayarlarla kurulur. Haftalık raporunu tek dokunuşla öğretmenine gönderebilirsin.
+
+VE DAHA FAZLASI
+• Günlük hatırlatıcı ve ana ekran widget'ı
+• Telefon ve tablette çalışır; koyu ve açık tema
+• İnternet olmadan çalışır
+• Hesap gerekmez; istersen Google ile hesap açıp ilerlemeni cihazların arasında taşırsın
+• Reklam yok, ücretsiz
+
+Solfado ile müzik teorisi ve solfej pratiği her gün birkaç dakika.
+```
+
+Dosyaları GitHub'da açıp **Download raw** ile telefona indirebilirsin.
 
 **Kategori** (Mağaza ayarları): Eğitim. **İletişim e-postası**: App Store'daki destek e-postası. **Web sitesi**:
 `https://sezgincerenn-sketch.github.io/solvato-ios/destek/`.
