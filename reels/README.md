@@ -114,6 +114,13 @@ profil bağlantısı App Store'a gidiyor. 2–3 gün sonra 8 karelik kaydırmal�
 | Gelibolu | 4 onaltılık                      | Dört eşit, hızlı (Ge-li-bo-lu)          |
 | Terazi   | onaltılık + sekizlik + onaltılık | Ortadaki hece uzun, senkoplu (Te-ra-zi) |
 
+## Haftanın parçası (Ceren'in videoları, 10 Aralık)
+
+- Ceren videoları Google Drive klasörüne atar, linki sohbete yapıştırır (ortam Drive'a izinli). İndirme:
+  `drive.usercontent.google.com/download?id=<id>&export=download&confirm=t`; klasördeki kimlikler klasör sayfasından.
+- Videolarda yüz görünür: ellere kırpılır (`ffmpeg crop=1080:760:0:<y>`), `public/parca/parca-<no>.mp4` olarak
+  kaydedilir (repoya girmez), `src/Parca.jsx` ile çizilir. Parçanın adı ekranda değil, açıklamada (Ceren yazar).
+
 ## Araçlar
 
 | Araç                     | Ne için                                       | Not                                                    |
