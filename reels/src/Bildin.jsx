@@ -1,10 +1,11 @@
 // "Kaç tane bildin?" serisi (Reels, 1080×1920, açık tema, her Cuma): açılış, 5 soru (her biri 3 sn bekler, cevap hemen
 // arkasından), kapanış. Soru metni uygulamanın soru bankasıyla aynı ("Bu nota hangisi?"). Müzik ses/bildin.py; zamanlar
-// aynı (120 BPM, vuruş 15 kare). Porte çizimi `NotaPorte` günlük Story'lerde de kullanılır. 10 Aralık.
+// aynı (120 BPM, vuruş 15 kare). Porte çizimi `NotaPorte` günlük Story'lerde de kullanılır. 10 Aralık; 11 Aralık: logo yalnız
+// kapanışta, her karede sağ üstte @solfadoapp, kapakta logo yok.
 import React from "react"
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion"
-import { M, cl, yaz, mono, govde, Kabuk, Logo, Ad } from "./Lansman.jsx"
-import { Marka, Magaza } from "./Ozet.jsx"
+import { M, cl, yaz, mono, govde, Kabuk, Logo, Ad, Imza } from "./Lansman.jsx"
+import { Magaza } from "./Ozet.jsx"
 import { Glif, yay, nabiz } from "./Hafta.jsx"
 
 /** Beş çizgili porte ve tek nota. `basamak`: alt çizgiden yarım aralık sayısı (Sol anahtarında Mi4 = 0, Fa anahtarında Sol2 = 0) */
@@ -47,8 +48,7 @@ const Giris = () => {
   const g = (an) => ({ opacity: Math.min(1, yay(f, an) * 1.5), transform: `translateY(${(1 - yay(f, an)) * 50}px)` })
   return (
     <AbsoluteFill>
-      <Marka x={70} y={200} />
-      <div style={{ position: "absolute", left: 70, top: 300, ...mono(30) }}>KAÇ TANE BİLDİN? · #1 NOTA</div>
+      <div style={{ position: "absolute", left: 70, top: 222, ...mono(28) }}>KAÇ TANE BİLDİN? · #1</div>
       <div style={{ position: "absolute", left: 64, top: 560, ...yaz(170), ...g(2) }}>5 nota.</div>
       <div style={{ position: "absolute", left: 64, top: 740, ...yaz(170, M.mor400), ...g(17) }}>3 saniye.</div>
       <div style={{ position: "absolute", left: 70, top: 980, right: 80, ...govde(64), ...g(32) }}>Kaç tanesini bilirsin?</div>
@@ -66,8 +66,7 @@ const Soru = ({ s, no }) => {
   const sn = (f - BEKLE) % 30
   return (
     <AbsoluteFill>
-      <Marka x={70} y={200} />
-      <div style={{ position: "absolute", right: 70, top: 232, ...mono(30) }}>{no}/5</div>
+      <div style={{ position: "absolute", left: 70, top: 222, ...mono(28) }}>KAÇ TANE BİLDİN? · {no}/5</div>
       <div style={{ position: "absolute", left: 70, top: 400, ...mono(30, M.ikincil) }}>{s.anahtar === "sol" ? "SOL ANAHTARI" : "FA ANAHTARI"}</div>
       <div style={{ position: "absolute", left: 66, top: 450, ...yaz(104) }}>Bu nota hangisi?</div>
       <div style={{ position: "absolute", left: 50, right: 50, top: 640, height: 560, borderRadius: 56, background: M.hap, boxShadow: "0 30px 70px rgba(46,16,101,.12), 0 0 0 2px rgba(124,58,237,.14)" }}>
@@ -131,6 +130,7 @@ export const BildinReels = ({ ses = true }) => (
     <Sequence from={GIRIS + SORULAR.length * SORU}>
       <Kapanis />
     </Sequence>
+    <Imza />
     {ses && <Audio src={staticFile("bildin/nota.wav")} />}
   </Kabuk>
 )
@@ -138,7 +138,6 @@ export const BildinReels = ({ ses = true }) => (
 /** Kapak (Reels ızgarasında görünen kare): seri adı ve ilk soru */
 export const BildinKapak = () => (
   <Kabuk>
-    <Marka x={70} y={200} />
     <div style={{ position: "absolute", left: 64, top: 400, ...yaz(150) }}>
       Kaç tane
       <br />

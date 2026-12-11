@@ -45,6 +45,8 @@ kaydedilir, kurgu burada (Linux) yapılır.
   gibi duruyor. (1) Kapakta logo ve "Solfado" yazısı yok, yalnız kanca (soru, nota, konu). (2) Karelerin üstünde logo
   yerine küçük mono seri etiketi ("KAÇ TANE BİLDİN? · #2"). (3) Logo yalnız son karede, App Store rozetiyle bir kez.
   (4) Kapakta önemli her şey ortadaki 3:4 alanda (1080×1440, üstten ve alttan 240 px); profil ızgarası kırpıyor.
+- **İmza (11 Aralık, Ceren):** Reels ve kaydırmalı gönderilerde her karede sağ üstte küçük mono "@solfadoapp"
+  (`Imza`, `Lansman.jsx`). Alt kenar ve sağ kenar olmaz (Instagram açıklama ve düğmeleri). Story'de yok.
 - **Etiketler (11 Aralık):** en fazla 5, #solfado yok. Hep aynı 5'i kullanma; içeriğin serisine göre aşağıdaki
   gruptan seç (1 geniş, 3 konuya özel, 1 kitleye yönelik). Açıklama cümlesinde de konu kelimeleri geçsin ("nota
   okuma", "solfej"…); Instagram aramada açıklamaya da bakıyor.

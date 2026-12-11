@@ -26,6 +26,9 @@ export const Kabuk = ({ children }) => (
   </AbsoluteFill>
 )
 
+/** Hesap imzası: Reels ve kaydırmalı gönderilerde her karede sağ üstte (paylaşılınca, TikTok'a gidince kaynak belli
+ *  olsun; Ceren, 11 Aralık). Story'lerde yok: Instagram hesap adını zaten üstte gösteriyor. */
+export const Imza = ({ top = 222, right = 70 }) => <div style={{ position: "absolute", right, top, ...mono(28) }}>@solfadoapp</div>
 export const Logo = ({ x, y, boy = 150, s = 1 }) => <div style={{ position: "absolute", left: x, top: y, transform: `scale(${s})`, transformOrigin: "left center" }} dangerouslySetInnerHTML={{ __html: logoMark(boy) }} />
 export const Solfie = ({ x, y, boy = 360, poz = "cheer", style }) => <div style={{ position: "absolute", left: x, top: y, ...style }} dangerouslySetInnerHTML={{ __html: solfie(boy, poz) }} />
 export const Ad = ({ x, y, size }) => (
