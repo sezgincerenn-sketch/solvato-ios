@@ -252,7 +252,7 @@ const SERI = {
     ),
     ({ yer }) => (
       <>
-        <Ust etiket="CEVAP" />
+        <Ust etiket="CEVAP" marka />
         <Baslik top={400} size={130}>
           Cevap: <span style={{ color: M.amberYazi }}>Re.</span>
         </Baslik>
