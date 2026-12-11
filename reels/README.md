@@ -41,6 +41,20 @@ kaydedilir, kurgu burada (Linux) yapılır.
   ve etiketler her platform için ayrı yazılır (TikTok'ta daha kısa). App Store bağlantısında kanal etiketi
   (`ct=instagram`, `ct=tiktok`) kullanılır; hangi kanalın indirme getirdiği App Store Connect'te görülür. 4–6 hafta
   sonra bakılır.
+- **Etiketler (11 Aralık):** en fazla 5, #solfado yok. Hep aynı 5'i kullanma; içeriğin serisine göre aşağıdaki
+  gruptan seç (1 geniş, 3 konuya özel, 1 kitleye yönelik). Açıklama cümlesinde de konu kelimeleri geçsin ("nota
+  okuma", "solfej"…); Instagram aramada açıklamaya da bakıyor.
+
+| Seri                             | Etiketler                                                                  |
+| -------------------------------- | -------------------------------------------------------------------------- |
+| Kaç tane bildin? (nota soruları) | #notaokuma #solfej #müzikteorisi #müzikeğitimi #piyano                     |
+| Kulak / akor soruları            | #kulakeğitimi #akor #müzikteorisi #solfej #müzisyen                        |
+| Ritimle oku                      | #ritim #ritimeğitimi #notaokuma #müzikeğitimi #müzikoğretmeni              |
+| Ekrandan (uygulama kaydı)        | #müzikuygulaması #notaokuma #müzikeğitimi #solfej #piyanoçalışmak          |
+| Bunu biliyor muydun?             | #müzikbilgisi #müziktarihi #müzikteorisi #piyano #müzik                    |
+| Neden piyano?                    | #piyano #piyanodersi #müzikeğitimi #çocuklarvemüzik #müzik                 |
+| Öğretmen içerikleri              | #müzikoğretmeni #piyanoöğretmeni #müzikeğitimi #solfej #konservatuvar      |
+| Konservatuvar hazırlık           | #konservatuvar #konservatuvarahazırlık #solfej #müzikteorisi #kulakeğitimi |
 
 | Kalıp                | Süre     | Dil                         | Ne anlatır                                                                     |
 | -------------------- | -------- | --------------------------- | ------------------------------------------------------------------------------ |
