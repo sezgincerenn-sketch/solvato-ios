@@ -56,7 +56,8 @@ Play'e gönderilen her paket bu anahtarla imzalanır. Bilgisayar gerekmez; GitHu
 
 ## 5. Google ile giriş ve otomatik yükleme
 
-**a) Google ile giriş** (Android'deki "Google ile devam et" ve hesap silme sayfası için):
+**a) Google ile giriş** (Android'deki "Google ile devam et" ve hesap silme sayfası için). **Tamam, 11 Aralık:** web
+istemcisi uygulamaya, sunucuya ve siteye girildi.
 
 1. Play Console → **Test et ve yayınla › Kurulum › Uygulama imzalama** → "Uygulama imzalama anahtarı sertifikası"
    altındaki **SHA-1** satırını kopyala (gizli değil).
