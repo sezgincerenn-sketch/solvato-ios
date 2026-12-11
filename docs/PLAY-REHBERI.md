@@ -153,7 +153,9 @@ Play Console → **Politika › Uygulama içeriği**. Her bölüm için cevaplar
   küfür, uyuşturucu, kumar sorularının hepsine **Hayır**. "Kullanıcılar birbiriyle etkileşebilir ya da içerik
   paylaşabilir mi?" → **Hayır** (paylaşım telefonun kendi menüsüyle, uygulama içinde sohbet yok). "Konum paylaşılır mı"
   → Hayır. "Dijital satın alma" → Hayır. Beklenen sonuç: **3+ / Herkes**.
-- **Hedef kitle ve içerik:** karar birlikte verilecek (aşağıda "Karar bekleyen").
+- **Hedef kitle ve içerik:** yalnız **13–15, 16–17, 18+** (Ceren, 11 Aralık; App Store'da Kids seçilmediği gibi).
+  Aileler programına girilmez; uygulama yine herkese açık, "çocuklar için" diye tanıtılmaz.
+- **Oturum açma bilgileri (eski adı Uygulama erişimi):** Hayır, kısıtlanmış bölüm yok.
 - **Haber uygulaması:** Hayır. **Devlet uygulaması:** Hayır. **Finans, sağlık:** Hiçbiri.
 - **Veri güvenliği:** aşağıdaki tablo.
 
@@ -202,10 +204,3 @@ eklenirse ikisiyle birlikte güncellenir.
    düzelttin) kısa cevap; Claude taslak hazırlar.
 2. Onay gelince (birkaç gün) → **Üretim** → yeni sürüm → yayınla. İlk inceleme birkaç gün sürebilir.
 3. Yayınlanınca Claude'a sürüm kodunu söyle; "yayındaki derleme" notu Android için de tutulur.
-
-## Karar bekleyen
-
-- **Hedef kitle:** 13 yaş altı seçilirse uygulama Google'ın **Aileler** programına girer: ek inceleme ve kurallar
-  (uygulama bunlara uyuyor: reklam yok, üçüncü taraf kod yok, hesap 13+ ve yaş kapısı var). Seçmezsek uygulama yine
-  herkese açık olur ama "çocuklar için" diye tanıtılmaz (App Store'da da Kids seçilmedi). Bu adıma gelince birlikte
-  seçeriz.
