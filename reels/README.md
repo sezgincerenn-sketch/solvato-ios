@@ -41,6 +41,10 @@ kaydedilir, kurgu burada (Linux) yapılır.
   ve etiketler her platform için ayrı yazılır (TikTok'ta daha kısa). App Store bağlantısında kanal etiketi
   (`ct=instagram`, `ct=tiktok`) kullanılır; hangi kanalın indirme getirdiği App Store Connect'te görülür. 4–6 hafta
   sonra bakılır.
+- **Logo az (11 Aralık, Ceren):** profilin adı ve fotoğrafı zaten Solfado diyor; ızgarada her karede logo reklam panosu
+  gibi duruyor. (1) Kapakta logo ve "Solfado" yazısı yok, yalnız kanca (soru, nota, konu). (2) Karelerin üstünde logo
+  yerine küçük mono seri etiketi ("KAÇ TANE BİLDİN? · #2"). (3) Logo yalnız son karede, App Store rozetiyle bir kez.
+  (4) Kapakta önemli her şey ortadaki 3:4 alanda (1080×1440, üstten ve alttan 240 px); profil ızgarası kırpıyor.
 - **Etiketler (11 Aralık):** en fazla 5, #solfado yok. Hep aynı 5'i kullanma; içeriğin serisine göre aşağıdaki
   gruptan seç (1 geniş, 3 konuya özel, 1 kitleye yönelik). Açıklama cümlesinde de konu kelimeleri geçsin ("nota
   okuma", "solfej"…); Instagram aramada açıklamaya da bakıyor.

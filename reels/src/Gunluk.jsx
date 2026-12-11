@@ -8,13 +8,17 @@ import { Marka, Magaza } from "./Ozet.jsx"
 import { Glif } from "./Hafta.jsx"
 import { NotaPorte } from "./Bildin.jsx"
 
-/** Üstte marka ve küçük etiket (öne çıkan grup ya da çıkartma türü) */
-const Ust = ({ etiket }) => (
-  <>
-    <Marka x={70} y={230} />
-    <div style={{ position: "absolute", right: 70, top: 262, ...mono(26) }}>{etiket}</div>
-  </>
-)
+/** Üstte küçük seri etiketi (öne çıkan grup ya da çıkartma türü). Logo yalnız son karede (`marka`): profil zaten
+ *  Solfado diyor, her karede logo reklam panosu gibi duruyor (Ceren, 11 Aralık). */
+const Ust = ({ etiket, marka = false }) =>
+  marka ? (
+    <>
+      <Marka x={70} y={230} />
+      <div style={{ position: "absolute", right: 70, top: 262, ...mono(26) }}>{etiket}</div>
+    </>
+  ) : (
+    <div style={{ position: "absolute", left: 72, top: 262, ...mono(28) }}>{etiket}</div>
+  )
 const Baslik = ({ top, size = 120, children }) => <div style={{ position: "absolute", left: 66, right: 66, top, ...yaz(size) }}>{children}</div>
 const Satir = ({ top, size = 46, children }) => <div style={{ position: "absolute", left: 72, right: 90, top, ...govde(size) }}>{children}</div>
 
@@ -299,7 +303,7 @@ const SERI = {
     )),
     ({ yer }) => (
       <>
-        <Ust etiket="BAŞLA · 3" />
+        <Ust etiket="BAŞLA · 3" marka />
         <div style={{ position: "absolute", left: 72, top: 400, ...mono(30, M.amberYazi) }}>ADIM 3</div>
         <Baslik top={450} size={100}>
           İlk turunu çöz.
