@@ -193,7 +193,7 @@ eklenirse ikisiyle birlikte güncellenir.
 ## 8. Kapalı test (uygulama bitince)
 
 **Durum, 12 Aralık:** Alpha kanalı açıldı (Türkiye, liste "Android test", sürüm 2002). Mağaza bilgileri ve beyanlarla
-birlikte ilk incelemeye gönderildi. Taslak uygulamalarda ilk inceleme kapalı test sürümüyle yapılıyor; dahili test
+birlikte ilk incelemeye gönderildi; aynı gün onaylandı ve kapalı test yayında (geçici ad kalktı). Taslak uygulamalarda ilk inceleme kapalı test sürümüyle yapılıyor; dahili test
 incelenmez. Onaydan sonra katılma bağlantısı (Alpha › Test kullanıcıları) testçilere gönderilir; 14 gün, 12. testçi
 katıldığı günden sayılır.
 
