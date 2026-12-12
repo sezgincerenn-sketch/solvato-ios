@@ -144,7 +144,9 @@ Dosyaları GitHub'da açıp **Download raw** ile telefona indirebilirsin.
 
 ## 7. Uygulama içeriği
 
-Play Console → **Politika › Uygulama içeriği**. Her bölüm için cevaplar:
+Play Console → **Politika › Uygulama içeriği**. Her bölüm için cevaplar. **Tamam, 12 Aralık:** 10 beyanın hepsi
+tamamlandı (reklam kimliği Hayır, sağlık/finans/resmi kurum yok, kategori Eğitim, etiketler Eğitim · Müzik aleti · Müzik
+ve ses).
 
 - **Gizlilik politikası:** `https://sezgincerenn-sketch.github.io/solvato-ios/gizlilik/`
 - **Uygulama erişimi:** "Tüm işlevler özel erişim gerektirmez" (Misafir olarak her şey açık).
@@ -189,6 +191,11 @@ Bu tablo iOS gizlilik beyanının ve `hukuk.json` gizlilik metninin karşılığ
 eklenirse ikisiyle birlikte güncellenir.
 
 ## 8. Kapalı test (uygulama bitince)
+
+**Durum, 12 Aralık:** Alpha kanalı açıldı (Türkiye, liste "Android test", sürüm 2002). Mağaza bilgileri ve beyanlarla
+birlikte ilk incelemeye gönderildi. Taslak uygulamalarda ilk inceleme kapalı test sürümüyle yapılıyor; dahili test
+incelenmez. Onaydan sonra katılma bağlantısı (Alpha › Test kullanıcıları) testçilere gönderilir; 14 gün, 12. testçi
+katıldığı günden sayılır.
 
 1. Play Console → **Test › Kapalı test** → yeni kanal → dahili testteki sürümü buraya da yükle (Claude GitHub'dan
    gönderir).
