@@ -261,6 +261,45 @@ const SERI = {
       </>
     ),
   ],
+  /** 13 Aralık, test (Instagram test çıkartması): Sol anahtarı, üçüncü aralıktaki Do; cevap ikinci karede */
+  test: [
+    ({ yer }) => (
+      <>
+        <Ust etiket="TEST · SOL ANAHTARI" />
+        <Baslik top={400} size={120}>
+          Bu nota
+          <br />
+          hangisi?
+        </Baslik>
+        <Kart top={700} h={560}>
+          <NotaPorte x={60} y={40} w={840} sp={64} anahtar="sol" basamak={5} />
+        </Kart>
+        <Yer top={1300} h={240} yazi="TEST ÇIKARTMASI: La / Do / Mi (doğru: Do)" goster={yer} />
+        <Satir top={1600} size={40}>
+          Cevap bir sonraki karede.
+        </Satir>
+      </>
+    ),
+    ({ yer }) => (
+      <>
+        <Ust etiket="CEVAP" />
+        <Baslik top={400} size={130}>
+          Cevap: <span style={{ color: M.amberYazi }}>Do.</span>
+        </Baslik>
+        <Kart top={620} h={560}>
+          <NotaPorte x={60} y={40} w={840} sp={64} anahtar="sol" basamak={5} renk={M.amberYazi} />
+        </Kart>
+        <Satir top={1220} size={44}>
+          Alttan üçüncü aralık. Aralıklar alttan yukarı: Fa, La, <span style={{ color: M.mor600 }}>Do</span>, Mi.
+        </Satir>
+        <Satir top={1380} size={38}>
+          Her gün yeni sorular Solfado'da.
+        </Satir>
+        <Magaza y={1470} takip={false} />
+        <Yer top={1620} h={130} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
+      </>
+    ),
+  ],
   /** 12 Aralık, öğretici (öne çıkan: Başla): İlk gün ne yapmalıyım? Ekranlar tanıtımdan, metinler uygulamadan */
   ilkgun: [
     () => (
