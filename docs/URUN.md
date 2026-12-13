@@ -74,6 +74,10 @@ Kod borcu:
   sürüm erken bitti). Kalan: avukat dönüşü (KVKK, yurt dışına aktarım), mağaza görselleri, App Store Connect formları,
   Apple incelemesi (1–3 gün). Yılbaşı döneminde Apple incelemeyi birkaç gün durdurabilir; olası bir ret ondan önce
   bitsin.
+- **Büyüme hedefleri** (Ceren, 13 Aralık): ana ölçü haftalık aktif cihaz; ilk yılın sonunda haftada **400** aktif cihaz,
+  **3.300** kurulum, 30. gün geri gelme **%8**. Aylık hedefler ve kilometre taşları "Solfado büyüme hedefleri ve aylık
+  durum" panelinde (Claude artifact); gerçekleşen rakamlar ayda bir `scripts/aylik-durum.py` ile güncellenir ve her ay
+  başında birlikte değerlendirilir.
 - Google Play kapalı testi: en az **12 test kullanıcısı, 14 gün**. Ankette 6 kişi test için e-posta bıraktı.
 - Mac yok: iOS derlemesi bulut servisiyle (Capawesome, Capgo ya da Codemagic; Ionic Appflow kapanıyor).
 - Mağaza ekran görüntüleri hazır (7 kare: ana sayfa, soru, tur sonucu, Ritmi Tut, arkadaşla yarış, öğretmen kodu,
