@@ -300,6 +300,60 @@ const SERI = {
       </>
     ),
   ],
+  /** 14 Aralık, öğretici (öne çıkan: Pratik): Pratik nasıl yapılır? Metinler uygulamadan (Bugün kartı, cevap satırı,
+   *  tur sonu "Hatalarını tekrar et") */
+  pratik: [
+    () => (
+      <>
+        <Ust etiket="PRATİK · 1" />
+        <Baslik top={400} size={120}>
+          Pratik nasıl
+          <br />
+          yapılır?
+        </Baslik>
+        <Satir top={680} size={56}>
+          Her gün kısa bir tur, üç adım.
+        </Satir>
+        {["Devam et'e dokun.", "Soruyu cevapla.", "Hatalarını tekrar et."].map((t, i) => (
+          <div key={t} style={{ position: "absolute", left: 72, right: 72, top: 900 + i * 190, height: 150, borderRadius: 40, background: M.hap, boxShadow: "0 20px 50px rgba(46,16,101,.10), 0 0 0 2px rgba(124,58,237,.14)", display: "flex", alignItems: "center", gap: 36, paddingLeft: 44 }}>
+            <div style={mono(34, M.amberYazi)}>{i + 1}</div>
+            <div style={yaz(64)}>{t}</div>
+          </div>
+        ))}
+      </>
+    ),
+    ...[
+      ["ADIM 1", "Devam et'e dokun.", "Ana sayfadaki Bugün kartında günün turu hazır: Karma · 10 soru · ~3 dk.", "ana"],
+      ["ADIM 2", "Soruyu cevapla.", "Doğruysa yeşil satır: \"Doğru! Bu nota Si\". Yanlışsa senin cevabın ve doğrusu birlikte görünür.", "pratik"],
+    ].map(([etiket, baslik, satir, ekran]) => () => (
+      <>
+        <Ust etiket="PRATİK · 1" />
+        <div style={{ position: "absolute", left: 72, top: 400, ...mono(30, M.amberYazi) }}>{etiket}</div>
+        <Baslik top={450} size={100}>
+          {baslik}
+        </Baslik>
+        <Satir top={590} size={42}>
+          {satir}
+        </Satir>
+        <Telefon ekran={ekran} w={560} x={260} y={880} don={3} />
+      </>
+    )),
+    ({ yer }) => (
+      <>
+        <Ust etiket="PRATİK · 1" />
+        <div style={{ position: "absolute", left: 72, top: 400, ...mono(30, M.amberYazi) }}>ADIM 3</div>
+        <Baslik top={450} size={100}>
+          Hatalarını tekrar et.
+        </Baslik>
+        <Satir top={590} size={42}>
+          Tur bitince sonucunu görürsün. Yanlışın varsa "Hatalarını tekrar et" ile aynı soruları bir daha çöz.
+        </Satir>
+        <Solfie x={340} y={800} boy={420} poz="cheer" />
+        <Magaza y={1360} takip={false} />
+        <Yer top={1500} h={150} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
+      </>
+    ),
+  ],
   /** 12 Aralık, öğretici (öne çıkan: Başla): İlk gün ne yapmalıyım? Ekranlar tanıtımdan, metinler uygulamadan */
   ilkgun: [
     () => (
