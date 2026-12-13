@@ -48,11 +48,12 @@ verisi. Ayarlar'dan kapatabilirsin." Bildirim görünmeden hiçbir olay gönderi
 ### 4. Admin paneli (yalnız Ceren; web, iPad'de rahat okunur)
 
 Adres `https://panel.solfado.workers.dev` gibi; **Cloudflare Access** ile korunur, yalnız **solfado.destek@gmail.com**
-e-postaya gelen kodla girer (şifre yok). Türkçe, koyu/açık tema. Üstte tarih aralığı (7 gün / 30 gün / 90 gün) ve
+e-postaya gelen kodla girer (şifre yok). Türkçe, koyu/açık tema. Üstte tarih aralığı (7 gün / 30 gün / 90 gün / 1 yıl; Ceren, 13 Aralık) ve
 platform süzgeci (Hepsi / iPhone / iPad).
 
 1. **Günlük kullanım**: günlük ve haftalık aktif cihaz (grafik), yeni kurulum, ortalama çalışma süresi (cihaz başına,
-   gün başına), geri gelme: 1., 7. ve 30. gün (kurulum haftasına göre tablo).
+   gün başına), haftalık aktif cihaz (takvim haftası başına sütun grafik ve tablo, yeni kurulumla; Ceren, 13 Aralık),
+   geri gelme: 1., 7. ve 30. gün (kurulum haftasına göre tablo).
 2. **Huni**: tanıtım adım adım (giriş → Do → Sol → öğretmen → Ayarların → hesap → hazır) kaç cihaz geçti, nerede
    bırakıldı, "Atla" oranı; ilk tur başladı / bitti; ikinci gün geldi; hesap açıldı (yalnız evet/hayır); öğretmen kodu
    uygulandı; hatırlatma açıldı.
