@@ -105,7 +105,9 @@ paylaşımı ve ana ekran widget'ı.
 ## Sunucu ve site (solvato-admin, site)
 
 - **Google girişi**: Android'in Credential Manager'dan aldığı kimlik belgesi (web istemci kimliği hedefli) sunucuda
-  doğrulanır; iOS'un mevcut akışı değişmez. Yeni ayar `GOOGLE_WEB_CLIENT_ID` (gizli değil).
+  doğrulanır; iOS'un mevcut akışı değişmez. Yeni ayar `GOOGLE_WEB_CLIENT_ID` (gizli değil). Credential Manager "[16] Account
+  reauth failed" verirse (iki testçide, 14 Aralık) Google Play hizmetlerinin eski hesap penceresiyle bir kez daha
+  denenir (`play-services-auth`, aynı web istemci kimliği); o da olmazsa hata kodu `eski-<durum>` (10 = imza/istemci ayarı).
 - **Admin paneli**: üstte platform süzgeci (Hepsi / iOS / Android); "Cihaz" bölümünde iOS sürümü yerine Android için
   Android sürümü. Kullanım verisi zaten `platform: android` kabul ediyor.
 - **Hesap silme sayfası** (Google Play şartı: hesap açılabilen uygulamada web'den silme isteği bağlantısı): sitede
