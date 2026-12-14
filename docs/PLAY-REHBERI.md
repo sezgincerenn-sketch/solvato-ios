@@ -50,8 +50,7 @@ Play'e gönderilen her paket bu anahtarla imzalanır. Bilgisayar gerekmez; GitHu
    - "Play Uygulama İmzalama" sorulursa **Google tarafından yönetilsin** (önerilen) seç.
    - `app-release.aab` dosyasını yükle, sürüm notuna "İlk deneme" yaz → **Kaydet** → **Sürümü incele** → **Yayınla**.
 4. **Testçiler** sekmesi → e-posta listesi oluştur (kendi Gmail'in ve yakınların) → **Bağlantıyı kopyala**. Bağlantıyı
-   telefonunda açıp "Test kullanıcısı ol" de, sonra Play Store'dan yükle. Bu bağlantı (`…/apps/internaltest/…`) yalnız dahili test
-   içindir; testçilere kapalı testin bağlantısı gönderilir (8. adım).
+   telefonunda açıp "Test kullanıcısı ol" de, sonra Play Store'dan yükle.
 
 İlk yükleme elle yapılır; sonrakileri GitHub kendisi gönderir (5. adım).
 
@@ -202,10 +201,10 @@ katıldığı günden sayılır.
    gönderir).
 2. Testçiler: en az **12 kişi**, Google hesaplarıyla (Gmail). Bir e-posta listesi ya da Google Grubu kullan. Tally'deki
    Android kullanan öğrenciler ve öğretmenler iyi aday.
-3. Katılım bağlantısını testçilere gönder: **Kapalı test › Alpha › Testçiler** sekmesinin altındaki
-   `https://play.google.com/apps/testing/com.solvato.app`. Dahili testin `…/apps/internaltest/…` bağlantısı 12 testçi
-   şartına sayılmaz; o yalnız hızlı deneme içindir. Her testçi bağlantıdan "Test kullanıcısı ol" deyip Play Store'dan
-   yükler.
+3. Katılım bağlantısını testçilere gönder; her biri bağlantıdan "Test kullanıcısı ol" deyip Play Store'dan yükler.
+   İki kanalda aynı liste olduğu için dahili testin bağlantısıyla katılanlar da kapalı teste sayıldı (14 Aralık, 7
+   kayıtlı). Doğru sayı Kontrol paneli › Üretime erişim'de görünür; artmazsa kapalı testin bağlantısı
+   (`https://play.google.com/apps/testing/com.solvato.app`) gönderilir.
 4. **14 gün** boyunca uygulama yüklü kalmalı ve kullanılmalı. Google bu sürede geri bildirim ve kullanım arar; Bize yaz
    mesajları ve kullanım verisi panelde görünür.
 
