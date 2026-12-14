@@ -116,16 +116,18 @@ paylaşımı ve ana ekran widget'ı.
 
 ## Bilinçli farklar (iOS'a göre)
 
-| Konu              | Android                                                                                               |
-| ----------------- | ----------------------------------------------------------------------------------------------------- |
-| Giriş             | Apple ile giriş yok; karşılama ekranında not (Ceren, 6 Aralık)                                        |
-| Widget            | Yalnız ana ekran; kilit ekranı widget'ı yok                                                           |
-| Geri              | Sistem geri tuşu ve hareketi (yukarıdaki kurallar)                                                    |
-| Mağaza bağlantısı | Paylaşım metinlerinde Google Play                                                                     |
-| Bildirim          | Android 13+ izin akışı ve kapalı izin notu                                                            |
-| Platform metni    | "iPad'inde" → "tabletinde"; Ayarlar'daki sürüm satırı aynı ("Sürüm 1.0")                              |
-| Saat seçici       | Hatırlatma saati Android'in kendi saat seçicisiyle (24 saat), iOS'taki çark değil (Ceren, 7 Aralık)   |
-| Widget önerisi    | "Nasıl eklenir?" penceresi Android adımlarıyla (ana ekrana basılı tut → Widget'lar) (Ceren, 7 Aralık) |
+| Konu              | Android                                                                                                                                           |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Giriş             | Apple ile giriş yok; karşılama ekranında not (Ceren, 6 Aralık)                                                                                    |
+| Widget            | Yalnız ana ekran; kilit ekranı widget'ı yok                                                                                                       |
+| Geri              | Sistem geri tuşu ve hareketi (yukarıdaki kurallar)                                                                                                |
+| Mağaza bağlantısı | Paylaşım metinlerinde Google Play                                                                                                                 |
+| Bildirim          | Android 13+ izin akışı ve kapalı izin notu                                                                                                        |
+| Platform metni    | "iPad'inde" → "tabletinde"; Ayarlar'daki sürüm satırı aynı ("Sürüm 1.0")                                                                          |
+| Saat seçici       | Hatırlatma saati Android'in kendi saat seçicisiyle (24 saat), iOS'taki çark değil (Ceren, 7 Aralık)                                               |
+| Widget önerisi    | "Nasıl eklenir?" penceresi Android adımlarıyla (ana ekrana basılı tut → Widget'lar) (Ceren, 7 Aralık)                                             |
+| Giriş hatası      | "Giriş yapılamadı…" mesajının sonunda kısa hata kodu, ör. "(kod: no_credential-10)" (14 Aralık; testte Google girişi sessizce başarısız oluyordu) |
+| Yan düzen         | Telefon yan çevrilince durum çubuğu gizli (iPhone'da yan düzende zaten görünmez) (14 Aralık)                                                      |
 
 ## Google Play hazırlığı
 
