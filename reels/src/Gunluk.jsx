@@ -392,6 +392,68 @@ const SERI = {
       </>
     ),
   ],
+  /** 15 Aralık, öğretici (öne çıkan: Pratik): Hangi konular var? Adlar ve alt satırlar uygulamanın Ana sayfasından
+   *  (HomeContent.baseCategories + Akor); Diyez & Bemol Başlangıç seviyesinde görünmez */
+  konular: [
+    () => (
+      <>
+        <Ust etiket="PRATİK · 2" />
+        <Baslik top={400} size={120}>
+          Hangi konular
+          <br />
+          var?
+        </Baslik>
+        <Satir top={680} size={56}>
+          8 konu, hepsi Ana sayfada.
+        </Satir>
+        <Telefon ekran="ana" w={560} x={260} y={860} don={-3} />
+      </>
+    ),
+    () => (
+      <>
+        <Ust etiket="PRATİK · 2" />
+        <Baslik top={360} size={96}>
+          8 konu.
+        </Baslik>
+        {[
+          ["Sol Anahtarı", "Sağ el notaları"],
+          ["Fa Anahtarı", "Sol el notaları"],
+          ["Diyez & Bemol", "Siyah tuşlar: ♯ yukarı, ♭ aşağı"],
+          ["Akor", "Tanı, tuşlara bas"],
+          ["Ritim & Ölçü", "Nota değerleri, ölçüler"],
+          ["Kulak", "Dinle, notayı ve akoru bul"],
+          ["Nota Yazımı", "Hangisi doğru yazılmış?"],
+          ["Müzik Terimleri", "Dinamik, tempo, artikülasyon"],
+        ].map(([ad, alt], i) => (
+          <div key={ad} style={{ position: "absolute", left: 60, right: 60, top: 520 + i * 142, height: 120, borderRadius: 34, background: M.hap, boxShadow: "0 14px 34px rgba(46,16,101,.08), 0 0 0 2px rgba(124,58,237,.12)", display: "flex", alignItems: "center", gap: 30, paddingLeft: 40 }}>
+            <div style={mono(30, M.amberYazi)}>{i + 1}</div>
+            <div>
+              <div style={yaz(46)}>{ad}</div>
+              <div style={{ marginTop: 6, ...govde(30) }}>{alt}</div>
+            </div>
+          </div>
+        ))}
+        <Satir top={1680} size={34}>
+          Diyez & Bemol, Orta seviyeden itibaren açılır.
+        </Satir>
+      </>
+    ),
+    ({ yer }) => (
+      <>
+        <Ust etiket="PRATİK · 2" />
+        <Baslik top={400} size={112}>
+          Hangisiyle
+          <br />
+          <span style={{ color: M.mor400 }}>başlarsın?</span>
+        </Baslik>
+        <Satir top={680} size={44}>
+          Bir konuya dokun, yalnız o konudan sorular gelsin. Bugün kartındaki Karma turda hepsi karışık.
+        </Satir>
+        <Magaza y={920} takip={false} />
+        <Yer top={1090} h={150} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
+      </>
+    ),
+  ],
   /** 12 Aralık, öğretici (öne çıkan: Başla): İlk gün ne yapmalıyım? Ekranlar tanıtımdan, metinler uygulamadan */
   ilkgun: [
     () => (

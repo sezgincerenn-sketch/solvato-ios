@@ -77,7 +77,7 @@ h2 small{font-weight:500;font-size:16px;color:var(--ink2);margin-left:8px}
 
 <header class="band ust"><div class="wrap">
   <div class="bas">
-    <div><h1>Paylaşım takvimi</h1><p class="alt">7 Aralık – 17 Ocak · günde bir Story; her Cuma "Kaç tane bildin?", Pazartesileri ritim ya da ekran kaydı Reels'i, haftada iki post.</p></div>
+    <div><h1>Paylaşım takvimi</h1><p class="alt">7 Aralık – 17 Ocak · haftada 4 Story (Sal, Per, Cmt, Paz; yalnız öne çıkanlara girenler); her Cuma "Kaç tane bildin?", Pazartesileri ritim ya da ekran kaydı Reels'i, haftada iki post.</p></div>
     <div class="sayac"><b id="sayi">0/0</b><span>paylaşıldı</span></div>
   </div>
   <div class="halkalar" id="halkalar" aria-label="Öne çıkan hikâyeler"></div>
@@ -205,16 +205,28 @@ const RI = i => ({etk:"Ritmi Tut", ad:RITIM[i], det:"Oyunun kısa ekran kaydı v
 const KU = i => ({etk:"Soru kutusu", ad:KUTU[i], det:"Gelen cevaplar sonraki mini derslerin ve Reels'lerin konusu olur.", yon:""})
 const ETK = [AN(0),MI(0),TE(0),RI(0),MI(1),KU(0),MI(2),AN(1),MI(3),TE(1),RI(1),MI(4),KU(1),MI(5),AN(2),MI(6),TE(2),RI(2),MI(7),KU(2),MI(8)].map((e,i) => ({id:"etk-"+(i+1), tur:"story", ...e}))
 const OGR = OGRETICI.map(([g,a,t],i) => ({id:"ogr-"+(i+1), tur:"story", grup:g, ad:a, det:t}))
-const SIRA = [OGR[0], {id:"liste", tur:"story", ad:"Şimdi App Store'da: liste Story'si", det:"Hazır. App Store bağlantı çıkartmasıyla."}]
-for (let i = 0; i < Math.max(OGR.length, ETK.length); i++) { if (ETK[i]) SIRA.push(ETK[i]); if (OGR[i+1]) SIRA.push(OGR[i+1]) }
-// 1 Ocak: yeni yıl Story'si araya girer
-SIRA.splice(25, 0, {id:"yeni-yil", tur:"story", etk:"Kaydırma çubuğu", ad:"Yeni yıl: ilk serin bugün başlasın", det:"\"2027'de kaç günlük seri yapacaksın?\" kaydırma çubuğu; ikinci karede günlük hedef ekranı.", yon:"\"Bugünün turu Solfado'da.\""})
+// 7–14 Aralık: günde bir Story (paylaşıldı). 15 Aralık'tan sonra yalnız öne çıkanlara girecek Story'ler (öğretici
+// konular ve Kolay hatırla mini dersleri), haftada 4 (Sal, Per, Cmt, Paz); anket, test, Ritmi Tut ve soru kutusu
+// Story'leri izleyen 100'ü geçince döner (Ceren, 14 Aralık).
+const LISTE = {id:"liste", tur:"story", ad:"Şimdi App Store'da: liste Story'si", det:"Hazır. App Store bağlantı çıkartmasıyla."}
+const ILK = [OGR[0], LISTE, ETK[0], OGR[1], ETK[1], OGR[2], ETK[2], OGR[3]]
+const MIN = ETK.filter(e => e.etk === "Mini ders + test").slice(1)
+const KUYRUK = []
+for (let i = 4, m = 0; i < OGR.length || m < MIN.length; ) {
+  if (OGR[i]) KUYRUK.push(OGR[i++])
+  if (OGR[i]) KUYRUK.push(OGR[i++])
+  if (MIN[m]) KUYRUK.push(MIN[m++])
+}
+const YENI_YIL = {id:"yeni-yil", tur:"story", etk:"Kaydırma çubuğu", ad:"Yeni yıl: ilk serin bugün başlasın", det:"\"2027'de kaç günlük seri yapacaksın?\" kaydırma çubuğu; ikinci karede günlük hedef ekranı.", yon:"\"Bugünün turu Solfado'da.\""}
+const STORY_GUN = [2, 4, 6, 0]
 const GUNLER = []
-for (let i = 0; i < SIRA.length; i++) {
+for (let i = 0; i < 42; i++) {
   const d = new Date(2026, 11, 7 + i), k = iso(d), w = d.getDay(), o = []
   if (POST[k]) { const [id,sr,a,t,kc,y] = POST[k]; o.push({id:"p-"+id, tur:"post", seri:sr, ad:a, det:t, kanca:kc, yon:y}) }
   if (REELS[k]) { const [id,sr,a,t,kc,y] = REELS[k]; o.push({id:"r-"+id, tur:"reels", seri:sr, ad:a.startsWith("#")?sr+" "+a:a, det:t, kanca:kc, yon:y}) }
-  o.push(SIRA[i])
+  if (i < ILK.length) o.push(ILK[i])
+  else if (k === "2027-01-01") o.push(YENI_YIL)
+  else if (STORY_GUN.includes(w) && KUYRUK.length) o.push(KUYRUK.shift())
   GUNLER.push({k, d, w, o})
 }
 const SON = GUNLER[GUNLER.length-1].d
@@ -240,7 +252,7 @@ function ciz() {
   }).join("")
   $("serit").style.setProperty("--n", GUNLER.length)
   $("serit").innerHTML = GUNLER.map(g => {
-    const p = g.o.filter(ok).length, c = p === g.o.length ? "t" : p ? "y" : ""
+    const p = g.o.filter(ok).length, c = !g.o.length ? "" : p === g.o.length ? "t" : p ? "y" : ""
     return `<i class="${c}${g.k===bugun?" b":""}" title="${tarihAd(g.d)}: ${p}/${g.o.length}"></i>`
   }).join("")
   let html = ""

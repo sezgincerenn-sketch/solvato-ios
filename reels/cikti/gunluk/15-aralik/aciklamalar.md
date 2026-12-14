@@ -1,10 +1,11 @@
 # 15 Aralık
 
-## Story: Ritmi Tut (2 kare, etkileşim)
+## Story: Hangi konular var? (3 kare, öne çıkan: Pratik)
 
-`15-aralik-story-ritmi-tut-1.png`, `15-aralik-story-ritmi-tut-2.png`. Önerilen saat 16:30–17:30. Öne çıkana ekleme.
-Ekran, uygulamanın gerçek Ritmi Tut ekranı (`ekranlar` dalı).
+`15-aralik-story-konular-1..3.png`, sırayla. Önerilen saat 16:30–17:30. Konu adları ve alt satırları uygulamanın Ana
+sayfasından birebir.
 
-- Kare 1: **Kaydırma çubuğu** çıkartması, başlığın altındaki boşluğa. Soru: "İlk seferde tutar mısın?", emoji 🥁.
-- Kare 2: **Bahset** çıkartması ("@arkadaşın" yazıp boş bırak ya da kaldır; izleyen etiketlesin diye yazı yeter),
-  App Store rozetinin altına **Bağlantı** çıkartması (Solfado'nun App Store bağlantısı).
+- Kare 3: **Bağlantı** çıkartması, App Store rozetinin altına (Solfado'nun App Store bağlantısı).
+- Paylaştıktan sonra öne çıkanlarda **Pratik** grubuna ekle.
+
+(Bu güne hazırlanan Ritmi Tut Story'si, etkileşim Story'leri dönünceye kadar `cikti/gunluk/bekleyen/` içinde.)
