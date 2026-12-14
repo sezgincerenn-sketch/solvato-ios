@@ -354,6 +354,44 @@ const SERI = {
       </>
     ),
   ],
+  /** 15 Aralık, Ritmi Tut (kaydırma çubuğu): gerçek oyun ekranı (ekranlar dalı, ritmi-tut-iphone-koyu); metinler
+   *  uygulamadan ("Dört vuruş say, sonra ritmi dokunarak çal", Ana sayfada Ritim & Ölçü'nün altında) */
+  ritmitut: [
+    ({ yer }) => (
+      <>
+        <Ust etiket="RİTMİ TUT" />
+        <Baslik top={400} size={112}>
+          Bu ritmi
+          <br />
+          tutabilir misin?
+        </Baslik>
+        <Satir top={660} size={44}>
+          Dört vuruş say, sonra ritmi dokunarak çal.
+        </Satir>
+        <Yer top={770} h={160} yazi="KAYDIRMA ÇUBUĞU 🥁 İlk seferde tutar mısın?" goster={yer} />
+        <Telefon ekran="ritmi-tut" w={540} x={270} y={980} don={-3} />
+      </>
+    ),
+    ({ yer }) => (
+      <>
+        <Ust etiket="RİTMİ TUT" />
+        <Baslik top={400} size={112}>
+          Ritmi Tut,
+          <br />
+          <span style={{ color: M.mor400 }}>Solfado'da.</span>
+        </Baslik>
+        <Satir top={680} size={44}>
+          Ana sayfada, Ritim & Ölçü'nün altında. Bir turda 6 ritim, metronomla.
+        </Satir>
+        <Satir top={850} size={52}>
+          Arkadaşını etiketle: kim daha iyi tutacak?
+        </Satir>
+        <Yer top={1010} h={130} yazi="BAHSET ÇIKARTMASI (@arkadaşın)" goster={yer} />
+        <Magaza y={1220} takip={false} />
+        <Yer top={1400} h={140} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
+      </>
+    ),
+  ],
   /** 12 Aralık, öğretici (öne çıkan: Başla): İlk gün ne yapmalıyım? Ekranlar tanıtımdan, metinler uygulamadan */
   ilkgun: [
     () => (
