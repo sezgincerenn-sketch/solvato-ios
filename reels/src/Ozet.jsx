@@ -17,10 +17,15 @@ export const Marka = ({ x = 70, y = 70 }) => (
 /** "Şimdi App Store'da" hapı (amber, tek vurgu) ve yanında cihazlar */
 // İndirme çağrısı: Apple'ın resmî Türkçe "App Store'dan İndirin" rozeti (public/rozet/app-store.svg, Apple'ın dosyası,
 // değiştirilmez: renk, yazı, oran aynı; çevresinde boşluk). 10 Aralık'a kadar amber "Şimdi App Store'da" düğmesiydi.
-export const Magaza = ({ x = 70, y, takip = true }) => (
-  <div style={{ position: "absolute", left: x, top: y, display: "flex", alignItems: "center", gap: 30 }}>
-    <Img src={staticFile("rozet/app-store.svg")} style={{ height: 96, width: 96 * (151.29018 / 40) }} />
-    {takip && <div style={mono(26, M.etiket)}>IPHONE VE IPAD</div>}
+// Rozetin altında "Android çok yakında" (Android kapalı testte; Ceren, 14 Aralık). Play'de yayına girince bu satır
+// kalkar, yanına Google Play rozeti gelir.
+export const Magaza = ({ x = 70, y, takip = true, android = true }) => (
+  <div style={{ position: "absolute", left: x, top: y }}>
+    <div style={{ display: "flex", alignItems: "center", gap: 30 }}>
+      <Img src={staticFile("rozet/app-store.svg")} style={{ height: 96, width: 96 * (151.29018 / 40) }} />
+      {takip && <div style={mono(26, M.etiket)}>IPHONE VE IPAD</div>}
+    </div>
+    {android && <div style={{ marginTop: 16, ...mono(24, M.etiket) }}>ANDROID ÇOK YAKINDA</div>}
   </div>
 )
 
