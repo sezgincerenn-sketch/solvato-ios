@@ -300,6 +300,160 @@ const SERI = {
       </>
     ),
   ],
+  /** 14 Aralık, öğretici (öne çıkan: Pratik): Pratik nasıl yapılır? Metinler uygulamadan (Bugün kartı, cevap satırı,
+   *  tur sonu "Hatalarını tekrar et") */
+  pratik: [
+    () => (
+      <>
+        <Ust etiket="PRATİK · 1" />
+        <Baslik top={400} size={120}>
+          Pratik nasıl
+          <br />
+          yapılır?
+        </Baslik>
+        <Satir top={680} size={56}>
+          Her gün kısa bir tur, üç adım.
+        </Satir>
+        {["Devam et'e dokun.", "Soruyu cevapla.", "Hatalarını tekrar et."].map((t, i) => (
+          <div key={t} style={{ position: "absolute", left: 72, right: 72, top: 900 + i * 190, height: 150, borderRadius: 40, background: M.hap, boxShadow: "0 20px 50px rgba(46,16,101,.10), 0 0 0 2px rgba(124,58,237,.14)", display: "flex", alignItems: "center", gap: 36, paddingLeft: 44 }}>
+            <div style={mono(34, M.amberYazi)}>{i + 1}</div>
+            <div style={yaz(64)}>{t}</div>
+          </div>
+        ))}
+      </>
+    ),
+    ...[
+      ["ADIM 1", "Devam et'e dokun.", "Ana sayfadaki Bugün kartında günün turu hazır: Karma · 10 soru · ~3 dk.", "ana"],
+      ["ADIM 2", "Soruyu cevapla.", "Doğruysa yeşil satır: \"Doğru! Bu nota Si\". Yanlışsa senin cevabın ve doğrusu birlikte görünür.", "pratik"],
+    ].map(([etiket, baslik, satir, ekran]) => () => (
+      <>
+        <Ust etiket="PRATİK · 1" />
+        <div style={{ position: "absolute", left: 72, top: 400, ...mono(30, M.amberYazi) }}>{etiket}</div>
+        <Baslik top={450} size={100}>
+          {baslik}
+        </Baslik>
+        <Satir top={590} size={42}>
+          {satir}
+        </Satir>
+        <Telefon ekran={ekran} w={560} x={260} y={880} don={3} />
+      </>
+    )),
+    ({ yer }) => (
+      <>
+        <Ust etiket="PRATİK · 1" />
+        <div style={{ position: "absolute", left: 72, top: 400, ...mono(30, M.amberYazi) }}>ADIM 3</div>
+        <Baslik top={450} size={100}>
+          Hatalarını tekrar et.
+        </Baslik>
+        <Satir top={590} size={42}>
+          Tur bitince sonucunu görürsün. Yanlışın varsa "Hatalarını tekrar et" ile aynı soruları bir daha çöz.
+        </Satir>
+        <Solfie x={340} y={800} boy={420} poz="cheer" />
+        <Magaza y={1360} takip={false} />
+        <Yer top={1500} h={150} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
+      </>
+    ),
+  ],
+  /** 15 Aralık, Ritmi Tut (kaydırma çubuğu): gerçek oyun ekranı (ekranlar dalı, ritmi-tut-iphone-koyu); metinler
+   *  uygulamadan ("Dört vuruş say, sonra ritmi dokunarak çal", Ana sayfada Ritim & Ölçü'nün altında) */
+  ritmitut: [
+    ({ yer }) => (
+      <>
+        <Ust etiket="RİTMİ TUT" />
+        <Baslik top={400} size={112}>
+          Bu ritmi
+          <br />
+          tutabilir misin?
+        </Baslik>
+        <Satir top={660} size={44}>
+          Dört vuruş say, sonra ritmi dokunarak çal.
+        </Satir>
+        <Yer top={770} h={160} yazi="KAYDIRMA ÇUBUĞU 🥁 İlk seferde tutar mısın?" goster={yer} />
+        <Telefon ekran="ritmi-tut" w={540} x={270} y={980} don={-3} />
+      </>
+    ),
+    ({ yer }) => (
+      <>
+        <Ust etiket="RİTMİ TUT" />
+        <Baslik top={400} size={112}>
+          Ritmi Tut,
+          <br />
+          <span style={{ color: M.mor400 }}>Solfado'da.</span>
+        </Baslik>
+        <Satir top={680} size={44}>
+          Ana sayfada, Ritim & Ölçü'nün altında. Bir turda 6 ritim, metronomla.
+        </Satir>
+        <Satir top={850} size={52}>
+          Arkadaşını etiketle: kim daha iyi tutacak?
+        </Satir>
+        <Yer top={1010} h={130} yazi="BAHSET ÇIKARTMASI (@arkadaşın)" goster={yer} />
+        <Magaza y={1220} takip={false} />
+        <Yer top={1400} h={140} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
+      </>
+    ),
+  ],
+  /** 15 Aralık, öğretici (öne çıkan: Pratik): Hangi konular var? Adlar ve alt satırlar uygulamanın Ana sayfasından
+   *  (HomeContent.baseCategories + Akor); Diyez & Bemol Başlangıç seviyesinde görünmez */
+  konular: [
+    () => (
+      <>
+        <Ust etiket="PRATİK · 2" />
+        <Baslik top={400} size={120}>
+          Hangi konular
+          <br />
+          var?
+        </Baslik>
+        <Satir top={680} size={56}>
+          8 konu, hepsi Ana sayfada.
+        </Satir>
+        <Telefon ekran="ana" w={560} x={260} y={860} don={-3} />
+      </>
+    ),
+    () => (
+      <>
+        <Ust etiket="PRATİK · 2" />
+        <Baslik top={360} size={96}>
+          8 konu.
+        </Baslik>
+        {[
+          ["Sol Anahtarı", "Sağ el notaları"],
+          ["Fa Anahtarı", "Sol el notaları"],
+          ["Diyez & Bemol", "Siyah tuşlar: ♯ yukarı, ♭ aşağı"],
+          ["Akor", "Tanı, tuşlara bas"],
+          ["Ritim & Ölçü", "Nota değerleri, ölçüler"],
+          ["Kulak", "Dinle, notayı ve akoru bul"],
+          ["Nota Yazımı", "Hangisi doğru yazılmış?"],
+          ["Müzik Terimleri", "Dinamik, tempo, artikülasyon"],
+        ].map(([ad, alt], i) => (
+          <div key={ad} style={{ position: "absolute", left: 60, right: 60, top: 520 + i * 142, height: 120, borderRadius: 34, background: M.hap, boxShadow: "0 14px 34px rgba(46,16,101,.08), 0 0 0 2px rgba(124,58,237,.12)", display: "flex", alignItems: "center", gap: 30, paddingLeft: 40 }}>
+            <div style={mono(30, M.amberYazi)}>{i + 1}</div>
+            <div>
+              <div style={yaz(46)}>{ad}</div>
+              <div style={{ marginTop: 6, ...govde(30) }}>{alt}</div>
+            </div>
+          </div>
+        ))}
+        <Satir top={1680} size={34}>
+          Diyez & Bemol, Orta seviyeden itibaren açılır.
+        </Satir>
+      </>
+    ),
+    ({ yer }) => (
+      <>
+        <Ust etiket="PRATİK · 2" />
+        <Baslik top={400} size={112}>
+          Hangisiyle
+          <br />
+          <span style={{ color: M.mor400 }}>başlarsın?</span>
+        </Baslik>
+        <Satir top={680} size={44}>
+          Bir konuya dokun, yalnız o konudan sorular gelsin. Bugün kartındaki Karma turda hepsi karışık.
+        </Satir>
+        <Magaza y={920} takip={false} />
+        <Yer top={1090} h={150} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
+      </>
+    ),
+  ],
   /** 12 Aralık, öğretici (öne çıkan: Başla): İlk gün ne yapmalıyım? Ekranlar tanıtımdan, metinler uygulamadan */
   ilkgun: [
     () => (
