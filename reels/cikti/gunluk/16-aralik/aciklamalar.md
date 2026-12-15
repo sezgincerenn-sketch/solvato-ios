@@ -6,10 +6,10 @@
 
 > Piyano yalnız müzik öğretmez. 🎹
 >
-> İki elin aynı anda farklı işler yapması, çalarken dikkatin toplanması, kulağının incelmesi, bir parçayı ölçü ölçü
-> çalışmak ve aynı notaları kendi yorumunla çalmak. Hepsi nota okumakla başlar.
+> Piyano çalarken iki elin aynı anda farklı işler yapar, dikkatin toplanır ve kulağın incelir. Bir parçayı ölçü ölçü
+> çalışmayı ve aynı notaları kendi yorumunla çalmayı öğrenirsin. Hepsi nota okumakla başlar.
 >
-> Sen piyanoya ne zaman başladın? Yoruma yaz. Nota okuma, ritim ve kulak pratiği her gün birkaç dakika: Solfado,
-> bağlantı profilde. Android sürümü çok yakında.
+> Sen piyanoya ne zaman başladın? Yoruma yaz. Solfado ile her gün birkaç dakika nota okuma, ritim ve kulak pratiği
+> yapabilirsin; bağlantı profilde. Android sürümü çok yakında.
 >
 > #piyano #piyanodersi #müzikeğitimi #çocuklarvemüzik #müzik

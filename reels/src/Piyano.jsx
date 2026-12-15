@@ -54,7 +54,7 @@ const KARELER = [
         <br />
         müzik <span style={{ color: M.mor400 }}>öğretmez.</span>
       </div>
-      <div style={{ position: "absolute", left: 72, right: 90, top: 560, ...govde(48) }}>Çalmayı öğrenirken kazandığın beş şey.</div>
+      <div style={{ position: "absolute", left: 72, right: 90, top: 560, ...govde(48) }}>Çalmayı öğrenirken beş şey kazanırsın.</div>
       <Klavye x={70} y={760} w={940} h={400} adlar={false} vurgu={{ Do: { renk: M.amber }, Mi: { renk: M.amber }, Sol: { renk: M.amber } }} />
       <div style={{ position: "absolute", right: 72, top: 1230, ...mono(28) }}>KAYDIR →</div>
     </>
@@ -67,7 +67,7 @@ const KARELER = [
     </Kazanim>
   ),
   () => (
-    <Kazanim no={2} sayfa="3/7" baslik="Dikkatini toplar." cumle="Çalarken aynı anda notayı okur, tuşu bulur, vuruşu sayarsın. Aklın başka yere gitmez.">
+    <Kazanim no={2} sayfa="3/7" baslik="Dikkatini toplar." cumle="Çalarken aynı anda notayı okur, tuşu bulur ve vuruşu sayarsın. Aklın başka bir yere gitmez.">
       <Kart>
         <div style={{ position: "absolute", left: 0, right: 0, top: 120, display: "flex", justifyContent: "center", gap: 70 }}>
           {[1, 2, 3, 4].map((n) => (
@@ -86,7 +86,7 @@ const KARELER = [
     </Kazanim>
   ),
   () => (
-    <Kazanim no={4} sayfa="5/7" baslik="Adım adım çalışırsın." cumle="Bir parça ölçü ölçü öğrenilir. Büyük bir işi küçük parçalara bölmek, her gün biraz ilerlemek.">
+    <Kazanim no={4} sayfa="5/7" baslik="Adım adım çalışırsın." cumle="Bir parça ölçü ölçü öğrenilir. Böylece büyük bir işi küçük parçalara bölmeyi ve her gün biraz ilerlemeyi öğrenirsin.">
       <Kart>
         <div style={{ position: "absolute", left: 70, right: 70, top: 150, display: "flex", gap: 24 }}>
           {[1, 2, 3, 4, 5, 6].map((n) => (
@@ -100,7 +100,7 @@ const KARELER = [
     </Kazanim>
   ),
   () => (
-    <Kazanim no={5} sayfa="6/7" baslik="Kendini ifade edersin." cumle="Aynı notaları herkes başka çalar: yavaş, hızlı, yumuşak, güçlü. Müzikte söz senin.">
+    <Kazanim no={5} sayfa="6/7" baslik="Kendini ifade edersin." cumle="Aynı notaları herkes başka türlü çalar: kimi yavaş ve yumuşak, kimi hızlı ve güçlü. Müzikte söz sende.">
       <Kart>
         <svg width="960" height="440" style={{ position: "absolute", left: 0, top: 0 }}>
           <Glif ad="dynamicPiano" x={130} y={270} sp={70} fill={M.mor400} />
@@ -124,10 +124,10 @@ const KARELER = [
         <br />
         <span style={{ color: M.mor400 }}>okumakla başlar.</span>
       </div>
-      <div style={{ position: "absolute", left: 72, right: 90, top: 560, ...govde(46) }}>Solfado'da her gün birkaç dakika: nota, ritim, kulak. Öğretmeninle birlikte.</div>
-      <Logo x={70} y={820} boy={110} />
-      <Ad x={196} y={828} size={92} />
-      <Magaza y={1000} takip={false} />
+      <div style={{ position: "absolute", left: 72, right: 90, top: 560, ...govde(46) }}>Solfado ile her gün birkaç dakika nota okuma, ritim ve kulak pratiği yapabilirsin. Öğretmeninle birlikte de çalışabilirsin.</div>
+      <Logo x={70} y={880} boy={110} />
+      <Ad x={196} y={888} size={92} />
+      <Magaza y={1060} takip={false} />
     </>
   ),
 ]

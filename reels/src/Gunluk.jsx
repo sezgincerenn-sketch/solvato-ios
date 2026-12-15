@@ -404,7 +404,7 @@ const SERI = {
           var?
         </Baslik>
         <Satir top={680} size={56}>
-          8 konu, hepsi Ana sayfada.
+          Ana sayfada 8 konu var.
         </Satir>
         <Telefon ekran="ana" w={560} x={260} y={860} don={-3} />
       </>
@@ -447,7 +447,7 @@ const SERI = {
           <span style={{ color: M.mor400 }}>başlarsın?</span>
         </Baslik>
         <Satir top={680} size={44}>
-          Bir konuya dokun, yalnız o konudan sorular gelsin. Bugün kartındaki Karma turda hepsi karışık.
+          Bir konuya dokunursan yalnız o konudan sorular gelir. Bugün kartındaki Karma turda ise hepsi karışık gelir.
         </Satir>
         <Magaza y={920} takip={false} />
         <Yer top={1090} h={150} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
