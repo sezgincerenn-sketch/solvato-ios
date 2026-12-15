@@ -202,6 +202,9 @@ katıldığı günden sayılır.
 2. Testçiler: en az **12 kişi**, Google hesaplarıyla (Gmail). Bir e-posta listesi ya da Google Grubu kullan. Tally'deki
    Android kullanan öğrenciler ve öğretmenler iyi aday.
 3. Katılım bağlantısını testçilere gönder; her biri bağlantıdan "Test kullanıcısı ol" deyip Play Store'dan yükler.
+   İki kanalda aynı liste olduğu için dahili testin bağlantısıyla katılanlar da kapalı teste sayıldı (14 Aralık, 7
+   kayıtlı). Doğru sayı Kontrol paneli › Üretime erişim'de görünür; artmazsa kapalı testin bağlantısı
+   (`https://play.google.com/apps/testing/com.solvato.app`) gönderilir.
 4. **14 gün** boyunca uygulama yüklü kalmalı ve kullanılmalı. Google bu sürede geri bildirim ve kullanım arar; Bize yaz
    mesajları ve kullanım verisi panelde görünür.
 
@@ -211,3 +214,7 @@ katıldığı günden sayılır.
    düzelttin) kısa cevap; Claude taslak hazırlar.
 2. Onay gelince (birkaç gün) → **Üretim** → yeni sürüm → yayınla. İlk inceleme birkaç gün sürebilir.
 3. Yayınlanınca Claude'a sürüm kodunu söyle; "yayındaki derleme" notu Android için de tutulur.
+4. Yayın günü Claude panelden Google'ın test robotlarını siler (Ceren'in kararı, 15 Aralık: kapalı test boyunca
+   silinmez, canlıya çıkarken bir kerede). 15 Aralık'ta 18 Android cihazın 9'u robot görünüyordu: Android 11, 2–17 dk,
+   yeni sürüm yüklendikten sonra gece gelen; ve yalnız `analytics_off` gönderen cihaz. Silmeden önce liste Ceren'e
+   gösterilir.

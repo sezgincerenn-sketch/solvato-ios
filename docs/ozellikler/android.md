@@ -105,7 +105,9 @@ paylaşımı ve ana ekran widget'ı.
 ## Sunucu ve site (solvato-admin, site)
 
 - **Google girişi**: Android'in Credential Manager'dan aldığı kimlik belgesi (web istemci kimliği hedefli) sunucuda
-  doğrulanır; iOS'un mevcut akışı değişmez. Yeni ayar `GOOGLE_WEB_CLIENT_ID` (gizli değil).
+  doğrulanır; iOS'un mevcut akışı değişmez. Yeni ayar `GOOGLE_WEB_CLIENT_ID` (gizli değil). Credential Manager "[16] Account
+  reauth failed" verirse (iki testçide, 14 Aralık) Google Play hizmetlerinin eski hesap penceresiyle bir kez daha
+  denenir (`play-services-auth`, aynı web istemci kimliği); o da olmazsa hata kodu `eski-<durum>` (10 = imza/istemci ayarı).
 - **Admin paneli**: üstte platform süzgeci (Hepsi / iOS / Android); "Cihaz" bölümünde iOS sürümü yerine Android için
   Android sürümü. Kullanım verisi zaten `platform: android` kabul ediyor.
 - **Hesap silme sayfası** (Google Play şartı: hesap açılabilen uygulamada web'den silme isteği bağlantısı): sitede
@@ -116,16 +118,18 @@ paylaşımı ve ana ekran widget'ı.
 
 ## Bilinçli farklar (iOS'a göre)
 
-| Konu              | Android                                                                                               |
-| ----------------- | ----------------------------------------------------------------------------------------------------- |
-| Giriş             | Apple ile giriş yok; karşılama ekranında not (Ceren, 6 Aralık)                                        |
-| Widget            | Yalnız ana ekran; kilit ekranı widget'ı yok                                                           |
-| Geri              | Sistem geri tuşu ve hareketi (yukarıdaki kurallar)                                                    |
-| Mağaza bağlantısı | Paylaşım metinlerinde Google Play                                                                     |
-| Bildirim          | Android 13+ izin akışı ve kapalı izin notu                                                            |
-| Platform metni    | "iPad'inde" → "tabletinde"; Ayarlar'daki sürüm satırı aynı ("Sürüm 1.0")                              |
-| Saat seçici       | Hatırlatma saati Android'in kendi saat seçicisiyle (24 saat), iOS'taki çark değil (Ceren, 7 Aralık)   |
-| Widget önerisi    | "Nasıl eklenir?" penceresi Android adımlarıyla (ana ekrana basılı tut → Widget'lar) (Ceren, 7 Aralık) |
+| Konu              | Android                                                                                                                                           |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Giriş             | Apple ile giriş yok; karşılama ekranında not (Ceren, 6 Aralık)                                                                                    |
+| Widget            | Yalnız ana ekran; kilit ekranı widget'ı yok                                                                                                       |
+| Geri              | Sistem geri tuşu ve hareketi (yukarıdaki kurallar)                                                                                                |
+| Mağaza bağlantısı | Paylaşım metinlerinde Google Play                                                                                                                 |
+| Bildirim          | Android 13+ izin akışı ve kapalı izin notu                                                                                                        |
+| Platform metni    | "iPad'inde" → "tabletinde"; Ayarlar'daki sürüm satırı aynı ("Sürüm 1.0")                                                                          |
+| Saat seçici       | Hatırlatma saati Android'in kendi saat seçicisiyle (24 saat), iOS'taki çark değil (Ceren, 7 Aralık)                                               |
+| Widget önerisi    | "Nasıl eklenir?" penceresi Android adımlarıyla (ana ekrana basılı tut → Widget'lar) (Ceren, 7 Aralık)                                             |
+| Giriş hatası      | "Giriş yapılamadı…" mesajının sonunda kısa hata kodu, ör. "(kod: no_credential-10)" (14 Aralık; testte Google girişi sessizce başarısız oluyordu) |
+| Yan düzen         | Telefon yan çevrilince durum çubuğu gizli (iPhone'da yan düzende zaten görünmez) (14 Aralık)                                                      |
 
 ## Google Play hazırlığı
 
