@@ -10,6 +10,6 @@
 > çalışmayı ve aynı notaları kendi yorumunla çalmayı öğrenirsin. Hepsi nota okumakla başlar.
 >
 > Sen piyanoya ne zaman başladın? Yoruma yaz. Solfado ile her gün birkaç dakika nota okuma, ritim ve kulak pratiği
-> yapabilirsin; bağlantı profilde. Android sürümü çok yakında.
+> yapabilirsin; bağlantı profilde. Çok yakında Google Play'de.
 >
 > #piyano #piyanodersi #müzikeğitimi #çocuklarvemüzik #müzik
