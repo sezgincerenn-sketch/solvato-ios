@@ -28,7 +28,7 @@ const N = ({ ad, t, boy }) => (
 /** Bir oktavlık klavye (Do'dan Do'ya, 8 beyaz tuş). `vurgu`: tuş adı → { renk, yazi } ; siyahlar "Do+" gibi */
 const BEYAZ = ["Do", "Re", "Mi", "Fa", "Sol", "La", "Si", "Do'"]
 const SIYAH = [["Do+", 0], ["Re+", 1], ["Fa+", 3], ["Sol+", 4], ["La+", 5]]
-const Klavye = ({ x = 70, y, w = 940, h = 440, vurgu = {}, adlar = true }) => {
+export const Klavye = ({ x = 70, y, w = 940, h = 440, vurgu = {}, adlar = true }) => {
   const bw = w / 8
   const sw = bw * 0.6, sh = h * 0.62
   return (
