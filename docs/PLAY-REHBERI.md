@@ -214,3 +214,7 @@ katıldığı günden sayılır.
    düzelttin) kısa cevap; Claude taslak hazırlar.
 2. Onay gelince (birkaç gün) → **Üretim** → yeni sürüm → yayınla. İlk inceleme birkaç gün sürebilir.
 3. Yayınlanınca Claude'a sürüm kodunu söyle; "yayındaki derleme" notu Android için de tutulur.
+4. Yayın günü Claude panelden Google'ın test robotlarını siler (Ceren'in kararı, 15 Aralık: kapalı test boyunca
+   silinmez, canlıya çıkarken bir kerede). 15 Aralık'ta 18 Android cihazın 9'u robot görünüyordu: Android 11, 2–17 dk,
+   yeni sürüm yüklendikten sonra gece gelen; ve yalnız `analytics_off` gönderen cihaz. Silmeden önce liste Ceren'e
+   gösterilir.
