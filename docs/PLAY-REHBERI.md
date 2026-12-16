@@ -66,6 +66,11 @@ istemcisi uygulamaya, sunucuya ve siteye girildi.
    - Tür **Android**, paket adı `com.solvato.app`, SHA-1: az önce kopyaladığın.
    - Bir tane daha: tür **Web uygulaması**, ad "Solfado web". **Yetkilendirilmiş JavaScript kaynakları**na
      `https://sezgincerenn-sketch.github.io` ekle.
+   - **Play birden çok imzalama anahtarı gösteriyorsa** (Google Play ile korunanlar › Google Play Uygulama
+     İmzalama'yı yönetin: klasik, kuantum uyumlu ve "Önceki uygulama imzalama anahtarları"), **her birinin SHA-1'i
+     için ayrı bir Android istemcisi** aç. Telefon imza zincirinin tamamını görür; biri eksikse giriş "eski-10" ya da
+     "user_canceled-16" ile düşer. **16 Aralık'ta Tamam:** Solfado Android Play (5D:D9…), Play 2 (DA:2E…, kuantum),
+     Play 3 (C8:69…, ilk anahtar), Yükleme (84:C0…). Anahtar bir daha değişirse yenisini de ekle.
 3. Web istemcisinin **İstemci kimliği**ni (`….apps.googleusercontent.com` ile biter, gizli değil) Claude'a yaz. Claude
    uygulamaya, sunucuya ve hesap silme sayfasına girer; Android'de hesap bölümü o zaman görünür.
 
