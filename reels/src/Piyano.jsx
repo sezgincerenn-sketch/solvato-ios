@@ -56,7 +56,7 @@ const KARELER = [
       </div>
       <div style={{ position: "absolute", left: 72, right: 90, top: 560, ...govde(48) }}>Çalmayı öğrenirken beş şey kazanırsın.</div>
       <div style={{ position: "absolute", left: 60, right: 60, top: 690 }}>
-        {["İki eli birlikte kullanmak", "Dikkat", "Dinlemek", "Adım adım çalışmak", "Kendini ifade etmek"].map((t, i) => (
+        {["Koordinasyon", "Dikkat", "Dinlemek", "Adım adım çalışmak", "Kendini ifade etmek"].map((t, i) => (
           <div key={t} style={{ display: "flex", alignItems: "baseline", gap: 36, padding: "22px 12px", borderTop: i ? "2px solid rgba(124,58,237,.14)" : "none" }}>
             <span style={{ width: 86, ...yaz(56, M.mor400) }}>{String(i + 1).padStart(2, "0")}</span>
             <span style={{ ...yaz(52) }}>{t}</span>
@@ -67,7 +67,7 @@ const KARELER = [
     </>
   ),
   () => (
-    <Kazanim no={1} sayfa="2/7" baslik="İki el, iki ayrı iş." cumle="Sağ el Sol anahtarını, sol el Fa anahtarını okur. İkisi aynı anda, birbirinden farklı şeyler çalar.">
+    <Kazanim no={1} sayfa="2/7" baslik="Koordinasyonu geliştirir." cumle="Sağ el Sol anahtarını, sol el Fa anahtarını okur. İki el aynı anda farklı şeyler çalarken birlikte çalışmayı öğrenir.">
       <Kart>
         <CiftPorte />
       </Kart>
