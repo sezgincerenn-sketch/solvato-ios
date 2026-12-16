@@ -404,7 +404,7 @@ const SERI = {
           var?
         </Baslik>
         <Satir top={680} size={56}>
-          8 konu, hepsi Ana sayfada.
+          Ana sayfada 8 konu var.
         </Satir>
         <Telefon ekran="ana" w={560} x={260} y={860} don={-3} />
       </>
@@ -447,7 +447,7 @@ const SERI = {
           <span style={{ color: M.mor400 }}>başlarsın?</span>
         </Baslik>
         <Satir top={680} size={44}>
-          Bir konuya dokun, yalnız o konudan sorular gelsin. Bugün kartındaki Karma turda hepsi karışık.
+          Bir konuya dokunursan yalnız o konudan sorular gelir. Bugün kartındaki Karma turda ise hepsi karışık gelir.
         </Satir>
         <Magaza y={920} takip={false} />
         <Yer top={1090} h={150} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
@@ -499,6 +499,70 @@ const SERI = {
         <Magaza y={800} takip={false} />
         <Yer top={950} h={150} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
         <Telefon ekran="pratik" w={500} x={290} y={1160} don={-3} />
+      </>
+    ),
+  ],
+  /** 17 Aralık, öğretici (öne çıkan: Pratik): Günlük hedef ve seri nasıl işler? Kurallar Progress.recordStats ve
+   *  HelpContent'ten: hedef 10/20/30/50 soru (Ayarlar › Günlük hedef), hedef tamamlanan her gün seri +1, gün atlanırsa 1'den */
+  hedef: [
+    () => (
+      <>
+        <Ust etiket="PRATİK · 3" />
+        <Baslik top={380} size={104}>
+          Günlük hedef
+          <br />
+          ve seri nasıl
+          <br />
+          <span style={{ color: M.mor400 }}>işler?</span>
+        </Baslik>
+        <Satir top={760} size={46}>
+          Günlük hedefin, bir günde çözmek istediğin soru sayısıdır. Bugün kartında kaç soru kaldığını görürsün.
+        </Satir>
+        <Telefon ekran="ana-acik" w={520} x={280} y={1000} don={-3} />
+      </>
+    ),
+    () => (
+      <>
+        <Ust etiket="PRATİK · 3" />
+        <Baslik top={380} size={104}>
+          Hedefini
+          <br />
+          <span style={{ color: M.mor400 }}>sen seçersin.</span>
+        </Baslik>
+        <Satir top={640} size={46}>
+          Ayarlar'da Günlük hedef satırına dokun ve 10, 20, 30 ya da 50 soru arasından seç.
+        </Satir>
+        <Telefon ekran="hedef-sec" w={520} x={280} y={880} don={3} />
+      </>
+    ),
+    () => (
+      <>
+        <Ust etiket="PRATİK · 3" />
+        <Baslik top={380} size={104}>
+          Her gün
+          <br />
+          <span style={{ color: M.mor400 }}>serin 1 artar.</span>
+        </Baslik>
+        <Satir top={640} size={46}>
+          Hedefini tamamladığın her gün serin 1 artar. Bir gün atlarsan seri yeniden başlar.
+        </Satir>
+        <Telefon ekran="kutlama" w={520} x={280} y={880} don={-3} />
+      </>
+    ),
+    ({ yer }) => (
+      <>
+        <Ust etiket="PRATİK · 3" />
+        <Baslik top={400} size={112}>
+          Serin bugün
+          <br />
+          <span style={{ color: M.mor400 }}>başlasın.</span>
+        </Baslik>
+        <Satir top={680} size={44}>
+          Küçük bir hedefle başla. Her gün birkaç dakika yeter, önemli olan her gün çalışmaktır.
+        </Satir>
+        <Solfie x={360} y={830} boy={360} />
+        <Magaza y={1270} takip={false} />
+        <Yer top={1470} h={150} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
       </>
     ),
   ],

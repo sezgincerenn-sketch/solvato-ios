@@ -47,12 +47,15 @@ kaydedilir, kurgu burada (Linux) yapılır.
   (4) Kapakta önemli her şey ortadaki 3:4 alanda (1080×1440, üstten ve alttan 240 px); profil ızgarası kırpıyor.
 - **İmza (11 Aralık, Ceren):** Reels ve kaydırmalı gönderilerde her karede sağ üstte küçük mono "@solfadoapp"
   (`Imza`, `Lansman.jsx`). Alt kenar ve sağ kenar olmaz (Instagram açıklama ve düğmeleri). Story'de yok.
-- **Android (14 Aralık, Ceren):** Android kapalı testte. Son karedeki App Store rozetinin altında küçük "ANDROID ÇOK
-  YAKINDA" (`Magaza`), açıklamanın son satırı "Android sürümü çok yakında." Teste davet yok. Play'de yayına girince
+- **Android (14 Aralık, Ceren):** Android kapalı testte. Son karedeki App Store rozetinin altında küçük "ÇOK YAKINDA
+  GOOGLE PLAY'DE" (`Magaza`), açıklamanın son satırı "Çok yakında Google Play'de." (15 Aralık'ta güncellendi) Teste davet yok. Play'de yayına girince
   satır kalkar, Google Play rozeti eklenir ve ayrı duyuru yapılır.
 - **Story (14 Aralık, Ceren):** takipçi az, Story'yi 10 kişi kadar izliyor. 15 Aralık'tan itibaren yalnız öne çıkanlara
   girecek Story'ler (öğretici konular, Kolay hatırla mini dersleri), haftada 4 (Sal, Per, Cmt, Paz). Anket, test,
   Ritmi Tut ve soru kutusu Story'leri izleyen düzenli olarak 100'ü geçince döner; hazırlananlar `cikti/gunluk/bekleyen/`.
+- **Tam cümle (15 Aralık, Ceren):** karelerdeki ve açıklamalardaki metinler yüklemi olan, anlamlı cümleler. "Solfado'da
+  her gün birkaç dakika: nota, ritim, kulak." gibi yarım bırakılmış, iki noktayla sıralanmış kesik cümle yok. Yalnız
+  başlık ve küçük etiketler kısa olabilir.
 - **Etiketler (11 Aralık):** en fazla 5, #solfado yok. Hep aynı 5'i kullanma; içeriğin serisine göre aşağıdaki
   gruptan seç (1 geniş, 3 konuya özel, 1 kitleye yönelik). Açıklama cümlesinde de konu kelimeleri geçsin ("nota
   okuma", "solfej"…); Instagram aramada açıklamaya da bakıyor.

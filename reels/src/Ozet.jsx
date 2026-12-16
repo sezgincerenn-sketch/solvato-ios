@@ -25,7 +25,7 @@ export const Magaza = ({ x = 70, y, takip = true, android = true }) => (
       <Img src={staticFile("rozet/app-store.svg")} style={{ height: 96, width: 96 * (151.29018 / 40) }} />
       {takip && <div style={mono(26, M.etiket)}>IPHONE VE IPAD</div>}
     </div>
-    {android && <div style={{ marginTop: 16, ...mono(24, M.etiket) }}>ANDROID ÇOK YAKINDA</div>}
+    {android && <div style={{ marginTop: 16, ...mono(24, M.etiket) }}>ÇOK YAKINDA GOOGLE PLAY'DE</div>}
   </div>
 )
 
