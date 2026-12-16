@@ -55,7 +55,14 @@ const KARELER = [
         müzik <span style={{ color: M.mor400 }}>öğretmez.</span>
       </div>
       <div style={{ position: "absolute", left: 72, right: 90, top: 560, ...govde(48) }}>Çalmayı öğrenirken beş şey kazanırsın.</div>
-      <Klavye x={70} y={760} w={940} h={400} adlar={false} vurgu={{ Do: { renk: M.amber }, Mi: { renk: M.amber }, Sol: { renk: M.amber } }} />
+      <div style={{ position: "absolute", left: 60, right: 60, top: 690 }}>
+        {["İki el, iki ayrı iş", "Dikkat", "Dinlemek", "Adım adım çalışmak", "Kendini ifade etmek"].map((t, i) => (
+          <div key={t} style={{ display: "flex", alignItems: "baseline", gap: 36, padding: "22px 12px", borderTop: i ? "2px solid rgba(124,58,237,.14)" : "none" }}>
+            <span style={{ width: 86, ...yaz(56, M.mor400) }}>{String(i + 1).padStart(2, "0")}</span>
+            <span style={{ ...yaz(52) }}>{t}</span>
+          </div>
+        ))}
+      </div>
       <div style={{ position: "absolute", right: 72, top: 1230, ...mono(28) }}>KAYDIR →</div>
     </>
   ),
