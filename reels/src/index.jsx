@@ -15,6 +15,7 @@ import { Biliyor, BILIYOR_KARE } from "./Biliyor.jsx"
 import { RitimReels, RitimKapak, RITIM_SURE } from "./Ritim.jsx"
 import { Piyano, PIYANO_KARE } from "./Piyano.jsx"
 import { BildinReels, BildinKapak, BILDIN_SURE } from "./Bildin.jsx"
+import { KulakReels, KulakKapak, KULAK_SURE } from "./BildinKulak.jsx"
 import { SimdiKaydir, SimdiHikaye, SimdiCoskuHikaye, SimdiReels, SIMDI_KARE, SIMDI_SURE } from "./Simdi.jsx"
 
 const Root = () => (
@@ -36,6 +37,8 @@ const Root = () => (
     <Still id="RitimKapak" component={RitimKapak} width={1080} height={1920} />
     {[...Array(PIYANO_KARE)].map((_, i) => <Still key={"p" + i} id={`Piyano1-${i + 1}`} component={Piyano} defaultProps={{ no: i + 1 }} width={1080} height={1350} />)}
     <Still id="BildinKapak" component={BildinKapak} width={1080} height={1920} />
+    <Composition id="KulakReels" component={KulakReels} durationInFrames={KULAK_SURE} fps={30} width={1080} height={1920} />
+    <Still id="KulakKapak" component={KulakKapak} width={1080} height={1920} />
     <Still id="SimdiHikaye" component={SimdiHikaye} width={1080} height={1920} />
     <Still id="SimdiCoskuHikaye" component={SimdiCoskuHikaye} width={1080} height={1920} />
     {[...Array(SIMDI_KARE)].map((_, i) => <Still key={i} id={`SimdiKaydir${i + 1}`} component={SimdiKaydir} defaultProps={{ no: i + 1 }} width={1080} height={1350} />)}
