@@ -1,7 +1,8 @@
 # CLAUDE.md
 
 Claude Code'un bu repoda nasıl çalışacağı. Kodun yapısı `README.md`'de, ürün kararları ve yol haritası `docs/URUN.md`'de,
-çalışma sisteminin Ceren'e anlatılmış hali `docs/CALISMA-SISTEMI.md`'de.
+çalışma sisteminin Ceren'e anlatılmış hali `docs/CALISMA-SISTEMI.md`'de. Yarım kalan ve tarihi gelince yapılacak
+işler `docs/ACIK-ISLER.md`'de; yeni oturumda önce ona bak.
 
 ## Kiminle çalışıyorsun
 
