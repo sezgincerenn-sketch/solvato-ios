@@ -52,6 +52,18 @@ taşı. Son güncelleme: 17 Aralık 2026.
      Önce panodaki dosyayı oku, sonra yaz.
 - Panel tanımları: haftalık aktif = ay sonundaki (ay sürüyorsa bugünkü) son 7 gün; geri gelme panelle aynı (tam o gün).
 
+## 5. Ocak güncellemesi (Ceren, 17 Aralık)
+
+Özellik dokümanları yazıldı, Ceren'in onayını bekliyor; her biri ayrı oturumda uygulanır (iOS + Android):
+
+- `docs/ozellikler/ogretmen-kodu-2.md`: sol ve fa anahtarına ayrı notalar, 7 haneli öğretmen kodu.
+- `docs/ozellikler/meydan-okuma-baglantisi.md`: meydan okuma bağlantısı (sunucu adresi; Android için Play imza
+  parmak izi Ceren'den).
+- `docs/ozellikler/ogren-ritim-besliler.md`: Öğren'e Şehirlerle ritim ve Beşliler çemberi.
+- `docs/ozellikler/puan-ver.md`: puan ver penceresi.
+- Yapıldı: meydan okuma kodu tur sonrası kutuda kalıyordu, düzeltildi (17 Aralık).
+- Alınmadı: metronom ("şimdilik koymayalım"). Seviye atlama bildirimi zaten tur sonucunda var.
+
 ## 4. Küçük açık konular
 
 - **Testçi sayısı:** 15–20'ye çıkmak yedek olur; sayı Kontrol paneli › Üretime erişim'de.
