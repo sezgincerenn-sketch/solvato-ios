@@ -215,6 +215,9 @@ katıldığı günden sayılır.
 
 ## 9. Üretim başvurusu ve yayın
 
+**Durum, 17 Aralık:** kapalı testte 12 testçi (15 kişiye kapalı testin bağlantısı gönderildi). 14 gün en erken
+**31 Aralık**ta dolar; Kontrol paneli › Üretime erişim'deki üçüncü madde işaretlenince **Üretime başvur** açılır.
+
 1. 14 gün dolunca Play Console → **Kontrol paneli** → **Üretim erişimi için başvur**. Sorulara (test nasıl geçti, ne
    düzelttin) kısa cevap; Claude taslak hazırlar.
 2. Onay gelince (birkaç gün) → **Üretim** → yeni sürüm → yayınla. İlk inceleme birkaç gün sürebilir.
