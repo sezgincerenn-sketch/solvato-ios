@@ -107,7 +107,9 @@ paylaşımı ve ana ekran widget'ı.
 - **Google girişi**: Android'in Credential Manager'dan aldığı kimlik belgesi (web istemci kimliği hedefli) sunucuda
   doğrulanır; iOS'un mevcut akışı değişmez. Yeni ayar `GOOGLE_WEB_CLIENT_ID` (gizli değil). Credential Manager "[16] Account
   reauth failed" verirse (iki testçide, 14 Aralık) Google Play hizmetlerinin eski hesap penceresiyle bir kez daha
-  denenir (`play-services-auth`, aynı web istemci kimliği); o da olmazsa hata kodu `eski-<durum>` (10 = imza/istemci ayarı).
+  denenir (`play-services-auth`, aynı web istemci kimliği); o da olmazsa hata kodu `eski-<durum>` (10 = imza/istemci ayarı). Kök sebep (16 Aralık) Cloud'da Play'in imza
+  zincirindeki ilk anahtarın (C8:69…) Android istemcisinin olmamasıydı; üç Play anahtarı da eklenince giriş çalıştı
+  (`PLAY-REHBERI.md` 5a).
 - **Admin paneli**: üstte platform süzgeci (Hepsi / iOS / Android); "Cihaz" bölümünde iOS sürümü yerine Android için
   Android sürümü. Kullanım verisi zaten `platform: android` kabul ediyor.
 - **Hesap silme sayfası** (Google Play şartı: hesap açılabilen uygulamada web'den silme isteği bağlantısı): sitede
