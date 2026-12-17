@@ -96,7 +96,7 @@ const Soru = ({ s, no }) => {
   )
 }
 
-const Kapanis = () => {
+export const Kapanis = () => {
   const f = useCurrentFrame()
   const o = (an) => interpolate(f, [an, an + 8], [0, 1], cl)
   return (
