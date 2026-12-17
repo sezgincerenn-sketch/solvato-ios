@@ -166,6 +166,8 @@ struct ChallengeGameScreen: View {
             err = GameScreens.invalidCode
             return
         }
+        // Tur bitip bu ekrana dönülünce kod kutusu boş olsun; aynı kod yanlışlıkla yeniden oynanmasın
+        code = ""
         model.startGame(.challenge(category: ch.category, level: ch.level, seed: ch.seed, opponent: ch))
     }
 }
