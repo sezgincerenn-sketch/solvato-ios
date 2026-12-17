@@ -1,0 +1,44 @@
+objc[42383]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10a878310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10a90c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+objc[89604]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10af34310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10afdc398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+── son satırlar ──
+    t =   647.71s         Capturing element debug description
+    t =   647.81s     Checking `Expect predicate `existsNoRetry == 1` for object "Turdan çık" Button`
+    t =   647.81s         Checking existence of `"Turdan çık" Button`
+    t =   648.96s         Capturing element debug description
+    t =   649.76s     Checking `Expect predicate `existsNoRetry == 1` for object "Turdan çık" Button`
+    t =   649.76s         Checking existence of `"Turdan çık" Button`
+    t =   651.09s         Capturing element debug description
+    t =   651.12s     Checking existence of `"Turdan çık" Button`
+    t =   656.27s Collecting debug information to assist test failure triage
+    t =   656.27s     Requesting snapshot of accessibility hierarchy for app with pid 76154
+
+
+*** If you believe this error represents a bug, please attach the result bundle at /Users/runner/work/solvato-ios/solvato-ios/build/ui-ipad.xcresult
+
+2026-12-17 17:02:09.598619+0000 SolvatoUITests-Runner[77484:475375] [Default] Running tests...
+2026-12-17 17:02:09.698106+0000 SolvatoUITests-Runner[77484:475375] [UIKit App Config] Update the Info.plist: Launch screens will soon be required.
+    t =      nans Interface orientation changed to Portrait
+
+Restarting after unexpected exit, crash, or test timeout; summary will include totals from previous launches.
+
+Test Suite 'Selected tests' started at 2026-12-17 17:02:11.594.
+Test Suite 'SolvatoUITests.xctest' started at 2026-12-17 17:02:11.594.
+Test Suite 'SolvatoUITests.xctest' passed at 2026-12-17 17:02:11.595.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-17 17:02:11.595.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+2026-12-17 17:03:35.165 xcodebuild[65261:191916] [MT] IDETestOperationsObserverDebug: 3162.120 elapsed -- Testing started completed.
+2026-12-17 17:03:35.181 xcodebuild[65261:191916] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-17 17:03:35.182 xcodebuild[65261:191916] [MT] IDETestOperationsObserverDebug: 3162.121 sec, +3162.121 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/solvato-ios/solvato-ios/build/ui-ipad.xcresult
+
+Failing tests:
+	ScreenshotTests.testSoru()
+	ScreenshotTests.testSoruKonular()
+
+** TEST EXECUTE FAILED **
+
+Testing started

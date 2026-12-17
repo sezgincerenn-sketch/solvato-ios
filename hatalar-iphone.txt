@@ -1,0 +1,1 @@
+ScreenshotTests / testSoru(): ScreenshotTests.swift:687: Failed to get list of active applications: Accessibility error kAXErrorIPCTimeout from AXUIElementCopyMultipleAttributeValues for 1102

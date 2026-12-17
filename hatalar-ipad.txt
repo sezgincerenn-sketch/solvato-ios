@@ -1,0 +1,2 @@
+ScreenshotTests / testSoru(): Test exceeded execution time allowance of 10 minutes
+ScreenshotTests / testSoruKonular(): Test exceeded execution time allowance of 10 minutes
