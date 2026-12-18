@@ -207,13 +207,16 @@ katıldığı günden sayılır.
 2. Testçiler: en az **12 kişi**, Google hesaplarıyla (Gmail). Bir e-posta listesi ya da Google Grubu kullan. Tally'deki
    Android kullanan öğrenciler ve öğretmenler iyi aday.
 3. Katılım bağlantısını testçilere gönder; her biri bağlantıdan "Test kullanıcısı ol" deyip Play Store'dan yükler.
-   İki kanalda aynı liste olduğu için dahili testin bağlantısıyla katılanlar da kapalı teste sayıldı (14 Aralık, 7
-   kayıtlı). Doğru sayı Kontrol paneli › Üretime erişim'de görünür; artmazsa kapalı testin bağlantısı
-   (`https://play.google.com/apps/testing/com.solvato.app`) gönderilir.
+   **Yalnız kapalı testin bağlantısını gönder** (`https://play.google.com/apps/testing/com.solvato.app`). Dahili testin
+   bağlantısıyla katılanlar başta sayıldı (14 Aralık, 7), sonra sayı her gün düştü (17 Aralık: 11 → 9); herkese kapalı
+   testin bağlantısı gönderildi. Sayı Kontrol paneli › Üretime erişim'de.
 4. **14 gün** boyunca uygulama yüklü kalmalı ve kullanılmalı. Google bu sürede geri bildirim ve kullanım arar; Bize yaz
    mesajları ve kullanım verisi panelde görünür.
 
 ## 9. Üretim başvurusu ve yayın
+
+**Durum, 17 Aralık:** kapalı testte 12 testçi (15 kişiye kapalı testin bağlantısı gönderildi). 14 gün en erken
+**31 Aralık**ta dolar; Kontrol paneli › Üretime erişim'deki üçüncü madde işaretlenince **Üretime başvur** açılır.
 
 1. 14 gün dolunca Play Console → **Kontrol paneli** → **Üretim erişimi için başvur**. Sorulara (test nasıl geçti, ne
    düzelttin) kısa cevap; Claude taslak hazırlar.

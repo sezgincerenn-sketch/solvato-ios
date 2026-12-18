@@ -1,7 +1,8 @@
 # CLAUDE.md
 
 Claude Code'un bu repoda nasıl çalışacağı. Kodun yapısı `README.md`'de, ürün kararları ve yol haritası `docs/URUN.md`'de,
-çalışma sisteminin Ceren'e anlatılmış hali `docs/CALISMA-SISTEMI.md`'de.
+çalışma sisteminin Ceren'e anlatılmış hali `docs/CALISMA-SISTEMI.md`'de. Yarım kalan ve tarihi gelince yapılacak
+işler `docs/ACIK-ISLER.md`'de; yeni oturumda önce ona bak.
 
 ## Kiminle çalışıyorsun
 
@@ -50,6 +51,9 @@ Claude Code'un bu repoda nasıl çalışacağı. Kodun yapısı `README.md`'de, 
 - Bir özellik bitince main'e göndermeden önce **`inceleyici`** ajanına dokümana göre inceletebilirsin; yalnız doğruluk
   bulgularını düzelt.
 - Kanıtla konuş: "geçti" deme, komutu ve sonucunu ya da ekran görüntüsünü göster.
+- **Açık konuş** (Ceren, 17 Aralık): Ceren'e bir adım söylerken tam olarak neyi, nereye (hangi bağlantı, hangi
+  düğme) yazacağını söyle. Emin olmadığını "emin değilim, şuna dayanarak tahminim…" diye belirt; zayıf bir işarete
+  bakıp önceki doğru cevabından dönme. Yanıldığında bunu açıkça söyle.
 
 ## Komutlar
 

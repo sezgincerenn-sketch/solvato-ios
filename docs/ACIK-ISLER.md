@@ -1,0 +1,76 @@
+# Açık işler
+
+Yarım kalan ve tarihi gelince yapılacak işler; yeni oturum buradan devam eder. Biten maddeyi silip ilgili dokümana
+taşı. Son güncelleme: 17 Aralık 2026.
+
+## 1. Android üretim başvurusu (31 Aralık civarı)
+
+- **Durum:** kapalı test (Alpha, Türkiye, liste "Android test") 17 Aralık'tan beri 12 testçide. 15 kişiye kapalı testin
+  bağlantısı gönderildi: `https://play.google.com/apps/testing/com.solvato.app`. Dahili testin bağlantısı sayılmıyor
+  (sayı 11 → 9 düştü); testçilere yalnız bu bağlantı gönderilir.
+- **Kural:** en az 12 testçinin her biri kesintisiz 14 gün kayıtlı olmalı. Sayı düşerse yeni katılanın 14 günü
+  katıldığı günden sayılır; tarih kayar.
+- **31 Aralık'ta:** Play Console › Kontrol paneli › Üretime erişim'de üçüncü madde işaretlenince **Üretime başvur**.
+  Google kapalı testle ilgili sorular sorar (kaç kişi, ne geri bildirim, ne düzeldi). Claude cevap taslağı hazırlar;
+  örnekler: Google girişi (imza anahtarı kaydı eksikti, 16 Aralık), telefonu yan çevirince kesilen ipucu, Android'de
+  sayılmayan çalışma süresi (15 Aralık).
+- **Onaydan sonra:** en son sürüm **Üretim**'e "Kitaplıktan ekle" ile → yayın. Sonra `CLAUDE.md`'ye Android için
+  "yayındaki derleme" satırı eklenir (iOS'taki 2045 satırı gibi).
+- **Sürümler:** Android sürüm kodu = 2000 + "Dahili test" iş akışı koşu numarası. Dahili testte 2008 yayında (16
+  Aralık). 2009 (teşhis için gösterilen imza parmak izleri kaldırılmış temiz sürüm) GitHub'da derlendi, Play'e
+  yüklenmedi; Ceren'in kararı: bir sonraki düzeltmeyle birlikte yüklenecek. Kapalı testte inceleme görmüş son sürüm
+  2004 civarı; üretimde kapalı testteki sürüm şart değil.
+- Ayrıntılar: `docs/PLAY-REHBERI.md` 8–9.
+
+## 2. Panelden Google test robotlarını silmek (Android yayın günü)
+
+- **Ceren'in kararı (15 Aralık):** kapalı test boyunca silinmez; canlıya çıkarken bir kerede, **liste Ceren'e
+  gösterilip onayıyla**. Kalıcı silme olduğu için onaysız yapılmaz.
+- **Robot işaretleri:** Android 11 (`open` olayında `"ios":"11"`), 2–17 dakika kalıp bir daha gelmeyen, yeni sürüm
+  yüklendikten sonra gece gelen, çoğu `lang` "other"; bir de yalnız `analytics_off` gönderen cihaz. 15 Aralık'ta 18
+  Android cihazın 9'u böyle görünüyordu. 13 Aralık'tan beri birkaç gün gelen ve tur bitirenler gerçek testçi.
+- **Nasıl:** D1 "solvato" (`0d689b88-49b1-4c12-bed4-cbe67b5c1616`), Cloudflare API `…/d1/database/<id>/query`
+  (kimlik bilgisini vekil ekler). Bir cihaz için `an_events`, `an_days`, `an_devices` satırları silinir (12 Aralık'ta 4
+  cihaz böyle silindi).
+- Robot tespitini koda eklemek önerildi; Ceren onaylamadı, yapılmadı.
+
+## 3. Aylık değerlendirme (her ayın başı; ilki Ocak başında "Aralık")
+
+- **Pano:** "Solfado büyüme hedefleri ve aylık durum", Claude yapıtı (Data türü), slug
+  `24553ff0-8e35-4e20-91c7-c5541b32937e`, https://claude.ai/artifact/5VDme394bioUTS9dZWKwnM. Hedefler Ceren onaylı (13
+  Aralık; `docs/URUN.md` büyüme hedefleri paragrafı).
+- **Pano içindeki dosyalar:**
+  - `datasets/gerceklesen`: kaynak, yüklenmiş bir JSON dosyası (`source.url` = `/_blob/…`).
+  - `datasets/hedefler`: aylık hedefler, CSV. Değişmez.
+  - `files/index.html`: sayfa. `#degerlendirme` bölümünde her ay için kısa bir not var.
+- **Adımlar:**
+  1. `python3 scripts/aylik-durum.py > aylik-durum.json` (D1'den ay ay kurulum, haftalık aktif, 7/30. gün geri gelme,
+     öğretmen kodu).
+  2. JSON'u pano yapıtına `upload_asset` ile yükle.
+  3. `datasets/gerceklesen` belgesinde `source.url`'i yeni adrese ve `updated.at`'i bugüne çevir.
+  4. `files/index.html`'deki `#degerlendirme` bölümüne biten ayın notunu ekle (hedefe göre durum, öne çıkan şey).
+     Önce panodaki dosyayı oku, sonra yaz.
+- Panel tanımları: haftalık aktif = ay sonundaki (ay sürüyorsa bugünkü) son 7 gün; geri gelme panelle aynı (tam o gün).
+
+## 5. Ocak güncellemesi (Ceren, 17 Aralık)
+
+Özellik dokümanları yazıldı, Ceren'in onayını bekliyor; her biri ayrı oturumda uygulanır (iOS + Android):
+
+- `docs/ozellikler/ogretmen-kodu-2.md`: sol ve fa anahtarına ayrı notalar, 7 haneli öğretmen kodu.
+- `docs/ozellikler/meydan-okuma-baglantisi.md`: meydan okuma bağlantısı (sunucu adresi; Android için Play imza
+  parmak izi Ceren'den).
+- `docs/ozellikler/ogren-ritim-besliler.md`: Öğren'e Şehirlerle ritim ve Beşliler çemberi.
+- `docs/ozellikler/puan-ver.md`: puan ver penceresi.
+- Yapıldı: meydan okuma kodu tur sonrası kutuda kalıyordu, düzeltildi (17 Aralık).
+- Alınmadı: metronom ("şimdilik koymayalım"). Seviye atlama bildirimi zaten tur sonucunda var.
+
+## 4. Küçük açık konular
+
+- **Testçi sayısı:** 15–20'ye çıkmak yedek olur; sayı Kontrol paneli › Üretime erişim'de.
+- **Otomatik Play yüklemesi:** GitHub sırrı `PLAY_HIZMET_HESABI` yok; her sürüm elle yükleniyor
+  (`docs/PLAY-REHBERI.md` 5b).
+- **Google girişi:** Play imza anahtarı bir gün yine değişirse yeni SHA-1 için de Cloud'da Android istemcisi aç
+  (`docs/PLAY-REHBERI.md` 5a).
+- **Web'den hesap silme sayfasında Apple ile giriş:** Apple Services ID kurulmadı.
+- Ceren'in daha önce sorduğu, cevabı bekleyen iki konu: "responsive" sorusu (büyük ihtimalle tablet düzeni) ve bir
+  meydan okuma ekran görüntüsünde görünen "0 sn" satırı.
