@@ -8,6 +8,20 @@ import { Magaza } from "./Ozet.jsx"
 import { Glif } from "./Hafta.jsx"
 import { NotaPorte } from "./Bildin.jsx"
 
+/** Tek nota değeri (SMuFL): baş, yukarı sap, bayrak. `tur`: 1 birlik, 2 ikilik, 4 dörtlük, 8 sekizlik, 16 onaltılık.
+ *  (x, y) başın sol kenarı ve ortası; sp aralık boyu */
+const Deger = ({ tur, x, y, sp = 40, renk = M.mor600 }) => {
+  const bas = tur === 1 ? "noteheadWhole" : tur === 2 ? "noteheadHalf" : "noteheadBlack"
+  const bw = sp * 1.18, sap = sp * 3.4, k = sp * 0.12
+  return (
+    <svg style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }} width="1" height="1">
+      <Glif ad={bas} x={x} y={y} sp={sp} fill={renk} />
+      {tur > 1 && <rect x={x + bw - k} y={y - sap} width={k} height={sap - sp * 0.15} fill={renk} />}
+      {tur >= 8 && <Glif ad={tur === 8 ? "flag8thUp" : "flag16thUp"} x={x + bw - k} y={y - sap} sp={sp} fill={renk} />}
+    </svg>
+  )
+}
+
 /** Üstte küçük seri etiketi (öne çıkan grup ya da çıkartma türü), her karede aynı yerde, solda. Story'de logo yok:
  *  Instagram hesabın fotoğrafını (logo) zaten üstte gösteriyor (Ceren, 11–12 Aralık). */
 const Ust = ({ etiket }) => <div style={{ position: "absolute", left: 72, top: 262, ...mono(28) }}>{etiket}</div>
@@ -563,6 +577,83 @@ const SERI = {
         <Solfie x={360} y={830} boy={360} />
         <Magaza y={1270} takip={false} />
         <Yer top={1470} h={150} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
+      </>
+    ),
+  ],
+  /** 19 Aralık, mini ders (Çalış › Nota değerleri) + test; adlar ve vuruşlar uygulamadaki dersten (4/4, dörtlük = 1
+   *  vuruş). Soru: bir birlik kaç sekizlik eder; cevap üçüncü karede */
+  degerler: [
+    () => (
+      <>
+        <Ust etiket="KOLAY HATIRLA" />
+        <Baslik top={380} size={84}>
+          Her nota bir öncekinin <span style={{ color: M.mor400 }}>yarısı kadar</span> sürer.
+        </Baslik>
+        <Kart top={680} h={760}>
+          {[
+            [1, "Birlik", "4 vuruş", 1],
+            [2, "İkilik", "2 vuruş", 0.5],
+            [4, "Dörtlük", "1 vuruş", 0.25],
+            [8, "Sekizlik", "½ vuruş", 0.125],
+            [16, "Onaltılık", "¼ vuruş", 0.0625],
+          ].map(([tur, ad, vurus, oran], i) => (
+            <div key={ad} style={{ position: "absolute", left: 0, right: 0, top: 40 + i * 140, height: 120 }}>
+              <Deger tur={tur} x={70} y={tur === 1 ? 60 : 92} sp={26} />
+              <div style={{ position: "absolute", left: 180, top: 10, ...yaz(46) }}>{ad}</div>
+              <div style={{ position: "absolute", right: 50, top: 14, ...yaz(40, M.mor600) }}>{vurus}</div>
+              <div style={{ position: "absolute", left: 180, right: 50, top: 82, height: 16, borderRadius: 8, background: "rgba(124,58,237,.12)" }}>
+                <div style={{ width: `${oran * 100}%`, height: "100%", borderRadius: 8, background: M.mor600 }} />
+              </div>
+            </div>
+          ))}
+        </Kart>
+        <Satir top={1480} size={42}>
+          Dörtlük nota 1 vuruş sayılır (4/4 ölçüde).
+        </Satir>
+      </>
+    ),
+    ({ yer }) => (
+      <>
+        <Ust etiket="ŞİMDİ SEN DENE" />
+        <Baslik top={400} size={112}>
+          Bir birlik kaç
+          <br />
+          sekizlik eder?
+        </Baslik>
+        <Kart top={720} h={440}>
+          <Deger tur={1} x={150} y={250} sp={70} />
+          <div style={{ position: "absolute", left: 360, top: 160, ...yaz(130, M.ikincil) }}>=</div>
+          <div style={{ position: "absolute", left: 520, top: 150, ...yaz(150, M.amberYazi) }}>?</div>
+          <div style={{ position: "absolute", left: 640, top: 190, ...yaz(90, M.ikincil) }}>×</div>
+          <Deger tur={8} x={760} y={290} sp={60} />
+        </Kart>
+        <Yer top={1240} h={240} yazi="TEST ÇIKARTMASI: 4 / 6 / 8 (doğru: 8)" goster={yer} />
+        <Satir top={1560} size={40}>
+          Cevap bir sonraki karede.
+        </Satir>
+      </>
+    ),
+    ({ yer }) => (
+      <>
+        <Ust etiket="CEVAP" />
+        <Baslik top={400} size={130}>
+          Cevap: <span style={{ color: M.amberYazi }}>8.</span>
+        </Baslik>
+        <Kart top={620} h={460}>
+          <div style={{ position: "absolute", left: 50, right: 50, top: 50, height: 140, borderRadius: 28, background: "rgba(124,58,237,.10)" }} />
+          <Deger tur={1} x={440} y={120} sp={46} />
+          {[...Array(8)].map((_, i) => (
+            <Deger key={i} tur={8} x={78 + i * 106} y={360} sp={40} renk={M.amberYazi} />
+          ))}
+        </Kart>
+        <Satir top={1120} size={44}>
+          Birlik 4 vuruş sürer, sekizlik ise yarım vuruş. Bu yüzden 4 vuruşa 8 sekizlik sığar.
+        </Satir>
+        <Satir top={1320} size={38}>
+          Bu kart Solfado'da, Çalış bölümünde.
+        </Satir>
+        <Magaza y={1410} takip={false} />
+        <Yer top={1570} h={130} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
       </>
     ),
   ],
