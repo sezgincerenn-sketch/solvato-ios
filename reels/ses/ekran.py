@@ -5,7 +5,7 @@ import sys
 from calgi import Karisim, kick, hat, bas, piyano, ding, pop
 
 FPS = 30
-ACILIS, TUR, KAPANIS, DOKUN = 50, 886, 110, 22
+ACILIS, TUR, KAPANIS, DOKUN = 50, 874, 110, 22
 TOPLAM = (ACILIS + TUR + KAPANIS) / FPS
 K = Karisim(TOPLAM)
 ekle = K.ekle
@@ -26,8 +26,8 @@ while v * B < TOPLAM - 1.5:
 
 ekle(DOKUN / FPS, pop("C6", 0.4))
 ekle((DOKUN + 8) / FPS, ding("G5", 0.2))
-ekle((ACILIS + 20.85 * 30) / FPS, ding("E6", 0.3))
-ekle((ACILIS + 20.85 * 30 + 8) / FPS, ding("G6", 0.25))
+ekle((ACILIS + 20.5 * 30) / FPS, ding("E6", 0.3))
+ekle((ACILIS + 20.5 * 30 + 8) / FPS, ding("G6", 0.25))
 t0 = (ACILIS + TUR) / FPS
 ekle(t0, piyano(["C3", "G3", "C4", "E4", "G4", "C5"], 2.5, 0.8))
 ekle(t0 + 24 / 30, ding("E6", 0.3))

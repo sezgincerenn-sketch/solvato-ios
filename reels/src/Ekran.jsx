@@ -1,7 +1,7 @@
 // "Birlikte deneyelim" serisi (eski adı Ekrandan) (Reels, 1080×1920, açık tema): uygulamanın gerçek ekran kaydı. #1 (21 Aralık): bir pratik turu.
 // Açılışta telefonun ana ekranında Solfado simgesine dokunulur ve uygulama açılır (simge dışındaki simgeler adsız,
-// süs). Kayıt public/ekran/tur-1.mp4: Ceren'in ekran kaydından kırpıldı (durum çubuğu yok, Ana sayfadaki ad satırı
-// gizli) ve hızlandırıldı; sahne süreleri aşağıdaki ALTYAZI zamanlarıyla aynı. Ses ses/ekran.py.
+// süs). Kayıt public/ekran/tur-1.mp4: Ceren'in ekran kaydından kırpıldı (durum çubuğu yok) ve hızlandırıldı; her soru
+// ekranda eşit süre (1,8 sn) kalır (Ceren, 20 Aralık); sahne süreleri aşağıdaki ALTYAZI zamanlarıyla aynı. Ses ses/ekran.py.
 import React from "react"
 import { AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion"
 import { M, cl, yaz, mono, govde, Kabuk, Imza, Logo, Ad, Telefon, ORAN } from "./Lansman.jsx"
@@ -9,7 +9,7 @@ import { Magaza } from "./Ozet.jsx"
 import { yay } from "./Hafta.jsx"
 
 export const E_ACILIS = 50 // kayıt bu karede başlar
-export const E_TUR = 886 // tur-1.mp4 (29,53 sn)
+export const E_TUR = 874 // tur-1.mp4 (29,13 sn)
 export const E_KAPANIS = 110
 export const EKRAN_SURE = E_ACILIS + E_TUR + E_KAPANIS
 const DOKUN = 22
@@ -62,17 +62,17 @@ const AnaEkran = () => {
 }
 
 // Altyazılar: [başlangıç karesi, metin]; kayıt sahneleri tur-1.mp4 zamanına göre (E_ACILIS + sn × 30)
-const k = (sn) => Math.round(E_ACILIS + sn * 30)
+const k = (sn) => Math.round(E_ACILIS - 4 + sn * 30) // kayıt E_ACILIS - 4. karede başlar
 const ALTYAZI = [
   [0, "Solfado'yu aç."],
   [E_ACILIS, "Ana sayfada Bugünün çalışmasına dokun."],
-  [k(2.5), "Doğru cevapta tuş yeşil yanar."],
-  [k(5.8), "Yanlışta doğru cevabı ve nedenini görürsün."],
-  [k(9.2), "Takılırsan İpucu düğmesi yardım eder."],
-  [k(12.5), "Karma turda farklı konulardan 10 soru gelir."],
-  [k(20.85), "Tur bitince günlük hedefin tamamlanır, serin başlar."],
-  [k(24.85), "Yanlışlarını hemen tekrar edebilirsin."],
-  [k(27.5), "Bugünün hedefi tamam."],
+  [k(2.55), "Doğru cevapta tuş yeşil yanar."],
+  [k(6.15), "Yanlışta doğru cevabı ve nedenini görürsün."],
+  [k(11.55), "Takılırsan İpucu düğmesi yardım eder."],
+  [k(13.35), "Karma turda farklı konulardan 10 soru gelir."],
+  [k(20.5), "Tur bitince günlük hedefin tamamlanır, serin başlar."],
+  [k(24.4), "Yanlışlarını hemen tekrar edebilirsin."],
+  [k(27.0), "Bugünün hedefi tamam."],
 ]
 
 const Ust = () => {

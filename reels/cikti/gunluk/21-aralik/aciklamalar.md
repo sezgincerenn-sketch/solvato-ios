@@ -5,7 +5,7 @@
 `21-aralik-reels-birlikte-deneyelim-1.mp4`; kapak olarak `21-aralik-reels-kapak.jpg` yükle. Önerilen saat
 19:00–21:00. Pazartesi: Story yok.
 
-Kayıt Ceren'in 20 Aralık ekran kaydı: durum çubuğu kırpıldı, Ana sayfadaki ad satırı gizlendi, tur hızlandırıldı.
+Kayıt Ceren'in 20 Aralık ekran kaydı: durum çubuğu kırpıldı, tur hızlandırıldı; her soru ekranda eşit süre (1,8 sn) kalır.
 Açılıştaki ana ekran canlandırma (Solfado dışındaki simgeler adsız süs).
 
 > Solfado'da bir pratik turu böyle geçer. 🎹
