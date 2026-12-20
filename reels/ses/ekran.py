@@ -1,5 +1,6 @@
-# "Ekrandan #1" Reels'inin sesi: sakin altyapı (100 BPM), açılışta simgeye dokunma sesi, tur sonunda çan, kapanışta
-# akor. Kaydın kendi sesi kullanılmaz (hızlandırıldı). Zamanlar src/Ekran.jsx ile aynı (30 kare/sn).
+# "Birlikte deneyelim #1" Reels'inin müziği: sakin altyapı (100 BPM), açılışta simgeye dokunma sesi, kapanışta akor.
+# Uygulamanın kendi sesleri (tuş, doğru, yanlış, kutlama) ayrı izde: public/ekran/tur-1-ses.wav, kayıttan hızı
+# değiştirilmeden alınıp hızlandırılmış görüntüdeki yerlerine kondu. Zamanlar src/Ekran.jsx ile aynı (30 kare/sn).
 # Kullanım: python3 ekran.py <çıktı.wav>
 import sys
 from calgi import Karisim, kick, hat, bas, piyano, ding, pop
@@ -26,8 +27,6 @@ while v * B < TOPLAM - 1.5:
 
 ekle(DOKUN / FPS, pop("C6", 0.4))
 ekle((DOKUN + 8) / FPS, ding("G5", 0.2))
-ekle((ACILIS + 20.5 * 30) / FPS, ding("E6", 0.3))
-ekle((ACILIS + 20.5 * 30 + 8) / FPS, ding("G6", 0.25))
 t0 = (ACILIS + TUR) / FPS
 ekle(t0, piyano(["C3", "G3", "C4", "E4", "G4", "C5"], 2.5, 0.8))
 ekle(t0 + 24 / 30, ding("E6", 0.3))

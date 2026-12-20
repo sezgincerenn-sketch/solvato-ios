@@ -1,7 +1,8 @@
 // "Birlikte deneyelim" serisi (eski adı Ekrandan) (Reels, 1080×1920, açık tema): uygulamanın gerçek ekran kaydı. #1 (21 Aralık): bir pratik turu.
 // Açılışta telefonun ana ekranında Solfado simgesine dokunulur ve uygulama açılır (simge dışındaki simgeler adsız,
 // süs). Kayıt public/ekran/tur-1.mp4: Ceren'in ekran kaydından kırpıldı (durum çubuğu yok) ve hızlandırıldı; her soru
-// ekranda eşit süre (1,8 sn) kalır (Ceren, 20 Aralık); sahne süreleri aşağıdaki ALTYAZI zamanlarıyla aynı. Ses ses/ekran.py.
+// ekranda eşit süre (1,8 sn) kalır (Ceren, 20 Aralık); sahne süreleri aşağıdaki ALTYAZI zamanlarıyla aynı. Müzik ses/ekran.py; uygulamanın sesleri
+// tur-1-ses.wav (kayıttan, hızı değiştirilmeden).
 import React from "react"
 import { AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion"
 import { M, cl, yaz, mono, govde, Kabuk, Imza, Logo, Ad, Telefon, ORAN } from "./Lansman.jsx"
@@ -135,7 +136,12 @@ export const EkranReels = ({ ses = true }) => {
         <Kapanis />
       </Sequence>
       <Imza />
-      {ses && <Audio src={staticFile("ekran/ekran-1.wav")} />}
+      {ses && <Audio src={staticFile("ekran/ekran-1.wav")} volume={(f) => (f > E_ACILIS && f < bitis ? 0.45 : 1)} />}
+      {ses && (
+        <Sequence from={E_ACILIS - 4} durationInFrames={E_TUR}>
+          <Audio src={staticFile("ekran/tur-1-ses.wav")} />
+        </Sequence>
+      )}
     </Kabuk>
   )
 }
