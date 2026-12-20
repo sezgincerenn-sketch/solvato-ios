@@ -1,6 +1,6 @@
 // Günlük Story'ler (1080×1920, açık tema): paylaşım takvimindeki öğretici ve etkileşim Story'leri. Her Story birkaç kare;
 // kareler `GunlukKare` ile `seri` + `no` seçilerek çizilir. Ekranlar uygulamanın gerçek görüntüleri (public/lansman),
-// Kolay hatırla cümleleri uygulamanın Çalış kartlarından birebir. Kesik çizgili kutular Instagram çıkartmalarının yeri
+// Kolay hatırla cümleleri uygulamanın Öğren kartlarından birebir. Kesik çizgili kutular Instagram çıkartmalarının yeri
 // (storyboard'da görünür, son çıktıda `yer: false`). 6 Aralık; 10–12 Aralık Story'leri 10 Aralık.
 import React from "react"
 import { M, yaz, mono, govde, Kabuk, Solfie, Telefon, Yer } from "./Lansman.jsx"
@@ -10,7 +10,7 @@ import { NotaPorte } from "./Bildin.jsx"
 
 /** Tek nota değeri (SMuFL): baş, yukarı sap, bayrak. `tur`: 1 birlik, 2 ikilik, 4 dörtlük, 8 sekizlik, 16 onaltılık.
  *  (x, y) başın sol kenarı ve ortası; sp aralık boyu */
-const Deger = ({ tur, x, y, sp = 40, renk = M.mor600 }) => {
+export const Deger = ({ tur, x, y, sp = 40, renk = M.mor600 }) => {
   const bas = tur === 1 ? "noteheadWhole" : tur === 2 ? "noteheadHalf" : "noteheadBlack"
   const bw = sp * 1.18, sap = sp * 3.4, k = sp * 0.12
   return (
@@ -159,7 +159,7 @@ const SERI = {
           <Porte x={50} y={170} w={880} sp={38} anahtar="fa" adlar />
         </Kart>
         <Satir top={1632} size={36}>
-          Bu kartlar Solfado'da, <span style={{ color: M.mor600 }}>Çalış</span> bölümünde.
+          Bu kartlar Solfado'da, <span style={{ color: M.mor600 }}>Öğren</span> bölümünde.
         </Satir>
         <Yer top={1695} h={90} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
       </>
@@ -269,7 +269,7 @@ const SERI = {
           Alttan dördüncü çizgi: <span style={{ color: M.mor600 }}>Re</span>çele, yani Re.
         </Satir>
         <Satir top={1340} size={38}>
-          Bu kart Solfado'da, Çalış bölümünde.
+          Bu kart Solfado'da, Öğren bölümünde.
         </Satir>
         <Yer top={1450} h={140} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
       </>
@@ -580,7 +580,7 @@ const SERI = {
       </>
     ),
   ],
-  /** 19 Aralık, mini ders (Çalış › Nota değerleri) + test; adlar ve vuruşlar uygulamadaki dersten (4/4, dörtlük = 1
+  /** 19 Aralık, mini ders (Öğren › Nota değerleri) + test; adlar ve vuruşlar uygulamadaki dersten (4/4, dörtlük = 1
    *  vuruş). Soru: bir birlik kaç sekizlik eder; cevap üçüncü karede */
   degerler: [
     () => (
@@ -650,10 +650,79 @@ const SERI = {
           Birlik 4 vuruş sürer, sekizlik ise yarım vuruş. Bu yüzden 4 vuruşa 8 sekizlik sığar.
         </Satir>
         <Satir top={1320} size={38}>
-          Bu kart Solfado'da, Çalış bölümünde.
+          Bu kart Solfado'da, Öğren bölümünde.
         </Satir>
         <Magaza y={1410} takip={false} />
         <Yer top={1570} h={130} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
+      </>
+    ),
+  ],
+  /** 20 Aralık, öğretici (öne çıkan: Öğren): Öğren bölümünde ne var? Bölüm ve ders adları StudyContent'ten (Lessons.all:
+   *  Notalar 5, Ritim 3, Akorlar 5, Terimler 6 = 19 konu); sekmenin adı "Öğren" (ScreenStack) */
+  ogren: [
+    () => (
+      <>
+        <Ust etiket="ÖĞREN · 1" />
+        <Baslik top={380} size={104}>
+          Öğren bölümünde
+          <br />
+          <span style={{ color: M.mor400 }}>ne var?</span>
+        </Baslik>
+        <Satir top={640} size={46}>
+          Alttaki Öğren sekmesinde notaları, ritmi ve akorları adım adım öğrenirsin.
+        </Satir>
+        <Telefon ekran="ogren" w={520} x={280} y={880} don={-3} />
+      </>
+    ),
+    () => (
+      <>
+        <Ust etiket="ÖĞREN · 1" />
+        <Baslik top={380} size={104}>
+          4 bölüm,
+          <br />
+          <span style={{ color: M.mor400 }}>19 konu.</span>
+        </Baslik>
+        {[
+          ["Notalar", "Sol ve Fa anahtarı notaları, Kolay hatırla cümleleri, diyez ve bemol"],
+          ["Ritim", "Nota değerleri, sus işaretleri, noktalı notalar"],
+          ["Akorlar", "Majör ve minör nasıl kurulur, dört seviyede akor kartları"],
+          ["Terimler", "Tempo, dinamikler, artikülasyon ve daha fazlası"],
+        ].map(([ad, alt], i) => (
+          <div key={ad} style={{ position: "absolute", left: 60, right: 60, top: 660 + i * 225, height: 200, borderRadius: 40, background: M.hap, boxShadow: "0 14px 34px rgba(46,16,101,.08), 0 0 0 2px rgba(124,58,237,.12)", padding: "34px 44px" }}>
+            <div style={yaz(52)}>{ad}</div>
+            <div style={{ marginTop: 10, ...govde(34) }}>{alt}</div>
+          </div>
+        ))}
+      </>
+    ),
+    () => (
+      <>
+        <Ust etiket="ÖĞREN · 1" />
+        <Baslik top={380} size={104}>
+          Notaları bir
+          <br />
+          <span style={{ color: M.mor400 }}>cümleyle hatırla.</span>
+        </Baslik>
+        <Satir top={640} size={44}>
+          Kolay hatırla kartlarında her nota bir kelimeyle eşleşir. Dinle düğmesine dokunursan notaları duyarsın.
+        </Satir>
+        <Telefon ekran="kolay-hatirla" w={520} x={280} y={940} don={3} />
+      </>
+    ),
+    ({ yer }) => (
+      <>
+        <Ust etiket="ÖĞREN · 1" />
+        <Baslik top={400} size={112}>
+          Bugün bir
+          <br />
+          <span style={{ color: M.mor400 }}>kart aç.</span>
+        </Baslik>
+        <Satir top={680} size={44}>
+          Derste gördüğün konuyu Öğren'de bul, sonra Pratik'te sorularla pekiştir.
+        </Satir>
+        <Solfie x={360} y={830} boy={360} />
+        <Magaza y={1270} takip={false} />
+        <Yer top={1470} h={150} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
       </>
     ),
   ],

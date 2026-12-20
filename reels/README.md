@@ -56,6 +56,7 @@ kaydedilir, kurgu burada (Linux) yapılır.
 - **Tam cümle (15 Aralık, Ceren):** karelerdeki ve açıklamalardaki metinler yüklemi olan, anlamlı cümleler. "Solfado'da
   her gün birkaç dakika: nota, ritim, kulak." gibi yarım bırakılmış, iki noktayla sıralanmış kesik cümle yok. Yalnız
   başlık ve küçük etiketler kısa olabilir.
+- **Sekme adları uygulamadaki gibi (20 Aralık):** alt sekmeler Ana sayfa, İlerleme, **Öğren**, Profil. Ders kartlarının olduğu bölüm "Öğren"; "Çalış" deme (eski içeriklerde yanlış yazıldı). Bir ekran adı yazmadan önce `ios-native/SolvatoCore`'dan doğrula.
 - **Etiketler (11 Aralık):** en fazla 5, #solfado yok. Hep aynı 5'i kullanma; içeriğin serisine göre aşağıdaki
   gruptan seç (1 geniş, 3 konuya özel, 1 kitleye yönelik). Açıklama cümlesinde de konu kelimeleri geçsin ("nota
   okuma", "solfej"…); Instagram aramada açıklamaya da bakıyor.
@@ -70,6 +71,7 @@ kaydedilir, kurgu burada (Linux) yapılır.
 | Neden piyano?                    | #piyano #piyanodersi #müzikeğitimi #çocuklarvemüzik #müzik                 |
 | Öğretmen içerikleri              | #müzikoğretmeni #piyanoöğretmeni #müzikeğitimi #solfej #konservatuvar      |
 | Konservatuvar hazırlık           | #konservatuvar #konservatuvarahazırlık #solfej #müzikteorisi #kulakeğitimi |
+| Kaydet                           | #ritim #notaokuma #solfej #müzikeğitimi #müzikoğretmeni                    |
 
 | Kalıp                | Süre     | Dil                         | Ne anlatır                                                                     |
 | -------------------- | -------- | --------------------------- | ------------------------------------------------------------------------------ |

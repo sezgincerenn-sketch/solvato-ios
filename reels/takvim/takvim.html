@@ -112,7 +112,7 @@ h2 small{font-weight:500;font-size:16px;color:var(--ink2);margin-left:8px}
     <li>Seri adı her içerikte görünür ve sonunda bir sonrakini haber verir ("Her Cuma yeni 5 soru"); takip etmek için sebep.</li>
     <li>Bilgi postlarında (Bunu biliyor muydun?, Neden piyano?) yalnız doğruluğu bilinen bilgi; araştırma ya da sayı uydurulmaz.</li>
     <li>İlk kare dikkat çeker (kanca), son kare indirmeye yönlendirir; ikisi her öğede yazılı.</li>
-    <li>Mini derslerin adı ve cümlesi uygulamadaki Çalış kartlarından birebir.</li>
+    <li>Mini derslerin adı ve cümlesi uygulamadaki Öğren kartlarından birebir.</li>
     <li>Öğretici Story'ler bitince ilgili öne çıkan hikâyeye eklenir.</li>
   </ul>
 </div></main>
@@ -120,7 +120,7 @@ h2 small{font-weight:500;font-size:16px;color:var(--ink2);margin-left:8px}
 
 <script>
 {
-const GRUP = ["Başla","Pratik","Çalış","İlerleme","Öğretmen","Oyunlar","SSS","Kolay hatırla"]
+const GRUP = ["Başla","Pratik","Öğren","İlerleme","Öğretmen","Oyunlar","SSS","Kolay hatırla"]
 const OGRETICI = [
   [0,"Solfado nedir? Kimin için?","Piyano öğrencileri için günlük pratik aracı; öğretmenle birlikte kullanılır."],
   [0,"Hesap açmam gerekiyor mu?","Misafir olarak hemen başla ya da Apple veya Google ile hesap aç."],
@@ -128,7 +128,7 @@ const OGRETICI = [
   [1,"Pratik nasıl yapılır?","Günlük tur, sorular, doğru ve yanlış cevaplar."],
   [1,"Hangi konular var?","8 kategori: Sol Anahtarı, Fa Anahtarı, Ritim & Ölçü, Nota Yazımı, Diyez & Bemol, Akor, Kulak, Müzik Terimleri."],
   [1,"Günlük hedef ve seri nasıl işler?","10, 20 ya da 30 soru; hedefi tamamladığın her gün seri 1 artar, bir gün atlarsan yeniden başlar."],
-  [2,"Çalış bölümünde ne var?","Konu kartları ve Kolay hatırla cümleleri."],
+  [2,"Öğren bölümünde ne var?","4 bölüm, 19 konu: Notalar, Ritim, Akorlar, Terimler; Kolay hatırla kartları."],
   [2,"Kaldığın yer ve arama","Aradığın konuyu bul, kaldığın yerden devam et."],
   [3,"İlerleme ekranı nasıl okunur?","Bu hafta, Bu ay, Tümü; doğruluk ve konular."],
   [3,"Zorlandığın notalar ve son turlar","Hangi notada takıldığını gör, ona çalış."],
@@ -142,7 +142,7 @@ const OGRETICI = [
   [6,"Widget ve kilit ekranı","Serin ve günlük hedefin ana ekranında."],
   [6,"iPad'de de var mı? Ücretli mi? Reklam var mı?","iPhone ve iPad; ücretsiz ve reklamsız."]
 ]
-// Mini ders: uygulamadaki Çalış kartlarının adları ve alt satırları birebir; sonunda "Şimdi sen dene" sorusu, cevap aynı Story'nin sonraki karesinde
+// Mini ders: uygulamadaki Öğren kartlarının adları ve alt satırları birebir; sonunda "Şimdi sen dene" sorusu, cevap aynı Story'nin sonraki karesinde
 const MINI = [
   ["Kolay hatırla: Sol anahtarı","Misafir Sola Silgiyi Reçele Fırlattı","Sol anahtarında çizgideki notaları tek cümleyle ezberle.","Bu çizgideki nota hangisi?"],
   ["Nota değerleri","Birlik, ikilik, dörtlük… kaç vuruş?","Her nota bir öncekinin yarısı kadar sürer.","Bir birlik kaç sekizlik eder?"],
@@ -166,7 +166,7 @@ const SERILER = [
   ["Bunu biliyor muydun?","Post · iki haftada bir","Merak uyandıran, doğruluğu kontrol edilmiş müzik bilgisi; kaydırmalı, son kare uygulamaya bağlanır."],
   ["Neden piyano?","Post · iki haftada bir","Piyano çalmanın ve müzik öğrenmenin kazandırdıkları; sayı ve araştırma uydurmadan, sade cümlelerle."],
   ["Kaydet","Post · ayda 2","Derste işe yarayan tek bakışta kartlar: nota değerleri, majör ve minör. \"Kaydet\" çağrısıyla."],
-  ["Kolay hatırla","Story · mini ders","Uygulamadaki Çalış kartları: 1–2 karede konu, \"Şimdi sen dene\" sorusu, cevap sonraki karede."]
+  ["Kolay hatırla","Story · mini ders","Uygulamadaki Öğren kartları: 1–2 karede konu, \"Şimdi sen dene\" sorusu, cevap sonraki karede."]
 ]
 const POST = {
   "2026-12-08":["lansman","","Şimdi App Store'da: 8 kareli tanıtım","Lansman seti: kapak, altı özellik, kapanış.","","İndir: bağlantı profilde."],
@@ -200,7 +200,7 @@ const GUNAD = ["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"]
 const AY = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"]
 const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")
 // Günde tek Story: uygulamayı anlatan Story'lerle (öne çıkanlar) mini ders, anket, soru, Ritmi Tut ve soru kutusu sırayla
-const MI = i => { const [a,alt,kc,s] = MINI[i]; return {etk:"Mini ders + test", grup:7, ad:a+": "+alt, det:"1–2 karede konu, sonra \"Şimdi sen dene: "+s+"\" (test çıkartması), cevap sonraki karede.", kanca:kc, yon:"\"Bu kart Solfado'da Çalış bölümünde.\""} }
+const MI = i => { const [a,alt,kc,s] = MINI[i]; return {etk:"Mini ders + test", grup:7, ad:a+": "+alt, det:"1–2 karede konu, sonra \"Şimdi sen dene: "+s+"\" (test çıkartması), cevap sonraki karede.", kanca:kc, yon:"\"Bu kart Solfado'da Öğren bölümünde.\""} }
 const AN = i => ({etk:"Anket", ad:ANKET[i], det:"İkinci karede kısa bilgi; sonuç bir sonraki içeriğin konusunu belirler.", yon:"\"İkisini de Solfado'da çalış.\""})
 const TE = i => { const [c,s] = TEST[i]; return {etk:"Test", ad:c+": "+s, det:"3 şık, cevap sonraki karede.", yon:"\"Her gün yeni sorular Solfado'da.\""} }
 const RI = i => ({etk:"Ritmi Tut", ad:RITIM[i], det:"Oyunun kısa ekran kaydı ve kaydırma çubuğu (\"Kaç vuruş tutarsın?\"); \"Arkadaşını etiketle\".", yon:"\"Ritmi Tut, Solfado'da.\""})
