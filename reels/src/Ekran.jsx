@@ -1,4 +1,4 @@
-// "Ekrandan" serisi (Reels, 1080×1920, açık tema): uygulamanın gerçek ekran kaydı. #1 (21 Aralık): bir pratik turu.
+// "Birlikte deneyelim" serisi (eski adı Ekrandan) (Reels, 1080×1920, açık tema): uygulamanın gerçek ekran kaydı. #1 (21 Aralık): bir pratik turu.
 // Açılışta telefonun ana ekranında Solfado simgesine dokunulur ve uygulama açılır (simge dışındaki simgeler adsız,
 // süs). Kayıt public/ekran/tur-1.mp4: Ceren'in ekran kaydından kırpıldı (durum çubuğu yok, Ana sayfadaki ad satırı
 // gizli) ve hızlandırıldı; sahne süreleri aşağıdaki ALTYAZI zamanlarıyla aynı. Ses ses/ekran.py.
@@ -82,7 +82,7 @@ const Ust = () => {
   const g = yay(f, b, 8)
   return (
     <>
-      <div style={{ position: "absolute", left: 70, top: 222, ...mono(28) }}>EKRANDAN · #1</div>
+      <div style={{ position: "absolute", left: 70, top: 222, ...mono(28) }}>BİRLİKTE DENEYELİM · #1</div>
       <div style={{ position: "absolute", left: 66, right: 66, top: 290, ...yaz(84) }}>
         Bir tur <span style={{ color: M.mor400 }}>böyle geçer.</span>
       </div>
@@ -96,7 +96,7 @@ const Kapanis = () => {
   const o = (an) => interpolate(f, [an, an + 8], [0, 1], cl)
   return (
     <AbsoluteFill>
-      <div style={{ position: "absolute", left: 70, top: 222, ...mono(28) }}>EKRANDAN · #1</div>
+      <div style={{ position: "absolute", left: 70, top: 222, ...mono(28) }}>BİRLİKTE DENEYELİM · #1</div>
       <div style={{ position: "absolute", left: 64, top: 420, ...yaz(150), transform: `scale(${yay(f, 0)})`, transformOrigin: "left center" }}>
         Sen de
         <br />
@@ -143,7 +143,7 @@ export const EkranReels = ({ ses = true }) => {
 /** Kapak: logo yok; içerik 3:4 orta alanda */
 export const EkranKapak = () => (
   <Kabuk>
-    <div style={{ position: "absolute", left: 70, top: 250, ...mono(30) }}>EKRANDAN · #1</div>
+    <div style={{ position: "absolute", left: 70, top: 250, ...mono(30) }}>BİRLİKTE DENEYELİM · #1</div>
     <div style={{ position: "absolute", left: 64, top: 310, ...yaz(130) }}>
       Bir tur
       <br />

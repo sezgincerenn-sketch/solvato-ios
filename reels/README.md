@@ -61,17 +61,17 @@ kaydedilir, kurgu burada (Linux) yapılır.
   gruptan seç (1 geniş, 3 konuya özel, 1 kitleye yönelik). Açıklama cümlesinde de konu kelimeleri geçsin ("nota
   okuma", "solfej"…); Instagram aramada açıklamaya da bakıyor.
 
-| Seri                             | Etiketler                                                                  |
-| -------------------------------- | -------------------------------------------------------------------------- |
-| Kaç tane bildin? (nota soruları) | #notaokuma #solfej #müzikteorisi #müzikeğitimi #piyano                     |
-| Kulak / akor soruları            | #kulakeğitimi #akor #müzikteorisi #solfej #müzisyen                        |
-| Ritimle oku                      | #ritim #ritimeğitimi #notaokuma #müzikeğitimi #müzikoğretmeni              |
-| Ekrandan (uygulama kaydı)        | #müzikuygulaması #notaokuma #müzikeğitimi #solfej #piyanoçalışmak          |
-| Bunu biliyor muydun?             | #müzikbilgisi #müziktarihi #müzikteorisi #piyano #müzik                    |
-| Neden piyano?                    | #piyano #piyanodersi #müzikeğitimi #çocuklarvemüzik #müzik                 |
-| Öğretmen içerikleri              | #müzikoğretmeni #piyanoöğretmeni #müzikeğitimi #solfej #konservatuvar      |
-| Konservatuvar hazırlık           | #konservatuvar #konservatuvarahazırlık #solfej #müzikteorisi #kulakeğitimi |
-| Kaydet                           | #ritim #notaokuma #solfej #müzikeğitimi #müzikoğretmeni                    |
+| Seri                                | Etiketler                                                                  |
+| ----------------------------------- | -------------------------------------------------------------------------- |
+| Kaç tane bildin? (nota soruları)    | #notaokuma #solfej #müzikteorisi #müzikeğitimi #piyano                     |
+| Kulak / akor soruları               | #kulakeğitimi #akor #müzikteorisi #solfej #müzisyen                        |
+| Ritimle oku                         | #ritim #ritimeğitimi #notaokuma #müzikeğitimi #müzikoğretmeni              |
+| Birlikte deneyelim (uygulama kaydı) | #müzikuygulaması #notaokuma #müzikeğitimi #solfej #piyanoçalışmak          |
+| Bunu biliyor muydun?                | #müzikbilgisi #müziktarihi #müzikteorisi #piyano #müzik                    |
+| Neden piyano?                       | #piyano #piyanodersi #müzikeğitimi #çocuklarvemüzik #müzik                 |
+| Öğretmen içerikleri                 | #müzikoğretmeni #piyanoöğretmeni #müzikeğitimi #solfej #konservatuvar      |
+| Konservatuvar hazırlık              | #konservatuvar #konservatuvarahazırlık #solfej #müzikteorisi #kulakeğitimi |
+| Kaydet                              | #ritim #notaokuma #solfej #müzikeğitimi #müzikoğretmeni                    |
 
 | Kalıp                | Süre     | Dil                         | Ne anlatır                                                                     |
 | -------------------- | -------- | --------------------------- | ------------------------------------------------------------------------------ |

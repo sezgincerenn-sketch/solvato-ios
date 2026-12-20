@@ -1,8 +1,8 @@
 # 21 Aralık
 
-## Reels: Ekrandan #1, Bir tur böyle geçer (35 sn)
+## Reels: Birlikte deneyelim #1, Bir tur böyle geçer (35 sn)
 
-`21-aralik-reels-ekrandan-1-pratik-turu.mp4`; kapak olarak `21-aralik-reels-kapak.jpg` yükle. Önerilen saat
+`21-aralik-reels-birlikte-deneyelim-1.mp4`; kapak olarak `21-aralik-reels-kapak.jpg` yükle. Önerilen saat
 19:00–21:00. Pazartesi: Story yok.
 
 Kayıt Ceren'in 20 Aralık ekran kaydı: durum çubuğu kırpıldı, Ana sayfadaki ad satırı gizlendi, tur hızlandırıldı.
