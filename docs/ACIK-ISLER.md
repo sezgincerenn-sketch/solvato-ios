@@ -1,7 +1,7 @@
 # Açık işler
 
 Yarım kalan ve tarihi gelince yapılacak işler; yeni oturum buradan devam eder. Biten maddeyi silip ilgili dokümana
-taşı. Son güncelleme: 17 Aralık 2026.
+taşı. Son güncelleme: 21 Aralık 2026.
 
 ## 1. Android üretim başvurusu (31 Aralık civarı)
 
@@ -57,8 +57,10 @@ taşı. Son güncelleme: 17 Aralık 2026.
 Özellik dokümanları yazıldı, Ceren'in onayını bekliyor; her biri ayrı oturumda uygulanır (iOS + Android):
 
 - `docs/ozellikler/ogretmen-kodu-2.md`: sol ve fa anahtarına ayrı notalar, 7 haneli öğretmen kodu.
-- `docs/ozellikler/meydan-okuma-baglantisi.md`: meydan okuma bağlantısı (sunucu adresi; Android için Play imza
-  parmak izi Ceren'den).
+- `docs/ozellikler/meydan-okuma-baglantisi.md`: **uygulandı 21 Aralık** (iOS, Android, sunucu). Kalan: Android
+  bağlantının uygulamada açılması için Play imza anahtarının **SHA-256** parmak izi Ceren'den alınıp
+  `solvato-admin/worker/wrangler.toml` `ANDROID_CERT_SHA256`'ya yazılacak ve sunucu yeniden kurulacak (o zamana dek
+  Android'de bağlantı Google Play'i açar). Cihazda denenecekler: spec'teki kabul ölçütleri.
 - `docs/ozellikler/ogren-ritim-besliler.md`: Öğren'e Şehirlerle ritim ve Beşliler çemberi.
 - `docs/ozellikler/puan-ver.md`: puan ver penceresi.
 - Yapıldı: meydan okuma kodu tur sonrası kutuda kalıyordu, düzeltildi (17 Aralık).

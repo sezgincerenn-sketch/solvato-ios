@@ -106,7 +106,8 @@ struct DailyGameScreen: View {
                         if let note = GameScreens.dailyStreakNote(streak: model.gameStreak) { muted(note) }
                         AppButton(
                             "Sonucu paylaş", variant: .success, block: true,
-                            share: GameScreens.dailyShareText(no: today.number, category: today.category, correct: p.correct, sec: p.sec, marks: p.marks))
+                            share: GameScreens.dailyShareText(no: today.number, category: today.category, correct: p.correct, sec: p.sec, marks: p.marks),
+                            link: ChallengeLink.dailyURL)
                         // Günde bir kez: "Oyna" yok; gece yarısı (telefonun saatiyle) yenisi açılır
                         Text(GameScreens.dailyNext)
                             .font(.ui(FontSize.sm, .semibold))
@@ -159,6 +160,17 @@ struct ChallengeGameScreen: View {
                 }
             }
         }
+        // Geçersiz kodlu meydan okuma bağlantısı (meydan-okuma-baglantisi.md): kutuda kod, altında uyarı
+        .onAppear(perform: applyPrefill)
+        .onChange(of: model.challengePrefill) { _, _ in applyPrefill() }
+    }
+
+    private func applyPrefill() {
+        guard let p = model.challengePrefill else { return }
+        model.challengePrefill = nil
+        code = p.code
+        // Kod kutusu yazı değişince uyarıyı siler; uyarı o güncellemeden sonra yazılır
+        Task { @MainActor in err = p.error }
     }
 
     private func accept() {
@@ -194,7 +206,7 @@ struct GameResultScreen: View {
                         content(c)
                         Spacer(minLength: 0)
                         VStack(spacing: Space.s2) {
-                            AppButton(c.shareLabel, block: true, share: c.shareText) { Icon(.share, size: 18) }
+                            AppButton(c.shareLabel, block: true, share: c.shareText, link: c.shareLink) { Icon(.share, size: 18) }
                             if case .compare = c.kind {
                                 AppButton("Sen de ona meydan oku", variant: .secondary, block: true) {
                                     if let g = model.game { model.startNewChallenge(g.category) }

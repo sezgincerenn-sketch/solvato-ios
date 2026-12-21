@@ -7,8 +7,11 @@ public enum AppStoreLink {
     public static let url = "https://apps.apple.com/app/id\(appID)"
     public static let line = "Solfado'yu App Store'dan indir: \(url)"
 
-    /// Paylaşılacak metin + boş satır + indirme bağlantısı
-    public static func appended(to text: String) -> String { "\(text)\n\n\(line)" }
+    /// Paylaşılacak metin + boş satır + indirme bağlantısı; meydan okumalarda en sona uygulamayı açan bağlantı
+    /// (`ChallengeLink`, meydan-okuma-baglantisi.md)
+    public static func appended(to text: String, link: String? = nil) -> String {
+        "\(text)\n\n\(line)" + (link.map { "\n\($0)" } ?? "")
+    }
 
     /// WhatsApp'a giden metin: bağlantı "https://" olmadan. WhatsApp'ın paylaşım eklentisi metinde tam adres görünce
     /// yalnız bağlantıyı gönderiyordu (kullanici-testi-revize.md madde 12); adres sohbette yine dokunulabilir olur.

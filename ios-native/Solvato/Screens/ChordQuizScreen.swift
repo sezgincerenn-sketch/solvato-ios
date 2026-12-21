@@ -93,7 +93,7 @@ struct ChordQuizScreen: View {
                     bottomBar
                 }
             }
-            if showExit { ExitConfirm(onStay: { showExit = false }, onExit: { model.back() }) }
+            if showExit { ExitConfirm(onStay: { showExit = false; model.stayInRound() }, onExit: { model.back() }) }
         }
         .onGeometryChange(for: Double.self) { $0.size.height } action: { screenH = $0 }
         .onChange(of: model.exitRequest) { _, _ in showExit.toggle() }

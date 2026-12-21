@@ -1,6 +1,7 @@
 # Meydan okuma bağlantısı
 
-Ocak güncellemesi. Ceren, 17 Aralık. Android'e de aynısı.
+Ocak güncellemesi. Ceren, 17 Aralık. Android'e de aynısı. **Uygulandı: 21 Aralık** (iOS, Android, sunucu); kabul
+ölçütlerinden cihazda denenecekler TestFlight ve dahili testte.
 
 ## Amaç
 
@@ -26,9 +27,12 @@ mevcut sunucumuzun adresi (Ceren, 17 Aralık; alan adı satın alınmayacak).
 - Tanıtım (ilk açılış) bitmemişse bağlantı bekletilir, tanıtım bitince açılır.
 - O sırada bir tur oynanıyorsa önce bugünkü çıkış onayı sorulur.
 
-**Uygulama yüklü değilse (tarayıcıda açılan sayfa):**
+**Uygulama yüklü değilse:**
 
-- Koyu mor, bizim tasarımımızda tek sayfa: Solfado logosu, "Sana bir meydan okuma geldi!" (ya da `/g` için "Günün
+- **Telefon ve tablette doğrudan mağaza** (Ceren, 21 Aralık: "direkt indirme ekranı açılsın"): iPhone/iPad (ve Mac)
+  App Store'a, Android Google Play'e yönlenir; ara sayfa yok. Uygulamayı yükleyince bağlantıya tekrar dokunmak ya da
+  mesajdaki kodu yazmak yeter.
+- Başka cihazda (bilgisayar) ve bağlantı önizlemesinde (WhatsApp, Instagram) tarayıcıda sayfa açılır: koyu mor, bizim tasarımımızda tek sayfa: Solfado logosu, "Sana bir meydan okuma geldi!" (ya da `/g` için "Günün
   meydan okuması"), kod büyük harflerle, altında "App Store'dan indir" ve "Google Play'den indir" düğmeleri. Cihaz
   iPhone/iPad ise App Store, Android ise Google Play düğmesi önde. "Uygulamayı yükledikten sonra bu bağlantıya tekrar
   dokun ya da kodu Oyunlar > Arkadaşına meydan oku'ya yaz."
@@ -55,8 +59,8 @@ mevcut sunucumuzun adresi (Ceren, 17 Aralık; alan adı satın alınmayacak).
 - [ ] Geçersiz kodlu bağlantı Arkadaşına meydan oku ekranını kutu dolu ve "geçersiz" uyarısıyla açıyor.
 - [ ] `…/g` Günün meydan okuması ekranını açıyor.
 - [ ] Android'de aynı üç durum (dahili testte elle).
-- [ ] Uygulama yüklü olmayan cihazda/tarayıcıda sayfa açılıyor, kod ve iki mağaza düğmesi görünüyor; bağlantılar doğru
-      mağaza sayfasına gidiyor.
+- [ ] Uygulama yüklü olmayan telefonda bağlantı doğrudan doğru mağazayı açıyor; bilgisayarda sayfa açılıyor, kod ve iki
+      mağaza düğmesi görünüyor.
 - [ ] Bağlantıdan kod okuma çekirdekte testli (`/m/abcd-efgh`, küçük harf, tiresiz, fazladan `/` gibi durumlar).
 - [ ] Sunucu testleri: `/m/KOD` 200 ve HTML; `/.well-known/…` doğru içerik türüyle; sunucu hiçbir tabloya yazmıyor.
 - [ ] Gizlilik metni (`hukuk.json` `privacy`) güncel ve sitede aynı.

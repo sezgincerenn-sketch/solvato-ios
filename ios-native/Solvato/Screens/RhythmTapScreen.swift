@@ -48,7 +48,7 @@ struct RhythmTapScreen: View {
             .padding(.top, Space.s3)
             .padding(.horizontal, Space.s4)
             .padding(.bottom, Space.s4)
-            if showExit { ExitConfirm(onStay: { showExit = false }, onExit: { model.back() }) }
+            if showExit { ExitConfirm(onStay: { showExit = false; model.stayInRound() }, onExit: { model.back() }) }
         }
         .background(ThemeColor.bg.color)
         .onChange(of: model.exitRequest) { _, _ in if showExit { showExit = false } else { askExit() } }
