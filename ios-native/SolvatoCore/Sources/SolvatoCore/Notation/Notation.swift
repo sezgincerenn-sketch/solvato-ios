@@ -284,6 +284,17 @@ public enum NotationLayout {
             sizing: .init(maxWidth: maxW ?? min(360, width * 2.4), maxHeight: 220))
     }
 
+    /// Porte çizgisi olmadan tek vuruşluk nota grubu ("Şehirlerle ritim" satırları): aynı çizim, yalnız notalar;
+    /// her satırda aynı yükseklik (y 24–76), genişlik notalar kadar
+    public static func rhythmFigure(_ score: String) -> Drawing {
+        let full = notation(score)
+        let items = Array(full.items.dropFirst(5))
+        let box = Smufl.box(items) ?? (minX: 0, minY: 0, maxX: 40, maxY: 0)
+        let x0 = box.minX - 3
+        let w = box.maxX - box.minX + 6
+        return Drawing(viewBox: (x0, 24, w, 52), items: items, sizing: .init(height: 40))
+    }
+
     /// Terim soruları partisyonda nasıl görünüyorsa (web termScore); çizilemeyecekse nil
     public static func termScore(_ display: String) -> String? {
         let d = display.trimmingCharacters(in: .whitespacesAndNewlines)

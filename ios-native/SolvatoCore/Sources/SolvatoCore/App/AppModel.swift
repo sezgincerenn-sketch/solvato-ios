@@ -481,6 +481,23 @@ public final class AppModel {
         track(.roundEnd(kind: .duel, topic: "chords", level: level, questions: questions, correct: correct, seconds: 0, wrongNotes: []))
     }
 
+    // MARK: Puan ver (puan-ver.md)
+    /// Test senaryosunda kapalı (pencere testlerde ve ekran görüntüsü alımında çıkmaz)
+    @ObservationIgnored public var reviewAskEnabled = true
+
+    /// Son tur sonucunda mağaza puanı istensin mi (kutlama açıksa hayır; sonraki uygun tura kalır)
+    public func reviewAskDue(version: String) -> Bool {
+        guard reviewAskEnabled else { return false }
+        return ReviewAsk.shouldAsk(
+            persistence.reviewAsk(), playedDays: ReviewAsk.playedDays(stats), stars: lastStars.stars, celebrating: celebrate != nil,
+            version: version, today: now.todayKey, clock: now.clock)
+    }
+
+    /// Puan istendi: gün ve sürüm saklanır; rated: Android'de "Puan ver"e basıldı (bir daha sorulmaz)
+    public func markReviewAsked(version: String, rated: Bool = false) {
+        persistence.save(ReviewAskState(day: now.todayKey, version: version, rated: rated))
+    }
+
     // MARK: Gizlilik onayı
     /// Tanıtımın girişinde "Gizlilik politikasını okudum, onaylıyorum" işaretli mi (bu kurulumda bir kez)
     public var privacyAccepted: Bool { persistence.privacyConsent() != nil }

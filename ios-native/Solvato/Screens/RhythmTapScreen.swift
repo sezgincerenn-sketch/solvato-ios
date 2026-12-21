@@ -106,21 +106,7 @@ struct RhythmTapScreen: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         } else {
-            HStack(spacing: Space.s3) {
-                ForEach(1...4, id: \.self) { n in
-                    let on = round.count == n
-                    Text("\(n)")
-                        .font(.monoFixed(FontSize.md, .heavy))
-                        .foregroundStyle(on ? PaletteColor.white.color : ThemeColor.textMuted.color)
-                        .frame(width: 40, height: 40)
-                        .background(Circle().fill(on ? accent.color : ThemeColor.fillStrong.color))
-                        .scaleEffect(on ? 1.15 : 1)
-                        .animation(.linear(duration: 0.08), value: on)
-                }
-            }
-            .frame(maxWidth: .infinity)
-            // Sayma "1, 2, 3, 4" VoiceOver'da okunmaz (tıklar zaten duyuluyor)
-            .accessibilityHidden(true)
+            BeatCountLights(count: round.count, accent: accent)
         }
     }
 

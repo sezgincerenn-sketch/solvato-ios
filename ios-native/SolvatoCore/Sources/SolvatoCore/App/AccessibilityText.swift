@@ -52,6 +52,23 @@ public enum AccessibilityText {
     public static func join(_ parts: [String?]) -> String {
         parts.compactMap { $0?.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }.joined(separator: ", ")
     }
+
+    /// "Şehirlerle ritim" satırı: "Ankara, An ka ra, sekizlik ve iki onaltılık"
+    public static func cityRhythm(_ p: CityPattern) -> String {
+        "\(p.city), \(p.syllables.joined(separator: " ")), \(p.reading)"
+    }
+
+    /// "Birlikte vur" dokunma alanı
+    public static let cityTapArea = "Buraya dokun"
+
+    /// Beşliler çemberi dilimi: "Sol majör, Mi minör, 1 diyez"
+    public static func fifthsSlot(_ s: FifthsSlot) -> String { s.spoken }
+
+    /// Beşliler çemberi kartındaki porte: "Porte: Sol anahtarı, 1 diyez"
+    public static func keyStaff(_ k: KeySpelling) -> String {
+        let sig = k.signature == 0 ? "diyez ya da bemol yok" : "\(abs(k.signature)) \(k.signature > 0 ? "diyez" : "bemol")"
+        return "Porte: Sol anahtarı, \(sig)"
+    }
 }
 
 extension QuizRound {
@@ -87,4 +104,5 @@ extension PianoKey {
         default: nil
         }
     }
+
 }

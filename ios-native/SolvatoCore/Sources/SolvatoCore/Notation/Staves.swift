@@ -126,6 +126,44 @@ public enum Staves {
         return Drawing(viewBox: (0, 24, w, 72), items: items, sizing: .init())
     }
 
+    /// Beşliler çemberi kartı: sol anahtarı, donanım ve dizinin 8 notası (birlik nota başı); çalan nota mor.
+    /// Donanım yerleri: diyezler Fa5 Do5 Sol5 Re5 La4 Mi5 Si4, bemoller Si4 Mi5 La4 Re5 Sol4 Do5 Fa4.
+    public static func keyScale(_ key: KeySpelling, notes: [SpelledNote], highlight: Int? = nil) -> Drawing {
+        let sharpPos = [(3, 5), (0, 5), (4, 5), (1, 5), (5, 4), (2, 5), (6, 4)]
+        let flatPos = [(6, 4), (2, 5), (5, 4), (1, 5), (4, 4), (0, 5), (3, 4)]
+        let sharp = key.signature > 0
+        let accName = sharp ? "accidentalSharp" : "accidentalFlat"
+        let n = abs(key.signature)
+        let accStep = Smufl.width(accName) + 2
+        let firstAcc = 50.0
+        let firstNote = firstAcc + Double(n) * accStep + 20
+        let gap = 27.0
+        let headW = Smufl.width("noteheadWhole")
+        let w = firstNote + Double(max(notes.count, 1) - 1) * gap + headW + 16
+        var items: [DrawItem] = staffLines.map { .line(x1: 6, y1: $0, x2: w - 6, y2: $0, stroke: line, width: 1.2, round: true) }
+        items.append(.glyph("gClef", x: 12, y: 70, fill: ink))
+        for i in 0..<n {
+            let (letter, oct) = sharp ? sharpPos[i] : flatPos[i]
+            let y = SpelledNote(letter: letter, alter: 0, octave: oct).trebleY
+            items.append(.glyph(accName, x: firstAcc + Double(i) * accStep, y: y, fill: ink))
+        }
+        let accent = Paint.theme(.violetText)
+        for (i, note) in notes.enumerated() {
+            let x = firstNote + Double(i) * gap
+            let y = note.trebleY
+            // Ek çizgiler: Do4 (90) ve üstte La5 (30), Do6 (20)
+            var ledgers: [Double] = []
+            if y >= 90 { ledgers.append(90) }
+            if y <= 30 { ledgers.append(30) }
+            if y <= 20 { ledgers.append(20) }
+            for l in ledgers {
+                items.append(.line(x1: x - 4, y1: l, x2: x + headW + 4, y2: l, stroke: line, width: 1.2, round: true))
+            }
+            items.append(.glyph("noteheadWhole", x: x, y: y, fill: highlight == i ? accent : ink))
+        }
+        return Drawing(viewBox: (0, 10, w, 92), items: items, sizing: .init(maxWidth: 384, notationShadow: true))
+    }
+
     /// Metin içindeki küçük anahtar ikonu (web ClefIcon); renk çevredeki yazının rengi
     public static func clefIcon(_ clef: Clef, size: Double = 20) -> Drawing {
         let name = clef == .treble ? "gClef" : "fClef"

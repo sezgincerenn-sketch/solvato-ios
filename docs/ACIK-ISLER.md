@@ -61,8 +61,9 @@ taşı. Son güncelleme: 21 Aralık 2026.
   bağlantının uygulamada açılması için Play imza anahtarının **SHA-256** parmak izi Ceren'den alınıp
   `solvato-admin/worker/wrangler.toml` `ANDROID_CERT_SHA256`'ya yazılacak ve sunucu yeniden kurulacak (o zamana dek
   Android'de bağlantı Google Play'i açar). Cihazda denenecekler: spec'teki kabul ölçütleri.
-- `docs/ozellikler/ogren-ritim-besliler.md`: Öğren'e Şehirlerle ritim ve Beşliler çemberi.
-- `docs/ozellikler/puan-ver.md`: puan ver penceresi.
+- `docs/ozellikler/ogren-ritim-besliler.md`: Öğren'e Şehirlerle ritim ve Beşliler çemberi. **Uygulandı** (21 Aralık,
+  iOS + Android); TestFlight'ta ses ve hece zamanlaması elle denenecek.
+- Yapıldı: puan ver penceresi (`puan-ver.md`, iOS + Android, 21 Aralık).
 - Yapıldı: meydan okuma kodu tur sonrası kutuda kalıyordu, düzeltildi (17 Aralık).
 - Alınmadı: metronom ("şimdilik koymayalım"). Seviye atlama bildirimi zaten tur sonucunda var.
 

@@ -1,7 +1,9 @@
 // Tur sonucu: yıldızlar, "Tur bitti · …", Solfie'nin ipucu ya da rekor haberi, doğruluk halkası, XP ve ortalama süre,
 // ünvan kartı, zayıf turda (%60 altı) "Öğren'de çalış: <ders>", "Hatalarını tekrar et" / "Yeni tur" ve "Bitir". Web karşılığı src/screens/ResultScreen.tsx. Yazılar
-// SolvatoCore ResultContent'ten (testli). Kutlama penceresi (CelebrationView) aynı dosyada.
+// SolvatoCore ResultContent'ten (testli). Kutlama penceresi (CelebrationView) aynı dosyada. Koşullar tutunca ~1 sn sonra
+// Apple'ın puan penceresi istenir (puan-ver.md; kural SolvatoCore ReviewAsk).
 import SolvatoCore
+import StoreKit
 import SwiftUI
 import WidgetKit
 
@@ -13,6 +15,7 @@ struct ResultScreen: View {
     /// Widget önerisi kartı (widget.md "Widget önerisi") ve "Nasıl eklenir?" penceresi
     @State private var widgetOffer = false
     @State private var widgetHowTo = false
+    @Environment(\.requestReview) private var requestReview
 
     private var content: ResultContent {
         ResultContent(
@@ -140,6 +143,17 @@ struct ResultScreen: View {
             model.settings.widgetOffered = true
         }
         .sheet(isPresented: $widgetHowTo) { WidgetHowToSheet { widgetHowTo = false } }
+        // Puan ver: sonuç önce görünsün; testlerde ve ekran görüntüsü alımında istenmez
+        .task {
+            let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+            // Senaryolu testlerde model kapalı (TestScenario); senaryosuz UI testlerinde de istenmez
+            guard !ProcessInfo.processInfo.arguments.contains("-UITestTheme"), model.reviewAskDue(version: version) else { return }
+            try? await Task.sleep(for: .seconds(ReviewAsk.delay))
+            // Bu arada ekrandan çıkıldıysa (görev iptal) istenmez
+            guard !Task.isCancelled else { return }
+            model.markReviewAsked(version: version)
+            requestReview()
+        }
     }
 
     /// "Serini ana ekranda gör": küçük widget resmi, açıklama, "Nasıl eklenir?" ve "Şimdi değil"
