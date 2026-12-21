@@ -56,6 +56,9 @@ taşı. Son güncelleme: 21 Aralık 2026.
 
 Özellik dokümanları yazıldı, Ceren'in onayını bekliyor; her biri ayrı oturumda uygulanır (iOS + Android):
 
+- **TestFlight / dahili test (Ceren, 21 Aralık):** Ocak revizelerinin hepsi bitince tek seferde gönderilir; bitenler
+  `main`e gider ama derleme o zamana kadar başlatılmaz.
+
 - `docs/ozellikler/ogretmen-kodu-2.md`: **uygulandı** (iOS + Android, 21 Aralık); ekran görüntüleri ve TestFlight /
   dahili testte deneme bekliyor.
 - `docs/ozellikler/meydan-okuma-baglantisi.md`: meydan okuma bağlantısı (sunucu adresi; Android için Play imza
