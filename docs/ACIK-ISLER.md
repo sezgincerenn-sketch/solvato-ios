@@ -14,7 +14,10 @@ taşı. Son güncelleme: 21 Aralık 2026.
   Google kapalı testle ilgili sorular sorar (kaç kişi, ne geri bildirim, ne düzeldi). Claude cevap taslağı hazırlar;
   örnekler: Google girişi (imza anahtarı kaydı eksikti, 16 Aralık), telefonu yan çevirince kesilen ipucu, Android'de
   sayılmayan çalışma süresi (15 Aralık).
-- **Onaydan sonra:** en son sürüm **Üretim**'e "Kitaplıktan ekle" ile → yayın. Sonra `CLAUDE.md`'ye Android için
+- **Ceren'in kararı (21 Aralık):** Android önce **şu anki sürümle** yayına çıkar; Ocak güncellemesi (2012 ve sonrası:
+  meydan okuma bağlantısı, puan ver, Öğren'e ritim/beşliler) yayından sonra güncelleme olarak gelir. Üretim onayı
+  gelene kadar 2012 ve sonrası Play'e yüklenmez.
+- **Onaydan sonra:** şu anki sürüm **Üretim**'e "Kitaplıktan ekle" ile → yayın. Sonra `CLAUDE.md`'ye Android için
   "yayındaki derleme" satırı eklenir (iOS'taki 2045 satırı gibi).
 - **Sürümler:** Android sürüm kodu = 2000 + "Dahili test" iş akışı koşu numarası. Dahili testte 2008 yayında (16
   Aralık). 2009 (teşhis için gösterilen imza parmak izleri kaldırılmış temiz sürüm) GitHub'da derlendi, Play'e
@@ -62,8 +65,9 @@ taşı. Son güncelleme: 21 Aralık 2026.
 - `docs/ozellikler/ogretmen-kodu-2.md`: **uygulandı** (iOS + Android, 21 Aralık); ekran görüntüleri ve TestFlight /
   dahili testte deneme bekliyor.
 - `docs/ozellikler/meydan-okuma-baglantisi.md`: **uygulandı 21 Aralık** (iOS 2054, Android 2012, sunucu). Play imza
-  parmak izi sunucuda (`ANDROID_CERT_SHA256`; Google'ın Digital Asset Links servisi doğruladı). Kalan: Android 2012'nin
-  Play dahili teste yüklenmesi (Ceren) ve spec'teki kabul ölçütlerinin cihazda denenmesi.
+  parmak izi sunucuda (`ANDROID_CERT_SHA256`; Google'ın Digital Asset Links servisi doğruladı). Kalan: Android 2012 ilk
+  yayından sonra yüklenecek (Ceren, 21 Aralık; o zamana dek Android'de bağlantı Google Play'i açar) ve spec'teki kabul
+  ölçütlerinin cihazda denenmesi.
 - `docs/ozellikler/ogren-ritim-besliler.md`: Öğren'e Şehirlerle ritim ve Beşliler çemberi. **Uygulandı** (21 Aralık,
   iOS + Android); TestFlight'ta ses ve hece zamanlaması elle denenecek.
 - Yapıldı: puan ver penceresi (`puan-ver.md`, iOS + Android, 21 Aralık).
