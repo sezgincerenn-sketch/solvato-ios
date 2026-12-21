@@ -60,7 +60,7 @@ taşı. Son güncelleme: 17 Aralık 2026.
 - `docs/ozellikler/meydan-okuma-baglantisi.md`: meydan okuma bağlantısı (sunucu adresi; Android için Play imza
   parmak izi Ceren'den).
 - `docs/ozellikler/ogren-ritim-besliler.md`: Öğren'e Şehirlerle ritim ve Beşliler çemberi.
-- `docs/ozellikler/puan-ver.md`: puan ver penceresi.
+- Yapıldı: puan ver penceresi (`puan-ver.md`, iOS + Android, 21 Aralık).
 - Yapıldı: meydan okuma kodu tur sonrası kutuda kalıyordu, düzeltildi (17 Aralık).
 - Alınmadı: metronom ("şimdilik koymayalım"). Seviye atlama bildirimi zaten tur sonucunda var.
 

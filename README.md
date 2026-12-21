@@ -235,6 +235,8 @@ Ekranlarda `spacing:`, `.padding(…)` ve `RoundedRectangle(cornerRadius:)` yaln
 - **Ünvanlar**: seviyeden ayrı, XP ile kazanılan 15 basamak (`Logic/Rank.swift`). "Seviye" yalnız Başlangıç/Orta/İleri.
 - **Kaydırarak geri**: alt ekranlarda Apple'ın kendi geri hareketi; turlarda ve tur sonucunda `AppRoot`'un kenardan
   kaydırması (önceki ekran altta görünür; turda cevap varsa çıkış onayı).
+- **Puan ver**: 5 farklı günde tur oynamış öğrenciye 3 yıldızlı tur sonunda (kutlama yoksa) mağaza puanı sorulur; tekrar
+  120 gün ve yeni sürümden sonra (`Logic/ReviewAsk.swift`, kayıt `solvato_reviewAsk`, `docs/ozellikler/puan-ver.md`).
 - **Gizlilik ve Lisanslar**: metinler `Resources/hukuk.json` (uygulamanın Gizlilik/Lisanslar ekranları ve
   `scripts/site.mjs` aynı dosyayı okur). Politika değişirse burada değişir; yeni yazı tipi ya da kod `licenses`'a.
 - **Oyunlar (`Logic/Games.swift`)**: sunucusuz; aynı tohum iki telefonda aynı soruları üretir, meydan okuma kodu 40 bit.
