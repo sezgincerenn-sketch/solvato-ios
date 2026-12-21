@@ -49,6 +49,8 @@ public struct TestScenario: Sendable {
             persistence: Persistence(store: MemoryStore(store)), random: seededRandom(seed), clock: { Now(now, clock: clock) })
         m.showSplash = splash
         m.revealAnswers = revealAnswers
+        // Puan ver penceresi testlerde ve ekran görüntüsü alımında çıkmaz (puan-ver.md)
+        m.reviewAskEnabled = false
         return m
     }
 }

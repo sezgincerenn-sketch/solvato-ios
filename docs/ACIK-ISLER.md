@@ -1,7 +1,7 @@
 # Açık işler
 
 Yarım kalan ve tarihi gelince yapılacak işler; yeni oturum buradan devam eder. Biten maddeyi silip ilgili dokümana
-taşı. Son güncelleme: 17 Aralık 2026.
+taşı. Son güncelleme: 21 Aralık 2026.
 
 ## 1. Android üretim başvurusu (31 Aralık civarı)
 
@@ -60,8 +60,9 @@ taşı. Son güncelleme: 17 Aralık 2026.
   dahili testte deneme bekliyor.
 - `docs/ozellikler/meydan-okuma-baglantisi.md`: meydan okuma bağlantısı (sunucu adresi; Android için Play imza
   parmak izi Ceren'den).
-- `docs/ozellikler/ogren-ritim-besliler.md`: Öğren'e Şehirlerle ritim ve Beşliler çemberi.
-- `docs/ozellikler/puan-ver.md`: puan ver penceresi.
+- `docs/ozellikler/ogren-ritim-besliler.md`: Öğren'e Şehirlerle ritim ve Beşliler çemberi. **Uygulandı** (21 Aralık,
+  iOS + Android); TestFlight'ta ses ve hece zamanlaması elle denenecek.
+- Yapıldı: puan ver penceresi (`puan-ver.md`, iOS + Android, 21 Aralık).
 - Yapıldı: meydan okuma kodu tur sonrası kutuda kalıyordu, düzeltildi (17 Aralık).
 - Alınmadı: metronom ("şimdilik koymayalım"). Seviye atlama bildirimi zaten tur sonucunda var.
 
