@@ -58,7 +58,8 @@ struct CircleOfFifthsLesson: View {
         let innerShape = RingSector(center: slot.angle, inner: 0.30, outer: 0.62)
         let small = d < 330
         let outerFont: Font = .uiFixed(small ? FontSize.sm : FontSize.md, .bold)
-        let innerFont: Font = .uiFixed(small ? FontSize.xs : FontSize.sm, .semibold)
+        // İç halka adları her boyda küçük: alttaki Re♯/Mi♭ m komşularına değmesin
+        let innerFont: Font = .uiFixed(FontSize.xs, .semibold)
         // Yazı dilimin genişliğine sığar (30°'lik yay); sığmazsa küçülür
         let outerW = 2 * Double.pi * 0.81 * d / 2 / 12
         let innerW = 2 * Double.pi * 0.46 * d / 2 / 12
