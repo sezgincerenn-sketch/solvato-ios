@@ -144,7 +144,12 @@ public struct HomeContent: Equatable, Sendable {
         sectionTitle = teacherPick ? "Öğretmeninin seçtiği konular" : "Pratik Kategorileri"
 
         // Konular: öğretmen konu seçtiyse seçilenler üstte, diğerleri "Diğer konular" altında
-        let limitedNotes = s.notes.count < 7
+        // Sol ve fa anahtarı kartında o anahtarın nota listesi daraltıldıysa "Sadece Do Re Mi"
+        func limitedSub(_ key: FilterCategory) -> String? {
+            guard key == .treble || key == .bass else { return nil }
+            let n = s.notes(for: key == .bass ? .bass : .treble)
+            return n.count < allNotes.count ? "Sadece \(n.joined(separator: " "))" : nil
+        }
         func assigned(_ k: String) -> Bool {
             !teacherPick || s.topics.contains(k) || (k == "accidentals" && (s.topics.contains("treble") || s.topics.contains("bass")))
         }
@@ -160,7 +165,7 @@ public struct HomeContent: Equatable, Sendable {
         let cats = Self.baseCategories.map { key, label, sub, color, icon in
             Category(
                 key: key, label: label,
-                sub: (key == .treble || key == .bass) && limitedNotes ? "Sadece \(s.notes.joined(separator: " "))" : sub,
+                sub: limitedSub(key) ?? sub,
                 color: color, icon: icon, acc: accs[key] ?? .zero)
         }
         let rhythmTapAcc = stats.bestStars?["rhythmtap"] == nil ? Tally.zero : ca.rhythm

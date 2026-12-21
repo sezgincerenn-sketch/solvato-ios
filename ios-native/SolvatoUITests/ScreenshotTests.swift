@@ -368,7 +368,7 @@ final class ScreenshotTests: XCTestCase {
                         var code = "ABC-DEF"
                         if name == "ogretmen-kodu-uygulandi" {
                             let shown = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Öğrencinin gireceği kod '")).firstMatch
-                            code = String(shown.label.suffix(7))
+                            code = String(shown.label.suffix(8))
                         }
                         field.tap()
                         // Kullanıcı gibi tiresiz ve harf harf: kutu tireyi kendisi ekler (R31); hızlı yazınca simülatörde
@@ -413,11 +413,39 @@ final class ScreenshotTests: XCTestCase {
     /// Çalışma dersleri (web "ders-<id>"): Çalışma'dan başlığa dokunarak açılır (19 ders). İki teste bölünür: 19 ders ×
     /// 2 tema tek testte simülatörün 10 dakikalık sınırını aşıyor.
     @MainActor
-    func testDersler() throws { try lessonShots(Self.lessons.filter { !$0.0.hasPrefix("terms-") && !$0.0.hasPrefix("rhythm-") }) }
+    func testDersler() throws {
+        try lessonShots(Self.lessons.filter { !$0.0.hasPrefix("terms-") && !$0.0.hasPrefix("rhythm-") && !Self.januaryLessons.contains($0.0) })
+    }
 
     /// Ritim ve terim dersleri (testDersler'in ikinci yarısı)
     @MainActor
-    func testDerslerRitimTerim() throws { try lessonShots(Self.lessons.filter { $0.0.hasPrefix("terms-") || $0.0.hasPrefix("rhythm-") }) }
+    func testDerslerRitimTerim() throws {
+        try lessonShots(Self.lessons.filter { ($0.0.hasPrefix("terms-") || $0.0.hasPrefix("rhythm-")) && !Self.januaryLessons.contains($0.0) })
+    }
+
+    /// Şehirlerle ritim ve Beşliler çemberi (ogren-ritim-besliler.md); Beşliler çemberinde Mi♭ dilimi de seçilir
+    @MainActor
+    func testDerslerOcak() throws {
+        try lessonShots(Self.lessons.filter { Self.januaryLessons.contains($0.0) })
+        continueAfterFailure = false
+        for (theme, tr) in [("dark", "koyu"), ("light", "acik")] {
+            let app = try launch(theme: theme, scenario: "ders-chords-fifths")
+            XCTAssertTrue(app.buttons["Öğren"].waitForExistence(timeout: 10))
+            tapTab(app, "Öğren")
+            let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Beşliler çemberi")).firstMatch
+            XCTAssertTrue(row.waitForExistence(timeout: 5), "ders satırı yok: Beşliler çemberi")
+            for _ in 0..<8 where !row.isHittable { app.swipeUp() }
+            row.tap()
+            let slice = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Mi bemol majör")).firstMatch
+            XCTAssertTrue(slice.waitForExistence(timeout: 5), "Mi♭ dilimi yok")
+            slice.tap()
+            Thread.sleep(forTimeInterval: 0.6)
+            snap("ders-chords-fifths-mib-\(tr)")
+            app.terminate()
+        }
+    }
+
+    static let januaryLessons: Set<String> = ["rhythm-cities", "chords-fifths"]
 
     /// Dersler: kimlik (senaryo ders-<id>) ve Öğren listesindeki başlık
     static let lessons: [(String, String)] = [
@@ -426,7 +454,9 @@ final class ScreenshotTests: XCTestCase {
         ("accidentals", "Diyez ve bemol"),
         ("chords-build", "Majör ve minör nasıl kurulur"), ("chords-1", "Akor kartları: Başlangıç"),
         ("chords-2", "Akor kartları: Orta"), ("chords-3", "Akor kartları: İleri"), ("chords-4", "Akor kartları: Uzman"),
+        ("chords-fifths", "Beşliler çemberi"),
         ("rhythm-values", "Nota değerleri"), ("rhythm-rests", "Sus işaretleri"), ("rhythm-dotted", "Noktalı notalar"),
+        ("rhythm-cities", "Şehirlerle ritim"),
         ("terms-Dinamikler", "Dinamikler"), ("terms-Tempo", "Tempo"), ("terms-Değişim işaretleri", "Değişim işaretleri"),
         ("terms-Artikülasyon", "Artikülasyon"), ("terms-İfade", "İfade"), ("terms-Yapısal İşaretler", "Yapısal İşaretler"),
     ]

@@ -26,11 +26,11 @@ final class InputFuzzTests: XCTestCase {
     }
 
     private func checkTeacher(_ input: String) {
-        // Yazma ve yapıştırma kutusu hiçbir girdide çökmez, en çok 7 karakter (6 + tire) verir
+        // Yazma ve yapıştırma kutusu hiçbir girdide çökmez, en çok 8 karakter (7 + tire) verir
         let typed = TeacherFlow.sanitize(input)
         let pasted = TeacherFlow.pasted(input)
-        XCTAssertLessThanOrEqual(typed.count, 7)
-        XCTAssertLessThanOrEqual(pasted.count, 7)
+        XCTAssertLessThanOrEqual(typed.count, 8)
+        XCTAssertLessThanOrEqual(pasted.count, 8)
         for code in [input, typed, pasted] {
             var s = Settings()
             s.level = 2

@@ -201,7 +201,10 @@ struct ChordDuelScreen: View {
                     .padding(.top, Space.s1_5)
                     .padding(.bottom, Space.s4)
                 HStack(spacing: Space.s2_5) {
-                    AppButton("Devam et", block: true) { confirmExit = false }
+                    AppButton("Devam et", block: true) {
+                        confirmExit = false
+                        model.stayInRound()
+                    }
                     AppButton("Çık", variant: .secondary, block: true) { model.back() }
                 }
             }

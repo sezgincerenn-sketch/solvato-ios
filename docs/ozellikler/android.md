@@ -132,6 +132,7 @@ paylaşımı ve ana ekran widget'ı.
 | Widget önerisi    | "Nasıl eklenir?" penceresi Android adımlarıyla (ana ekrana basılı tut → Widget'lar) (Ceren, 7 Aralık)                                             |
 | Giriş hatası      | "Giriş yapılamadı…" mesajının sonunda kısa hata kodu, ör. "(kod: no_credential-10)" (14 Aralık; testte Google girişi sessizce başarısız oluyordu) |
 | Yan düzen         | Telefon yan çevrilince durum çubuğu gizli (iPhone'da yan düzende zaten görünmez) (14 Aralık)                                                      |
+| Puan ver          | Google'ın puanlama penceresi yerine kendi penceremiz: "Puan ver" Play'deki sayfayı açar, "Sonra" (puan-ver.md; Ceren, 17 Aralık)                  |
 
 ## Google Play hazırlığı
 

@@ -1,5 +1,5 @@
-// Öğretmen kodu (6 karakter, K7M-2QX) ve meydan okuma kodu (8 karakter, ABCD-EFGH). Sunucu yok: ayarlar ve oyun
-// bilgisi kodun içinde. Web karşılıkları src/utils/teacherCode.ts ve src/utils/games.ts; iki sürüm birbirinin
+// Öğretmen kodu (7 karakter, K7M-2QXA; eski 6 karakterli K7M-2QX de okunur) ve meydan okuma kodu (8 karakter,
+// ABCD-EFGH). Sunucu yok: ayarlar ve oyun bilgisi kodun içinde. Web karşılıkları src/utils/teacherCode.ts ve src/utils/games.ts; iki sürüm birbirinin
 // kodunu okur. Dışarıdan gelen her kod doğrulanır (uzunluk, harf, kontrol, işaret, alan sınırları).
 
 /// 0/O ve 1/I karışmasın diye 32 harflik alfabe
@@ -22,11 +22,16 @@ public func formatCodeInput(_ input: String, length: Int, split: Int) -> String 
 /// Yapıştırılan metinden kod (R30): mesajın tamamı yapıştırılsa da (eski "Kod: K7M-2QX" satırı dahil) kod
 /// uzunluğundaki ilk sözcük bulunur; yoksa metnin başı kullanılır
 public func codeFromPaste(_ text: String, length: Int, split: Int) -> String {
+    codeFromPaste(text, lengths: [length], split: split)
+}
+
+/// Birden çok kod uzunluğu (öğretmen kodu 7 ve eski 6): uzunluklardan birine uyan ilk sözcük; en çok en uzunu kadar
+public func codeFromPaste(_ text: String, lengths: [Int], split: Int) -> String {
     let words = text.split(whereSeparator: { $0.isWhitespace })
     let hit = words.first { w in
-        w.allSatisfy { $0 == "-" || $0.isASCII && ($0.isLetter || $0.isNumber) } && w.filter { $0 != "-" }.count == length
+        w.allSatisfy { $0 == "-" || $0.isASCII && ($0.isLetter || $0.isNumber) } && lengths.contains(w.filter { $0 != "-" }.count)
     }
-    return formatCodeInput(String(hit ?? Substring(text)), length: length, split: split)
+    return formatCodeInput(String(hit ?? Substring(text)), length: lengths.max() ?? 0, split: split)
 }
 
 func readCode(_ s: [Character], length: Int) -> Int? {
@@ -51,7 +56,10 @@ func writeCode(_ value: Int, length: Int, split: Int) -> String {
 
 // MARK: - Öğretmen kodu
 public struct TeacherSetup: Equatable, Sendable {
+    /// Sol anahtarı notaları
     public var notes: [String]
+    /// Fa anahtarı notaları (ogretmen-kodu-2.md); 6 haneli eski kodda sol listesiyle aynı
+    public var notesBass: [String]
     public var clef: ClefChoice
     public var level: Int
     public var dailyGoal: Int
@@ -59,21 +67,43 @@ public struct TeacherSetup: Equatable, Sendable {
     /// Boş = tüm konular
     public var topics: [String]
 
-    public init(notes: [String], clef: ClefChoice, level: Int, dailyGoal: Int, keyLabels: Bool, topics: [String]) {
+    /// `notesBass` verilmezse sol anahtarı listesi iki anahtara da geçer
+    public init(
+        notes: [String], notesBass: [String]? = nil, clef: ClefChoice, level: Int, dailyGoal: Int, keyLabels: Bool,
+        topics: [String]
+    ) {
         self.notes = notes
+        self.notesBass = notesBass ?? notes
         self.clef = clef
         self.level = level
         self.dailyGoal = dailyGoal
         self.keyLabels = keyLabels
         self.topics = topics
     }
+
+    /// Öğretmen ekranında görünen nota listeleri: anahtar seçimine göre sol, fa ya da ikisi
+    public var showsTrebleNotes: Bool { clef != .bass }
+    public var showsBassNotes: Bool { clef != .treble }
 }
 
+/// Öğretmen kodu. Yeni kod 7 karakter (K7M-2QXA), eski 6 karakterli kodlar (K7M-2QX) da okunur; uzunluk hangisi
+/// olduğunu söyler.
+///
+/// 7 karakter = 35 bit, yüksek bitten alçağa:
+///   işaret 2 (0b10) · sol notaları 7 · fa notaları 7 · anahtar 2 · seviye 2 · hedef 2 · harf etiketi 1 · konular 7
+///   = 30 bitlik gövde, karıştırılır (`scramble30`) · sağlama 5.
+/// 6 karakter = 30 bit (eski biçim): işaret 4 (0b1011) · notalar 7 · anahtar 2 · seviye 2 · hedef 2 · harf etiketi 1 ·
+///   konular 7 = 25 bitlik gövde, karıştırılır (`scramble`) · sağlama 5. Notalar iki anahtara da yazılır.
+/// Nota maskesinde bit i = allNotes[i]; konu maskesinde bit i = topics[i], 0 = tüm konular.
 public enum TeacherCode {
     static let mark = 0b1011
+    static let mark7 = 0b10
     static let clefs: [ClefChoice] = [.treble, .bass, .both]
     public static let goals = [10, 20, 30, 50]
     public static let minNotes = 3
+    /// Yeni kodun uzunluğu; eski kod bir eksik
+    public static let length = 7
+    public static let legacyLength = 6
     /// Öğretmenin seçebildiği konular, koddaki bit sırasıyla (sıra değişmez!)
     public static let topics: [(key: String, label: String)] = [
         ("treble", "Sol anahtarı"), ("bass", "Fa anahtarı"), ("rhythm", "Ritim"), ("terms", "Müzik terimleri"),
@@ -81,7 +111,7 @@ public enum TeacherCode {
     ]
     public static func allTopics(_ t: [String]) -> Bool { t.isEmpty || t.count >= topics.count }
 
-    // 25 bitlik gövde karıştırılır: tek sayıyla çarpım + xorshift (ikisi de geri alınabilir)
+    // Eski kod: 25 bitlik gövde karıştırılır: tek sayıyla çarpım + xorshift (ikisi de geri alınabilir)
     static let mod = 1 << 25
     static let mul = 30_647_735
     static let mulInv = 4_016_135
@@ -94,6 +124,21 @@ public enum TeacherCode {
         let x = y ^ (y >> 12) ^ (y >> 24)
         return (((x - add + mod) % mod) * mulInv) % mod
     }
+
+    // Yeni kod: 30 bitlik gövde, aynı yöntem (çarpım mod 2^30 + xorshift 15)
+    static let mod30 = 1 << 30
+    static let mul30 = 748_582_069
+    static let mulInv30 = 376_560_029
+    static let add30 = 0x1A2B3C4
+    static func scramble30(_ v: Int) -> Int {
+        let x = (v * mul30 + add30) % mod30
+        return x ^ (x >> 15)
+    }
+    static func unscramble30(_ y: Int) -> Int {
+        let x = y ^ (y >> 15)
+        return (((x - add30 + mod30) % mod30) * mulInv30) % mod30
+    }
+
     static func checksum(_ v: Int) -> Int {
         var s = 13
         var x = v
@@ -104,29 +149,57 @@ public enum TeacherCode {
         return s
     }
 
+    static func noteMask(_ notes: [String]) -> Int {
+        allNotes.enumerated().reduce(0) { m, e in notes.contains(e.element) ? m | (1 << e.offset) : m }
+    }
+    static func notes(_ mask: Int) -> [String] {
+        allNotes.enumerated().filter { mask & (1 << $0.offset) != 0 }.map(\.element)
+    }
+    static func topicMask(_ t: [String]) -> Int {
+        allTopics(t) ? 0 : topics.enumerated().reduce(0) { m, e in t.contains(e.element.key) ? m | (1 << e.offset) : m }
+    }
+    static func topicList(_ mask: Int) -> [String] {
+        mask == 0 ? [] : topics.enumerated().filter { mask & (1 << $0.offset) != 0 }.map(\.element.key)
+    }
+
+    /// Her zaman 7 karakterli yeni kod
     public static func encode(_ t: TeacherSetup) -> String {
-        let notesMask = allNotes.enumerated().reduce(0) { m, e in t.notes.contains(e.element) ? m | (1 << e.offset) : m }
-        var n = mark
-        n = n * 128 + notesMask
+        var n = mark7
+        n = n * 128 + noteMask(t.notes)
+        n = n * 128 + noteMask(t.notesBass)
         n = n * 4 + (clefs.firstIndex(of: t.clef) ?? 0)
         n = n * 4 + (t.level - 1)
         n = n * 4 + (goals.firstIndex(of: t.dailyGoal) ?? 0)
         n = n * 2 + (t.keyLabels ? 1 : 0)
-        let topicsMask =
-            allTopics(t.topics)
-            ? 0 : topics.enumerated().reduce(0) { m, e in t.topics.contains(e.element.key) ? m | (1 << e.offset) : m }
-        n = n * 128 + topicsMask
-        n = scramble(n)
+        n = n * 128 + topicMask(t.topics)
+        n = scramble30(n)
         n = n * 32 + checksum(n)
-        return writeCode(n, length: 6, split: 3)
+        return writeCode(n, length: length, split: 3)
     }
 
+    /// 6 haneli eski biçim (yalnız testler ve eski kodları üretmek için)
+    static func encodeLegacy(_ t: TeacherSetup) -> String {
+        var n = mark
+        n = n * 128 + noteMask(t.notes)
+        n = n * 4 + (clefs.firstIndex(of: t.clef) ?? 0)
+        n = n * 4 + (t.level - 1)
+        n = n * 4 + (goals.firstIndex(of: t.dailyGoal) ?? 0)
+        n = n * 2 + (t.keyLabels ? 1 : 0)
+        n = n * 128 + topicMask(t.topics)
+        n = scramble(n)
+        n = n * 32 + checksum(n)
+        return writeCode(n, length: legacyLength, split: 3)
+    }
+
+    /// 6 ya da 7 karakterli kodu çözer; bozuksa nil
     public static func decode(_ code: String) -> TeacherSetup? {
-        guard var n = readCode(normalizeCode(code), length: 6) else { return nil }
+        let chars = normalizeCode(code)
+        let isNew = chars.count == length
+        guard var n = readCode(chars, length: isNew ? length : legacyLength) else { return nil }
         let ck = n % 32
         n /= 32
         guard checksum(n) == ck else { return nil }
-        n = unscramble(n)
+        n = isNew ? unscramble30(n) : unscramble(n)
         let topicsMask = n % 128
         n /= 128
         let keyLabels = n % 2 == 1
@@ -137,12 +210,31 @@ public enum TeacherCode {
         n /= 4
         let clef = n % 4
         n /= 4
-        let notesMask = n % 128
+        let bass: [String]?
+        if isNew {
+            bass = notes(n % 128)
+            n /= 128
+        } else {
+            bass = nil
+        }
+        let treble = notes(n % 128)
         let m = n / 128
-        let notes = allNotes.enumerated().filter { notesMask & (1 << $0.offset) != 0 }.map(\.element)
-        guard m == mark, level <= 3, clef <= 2, notes.count >= minNotes else { return nil }
-        let t = topicsMask == 0 ? [] : topics.enumerated().filter { topicsMask & (1 << $0.offset) != 0 }.map(\.element.key)
-        return TeacherSetup(notes: notes, clef: clefs[clef], level: level, dailyGoal: goals[goal], keyLabels: keyLabels, topics: t)
+        guard m == (isNew ? mark7 : mark), level <= 3, clef <= 2, treble.count >= minNotes, (bass?.count ?? minNotes) >= minNotes
+        else { return nil }
+        return TeacherSetup(
+            notes: treble, notesBass: bass, clef: clefs[clef], level: level, dailyGoal: goals[goal], keyLabels: keyLabels,
+            topics: topicList(topicsMask))
+    }
+
+    static func notesText(_ n: [String]) -> String { n.count >= allNotes.count ? "Tüm notalar" : n.joined(separator: " ") }
+
+    /// Nota satırları: iki anahtar seçili ve listeler farklıysa iki satır, yoksa görünen anahtarın listesi tek satır
+    static func noteLines(_ t: TeacherSetup) -> [String] {
+        if t.clef == .both && t.notes != t.notesBass {
+            return ["Sol anahtarı: " + notesText(t.notes), "Fa anahtarı: " + notesText(t.notesBass)]
+        }
+        let n = t.clef == .bass ? t.notesBass : t.notes
+        return [n.count >= allNotes.count ? "Tüm notalar" : "Notalar: " + n.joined(separator: " ")]
     }
 
     /// Kodun içeriği okunur satırlar (öğrenciye gösterilir, paylaşım metnine girer)
@@ -153,7 +245,7 @@ public enum TeacherCode {
                 ? "Tüm konular" : "Konular: " + topics.filter { t.topics.contains($0.key) }.map(\.label).joined(separator: ", "),
             clefLabel[t.clef]!,
             "\(QuestionLevel.label(t.level)) seviye",
-            t.notes.count >= allNotes.count ? "Tüm notalar" : "Notalar: " + t.notes.joined(separator: " "),
+        ] + noteLines(t) + [
             "Günde \(t.dailyGoal) soru",
             t.keyLabels ? "Tuşlarda nota adları görünür" : "Tuşlarda nota adları gizli",
         ]

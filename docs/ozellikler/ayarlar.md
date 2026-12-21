@@ -26,32 +26,34 @@ Satır türleri:
 
 ### 1. Çalışma
 
-| Satır               | Sağda                      | Dokununca                                                             |
-| ------------------- | -------------------------- | --------------------------------------------------------------------- |
-| Günlük hedef        | "10 soru"                  | Seçim penceresi: 10 / 20 / 30 / 50 soru, her birinin yanında açıklama |
-| Seviye              | "Orta" (+ alt yazı)        | Seçim penceresi: Başlangıç / Orta / İleri                             |
-| Anahtar             | "Sol" / "Fa" / "İkisi de"  | Seçim penceresi: Sol / Fa / İkisi de                                  |
-| Çalışılacak notalar | "Hepsi" ya da "Do Re Mi…"  | Yeni alt ekran "Çalışılacak notalar" (bugünkü nota seçici + açıklama) |
+| Satır               | Sağda                     | Dokununca                                                             |
+| ------------------- | ------------------------- | --------------------------------------------------------------------- |
+| Günlük hedef        | "10 soru"                 | Seçim penceresi: 10 / 20 / 30 / 50 soru, her birinin yanında açıklama |
+| Seviye              | "Orta" (+ alt yazı)       | Seçim penceresi: Başlangıç / Orta / İleri                             |
+| Anahtar             | "Sol" / "Fa" / "İkisi de" | Seçim penceresi: Sol / Fa / İkisi de                                  |
+| Çalışılacak notalar | "Hepsi" ya da "Do Re Mi…" | Yeni alt ekran "Çalışılacak notalar" (bugünkü nota seçici + açıklama) |
 
 - Seviye satırının alt yazısı kalır: "Sonraki seviyeye: 31/50 soru · %84 doğru" / "Tüm sorular açık.".
 - Günlük hedef açıklamaları pencerede: "rahat tempo", "düzenli çalışma", "hızlı ilerleme", "yoğun tempo".
 - Notalar satırının değeri: hepsi seçiliyse "Hepsi", değilse seçili notalar ("Do Re Mi Sol"); sığmazsa sondan "…".
+  Sol ve fa listesi ayrı olduğundan (`ogretmen-kodu-2.md`) anahtar seçimine göre o anahtarın listesi; "İkisi de"
+  seçiliyken listeler farklıysa "Sol: Hepsi · Fa: Do Re Mi".
 
 ### 2. Sorular
 
-| Satır                 | Sağda                 | Dokununca                                |
-| --------------------- | --------------------- | ---------------------------------------- |
-| Cevap yöntemi         | "Klavye" / "Şıklar"   | Seçim penceresi: Klavye / Şıklar         |
-| Tuş isimlerini göster | anahtar               | açar/kapatır                             |
-| Zaman yarışı          | anahtar               | açar/kapatır                             |
+| Satır                 | Sağda               | Dokununca                        |
+| --------------------- | ------------------- | -------------------------------- |
+| Cevap yöntemi         | "Klavye" / "Şıklar" | Seçim penceresi: Klavye / Şıklar |
+| Tuş isimlerini göster | anahtar             | açar/kapatır                     |
+| Zaman yarışı          | anahtar             | açar/kapatır                     |
 
 ### 3. Ses ve bildirim
 
-| Satır             | Sağda   | Dokununca                                                              |
-| ----------------- | ------- | ---------------------------------------------------------------------- |
-| Ses               | anahtar | açar/kapatır                                                           |
-| Titreşim          | anahtar | açar/kapatır                                                           |
-| Günlük hatırlatma | anahtar | açarken bildirim izni ister (bugünkü gibi)                             |
+| Satır             | Sağda   | Dokununca                                                                        |
+| ----------------- | ------- | -------------------------------------------------------------------------------- |
+| Ses               | anahtar | açar/kapatır                                                                     |
+| Titreşim          | anahtar | açar/kapatır                                                                     |
+| Günlük hatırlatma | anahtar | açarken bildirim izni ister (bugünkü gibi)                                       |
 | Hatırlatma saati  | "19:00" | Saat çarkı (tanıtımdaki saat çarkının aynısı); yalnız hatırlatma açıkken görünür |
 
 - İzin verilmezse bugünkü kırmızı uyarı ("Bildirim izni verilmedi. iPhone Ayarlar → Solvato → Bildirimler bölümünden
@@ -60,12 +62,12 @@ Satır türleri:
 
 ### 4. Diğer
 
-| Satır                  | Sağda                         | Dokununca                                |
-| ---------------------- | ----------------------------- | ---------------------------------------- |
-| Tema                   | "Sistem" / "Koyu" / "Açık"    | Seçim penceresi: Sistem / Koyu / Açık    |
-| Tanıtımı tekrar göster | ›                             | Tanıtımı açar (bugünkü gibi)             |
-| Gizlilik               | ›                             | Gizlilik ekranı                          |
-| Lisanslar              | ›                             | Lisanslar ekranı                         |
+| Satır                  | Sağda                      | Dokununca                             |
+| ---------------------- | -------------------------- | ------------------------------------- |
+| Tema                   | "Sistem" / "Koyu" / "Açık" | Seçim penceresi: Sistem / Koyu / Açık |
+| Tanıtımı tekrar göster | ›                          | Tanıtımı açar (bugünkü gibi)          |
+| Gizlilik               | ›                          | Gizlilik ekranı                       |
+| Lisanslar              | ›                          | Lisanslar ekranı                      |
 
 ### En altta
 

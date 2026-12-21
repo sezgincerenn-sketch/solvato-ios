@@ -7,8 +7,8 @@
 # (Solvato/Analytics/AnalyticsNetwork.swift) ve Bize yaz formunda (Solvato/Support/SupportNetwork.swift; adresi
 # AnalyticsConfig.serverBase'den alır, kullanici-testi-revize-2.md §4), yalnız kendi sunucumuza (AccountConfig.serverBase,
 # AnalyticsConfig.serverBase: `https://…workers.dev`; docs/ozellikler/hesap.md, analitik.md); Google'ın giriş sayfası yalnız sistemin
-# güvenli penceresinde açılır. Misafirde hiç istek yok. App Store bağlantısı yalnız paylaşılan metnin içinde
-# (AppStoreLink.swift); üçüncü taraf kod yok (yalnız SolvatoCore); gizlilik bildirimi yalnız kullanılan API'leri beyan eder.
+# güvenli penceresinde açılır. Misafirde hiç istek yok. App Store bağlantısı ve meydan okuma bağlantısı yalnız
+# paylaşılan metnin içinde (AppStoreLink.swift, ChallengeLink.swift); üçüncü taraf kod yok (yalnız SolvatoCore); gizlilik bildirimi yalnız kullanılan API'leri beyan eder.
 import plistlib
 import re
 import subprocess
@@ -44,6 +44,8 @@ URL_ALLOWED = {
     "SolvatoCore/Sources/SolvatoCore/Logic/AppStoreLink.swift": [r"https://apps\.apple\.com/"],
     "SolvatoCore/Sources/SolvatoCore/App/Account.swift": [SERVER_URL + r"$", r"https://accounts\.google\.com/o/oauth2/v2/auth$"],
     "SolvatoCore/Sources/SolvatoCore/App/Analytics.swift": [SERVER_URL + r"$"],
+    # Meydan okuma bağlantısı (meydan-okuma-baglantisi.md): yalnız paylaşılan metnin son satırı, uygulama istek atmaz
+    "SolvatoCore/Sources/SolvatoCore/Logic/ChallengeLink.swift": [SERVER_URL + r"$"],
 }
 # Gizlilik bildirimindeki "required reason API" beyanları: tür → gerekçe
 PRIVACY_APIS = {

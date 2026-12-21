@@ -74,7 +74,7 @@ public enum Sync {
     /// "Serini koru" teklifi, İlerleme'deki başlangıç listesi.
     public static let settingsKeys = [
         "soundKeys", "notes", "timer", "haptics", "inputMode", "keyLabels", "dailyGoal", "level", "clef", "levelProgress",
-        "name", "avatarColor", "joinedAt", "teacherCode", "topics", "showRestTopics", "teacherRole",
+        "name", "avatarColor", "joinedAt", "teacherCode", "topics", "showRestTopics", "teacherRole", "solvato_notesBass",
     ]
 
     /// Boş istatistik (sıfırlanmış kayıtla aynı biçim)

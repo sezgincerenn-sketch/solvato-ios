@@ -173,6 +173,14 @@ ios-native/
 - **Öğren'de çalış (`kullanici-testi-revize-2.md` §1):** soru ya da akor turu %60'ın altında bitince sonuçta ikincil
   düğme; konu → ders tablosu `LessonTopic.lessonId`, kural `StudySuggestion` (`ResultContent.swift`); düğme
   `AppModel.studyFromResult` (Öğren sekmesinin üstünde ders).
+- **Şehirlerle ritim ve Beşliler çemberi (Öğren dersleri, `docs/ozellikler/ogren-ritim-besliler.md`):** yalnız Öğren'de
+  (soru, oyun ya da öğretmen kodu konusu değil). Şehirlerle ritim: yedi şehrin hecesi ve tek vuruşluk kalıbı
+  `SolvatoCore/Logic/CityRhythm.swift`; dinleme ve "Birlikte vur" akışı `App/CityRhythmSession.swift` (60 BPM, bir ölçü
+  tık + kalıp dört kez, puan Ritmi Tut kuralıyla; XP ve istatistik vermez); nota grubu porte çizgisiz
+  (`NotationLayout.rhythmFigure`); ekran `Screens/Lessons/CityRhythmLesson.swift`. Beşliler çemberi: 12 dilim, donanımlar
+  ve diziler `Logic/CircleOfFifths.swift` (adlar harf sırasıyla hesaplanır: Fa♯ majörde Mi♯); porte `Staves.keyScale`;
+  ekran `Screens/Lessons/CircleOfFifthsLesson.swift` (iPad'de ve yatayda çember ile kart yan yana). Sayma ışıkları ortak:
+  `UI/BeatCountLights` (Ritmi Tut da kullanır).
 - **Seviye kartı:** Ana sayfada dokununca Ayarlar açılır ve seviye penceresi açık gelir
   (`AppModel.openLevelSettings`, `levelPickerRequested`; `ChoiceRow(autoOpen:)`). Profil'de seviye kartı yok.
 - **Ana ekran ve kilit ekranı widget'ı (`docs/ozellikler/widget.md`, `kilit-ekrani-widget.md`):** "Solfado · Bugün",
@@ -189,6 +197,13 @@ ios-native/
   `solfado://home` Ana sayfayı açar. Tur sonucunda bir kez widget önerisi
   (`WidgetOffer`: seri ≥ 2 ve bugünkü hedef tamam, widget ekli değil; `Settings.widgetOffered`, eşitlenmez) ve "Nasıl
   eklenir?" penceresi.
+- **Meydan okuma bağlantısı (`meydan-okuma-baglantisi.md`):** "Kodu gönder" ve günün meydan okumasında "Sonucu paylaş"
+  metninin son satırı `https://solvato.solfado.workers.dev/m/KOD` ya da `/g` (`SolvatoCore/Logic/ChallengeLink.swift`,
+  `AppStoreLink.appended(to:link:)`). Uygulama yüklüyse evrensel bağlantıyla açılır (`Solvato.entitlements`
+  `applinks:`; `AppRoot` `onOpenURL` → `AppModel.openChallengeLink`): geçerli kodda tur başlar, bozuk kodda Arkadaşına
+  meydan oku ekranı kutu dolu ve uyarılı (`challengePrefill`), `/g` Günün meydan okuması; tanıtımda bekletilir, cevaplı
+  turda önce çıkış onayı (`stayInRound`). Yüklü değilse sunucu telefonu doğrudan mağazaya yönlendirir, bilgisayarda
+  indirme sayfası (`solvato-admin` `links.ts`). App ID'deki "Associated Domains" yeteneğini `testflight.yml` açar.
 - **Bize yaz (`kullanici-testi-revize-2.md` §4):** Ayarlar › Yardım ve destek › Bize yaz uygulama içi form
   (`AppView.contact`, `Screens/ContactScreen.swift`); adresimiz görünmez. Metinler, e-posta denetimi ve giden gövde
   (mesaj, isteğe bağlı e-posta, uygulama ve iOS sürümü, cihaz türü) `SolvatoCore/App/Support.swift`; gönderim
@@ -226,8 +241,12 @@ Ekranlarda `spacing:`, `.padding(…)` ve `RoundedRectangle(cornerRadius:)` yaln
   sembolleriyle partisyona çevirir; çizim listesi `Notation/Drawing.swift`, ekranda `Notation/DrawingView.swift`.
 - **Seviyeler**: her soru 1–3 seviyede (Başlangıç / Orta / İleri). 50 soruda %80 doğrulukla seviye atlanır
   (`Logic/Progress.swift`).
-- **Öğretmen kodu**: anahtar, seviye, notalar, günlük hedef, tuş adları ve konular 6 karakterlik koda girer
-  (`Logic/Codes.swift`, ekran `TeacherScreen.swift`). Sunucu yok; bozuk girdi testleri `InputFuzzTests`.
+- **Öğretmen kodu**: anahtar, seviye, sol ve fa anahtarı notaları (ayrı listeler), günlük hedef, tuş adları ve konular
+  7 karakterlik koda girer (`K7M-2QXA`); eski 6 karakterli kodlar da okunur, notaları iki anahtara yazılır
+  (`Logic/Codes.swift`, biçimi dosyanın içinde; ekran `TeacherScreen.swift`; `ogretmen-kodu-2.md`). Sunucu yok; bozuk
+  girdi testleri `InputFuzzTests`.
+- **Çalışılacak notalar**: sol anahtarı listesi `notes`, fa anahtarı listesi `notesBass` (kayıtta `solvato_notesBass`;
+  yoksa sol listesiyle aynı). Soru seçimi sorunun anahtarına göre listeyi alır (`Settings.notes(for:)`).
 - **Haftalık rapor**: bu takvim haftasının özeti öğretmene düz metin (`Logic/WeeklyReport.swift`).
 - **Zorlandığın notalar**: en az 3 kez sorulup %70'in altında bilinen nota konumları (`App/ProgressContent.swift`).
 - **Tur yıldızları**: yalnızca doğruluk, %50/%70/%90 → 1/2/3 yıldız; konu başına en iyisi saklanır.
@@ -235,6 +254,8 @@ Ekranlarda `spacing:`, `.padding(…)` ve `RoundedRectangle(cornerRadius:)` yaln
 - **Ünvanlar**: seviyeden ayrı, XP ile kazanılan 15 basamak (`Logic/Rank.swift`). "Seviye" yalnız Başlangıç/Orta/İleri.
 - **Kaydırarak geri**: alt ekranlarda Apple'ın kendi geri hareketi; turlarda ve tur sonucunda `AppRoot`'un kenardan
   kaydırması (önceki ekran altta görünür; turda cevap varsa çıkış onayı).
+- **Puan ver**: 5 farklı günde tur oynamış öğrenciye 3 yıldızlı tur sonunda (kutlama yoksa) mağaza puanı sorulur; tekrar
+  120 gün ve yeni sürümden sonra (`Logic/ReviewAsk.swift`, kayıt `solvato_reviewAsk`, `docs/ozellikler/puan-ver.md`).
 - **Gizlilik ve Lisanslar**: metinler `Resources/hukuk.json` (uygulamanın Gizlilik/Lisanslar ekranları ve
   `scripts/site.mjs` aynı dosyayı okur). Politika değişirse burada değişir; yeni yazı tipi ya da kod `licenses`'a.
 - **Oyunlar (`Logic/Games.swift`)**: sunucusuz; aynı tohum iki telefonda aynı soruları üretir, meydan okuma kodu 40 bit.

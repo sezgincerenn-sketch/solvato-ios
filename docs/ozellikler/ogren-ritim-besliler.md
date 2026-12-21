@@ -74,17 +74,21 @@ Ders ekranı:
 
 ## Kabul ölçütleri
 
-- [ ] Öğren > Ritim'de "Şehirlerle ritim", Öğren > Akorlar'da "Beşliler çemberi" satırı var; Pratik soru
+- [x] Öğren > Ritim'de "Şehirlerle ritim", Öğren > Akorlar'da "Beşliler çemberi" satırı var; Pratik soru
       kategorilerinde, oyunlarda ve öğretmen kodu konularında yoklar.
-- [ ] Şehirlerle ritim: yedi satır tablodaki sırayla; ikinci satır "Tatvan".
+- [x] Şehirlerle ritim: yedi satır tablodaki sırayla; ikinci satır "Tatvan".
 - [ ] Satıra dokununca tık + kalıp çalıyor, heceler sırayla renkleniyor (TestFlight'ta elle; zamanlama testi çekirdekte).
-- [ ] "Birlikte vur" Ritmi Tut kuralıyla puanlıyor; XP ve istatistik değişmiyor (çekirdek testi).
+- [x] "Birlikte vur" Ritmi Tut kuralıyla puanlıyor; XP ve istatistik değişmiyor (çekirdek testi).
 - [ ] Ses kapalıyken uyarı ve "Sesi aç" görünüyor.
-- [ ] Beşliler çemberi: 12 dilim doğru sırada; Do seçili açılıyor; Mi♭'ye dokununca "Mi♭ majör · Do minör", "3 bemol:
+- [x] Beşliler çemberi: 12 dilim doğru sırada; Do seçili açılıyor; Mi♭'ye dokununca "Mi♭ majör · Do minör", "3 bemol:
       Si♭ Mi♭ La♭" ve portede üç bemol.
-- [ ] "Dinle" ve "Minörü dinle" doğru diziyi çalıyor (çekirdek testi: 12 tonun dizileri).
+- [x] "Dinle" ve "Minörü dinle" doğru diziyi çalıyor (çekirdek testi: 12 tonun dizileri).
 - [ ] Ekran görüntüleri: iki ders, telefon + iPad, koyu + açık tema; taşan yazı yok.
-- [ ] Android'de aynı ekranlar, aynı metinler.
+- [x] Android'de aynı ekranlar, aynı metinler.
+
+Uygulama notu (21 Aralık): vurgulu hece olarak vuruşa düşen ilk hece kalın yazılır. Çekirdek testleri
+`CityRhythmTests`, `CircleOfFifthsTests` (Android `CityRhythmTest`, `CircleOfFifthsTest`); ekran görüntüleri iOS
+`testDerslerOcak`, Android `EkranlarTest.dersSehirler*`, `dersBesliler*`. Ses ve hece zamanlaması TestFlight'ta elle.
 
 ## Kapsam dışı
 

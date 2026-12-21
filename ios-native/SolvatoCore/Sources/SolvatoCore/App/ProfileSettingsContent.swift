@@ -55,6 +55,26 @@ public enum SettingsText {
         notes.count >= allNotes.count ? "Hepsi" : allNotes.filter(notes.contains).joined(separator: " ")
     }
 
+    /// Ayarlar'daki "Çalışılacak notalar" satırı: anahtar seçimine göre; iki anahtarda listeler farklıysa
+    /// "Sol: Hepsi · Fa: Do Re Mi" (ogretmen-kodu-2.md)
+    public static func notesValue(_ s: Settings) -> String {
+        switch s.clef {
+        case .treble: notesValue(s.notes)
+        case .bass: notesValue(s.notesBass)
+        case .both: s.notes == s.notesBass ? notesValue(s.notes) : "Sol: \(notesValue(s.notes)) · Fa: \(notesValue(s.notesBass))"
+        }
+    }
+
+    /// Çalışılacak notalar ekranının bölümleri: öğrencinin anahtar seçimine göre sol, fa ya da ikisi
+    public static func notesSections(_ clef: ClefChoice) -> [(clef: Clef, title: String)] {
+        let all: [(clef: Clef, title: String)] = [(.treble, "Sol anahtarı"), (.bass, "Fa anahtarı")]
+        switch clef {
+        case .treble: return [all[0]]
+        case .bass: return [all[1]]
+        case .both: return all
+        }
+    }
+
     /// Seviye seçimi: farklı seviyede sayaç sıfırlanır, aynı seviyede dokunulmaz
     public static func setLevel(_ l: Int, in s: inout Settings) {
         guard l != s.level else { return }

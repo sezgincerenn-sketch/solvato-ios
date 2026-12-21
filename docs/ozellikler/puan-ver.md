@@ -1,6 +1,6 @@
 # Puan ver penceresi
 
-Ocak güncellemesi. Ceren, 17 Aralık.
+Ocak güncellemesi. Ceren, 17 Aralık. Uygulandı: 21 Aralık (iOS + Android).
 
 ## Amaç
 
@@ -34,12 +34,23 @@ belirler. Apple bir yılda en çok 3 kez gösterir; istediğimiz an göstermeyeb
 
 ## Kabul ölçütleri
 
-- [ ] Koşul hesabı çekirdekte testli: 4 gün → sorulmaz; 5. gün 3 yıldız → sorulur; 2 yıldız → sorulmaz; kutlama varken →
+- [x] Koşul hesabı çekirdekte testli: 4 gün → sorulmaz; 5. gün 3 yıldız → sorulur; 2 yıldız → sorulmaz; kutlama varken →
       sorulmaz; 119. gün → sorulmaz; 121. gün aynı sürüm → sorulmaz, yeni sürüm → sorulur; Android "Puan ver" sonrası →
       hiç.
-- [ ] iOS: koşullar tutunca Apple'ın penceresi isteniyor (TestFlight'ta Apple pencereyi göstermez; geliştirici
+- [x] iOS: koşullar tutunca Apple'ın penceresi isteniyor (TestFlight'ta Apple pencereyi göstermez; geliştirici
       derlemesinde elle).
-- [ ] Android: pencere metinleri yukarıdaki gibi; "Puan ver" Play'deki Solfado sayfasını açıyor.
+- [x] Android: pencere metinleri yukarıdaki gibi; "Puan ver" Play'deki Solfado sayfasını açıyor.
+
+## Uygulama notları
+
+- Kural: `SolvatoCore` `Logic/ReviewAsk.swift` (Android `logic/ReviewAsk.kt`), testleri `ReviewAskTests` /
+  `ReviewAskTest`. Gün sayısı istatistiklerdeki günlük tur kaydından (`dailyLog`, en az bir tur oynanan gün).
+- Tekrar sorma: son soruştan en az 120 gün geçmiş **ve** sürüm değişmiş olmalı (ikisi birden). Kutlama: tur sonunda
+  herhangi bir kutlama penceresi (ünvan, seviye, günlük hedef, seri) açıksa sorulmaz.
+- Kayıt pencere istendiği an yazılır; sonuç ekranından 1 sn dolmadan çıkılırsa ne sorulur ne kaydedilir.
+- Test senaryosuyla açılan modelde kapalı (`reviewAskEnabled`); iOS'ta senaryosuz UI testlerinde de istenmez.
+- Doğrulama: iOS'ta Apple'ın penceresi TestFlight'ta çıkmaz; Android penceresi dahili testte 5 farklı günde 3 yıldızlı
+  turla görülür.
 
 ## Kapsam dışı
 

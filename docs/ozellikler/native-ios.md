@@ -270,6 +270,9 @@ Bu bölümün her maddesi 0.3'te Swift paketinde yazılır ve altın tablolarla 
   anahtar 2 · seviye 2 · hedef 2 · tuş adları 1 · konular 7 · kontrol 5; gövde karıştırılır. Girişte küçük harf, tire,
   boşluk, O→0, I→1 düzeltilir. Geçersiz kod (uzunluk, harf, kontrol, işaret, seviye, anahtar, <3 nota) reddedilir.
 - Konular 0 = hepsi. Konu listesinin sırası değişmez.
+- Ocak güncellemesi (`ogretmen-kodu-2.md`): yeni kod 7 karakter (`K7M-2QXA`), sol ve fa anahtarına ayrı nota listesi;
+  6 karakterli kodlar okunmaya devam eder. Biçim `Logic/Codes.swift`'te, örnekler altın tablonun `valid7`/`odd7`
+  bölümlerinde.
 - Kabul:
   - [x] Bütün geçerli ayar birleşimleri (7 nota alt kümesi × 3 anahtar × 3 seviye × 4 hedef × 2 × 128 konu) için
         native kodlayıcı React'la aynı kodu üretiyor; React'ın ürettiği her kodu native çözüyor (altın tablo, örneklem).
@@ -523,9 +526,11 @@ ekran için geçerli; aşağıda yalnızca kolay gözden kaçacak olanlar yazıl
       değiştirir. Kural `TeacherSection`. Görüntü: `ogretmen-kodu-hazirla`, `ogretmen-kodu-gir`.
 
 - Kaynak: `screens/TeacherScreen.tsx`.
-- Açıklama. **Öğrenci** kartı: kod alanı (büyük harf, en çok 7, "ABC-DEF"), Uygula; hata "Kod geçersiz. 6 karakteri
-  kontrol et."; uygulanınca "Ayarların güncellendi (K7M-2QX)" + ayar listesi.
-- **Öğretmen** kartı: konular (Hepsi + 7 konu; hiçbiri kalmazsa Hepsi), anahtar, seviye, notalar, hedef, tuş adları;
+- Açıklama. **Öğrenci** kartı: kod alanı (büyük harf, en çok 7 karakter + tire, "ABC-DEFG"; 6 karakterli eski kod da),
+  Uygula; hata "Kod geçersiz. Karakterleri kontrol et."; uygulanınca "Ayarların güncellendi (K7M-2QXA)" + ayar listesi
+  (`ogretmen-kodu-2.md`).
+- **Öğretmen** kartı: konular (Hepsi + 7 konu; hiçbiri kalmazsa Hepsi), anahtar, seviye, sol/fa anahtarı notaları
+  (anahtara göre biri ya da ikisi), hedef, tuş adları;
   canlı kod, kopyala/paylaş metni (`teacherShareText`).
 - Görüntü: `ogretmen-kodu`, `ogretmen-kodu-alt`, `ogretmen-kodu-uygulandi`, `ogretmen-kodu-hata`.
 
@@ -689,6 +694,8 @@ yazılır.
 (Ceren'in onayıyla eklenir.) 21 Kasım'da iki düzeltme React sürümünde de yapıldı, native aynısını taşır:
 
 - İleri seviyede İleri ritim ve terim soruları geliyor (eski İleri listesindeki kimliklerin çoğu bankada yoktu).
+- Öğretmen kodu 2 (Ceren, 17 Aralık; `ogretmen-kodu-2.md`): sol ve fa anahtarına ayrı nota listesi, 7 karakterli
+  öğretmen kodu. React sürümü 7 karakterli kodu okuyamaz; native eski 6 karakterli kodları okur.
 - Ayarlar › Ses açıklaması: "Telefon sessiz moddayken de çalar." (Ses sessiz modda da çalıyor.)
 
 - 0.8 (Ceren, 27 Kasım; `docs/ozellikler/erisilebilirlik-ipad.md`): telefonda yazı boyutu büyütülünce metinler

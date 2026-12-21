@@ -38,8 +38,11 @@ public struct Settings: Codable, Equatable, Sendable {
 
     /// Tüm sesler (tuş, doğru/yanlış, kutlama)
     public var soundKeys = true
-    /// Nota sorularında çıkacak notalar (öğretmen önerisi); varsayılan hepsi
+    /// Nota sorularında çıkacak notalar (öğretmen önerisi); varsayılan hepsi. Sol anahtarı listesi (anahtar adı
+    /// `notes` eskisinden kalma, yeniden adlandırılmaz; ogretmen-kodu-2.md)
     public var notes = allNotes
+    /// Fa anahtarı soruları için ayrı liste (`solvato_notesBass`); eski kayıtta yoksa sol listesiyle aynı
+    public var notesBass = allNotes
     /// Zaman yarışı: soru başına süre
     public var timer = false
     public var haptics = true
@@ -83,8 +86,11 @@ public struct Settings: Codable, Equatable, Sendable {
 
     public init() {}
 
-    private enum Keys: String, CodingKey {
-        case soundKeys, notes, timer, haptics, reminder, reminderHour, reminderMinute, onboarded, inputMode, keyLabels, dailyGoal
+    // Sentezlenen encode(to:) de bu anahtarları kullanır
+    private enum CodingKeys: String, CodingKey {
+        case soundKeys, notes
+        case notesBass = "solvato_notesBass"
+        case timer, haptics, reminder, reminderHour, reminderMinute, onboarded, inputMode, keyLabels, dailyGoal
         case level, clef, levelProgress, name, avatarColor, joinedAt, coachDone, teacherCode, topics, showRestTopics, teacherRole
         case reminderOffered
         case widgetOffered
@@ -92,11 +98,12 @@ public struct Settings: Codable, Equatable, Sendable {
     }
 
     public init(from decoder: Decoder) throws {
-        let c = try decoder.container(keyedBy: Keys.self)
-        func get<T: Decodable>(_ k: Keys, _ def: T) -> T { (try? c.decodeIfPresent(T.self, forKey: k)) ?? def }
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        func get<T: Decodable>(_ k: CodingKeys, _ def: T) -> T { (try? c.decodeIfPresent(T.self, forKey: k)) ?? def }
         let d = Settings()
         soundKeys = get(.soundKeys, d.soundKeys)
         notes = get(.notes, d.notes)
+        notesBass = get(.notesBass, notes)
         timer = get(.timer, d.timer)
         haptics = get(.haptics, d.haptics)
         reminder = get(.reminder, d.reminder)
@@ -129,6 +136,9 @@ public struct Settings: Codable, Equatable, Sendable {
         topics = []
         showRestTopics = false
     }
+
+    /// Anahtarın nota listesi: fa anahtarı soruları `notesBass`'tan, diğerleri `notes`'tan
+    public func notes(for clef: Clef?) -> [String] { clef == .bass ? notesBass : notes }
 
     /// Akor turunun seviyesi (Uzman yalnız Çalışma'da)
     public var effectiveChordLevel: Int { min(level, 3) }
