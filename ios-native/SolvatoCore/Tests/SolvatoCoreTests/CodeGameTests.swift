@@ -8,7 +8,8 @@ import XCTest
 final class CodeGameTests: XCTestCase {
     private func setup(_ j: JSON) -> TeacherSetup {
         TeacherSetup(
-            notes: j["notes"]!.strings, clef: ClefChoice(rawValue: j["clef"]!.string!)!, level: j["level"]!.int!,
+            notes: j["notes"]!.strings, notesBass: j["notesBass"]?.strings, clef: ClefChoice(rawValue: j["clef"]!.string!)!,
+            level: j["level"]!.int!,
             dailyGoal: j["dailyGoal"]!.int!, keyLabels: j["keyLabels"]!.bool!, topics: j["topics"]!.strings)
     }
 
@@ -19,12 +20,68 @@ final class CodeGameTests: XCTestCase {
 
     func testTeacherCode() throws {
         let g = try Golden.load("ogretmen-kodu")
+        // Eski 6 haneli kodlar (web'den): hâlâ okunur, tek nota listesi iki anahtara da yazılır
         for row in g["valid"]!.array! {
-            XCTAssertEqual(TeacherCode.encode(setup(row["setup"]!)), row["code"]?.string)
+            XCTAssertEqual(TeacherCode.encodeLegacy(setup(row["setup"]!)), row["code"]?.string)
             checkTeacher(row["code"]!.string!, row["decoded"]!, "geçerli")
+            guard !row["decoded"]!.isNull else { continue }
+            let d = try XCTUnwrap(TeacherCode.decode(row["code"]!.string!))
+            XCTAssertEqual(d.notesBass, d.notes)
+            // Yeniden kodlanınca 7 haneli olur, aynı ayarı verir
+            XCTAssertEqual(normalizeCode(TeacherCode.encode(d)).count, 7)
+            XCTAssertEqual(TeacherCode.decode(TeacherCode.encode(d)), d)
         }
         for row in g["random"]!.array! { checkTeacher(row["code"]!.string!, row["decoded"]!, "rastgele") }
         for row in g["odd"]!.array! { checkTeacher(row["code"]!.string!, row["decoded"]!, "bozuk") }
+        // Yeni 7 haneli kodlar (ogretmen-kodu-2.md): ayrı sol ve fa listesi
+        for row in g["valid7"]!.array! {
+            XCTAssertEqual(TeacherCode.encode(setup(row["setup"]!)), row["code"]?.string)
+            checkTeacher(row["code"]!.string!, row["decoded"]!, "geçerli 7")
+            XCTAssertEqual(TeacherCode.describe(setup(row["setup"]!)), row["describe"]?.strings)
+        }
+        for row in g["odd7"]!.array! { checkTeacher(row["code"]!.string!, row["decoded"]!, "bozuk 7") }
+    }
+
+    /// Doküman örneği: sol tümü, fa Do Re Mi; kod 7 haneli, açıklama iki satır, uygulanınca iki liste ayrı
+    func testSeparateClefNotes() throws {
+        let t = TeacherSetup(notes: allNotes, notesBass: ["Do", "Re", "Mi"], clef: .both, level: 1, dailyGoal: 10, keyLabels: false, topics: [])
+        let code = TeacherCode.encode(t)
+        XCTAssertEqual(code.count, 8)
+        XCTAssertEqual(Array(code)[3], "-")
+        XCTAssertTrue(TeacherCode.describe(t).contains("Sol anahtarı: Tüm notalar"))
+        XCTAssertTrue(TeacherCode.describe(t).contains("Fa anahtarı: Do Re Mi"))
+        var s = Settings()
+        _ = try XCTUnwrap(TeacherFlow.apply(code, to: &s))
+        XCTAssertEqual(s.notes, allNotes)
+        XCTAssertEqual(s.notesBass, ["Do", "Re", "Mi"])
+
+        // Bu ayarla fa anahtarı sorularında yalnız Do Re Mi; sol anahtarında hepsi çıkabilir
+        var bassNames = Set<String>(), trebleNames = Set<String>()
+        for seed in 1...60 {
+            for cat in [FilterCategory.all, .bass, .treble] {
+                for q in Session.pick(cat, settings: s, random: seededRandom(UInt32(seed))) where q.category == .noteIdentification {
+                    let name = q.noteName ?? q.correctAnswer
+                    if q.clef == .bass {
+                        bassNames.insert(name)
+                        if q.accidental == nil { XCTAssertTrue(Set(q.options).isSubset(of: ["Do", "Re", "Mi"]), "\(q.options)") }
+                    } else {
+                        trebleNames.insert(name)
+                    }
+                }
+            }
+        }
+        XCTAssertEqual(bassNames, ["Do", "Re", "Mi"])
+        XCTAssertEqual(trebleNames, Set(allNotes))
+
+        // Aynı listeler tek satır
+        let same = TeacherSetup(notes: ["Do", "Re", "Mi"], clef: .both, level: 1, dailyGoal: 10, keyLabels: false, topics: [])
+        XCTAssertTrue(TeacherCode.describe(same).contains("Notalar: Do Re Mi"))
+        // Tek anahtarda yalnız o anahtarın listesi
+        var bassOnly = t
+        bassOnly.clef = .bass
+        XCTAssertTrue(TeacherCode.describe(bassOnly).contains("Notalar: Do Re Mi"))
+        bassOnly.clef = .treble
+        XCTAssertTrue(TeacherCode.describe(bassOnly).contains("Tüm notalar"))
     }
 
     private func challenge(_ j: JSON) -> Challenge {
@@ -91,6 +148,8 @@ final class CodeGameTests: XCTestCase {
             s.level = sj["level"]!.int!
             s.clef = ClefChoice(rawValue: sj["clef"]!.string!)!
             s.notes = sj["notes"]!.strings
+            // Web'de tek liste vardı: iki anahtara da geçer
+            s.notesBass = sj["notesBass"]?.strings ?? s.notes
             s.topics = sj["topics"]!.strings
             let category = FilterCategory(rawValue: row["category"]!.string!)!
             let r = seededRandom(UInt32(row["seed"]!.int!))

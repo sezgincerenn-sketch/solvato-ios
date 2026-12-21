@@ -5,7 +5,7 @@ Son güncelleme: 29 Kasım 2026. Bu dosya alınan kararları ve sıradaki işler
 ## Ne
 
 Piyano öğrencileri için günde birkaç dakikalık nota okuma, ritim, akor, kulak ve müzik terimleri pratiği.
-iOS ve Android, Türkçe. Öğretmenle birlikte kullanılan bir araç: öğretmen 6 haneli kodla çalışılacak konuları
+iOS ve Android, Türkçe. Öğretmenle birlikte kullanılan bir araç: öğretmen 7 haneli kodla çalışılacak konuları
 ayarlar, öğrenci haftalık raporunu paylaşım menüsüyle öğretmenine gönderir.
 
 ## Alınmış kararlar

@@ -226,8 +226,12 @@ Ekranlarda `spacing:`, `.padding(…)` ve `RoundedRectangle(cornerRadius:)` yaln
   sembolleriyle partisyona çevirir; çizim listesi `Notation/Drawing.swift`, ekranda `Notation/DrawingView.swift`.
 - **Seviyeler**: her soru 1–3 seviyede (Başlangıç / Orta / İleri). 50 soruda %80 doğrulukla seviye atlanır
   (`Logic/Progress.swift`).
-- **Öğretmen kodu**: anahtar, seviye, notalar, günlük hedef, tuş adları ve konular 6 karakterlik koda girer
-  (`Logic/Codes.swift`, ekran `TeacherScreen.swift`). Sunucu yok; bozuk girdi testleri `InputFuzzTests`.
+- **Öğretmen kodu**: anahtar, seviye, sol ve fa anahtarı notaları (ayrı listeler), günlük hedef, tuş adları ve konular
+  7 karakterlik koda girer (`K7M-2QXA`); eski 6 karakterli kodlar da okunur, notaları iki anahtara yazılır
+  (`Logic/Codes.swift`, biçimi dosyanın içinde; ekran `TeacherScreen.swift`; `ogretmen-kodu-2.md`). Sunucu yok; bozuk
+  girdi testleri `InputFuzzTests`.
+- **Çalışılacak notalar**: sol anahtarı listesi `notes`, fa anahtarı listesi `notesBass` (kayıtta `solvato_notesBass`;
+  yoksa sol listesiyle aynı). Soru seçimi sorunun anahtarına göre listeyi alır (`Settings.notes(for:)`).
 - **Haftalık rapor**: bu takvim haftasının özeti öğretmene düz metin (`Logic/WeeklyReport.swift`).
 - **Zorlandığın notalar**: en az 3 kez sorulup %70'in altında bilinen nota konumları (`App/ProgressContent.swift`).
 - **Tur yıldızları**: yalnızca doğruluk, %50/%70/%90 → 1/2/3 yıldız; konu başına en iyisi saklanır.

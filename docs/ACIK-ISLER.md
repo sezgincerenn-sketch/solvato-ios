@@ -56,7 +56,8 @@ taşı. Son güncelleme: 17 Aralık 2026.
 
 Özellik dokümanları yazıldı, Ceren'in onayını bekliyor; her biri ayrı oturumda uygulanır (iOS + Android):
 
-- `docs/ozellikler/ogretmen-kodu-2.md`: sol ve fa anahtarına ayrı notalar, 7 haneli öğretmen kodu.
+- `docs/ozellikler/ogretmen-kodu-2.md`: **uygulandı** (iOS + Android, 21 Aralık); ekran görüntüleri ve TestFlight /
+  dahili testte deneme bekliyor.
 - `docs/ozellikler/meydan-okuma-baglantisi.md`: meydan okuma bağlantısı (sunucu adresi; Android için Play imza
   parmak izi Ceren'den).
 - `docs/ozellikler/ogren-ritim-besliler.md`: Öğren'e Şehirlerle ritim ve Beşliler çemberi.

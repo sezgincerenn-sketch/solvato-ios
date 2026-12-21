@@ -51,14 +51,29 @@ geçerli.
 ## Kabul ölçütleri
 
 - [ ] Öğretmen ekranında "Sol ve fa anahtarı" seçiliyken iki ayrı nota listesi var; sol ya da fa tek seçilince yalnız o
-      liste görünüyor.
-- [ ] Sol: tümü, fa: Do Re Mi seçilip oluşturulan 7 haneli kod girildiğinde öğrencinin Çalışılacak notalar ekranında sol
-      bölümünde 7, fa bölümünde 3 nota seçili.
-- [ ] Bu ayarla çalışmada fa anahtarı sorularında yalnız Do, Re, Mi çıkıyor (çekirdek testi).
-- [ ] Eski bir 6 haneli kod (altın tablodaki örnekler) aynı ayarları veriyor; iki listeye aynı notalar yazılıyor.
-- [ ] Kod kutusu 6 ve 7 karakteri doğru tireyle biçimliyor; yapıştırılan mesajdan ikisini de buluyor.
-- [ ] Bozuk 7 haneli kod "geçersiz" uyarısı veriyor (sağlama).
-- [ ] Android çekirdeği aynı kodlardan aynı ayarı çıkarıyor (ortak altın tablo).
+      liste görünüyor. (Kodda var; ekran görüntüsüyle bakılacak.)
+- [x] Sol: tümü, fa: Do Re Mi seçilip oluşturulan 7 haneli kod girildiğinde öğrencinin Çalışılacak notalar ekranında sol
+      bölümünde 7, fa bölümünde 3 nota seçili (`CodeGameTests.testSeparateClefNotes`; ekran görüntüsüyle de bakılacak).
+- [x] Bu ayarla çalışmada fa anahtarı sorularında yalnız Do, Re, Mi çıkıyor (çekirdek testi).
+- [x] Eski bir 6 haneli kod (altın tablodaki örnekler) aynı ayarları veriyor; iki listeye aynı notalar yazılıyor.
+- [x] Kod kutusu 6 ve 7 karakteri doğru tireyle biçimliyor; yapıştırılan mesajdan ikisini de buluyor.
+- [x] Bozuk 7 haneli kod "geçersiz" uyarısı veriyor (sağlama; altın tablo `odd7`).
+- [x] Android çekirdeği aynı kodlardan aynı ayarı çıkarıyor (ortak altın tablo).
+
+## Uygulama notları (21 Aralık)
+
+- Kod biçimi `Logic/Codes.swift` (Android `logic/Codes.kt`) başındaki yorumda: işaret 2 · sol 7 · fa 7 · anahtar 2 ·
+  seviye 2 · hedef 2 · harf etiketi 1 · konular 7 · sağlama 5 = 35 bit. Altın tablo `ogretmen-kodu.json`: `valid`/`odd`
+  eski 6 haneli kodlar, `valid7`/`odd7` yeni kodlar (açıklama satırlarıyla).
+- Hata metni "Kod geçersiz. 6 karakteri kontrol et." yerine **"Kod geçersiz. Karakterleri kontrol et."** (iki uzunluk
+  da geçerli olduğu için).
+- Yapıştırmada önce geçerli bir kod olan sözcük aranır: mesajdaki 7 harfli bir sözcük ("Solvato", "merhaba") kodla
+  karışmasın diye.
+- Ayarlar › Çalışılacak notalar satırı: anahtar seçimine göre o listenin değeri; iki anahtarda listeler farklıysa
+  "Sol: Hepsi · Fa: Do Re Mi".
+- Öğretmen tek anahtar seçtiğinde görünmeyen liste de koda girer (öğretmenin kendi ayarındaki liste); öğrencide yalnız
+  o anahtarın bölümü görünür.
+- Kulak turundaki nota soruları anahtarsız; sol listesini kullanmaya devam eder.
 
 ## Kapsam dışı
 

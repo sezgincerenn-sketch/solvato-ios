@@ -368,7 +368,7 @@ final class ScreenshotTests: XCTestCase {
                         var code = "ABC-DEF"
                         if name == "ogretmen-kodu-uygulandi" {
                             let shown = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Öğrencinin gireceği kod '")).firstMatch
-                            code = String(shown.label.suffix(7))
+                            code = String(shown.label.suffix(8))
                         }
                         field.tap()
                         // Kullanıcı gibi tiresiz ve harf harf: kutu tireyi kendisi ekler (R31); hızlı yazınca simülatörde

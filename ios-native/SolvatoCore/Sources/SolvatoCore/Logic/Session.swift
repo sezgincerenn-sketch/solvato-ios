@@ -47,25 +47,34 @@ public enum Session {
         // Diyez & Bemol turunu kullanıcı kendisi seçtiyse seviyeden bağımsız
         let accidentals = bank.filter { $0.accidental != nil && clefOk($0) }
 
-        // Çalışılacak notalar: nota sorularını süz, şıkları da bu notalardan kur
-        let enabled = settings.notes.isEmpty ? allNotes : settings.notes
-        let noteSet = Set(enabled)
-        let limited = enabled.count < allNotes.count
+        // Çalışılacak notalar: nota sorularını süz, şıkları da bu notalardan kur. Sol anahtarı sorusu sol listesinden,
+        // fa anahtarı sorusu fa listesinden (ogretmen-kodu-2.md); iki liste aynıysa eskisiyle aynı sonuç
+        func enabled(_ clef: Clef?) -> [String] {
+            let n = settings.notes(for: clef)
+            return n.isEmpty ? allNotes : n
+        }
+        let treble = enabled(.treble), bass = enabled(.bass)
+        let trebleSet = Set(treble), bassSet = Set(bass)
+        func noteSet(_ clef: Clef?) -> Set<String> { clef == .bass ? bassSet : trebleSet }
+        func isLimited(_ clef: Clef?) -> Bool { noteSet(clef).count < allNotes.count }
+        let limited = treble.count < allNotes.count || bass.count < allNotes.count
         func limitNotes(_ qs: [Question]) -> [Question] {
             guard limited else { return qs }
-            return qs.filter { $0.category != .noteIdentification || noteSet.contains($0.noteName ?? $0.correctAnswer) }
-                .map { q in
-                    guard q.category == .noteIdentification else { return q }
-                    let others = shuffled(enabled.filter { $0 != q.correctAnswer }, r).prefix(3)
-                    var c = q
-                    c.options = stableSorted([q.correctAnswer] + others) { noteIndex($0) < noteIndex($1) }
-                    return c
-                }
+            return qs.filter {
+                $0.category != .noteIdentification || noteSet($0.clef).contains($0.noteName ?? $0.correctAnswer)
+            }
+            .map { q in
+                guard q.category == .noteIdentification, isLimited(q.clef) else { return q }
+                let others = shuffled(enabled(q.clef).filter { $0 != q.correctAnswer }, r).prefix(3)
+                var c = q
+                c.options = stableSorted([q.correctAnswer] + others) { noteIndex($0) < noteIndex($1) }
+                return c
+            }
         }
-        // Diyez/bemolde temel nota seçili notalardan biri (çok az kalırsa kısıtlama yok)
+        // Diyez/bemolde temel nota o anahtarın seçili notalarından biri (çok az kalırsa kısıtlama yok)
         func limitAccidentals(_ qs: [Question]) -> [Question] {
             guard limited else { return qs }
-            let f = qs.filter { noteSet.contains($0.noteName ?? "") }
+            let f = qs.filter { noteSet($0.clef).contains($0.noteName ?? "") }
             return f.count >= 6 ? f : qs
         }
 

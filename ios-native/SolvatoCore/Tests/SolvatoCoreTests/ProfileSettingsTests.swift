@@ -96,10 +96,53 @@ final class ProfileSettingsTests: XCTestCase {
         XCTAssertTrue(json.contains(#""teacherRole":"self""#), json)
         XCTAssertEqual(try JSONDecoder().decode(Settings.self, from: Data(json.utf8)), s)
     }
+
+    /// Fa anahtarı listesi (ogretmen-kodu-2.md): anahtarı `solvato_notesBass`; eski kayıtta yoksa sol listesiyle aynı
+    func testNotesBassStorage() throws {
+        let old = try JSONDecoder().decode(Settings.self, from: Data(#"{"notes":["Do","Re","Mi"]}"#.utf8))
+        XCTAssertEqual(old.notesBass, ["Do", "Re", "Mi"])
+        var s = Settings()
+        s.notesBass = ["Do", "Re", "Mi"]
+        let json = String(decoding: try JSONEncoder().encode(s), as: UTF8.self)
+        XCTAssertTrue(json.contains(#""solvato_notesBass":["Do","Re","Mi"]"#), json)
+        XCTAssertFalse(json.contains(#""notesBass""#), json)
+        XCTAssertEqual(try JSONDecoder().decode(Settings.self, from: Data(json.utf8)), s)
+        XCTAssertTrue(Sync.settingsKeys.contains("solvato_notesBass"))
+        XCTAssertEqual(Sync.settingsFields(s)["solvato_notesBass"]?.strings, ["Do", "Re", "Mi"])
+    }
 }
 
 /// Ayarlar düzeni (ayarlar.md): satır değerleri ve seviye kuralı
 final class SettingsRowsTests: XCTestCase {
+    /// Çalışılacak notalar satırı ve ekranın bölümleri anahtar seçimine göre (ogretmen-kodu-2.md)
+    func testNotesValueAndSections() {
+        var s = Settings()
+        s.notesBass = ["Do", "Re", "Mi"]
+        s.clef = .both
+        XCTAssertEqual(SettingsText.notesValue(s), "Sol: Hepsi · Fa: Do Re Mi")
+        s.clef = .treble
+        XCTAssertEqual(SettingsText.notesValue(s), "Hepsi")
+        s.clef = .bass
+        XCTAssertEqual(SettingsText.notesValue(s), "Do Re Mi")
+        s.notes = ["Do", "Re", "Mi"]
+        s.clef = .both
+        XCTAssertEqual(SettingsText.notesValue(s), "Do Re Mi")
+        XCTAssertEqual(SettingsText.notesSections(.both).map(\.title), ["Sol anahtarı", "Fa anahtarı"])
+        XCTAssertEqual(SettingsText.notesSections(.treble).map(\.clef), [.treble])
+        XCTAssertEqual(SettingsText.notesSections(.bass).map(\.clef), [.bass])
+        // Ana sayfada fa kartı fa listesini söyler, sol kartı kendi listesini
+        var h = Settings()
+        h.notesBass = ["Do", "Re", "Mi"]
+        let home = HomeContent(stats: AppStats(), settings: h, daily: nil, now: Now())
+        var subs: [String: String] = [:]
+        for g in home.groups {
+            for r in g.rows { if case let .category(c) = r { subs[c.key.rawValue] = c.sub } }
+        }
+        XCTAssertEqual(subs["bass"], "Sadece Do Re Mi")
+        XCTAssertNotNil(subs["treble"])
+        XCTAssertNotEqual(subs["treble"], "Sadece Do Re Mi")
+    }
+
     func testValues() {
         XCTAssertEqual(SettingsText.goalValue(20), "20 soru")
         XCTAssertEqual(SettingsText.goalOptions.map(\.value), [10, 20, 30, 50])

@@ -51,18 +51,25 @@ public enum TeacherSection: Equatable, Sendable {
 }
 
 public enum TeacherFlow {
-    public static let invalidMessage = "Kod geçersiz. 6 karakteri kontrol et."
+    public static let invalidMessage = "Kod geçersiz. Karakterleri kontrol et."
 
-    /// Kod kutusuna yazılan metin: büyük harf, 6 karakter, üçüncüden sonra tire kendiliğinden (R31)
-    public static func sanitize(_ input: String) -> String { formatCodeInput(input, length: 6, split: 3) }
+    /// Kod kutusuna yazılan metin: büyük harf, en çok 7 karakter (eski kod 6), üçüncüden sonra tire kendiliğinden (R31)
+    public static func sanitize(_ input: String) -> String { formatCodeInput(input, length: TeacherCode.length, split: 3) }
 
-    /// "Kodu yapıştır": panodaki metinden öğretmen kodu (R30)
-    public static func pasted(_ text: String) -> String { codeFromPaste(text, length: 6, split: 3) }
+    /// "Kodu yapıştır": panodaki metinden öğretmen kodu, 7 ya da eski 6 karakterli (R30). Mesajda 7 harfli bir sözcük
+    /// ("Solvato") koda benzeyebilir: önce geçerli bir kod olan sözcük aranır, yoksa uzunluğu tutan ilk sözcük.
+    public static func pasted(_ text: String) -> String {
+        let lengths = [TeacherCode.length, TeacherCode.legacyLength]
+        let valid = text.split(whereSeparator: { $0.isWhitespace }).first { w in
+            lengths.contains(normalizeCode(String(w)).count) && TeacherCode.decode(String(w)) != nil
+        }
+        return codeFromPaste(valid.map(String.init) ?? text, lengths: lengths, split: 3)
+    }
 
     /// Öğretmen tarafı kendi ayarlarıyla dolu başlar; hedef listede yoksa 10
     public static func initialSetup(_ s: Settings) -> TeacherSetup {
         TeacherSetup(
-            notes: s.notes, clef: s.clef, level: s.level,
+            notes: s.notes, notesBass: s.notesBass, clef: s.clef, level: s.level,
             dailyGoal: TeacherCode.goals.contains(s.dailyGoal) ? s.dailyGoal : 10,
             keyLabels: s.keyLabels, topics: s.topics)
     }
@@ -73,6 +80,7 @@ public enum TeacherFlow {
         let clean = TeacherCode.encode(setup)
         if setup.level != s.level { s.levelProgress = LevelProgress(n: 0, c: 0) }
         s.notes = setup.notes
+        s.notesBass = setup.notesBass
         s.clef = setup.clef
         s.level = setup.level
         s.dailyGoal = setup.dailyGoal

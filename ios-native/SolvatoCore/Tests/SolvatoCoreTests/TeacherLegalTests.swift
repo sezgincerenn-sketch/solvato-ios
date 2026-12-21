@@ -5,13 +5,26 @@ import XCTest
 
 final class TeacherLegalTests: XCTestCase {
     func testSanitize() {
-        XCTAssertEqual(TeacherFlow.sanitize("abc-defgh"), "ABC-DEF")
+        XCTAssertEqual(TeacherFlow.sanitize("abc-defgh"), "ABC-DEFG")
         XCTAssertEqual(TeacherFlow.sanitize("k7m"), "K7M")
         // R31: tire kendiliğinden
         XCTAssertEqual(TeacherFlow.sanitize("k7m2"), "K7M-2")
         XCTAssertEqual(TeacherFlow.sanitize("K7M2QX"), "K7M-2QX")
         XCTAssertEqual(TeacherFlow.sanitize("K7M-"), "K7M")
         XCTAssertEqual(TeacherFlow.sanitize("ç7m 2qx!"), "7M2-QX")
+        // 7 haneli yeni kod (ogretmen-kodu-2.md); tire yine üçüncüden sonra
+        XCTAssertEqual(TeacherFlow.sanitize("k7m2qxa"), "K7M-2QXA")
+        XCTAssertEqual(TeacherFlow.sanitize("K7M-2QXAB"), "K7M-2QXA")
+    }
+
+    /// Yapıştırmada 6 ve 7 haneli kod tanınır
+    func testPasteBothLengths() {
+        XCTAssertEqual(TeacherFlow.pasted("Kod: NN9-97S\nçalış"), "NN9-97S")
+        XCTAssertEqual(TeacherFlow.pasted("NN997S"), "NN9-97S")
+        XCTAssertEqual(TeacherFlow.pasted("UXE-Y5A7\n\n🎹 Solfado"), "UXE-Y5A7")
+        XCTAssertEqual(TeacherFlow.pasted("merhaba UXEY5A7 kod"), "UXE-Y5A7")
+        XCTAssertNotNil(TeacherCode.decode(TeacherFlow.pasted("NN9-97S")))
+        XCTAssertNotNil(TeacherCode.decode(TeacherFlow.pasted("UXE-Y5A7")))
     }
 
     /// R30: paylaşım mesajında kod en üstte; mesajın tamamı yapıştırılsa da kod bulunur

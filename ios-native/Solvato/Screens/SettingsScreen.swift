@@ -44,7 +44,7 @@ struct SettingsScreen: View {
                         options: SettingsText.clefOptions.map { o -> (value: ClefChoice, label: String, sub: String?) in (o.value, o.label, nil) }
                     ) { model.settings.clef = $0 }
                     SettingsDivider()
-                    LinkRow(title: "Çalışılacak notalar", value: SettingsText.notesValue(s.notes)) { model.go(.notes) }
+                    LinkRow(title: "Çalışılacak notalar", value: SettingsText.notesValue(s)) { model.go(.notes) }
                 }
 
                 SettingsGroup(title: "Sorular") {

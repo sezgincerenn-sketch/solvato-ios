@@ -64,7 +64,7 @@ struct TeacherScreen: View {
                 muted("İstediğin zaman Ayarlar'dan değiştirebilirsin.")
             } else {
                 CodeField(
-                    code: $code, error: $err, placeholder: "ABC-DEF", label: "Öğretmen kodu", button: "Uygula",
+                    code: $code, error: $err, placeholder: "ABC-DEFG", label: "Öğretmen kodu", button: "Uygula",
                     sanitize: TeacherFlow.sanitize, pasted: TeacherFlow.pasted, onSubmit: apply)
                 if !model.settings.teacherCode.isEmpty {
                     muted("Son uygulanan kod: \(model.settings.teacherCode)", size: FontSize.xs)
@@ -107,8 +107,15 @@ struct TeacherScreen: View {
             Segmented(value: setup.clef, options: [(ClefChoice.treble, "Sol"), (.bass, "Fa"), (.both, "İkisi de")], size: .sm) { setup.clef = $0 }
             label("Seviye")
             Segmented(value: setup.level, options: [1, 2, 3].map { ($0, QuestionLevel.label($0)) }, size: .sm) { setup.level = $0 }
-            label("Çalışılacak notalar")
-            NotesPicker(value: setup.notes) { setup.notes = $0 }
+            // Anahtara göre sol ve fa listesi ayrı (ogretmen-kodu-2.md)
+            if setup.showsTrebleNotes {
+                label("Sol anahtarı notaları")
+                NotesPicker(value: setup.notes) { setup.notes = $0 }
+            }
+            if setup.showsBassNotes {
+                label("Fa anahtarı notaları")
+                NotesPicker(value: setup.notesBass) { setup.notesBass = $0 }
+            }
             label("Günlük hedef")
             Segmented(value: setup.dailyGoal, options: TeacherCode.goals.map { ($0, "\($0) soru") }, size: .sm) { setup.dailyGoal = $0 }
             label("Tuşlarda nota adları")
