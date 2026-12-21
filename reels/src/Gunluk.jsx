@@ -726,6 +726,54 @@ const SERI = {
       </>
     ),
   ],
+  /** 22 Aralık, öğretici (öne çıkan: Öğren): Kaldığın yer ve arama. StudyScreen: "KALDIĞIN YER" kartı son açılan dersi
+   *  gösterir; "Konu ara: legato, Fa anahtarı…" ders adı, alt satırı ve bölüm adında arar (Lessons.groups) */
+  kaldigin: [
+    () => (
+      <>
+        <Ust etiket="ÖĞREN · 2" />
+        <Baslik top={380} size={104}>
+          Kaldığın yerden
+          <br />
+          <span style={{ color: M.mor400 }}>devam et.</span>
+        </Baslik>
+        <Satir top={640} size={44}>
+          Öğren sekmesini açınca en üstte Kaldığın yer kartı çıkar. Son açtığın konuya tek dokunuşla dönersin.
+        </Satir>
+        <Telefon ekran="calisma-kaldigin-yer" w={520} x={280} y={920} don={-3} />
+      </>
+    ),
+    () => (
+      <>
+        <Ust etiket="ÖĞREN · 2" />
+        <Baslik top={380} size={104}>
+          Aradığın konuyu
+          <br />
+          <span style={{ color: M.mor400 }}>yaz, bul.</span>
+        </Baslik>
+        <Satir top={640} size={44}>
+          Arama kutusuna legato, Fa anahtarı ya da ritim gibi bir kelime yaz. Uyan konular hemen listelenir.
+        </Satir>
+        <Telefon ekran="calisma-arama" w={520} x={280} y={920} don={3} />
+      </>
+    ),
+    ({ yer }) => (
+      <>
+        <Ust etiket="ÖĞREN · 2" />
+        <Baslik top={400} size={100}>
+          Derste duydun mu?
+          <br />
+          <span style={{ color: M.mor400 }}>Öğren'de ara.</span>
+        </Baslik>
+        <Satir top={680} size={44}>
+          Öğretmeninin söylediği terimi ara, kartını aç ve sonra Pratik'te sorularla dene.
+        </Satir>
+        <Solfie x={360} y={830} boy={360} />
+        <Magaza y={1270} takip={false} />
+        <Yer top={1470} h={150} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
+      </>
+    ),
+  ],
 }
 export const GUNLUK = Object.fromEntries(Object.entries(SERI).map(([k, v]) => [k, v.length]))
 
