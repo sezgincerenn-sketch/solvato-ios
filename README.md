@@ -173,6 +173,14 @@ ios-native/
 - **Öğren'de çalış (`kullanici-testi-revize-2.md` §1):** soru ya da akor turu %60'ın altında bitince sonuçta ikincil
   düğme; konu → ders tablosu `LessonTopic.lessonId`, kural `StudySuggestion` (`ResultContent.swift`); düğme
   `AppModel.studyFromResult` (Öğren sekmesinin üstünde ders).
+- **Şehirlerle ritim ve Beşliler çemberi (Öğren dersleri, `docs/ozellikler/ogren-ritim-besliler.md`):** yalnız Öğren'de
+  (soru, oyun ya da öğretmen kodu konusu değil). Şehirlerle ritim: yedi şehrin hecesi ve tek vuruşluk kalıbı
+  `SolvatoCore/Logic/CityRhythm.swift`; dinleme ve "Birlikte vur" akışı `App/CityRhythmSession.swift` (60 BPM, bir ölçü
+  tık + kalıp dört kez, puan Ritmi Tut kuralıyla; XP ve istatistik vermez); nota grubu porte çizgisiz
+  (`NotationLayout.rhythmFigure`); ekran `Screens/Lessons/CityRhythmLesson.swift`. Beşliler çemberi: 12 dilim, donanımlar
+  ve diziler `Logic/CircleOfFifths.swift` (adlar harf sırasıyla hesaplanır: Fa♯ majörde Mi♯); porte `Staves.keyScale`;
+  ekran `Screens/Lessons/CircleOfFifthsLesson.swift` (iPad'de ve yatayda çember ile kart yan yana). Sayma ışıkları ortak:
+  `UI/BeatCountLights` (Ritmi Tut da kullanır).
 - **Seviye kartı:** Ana sayfada dokununca Ayarlar açılır ve seviye penceresi açık gelir
   (`AppModel.openLevelSettings`, `levelPickerRequested`; `ChoiceRow(autoOpen:)`). Profil'de seviye kartı yok.
 - **Ana ekran ve kilit ekranı widget'ı (`docs/ozellikler/widget.md`, `kilit-ekrani-widget.md`):** "Solfado · Bugün",
