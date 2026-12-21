@@ -1,6 +1,7 @@
 // "Birlikte deneyelim" serisi (eski adı Ekrandan) (Reels, 1080×1920, açık tema): uygulamanın gerçek ekran kaydı. #1 (21 Aralık): bir pratik turu.
 // Açılışta telefonun ana ekranında Solfado simgesine dokunulur ve uygulama açılır (simge dışındaki simgeler adsız,
-// süs). Kayıt public/ekran/tur-1.mp4: Ceren'in ekran kaydından kırpıldı (durum çubuğu yok) ve hızlandırıldı; her soru
+// süs). Kayıt public/ekran/tur-1.mp4: Ceren'in ekran kaydından kırpıldı (durum çubuğu yok), Ana sayfadaki ad "Deniz"
+// yapıldı (ekran-ad.py) ve hızlandırıldı; her soru
 // ekranda eşit süre (1,8 sn) kalır (Ceren, 20 Aralık); sahne süreleri aşağıdaki ALTYAZI zamanlarıyla aynı. Müzik ses/ekran.py; uygulamanın sesleri
 // tur-1-ses.wav (kayıttan, hızı değiştirilmeden).
 import React from "react"

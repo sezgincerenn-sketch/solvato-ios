@@ -57,6 +57,7 @@ kaydedilir, kurgu burada (Linux) yapılır.
   her gün birkaç dakika: nota, ritim, kulak." gibi yarım bırakılmış, iki noktayla sıralanmış kesik cümle yok. Yalnız
   başlık ve küçük etiketler kısa olabilir.
 - **Sekme adları uygulamadaki gibi (20 Aralık):** alt sekmeler Ana sayfa, İlerleme, **Öğren**, Profil. Ders kartlarının olduğu bölüm "Öğren"; "Çalış" deme (eski içeriklerde yanlış yazıldı). Bir ekran adı yazmadan önce `ios-native/SolvatoCore`'dan doğrula.
+- **Ekran kayıtlarında ad "Deniz" (21 Aralık, Ceren):** uygulama görüntülerindeki örnek kullanıcı gibi. Ceren'in kaydında Ana sayfadaki "Merhaba, Ceren" satırı `ekran-ad.py` ile "Merhaba, Deniz" yapılır.
 - **Etiketler (11 Aralık):** en fazla 5, #solfado yok. Hep aynı 5'i kullanma; içeriğin serisine göre aşağıdaki
   gruptan seç (1 geniş, 3 konuya özel, 1 kitleye yönelik). Açıklama cümlesinde de konu kelimeleri geçsin ("nota
   okuma", "solfej"…); Instagram aramada açıklamaya da bakıyor.
