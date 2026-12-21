@@ -1,0 +1,73 @@
+Application, 0x1061f3480, pid: 62111, label: 'Solfado' <App element pid: 62111>
+  Window (Main), 0x1061f3700, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 62111, elementOrHash.elementID: 4345186304.3>
+    Other, 0x1061f3840, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 62111, elementOrHash.elementID: 4355966976.4>
+      Other, 0x1061f3980, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 62111, elementOrHash.elementID: 4355237888.5>
+        Other, 0x1061f3ac0, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 62111, elementOrHash.elementID: 4355394624.6>
+          Other, 0x1061f3c00, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 62111, elementOrHash.elementID: 4345185280.7>
+            Other, 0x1061f3d40, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 62111, elementOrHash.elementID: 4354887616.8>
+              Other, 0x1061f3e80, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 62111, elementOrHash.elementID: 4355397760.9>
+                Other, 0x1062bc000, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 62111, elementOrHash.elementID: 4345151488.11>
+                  Other, 0x1062bc140, {{0.0, 32.0}, {1032.0, 44.0}} <AX element pid: 62111, elementOrHash.elementID: 4345152384.13>
+                    Button, 0x1062bc280, {{337.8, 36.0}, {108.5, 36.0}}, identifier: 'house', label: 'Ana sayfa' <AX element pid: 62111, elementOrHash.elementID: 4356429056.15>
+                      Button, 0x1062bc3c0, {{337.8, 36.0}, {108.5, 36.0}}, identifier: 'house', label: 'Ana sayfa' <AX element pid: 62111, elementOrHash.elementID: 4585396224.20>
+                    Button, 0x1062bc500, {{446.2, 36.0}, {94.5, 36.0}}, identifier: 'chart.bar', label: 'İlerleme' <AX element pid: 62111, elementOrHash.elementID: 4356429824.16>
+                      Button, 0x1062bc640, {{446.2, 36.0}, {94.5, 36.0}}, identifier: 'chart.bar', label: 'İlerleme' <AX element pid: 62111, elementOrHash.elementID: 4585397760.21>
+                    Button, 0x1062bc780, {{540.8, 36.0}, {80.5, 36.0}}, identifier: 'book', label: 'Öğren' <AX element pid: 62111, elementOrHash.elementID: 4356430592.17>
+                      Button, 0x1062bc8c0, {{540.8, 36.0}, {80.5, 36.0}}, identifier: 'book', label: 'Öğren' <AX element pid: 62111, elementOrHash.elementID: 4585399296.22>
+                    Button, 0x1062bca00, {{621.2, 36.0}, {73.0, 36.0}}, identifier: 'person', label: 'Profil', Selected <AX element pid: 62111, elementOrHash.elementID: 4356431360.18>
+                      Button, 0x1062bcb40, {{621.2, 36.0}, {73.0, 36.0}}, identifier: 'person', label: 'Profil', Selected <AX element pid: 62111, elementOrHash.elementID: 4585400832.23>
+                Other, 0x1062bcc80, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 62111, elementOrHash.elementID: 4355971584.12>
+                  Other, 0x1062bcdc0, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 62111, elementOrHash.elementID: 4354736576.14>
+                    Other, 0x1062bcf00, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 62111, elementOrHash.elementID: 4345196544.137>
+                      Other, 0x1062bd040, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 62111, elementOrHash.elementID: 4355171520.138>
+                        Other, 0x1062bd180, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 62111, elementOrHash.elementID: 4355171072.139>
+                          Other, 0x1062bd2c0, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 62111, elementOrHash.elementID: 4355028096.140>
+                            NavigationBar, 0x1062bd400, {{0.0, 32.0}, {1032.0, 106.0}}, identifier: 'Profil' <AX element pid: 62111, elementOrHash.elementID: 4600285440.141>
+                              Button, 0x1062bd540, {{982.0, 36.0}, {36.0, 36.0}}, label: 'Ayarlar' <AX element pid: 62111, elementOrHash.elementID: 4720626176.144>
+                              StaticText, 0x1062bd680, {{20.0, 88.0}, {83.0, 43.0}}, label: 'Profil' <AX element pid: 62111, elementOrHash.elementID: 4586087168.145>
+                            Other, 0x1062bd7c0, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 62111, elementOrHash.elementID: 4355028544.142>
+                              Other, 0x1062bd900, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 62111, elementOrHash.elementID: 4354865152.146>
+                                Other, 0x1062bda40, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 62111, elementOrHash.elementID: 4586088960.148>
+                                  Other, 0x1062bdb80, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 62111, elementOrHash.elementID: 4355273856.149>
+                                    ScrollView, 0x1062bdcc0, {{176.0, 0.0}, {680.0, 1376.0}} <AX element pid: 62111, elementOrHash.elementID: 4598716416.150>
+                                      Other, 0x1062bde00, {{176.0, 0.0}, {680.0, 1376.0}} <AX element pid: 62111, elementOrHash.elementID: 4355027648.151>
+                                        Other, 0x1062bdf40, {{176.0, 0.0}, {680.0, 140.8}} <AX element pid: 62111, elementOrHash.elementID: 4355066496.154>
+                                      Other, 0x1062be080, {{176.0, 0.0}, {680.0, 1376.0}} <AX element pid: 62111, elementOrHash.elementID: 4355027200.152>
+                                      Other, 0x1062be1c0, {{176.0, 138.0}, {680.0, 689.0}} <AX element pid: 62111, elementOrHash.elementID: 4598194688.153>
+                                        TextField, 0x1062be300, {{386.0, 258.0}, {260.0, 43.0}}, label: 'İsim', placeholderValue: 'İsmin', value: Deniz <AX element pid: 62111, elementOrHash.elementID: 4585608192.155>
+                                        StaticText, 0x1062be440, {{380.8, 313.0}, {270.5, 18.0}}, label: 'Porte Gezgini ünvanı · 3 Kasım 2026'den beri' <AX element pid: 62111, elementOrHash.elementID: 4355173312.156>
+                                        Button, 0x1062be580, {{208.0, 379.0}, {616.0, 38.5}}, label: 'Öğretmen kodu, Öğretmeninin kodunu gir ya da öğrencine kod hazırla' <AX element pid: 62111, elementOrHash.elementID: 4355175552.157>
+                                          Other, 0x1062be6c0, {{208.0, 380.5}, {36.0, 36.0}} <AX element pid: 62111, elementOrHash.elementID: 4355173760.164>
+                                          StaticText, 0x1062be800, {{256.0, 379.0}, {115.0, 20.5}}, label: 'Öğretmen kodu' <AX element pid: 62111, elementOrHash.elementID: 4355174208.165>
+                                          StaticText, 0x1062be940, {{256.0, 399.5}, {326.0, 18.0}}, label: 'Öğretmeninin kodunu gir ya da öğrencine kod hazırla' <AX element pid: 62111, elementOrHash.elementID: 4355174656.166>
+                                          StaticText, 0x1062bea80, {{816.5, 388.0}, {7.5, 20.5}}, label: '›' <AX element pid: 62111, elementOrHash.elementID: 4355175104.167>
+                                        StaticText, 0x1062bebc0, {{260.0, 461.5}, {83.5, 15.5}}, label: 'ÜNVAN · 5/15' <AX element pid: 62111, elementOrHash.elementID: 4355176896.158>
+                                        StaticText, 0x1062bed00, {{260.0, 477.0}, {127.0, 25.5}}, label: 'Porte Gezgini' <AX element pid: 62111, elementOrHash.elementID: 4355177792.159>
+                                        StaticText, 0x1062bee40, {{765.0, 472.8}, {59.0, 18.5}}, label: '1270 XP' <AX element pid: 62111, elementOrHash.elementID: 4354996224.160>
+                                        StaticText, 0x1062bef80, {{208.0, 528.5}, {214.0, 18.0}}, label: 'Ritim Tutan ünvanına 230 XP kaldı.' <AX element pid: 62111, elementOrHash.elementID: 4354995776.161>
+                                        Other, 0x1062bf0c0, {{208.0, 558.5}, {616.0, 164.5}}, label: '15 ünvandan 5.' <AX element pid: 62111, elementOrHash.elementID: 4355271168.162>
+                                          StaticText, 0x1062bf200, {{208.0, 558.5}, {18.0, 18.0}}, label: '✓' <AX element pid: 62111, elementOrHash.elementID: 4354891200.168>
+                                          StaticText, 0x1062bf340, {{234.0, 558.5}, {34.0, 18.0}}, label: 'Çırak' <AX element pid: 62111, elementOrHash.elementID: 4355260416.169>
+                                          StaticText, 0x1062bf480, {{780.5, 559.5}, {43.5, 16.0}}, label: '600 XP' <AX element pid: 62111, elementOrHash.elementID: 4355261312.170>
+                                          StaticText, 0x1062bf5c0, {{208.0, 582.5}, {18.0, 18.0}}, label: '5' <AX element pid: 62111, elementOrHash.elementID: 4355262208.171>
+                                          StaticText, 0x1062bf700, {{234.0, 582.5}, {87.5, 18.0}}, label: 'Porte Gezgini' <AX element pid: 62111, elementOrHash.elementID: 4355262656.172>
+                                          StaticText, 0x1062bf840, {{766.0, 583.5}, {58.0, 16.0}}, label: '1.000 XP' <AX element pid: 62111, elementOrHash.elementID: 4355263104.173>
+                                          StaticText, 0x1062bf980, {{208.0, 606.5}, {18.0, 18.0}}, label: '6' <AX element pid: 62111, elementOrHash.elementID: 4355263552.174>
+                                          StaticText, 0x1062bfac0, {{234.0, 606.5}, {71.0, 18.0}}, label: 'Ritim Tutan' <AX element pid: 62111, elementOrHash.elementID: 4355264000.175>
+                                          StaticText, 0x1062bfc00, {{766.0, 607.5}, {58.0, 16.0}}, label: '1.500 XP' <AX element pid: 62111, elementOrHash.elementID: 4355264448.176>
+                                          StaticText, 0x1062bfd40, {{208.0, 630.5}, {18.0, 18.0}}, label: '7' <AX element pid: 62111, elementOrHash.elementID: 4355264896.177>
+                                          StaticText, 0x1062bfe80, {{234.0, 630.5}, {68.0, 18.0}}, label: 'Kulağı Açık' <AX element pid: 62111, elementOrHash.elementID: 4355265344.178>
+                                          StaticText, 0x1062c0000, {{766.0, 631.5}, {58.0, 16.0}}, label: '2.200 XP' <AX element pid: 62111, elementOrHash.elementID: 4355266240.179>
+                                          StaticText, 0x1062c0140, {{208.0, 654.5}, {18.0, 18.0}}, label: '8' <AX element pid: 62111, elementOrHash.elementID: 4355266688.180>
+                                          StaticText, 0x1062c0280, {{234.0, 654.5}, {100.5, 18.0}}, label: 'Kendinden Emin' <AX element pid: 62111, elementOrHash.elementID: 4355267136.181>
+                                          StaticText, 0x1062c03c0, {{766.0, 655.5}, {58.0, 16.0}}, label: '3.000 XP' <AX element pid: 62111, elementOrHash.elementID: 4355268032.182>
+                                          StaticText, 0x1062c0500, {{212.0, 678.5}, {7.0, 20.5}}, label: '⋮' <AX element pid: 62111, elementOrHash.elementID: 4355268928.183>
+                                          StaticText, 0x1062c0640, {{208.0, 705.0}, {18.0, 18.0}}, label: '15' <AX element pid: 62111, elementOrHash.elementID: 4355269824.184>
+                                          StaticText, 0x1062c0780, {{234.0, 705.0}, {43.0, 18.0}}, label: 'Efsane' <AX element pid: 62111, elementOrHash.elementID: 4355270272.185>
+                                          StaticText, 0x1062c08c0, {{759.0, 706.0}, {65.0, 16.0}}, label: '22.000 XP' <AX element pid: 62111, elementOrHash.elementID: 4355270720.186>
+                                        Button, 0x1062c0a00, {{192.0, 751.0}, {648.0, 44.0}}, label: 'Haftalık raporu öğretmenine gönder' <AX element pid: 62111, elementOrHash.elementID: 4355272960.163>
+                                          Other, 0x1062c0b40, {{371.8, 764.8}, {13.4, 15.6}} <AX element pid: 62111, elementOrHash.elementID: 4355272064.187>
+                                          StaticText, 0x1062c0c80, {{192.0, 751.0}, {648.0, 44.0}}, label: 'Haftalık raporu öğretmenine gönder' <AX element pid: 62111, elementOrHash.elementID: 4355272512.188>
+                            Other, 0x1062c0dc0, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 62111, elementOrHash.elementID: 4598199808.143>
+                              Other, 0x1062c0f00, {{0.0, 0.0}, {1032.0, 1376.0}} <AX element pid: 62111, elementOrHash.elementID: 4585405952.147>
+              Other, 0x1062c1040, {{0.0, 1300.0}, {1032.0, 56.0}} <AX element pid: 62111, elementOrHash.elementID: 4354887168.10>

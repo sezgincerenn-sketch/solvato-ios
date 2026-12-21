@@ -1,0 +1,42 @@
+objc[74581]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x10b22c310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x10b2d4398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+── son satırlar ──
+    t =    24.92s     Synthesize event
+    t =    25.24s     Wait for com.solvato.app to idle
+    t =    25.24s Waiting 5.0s for Button (First Match) to exist
+    t =    26.29s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    26.29s         Checking existence of `Button (First Match)`
+    t =    26.48s Tap "Profil" Button
+    t =    26.48s     Wait for com.solvato.app to idle
+    t =    26.49s     Find the "Profil" Button
+    t =    26.70s     Check for interrupting elements affecting "Profil" Button
+    t =    26.83s     Synthesize event
+    t =    27.15s     Wait for com.solvato.app to idle
+    t =    29.43s Open com.solvato.app with URL solfado://home
+    t =    29.43s     Launch com.solvato.app
+2026-12-21 18:18:31.894 xcodebuild[70986:193223] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-21 18:18:31.895 xcodebuild[70986:193223] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    30.49s         Setting up automation session
+    t =    32.45s         Wait for com.solvato.app to idle
+    t =    34.74s Waiting 5.0s for Button (First Match) to exist
+    t =    35.83s     Checking `Expect predicate `existsNoRetry == 1` for object Button (First Match)`
+    t =    35.84s         Checking existence of `Button (First Match)`
+    t =    36.71s Checking existence of `"Turdan çık" Button`
+    t =    36.91s Terminate com.solvato.app:43794
+    t =    37.91s Tear Down
+Test Case '-[SolvatoUITests.ScreenshotTests testWidgettenTur]' passed (38.175 seconds).
+Test Suite 'ScreenshotTests' passed at 2026-12-21 18:18:40.582.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 1730.949 (1730.997) seconds
+Test Suite 'SolvatoUITests.xctest' passed at 2026-12-21 18:18:40.583.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 1730.949 (1730.998) seconds
+Test Suite 'Selected tests' passed at 2026-12-21 18:18:40.584.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 1730.949 (1730.999) seconds
+2026-12-21 18:18:43.708 xcodebuild[70986:193223] [MT] IDETestOperationsObserverDebug: 1982.219 elapsed -- Testing started completed.
+2026-12-21 18:18:43.709 xcodebuild[70986:193223] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-21 18:18:43.709 xcodebuild[70986:193223] [MT] IDETestOperationsObserverDebug: 1982.219 sec, +1982.219 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/solvato-ios/solvato-ios/build/ui-iphone-kucuk.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started

@@ -1,0 +1,4 @@
+Gizlilik bildirimi (Solvato.app/PrivacyInfo.xcprivacy): ['NSPrivacyAccessedAPICategorySystemBootTime', 'NSPrivacyAccessedAPICategoryUserDefaults']
+Gizlilik bildirimi (SolvatoWidget.appex/PrivacyInfo.xcprivacy): []
+Paket: Solvato.app · ATS yok · çerçeveler: yok
+Güvenlik denetimi: sorun yok
