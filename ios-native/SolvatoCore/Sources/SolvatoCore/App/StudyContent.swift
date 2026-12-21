@@ -115,11 +115,13 @@ public enum Lessons {
             Lesson(id: "rhythm-values", section: .rhythm, title: "Nota değerleri", sub: "Birlik, ikilik, dörtlük… kaç vuruş?", icon: .waves, color: CategoryColor.rhythm.base),
             Lesson(id: "rhythm-rests", section: .rhythm, title: "Sus işaretleri", sub: "Her notanın aynı süren bir susu var", icon: .waves, color: CategoryColor.rhythm.base),
             Lesson(id: "rhythm-dotted", section: .rhythm, title: "Noktalı notalar", sub: "Nokta, notaya yarısı kadar süre ekler", icon: .waves, color: CategoryColor.rhythm.base),
+            Lesson(id: "rhythm-cities", section: .rhythm, title: "Şehirlerle ritim", sub: "Van, Tatvan, Ankara… heceyle ritim", icon: .waves, color: CategoryColor.rhythm.base),
             Lesson(id: "chords-build", section: .chords, title: "Majör ve minör nasıl kurulur", sub: "Yarım ses sayarak akor formülleri", icon: .piano, color: CategoryColor.chords.base),
         ]
         for lv in 1...4 {
             l.append(Lesson(id: "chords-\(lv)", section: .chords, title: "Akor kartları: \(Chords.levelLabels[lv]!)", sub: levelHelp[lv]!, icon: .piano, color: CategoryColor.chords.base))
         }
+        l.append(Lesson(id: "chords-fifths", section: .chords, title: "Beşliler çemberi", sub: "Tonların sırası, diyez ve bemolleri", icon: .target, color: CategoryColor.chords.base))
         for g in Terms.groups {
             l.append(Lesson(id: "terms-\(g.group)", section: .terms, title: g.group, sub: g.sample, icon: .type, color: CategoryColor.terms.base))
         }
