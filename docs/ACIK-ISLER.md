@@ -61,10 +61,9 @@ taşı. Son güncelleme: 21 Aralık 2026.
 
 - `docs/ozellikler/ogretmen-kodu-2.md`: **uygulandı** (iOS + Android, 21 Aralık); ekran görüntüleri ve TestFlight /
   dahili testte deneme bekliyor.
-- `docs/ozellikler/meydan-okuma-baglantisi.md`: **uygulandı 21 Aralık** (iOS, Android, sunucu). Kalan: Android
-  bağlantının uygulamada açılması için Play imza anahtarının **SHA-256** parmak izi Ceren'den alınıp
-  `solvato-admin/worker/wrangler.toml` `ANDROID_CERT_SHA256`'ya yazılacak ve sunucu yeniden kurulacak (o zamana dek
-  Android'de bağlantı Google Play'i açar). Cihazda denenecekler: spec'teki kabul ölçütleri.
+- `docs/ozellikler/meydan-okuma-baglantisi.md`: **uygulandı 21 Aralık** (iOS 2054, Android 2012, sunucu). Play imza
+  parmak izi sunucuda (`ANDROID_CERT_SHA256`; Google'ın Digital Asset Links servisi doğruladı). Kalan: Android 2012'nin
+  Play dahili teste yüklenmesi (Ceren) ve spec'teki kabul ölçütlerinin cihazda denenmesi.
 - `docs/ozellikler/ogren-ritim-besliler.md`: Öğren'e Şehirlerle ritim ve Beşliler çemberi. **Uygulandı** (21 Aralık,
   iOS + Android); TestFlight'ta ses ve hece zamanlaması elle denenecek.
 - Yapıldı: puan ver penceresi (`puan-ver.md`, iOS + Android, 21 Aralık).
