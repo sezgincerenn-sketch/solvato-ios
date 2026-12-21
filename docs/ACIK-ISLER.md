@@ -74,6 +74,14 @@ taşı. Son güncelleme: 21 Aralık 2026.
 - Yapıldı: meydan okuma kodu tur sonrası kutuda kalıyordu, düzeltildi (17 Aralık).
 - Alınmadı: metronom ("şimdilik koymayalım"). Seviye atlama bildirimi zaten tur sonucunda var.
 
+## 6. Kişisel veri sunucumuzda kalmasın (Ceren, 21 Aralık)
+
+- Sebep: KVKK yurt dışına aktarım; Cloudflare ücretsiz planda standart sözleşme imzalanamıyor. Ceren girişi korumak,
+  ücret ödememek istiyor; panel kimliksiz sayımlarla kalabilir.
+- Doküman: `docs/ozellikler/veri-kullanici-hesabinda.md` (taslak, Ceren'in onayını bekliyor). Uygulama: Ocak
+  güncellemesi TestFlight'ta denenip bitince.
+- Avukat yok; gelir başlayınca (Solvato Plus'tan önce) KVKK avukatından tek seferlik görüş.
+
 ## 4. Küçük açık konular
 
 - **Testçi sayısı:** 15–20'ye çıkmak yedek olur; sayı Kontrol paneli › Üretime erişim'de.
