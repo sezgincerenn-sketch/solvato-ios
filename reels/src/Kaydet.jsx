@@ -1,6 +1,6 @@
 // "Kaydet" serisi (kaydırmalı gönderi, 1080×1350, açık tema, ayda 2): derste işe yarayan, tek bakışta okunan kartlar.
 // #1 (20 Aralık): nota değerleri ve susları. Adlar ve vuruşlar uygulamadaki Öğren › Nota değerleri ve Sus işaretleri
-// derslerinden (4/4 ölçüde dörtlük = 1 vuruş). Sol üstte seri etiketi, sağ üstte @solfadoapp; logo yalnız son karede.
+// derslerinden (4/4 ölçüde dörtlük = 1 vuruş). Sol üstte seri etiketi, sağ üstte @solfado.app; logo yalnız son karede.
 import React from "react"
 import { M, yaz, mono, govde, Kabuk, Imza, Logo, Ad } from "./Lansman.jsx"
 import { Magaza } from "./Ozet.jsx"

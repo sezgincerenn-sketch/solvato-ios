@@ -1,7 +1,7 @@
 // "Ritimle oku" serisi (Reels, 1080×1920, açık tema, iki haftada bir Pazartesi): şehir adlarıyla ritim (Ceren'in
 // eşleşmesi, README "Ritimle oku"). #1: Van (dörtlük) ve Tatvan (2 sekizlik); her kelime bir ölçü çalınır, sonra ikisi
 // bir arada iki kez. 100 BPM, vuruş 18 kare; ses ses/ritim.py, zamanlar aynı. Logo yalnız kapanışta, her karede sağ
-// üstte @solfadoapp; kapakta logo yok. 13 Aralık.
+// üstte @solfado.app; kapakta logo yok. 13 Aralık.
 import React from "react"
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion"
 import { M, cl, yaz, mono, govde, Kabuk, Logo, Ad, Imza } from "./Lansman.jsx"

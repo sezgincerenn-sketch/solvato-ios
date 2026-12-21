@@ -1,7 +1,7 @@
 // "Kaç tane bildin?" serisi (Reels, 1080×1920, açık tema, her Cuma): açılış, 5 soru (her biri 3 sn bekler, cevap hemen
 // arkasından), kapanış. Soru metni uygulamanın soru bankasıyla aynı ("Bu nota hangisi?"). Müzik ses/bildin.py; zamanlar
 // aynı (120 BPM, vuruş 15 kare). Porte çizimi `NotaPorte` günlük Story'lerde de kullanılır. 10 Aralık; 11 Aralık: logo yalnız
-// kapanışta, her karede sağ üstte @solfadoapp, kapakta logo yok.
+// kapanışta, her karede sağ üstte @solfado.app, kapakta logo yok.
 import React from "react"
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion"
 import { M, cl, yaz, mono, govde, Kabuk, Logo, Ad, Imza } from "./Lansman.jsx"

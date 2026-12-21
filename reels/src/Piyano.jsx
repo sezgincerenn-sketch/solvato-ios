@@ -1,6 +1,6 @@
 // "Neden piyano?" serisi (kaydırmalı gönderi, 1080×1350, açık tema, iki haftada bir): piyano çalmanın ve müzik
 // öğrenmenin kazandırdıkları; sayı ve araştırma uydurmadan, sade cümlelerle. Kare başına bir kazanım ve küçük bir
-// müzik çizimi. Sol üstte seri etiketi, sağ üstte @solfadoapp; logo yalnız son karede. #1: 16 Aralık. 15 Aralık.
+// müzik çizimi. Sol üstte seri etiketi, sağ üstte @solfado.app; logo yalnız son karede. #1: 16 Aralık. 15 Aralık.
 import React from "react"
 import { M, yaz, mono, govde, Kabuk, Imza, Logo, Ad } from "./Lansman.jsx"
 import { Magaza } from "./Ozet.jsx"

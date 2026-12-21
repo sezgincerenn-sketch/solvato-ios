@@ -45,8 +45,8 @@ kaydedilir, kurgu burada (Linux) yapılır.
   gibi duruyor. (1) Kapakta logo ve "Solfado" yazısı yok, yalnız kanca (soru, nota, konu). (2) Karelerin üstünde logo
   yerine küçük mono seri etiketi ("KAÇ TANE BİLDİN? · #2"). (3) Logo yalnız son karede, App Store rozetiyle bir kez. Story'de logo hiç yok (hesap fotoğrafı zaten logo); seri etiketi her karede sol üstte.
   (4) Kapakta önemli her şey ortadaki 3:4 alanda (1080×1440, üstten ve alttan 240 px); profil ızgarası kırpıyor.
-- **İmza (11 Aralık, Ceren):** Reels ve kaydırmalı gönderilerde her karede sağ üstte küçük mono "@solfadoapp"
-  (`Imza`, `Lansman.jsx`). Alt kenar ve sağ kenar olmaz (Instagram açıklama ve düğmeleri). Story'de yok.
+- **İmza (11 Aralık, Ceren):** Reels ve kaydırmalı gönderilerde her karede sağ üstte küçük mono "@solfado.app"
+  (`Imza`, `Lansman.jsx`). Alt kenar ve sağ kenar olmaz (Instagram açıklama ve düğmeleri). Story'de yok. Kullanıcı adı 21 Aralık'tan beri Instagram ve TikTok'ta **@solfado.app** (eskisi @solfadoapp).
 - **Android (14 Aralık, Ceren):** Android kapalı testte. Son karedeki App Store rozetinin altında küçük "ÇOK YAKINDA
   GOOGLE PLAY'DE" (`Magaza`), açıklamanın son satırı "Çok yakında Google Play'de." (15 Aralık'ta güncellendi) Teste davet yok. Play'de yayına girince
   satır kalkar, Google Play rozeti eklenir ve ayrı duyuru yapılır.

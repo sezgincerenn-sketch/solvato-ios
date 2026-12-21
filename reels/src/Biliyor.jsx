@@ -1,5 +1,5 @@
 // "Bunu biliyor muydun?" serisi (kaydırmalı gönderi, 1080×1350, açık tema, iki haftada bir): doğruluğu bilinen bir
-// müzik bilgisi, son kare uygulamaya bağlanır. Her karede sol üstte seri etiketi, sağ üstte @solfadoapp; logo yalnız
+// müzik bilgisi, son kare uygulamaya bağlanır. Her karede sol üstte seri etiketi, sağ üstte @solfado.app; logo yalnız
 // son karede. #1 (13 Aralık): her diyez siyah tuş değildir (Mi♯ = Fa, Si♯ = Do; Fa♭ = Mi, Do♭ = Si). 12 Aralık.
 import React from "react"
 import { M, yaz, mono, govde, Kabuk, Imza, Logo, Ad } from "./Lansman.jsx"
