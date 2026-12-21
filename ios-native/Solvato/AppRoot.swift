@@ -300,7 +300,8 @@ struct AppRoot: View {
 
 /// Ana ekran widget'ı (widget.md): özet istatistik, günlük hedef ya da tanıtım değişince ve uygulama arka plana geçerken
 /// yazılır; widget'a dokununca (`solfado://today`) bugünün turu başlar, eski `solfado://home` Ana sayfayı açar
-/// (kilit-ekrani-widget.md)
+/// (kilit-ekrani-widget.md). Paylaşılan meydan okuma bağlantısı (`https://solvato.solfado.workers.dev/m/KOD`, `/g`)
+/// da buradan açılır (meydan-okuma-baglantisi.md).
 private struct WidgetHooks: ViewModifier {
     let model: AppModel
     @Environment(\.scenePhase) private var scenePhase
@@ -311,6 +312,13 @@ private struct WidgetHooks: ViewModifier {
             .onChange(of: model.settings.dailyGoal) { _, _ in WidgetBridge.update(model) }
             .onChange(of: model.settings.onboarded) { _, _ in WidgetBridge.update(model) }
             .onChange(of: scenePhase) { _, p in if p == .background { WidgetBridge.update(model, force: true) } }
-            .onOpenURL { url in if let link = WidgetLink(url: url) { model.openFromWidget(link) } }
+            .onOpenURL { url in
+                if let link = WidgetLink(url: url) {
+                    model.openFromWidget(link)
+                } else if let link = ChallengeLink(url: url) {
+                    // Evrensel bağlantı (meydan-okuma-baglantisi.md): SwiftUI onu da buraya verir
+                    model.openChallengeLink(link)
+                }
+            }
     }
 }

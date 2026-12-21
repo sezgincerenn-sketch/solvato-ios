@@ -76,6 +76,8 @@ public struct GameResultContent: Sendable {
     public let badgeColor: PaletteColor
     public let shareLabel: String
     public let shareText: String
+    /// Paylaşım metninin son satırı (meydan-okuma-baglantisi.md): günlükte `…/g`, yeni kodda `…/m/KOD`; karşılaştırmada yok
+    public let shareLink: String?
     public let dailyStreak: Int
 
     public init(ctx: GameContext, results: [RoundAnswer], name: String, dailyStreak: Int) {
@@ -96,6 +98,7 @@ public struct GameResultContent: Sendable {
             title = "Günün meydan okuması #\(no)"
             shareLabel = "Sonucu paylaş"
             shareText = GameScreens.dailyShareText(no: no, category: category, correct: sum.correct, sec: sum.sec, marks: sum.marks)
+            shareLink = ChallengeLink.dailyURL
         case let .challenge(category, level, seed, nil):
             let code = ChallengeCode.encode(Challenge(category: category, level: level, seed: seed, correct: sum.correct, sec: sum.sec))
             kind = .newChallenge(code: code)
@@ -103,6 +106,7 @@ public struct GameResultContent: Sendable {
             badgeColor = .violet500
             title = "Meydan okuman hazır"
             shareLabel = "Kodu gönder"
+            shareLink = ChallengeLink.url(code: code)
             let who = name.trimmingCharacters(in: .whitespacesAndNewlines)
             // Kod en üstte, tek başına (R30)
             shareText =
@@ -120,6 +124,7 @@ public struct GameResultContent: Sendable {
             }
             title = win == nil ? "Berabere!" : win! ? "Kazandın!" : "Bu sefer o kazandı"
             shareLabel = "Sonucu gönder"
+            shareLink = nil
             func score(_ c: Int, _ s: Int) -> String { "\(c)/\(n) (\(fmt(s)))" }
             switch win {
             case nil: shareText = "\(cat) meydan okumasında berabere kaldık: ikimiz de \(sum.correct)/\(n), \(fmt(sum.sec)) 🤝"

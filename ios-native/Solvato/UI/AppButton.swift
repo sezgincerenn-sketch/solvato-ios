@@ -19,6 +19,8 @@ struct AppButton<Icon: View>: View {
     var disabled = false
     /// Verilirse düğme bu metni sistemin paylaşım menüsüyle paylaşır (web shareWithToast)
     var shareText: String?
+    /// Paylaşım metninin son satırı: meydan okumayı uygulamada açan bağlantı (meydan-okuma-baglantisi.md)
+    var shareLink: String?
     let icon: Icon
     let action: () -> Void
 
@@ -41,9 +43,13 @@ struct AppButton<Icon: View>: View {
     }
 
     /// Paylaşım düğmesi: sistemin paylaşım menüsünü açar
-    init(_ title: String, variant: ButtonVariant = .primary, block: Bool = false, share text: String, @ViewBuilder icon: () -> Icon) {
+    init(
+        _ title: String, variant: ButtonVariant = .primary, block: Bool = false, share text: String, link: String? = nil,
+        @ViewBuilder icon: () -> Icon
+    ) {
         self.init(title, variant: variant, block: block, action: {}, icon: icon)
         shareText = text
+        shareLink = link
     }
 
     private var radius: Double { size == .lg ? Radius.lg : Radius.md }
@@ -52,7 +58,7 @@ struct AppButton<Icon: View>: View {
     var body: some View {
         Group {
             if let shareText {
-                ShareTextLink(text: AppStoreLink.appended(to: shareText)) { label }
+                ShareTextLink(text: AppStoreLink.appended(to: shareText, link: shareLink)) { label }
             } else {
                 Button(action: action) { label }
             }
@@ -103,8 +109,8 @@ struct AppButton<Icon: View>: View {
 
 extension AppButton where Icon == EmptyView {
     /// İkonsuz paylaşım düğmesi
-    init(_ title: String, variant: ButtonVariant = .primary, block: Bool = false, share text: String) {
-        self.init(title, variant: variant, block: block, share: text) { EmptyView() }
+    init(_ title: String, variant: ButtonVariant = .primary, block: Bool = false, share text: String, link: String? = nil) {
+        self.init(title, variant: variant, block: block, share: text, link: link) { EmptyView() }
     }
 
     /// İkonsuz düğme

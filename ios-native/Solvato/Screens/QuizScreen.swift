@@ -136,7 +136,7 @@ struct QuizScreen: View {
                     }
                 }
                 if showExit {
-                    ExitConfirm(onStay: { showExit = false }, onExit: { model.back() })
+                    ExitConfirm(onStay: { showExit = false; model.stayInRound() }, onExit: { model.back() })
                 }
             }
             .onChange(of: geo.size, initial: true) { _, sz in wide = sz.width >= 900 && sz.width > sz.height }

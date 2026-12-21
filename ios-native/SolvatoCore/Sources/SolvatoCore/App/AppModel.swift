@@ -158,7 +158,11 @@ public final class AppModel {
     // MARK: Gezinme
     /// Turlarda kenardan kaydırma: ekranın kendi çıkış onayını açması istenir (sayaç her istekte artar)
     public private(set) var exitRequest = 0
-    public func requestExit() { exitRequest += 1 }
+    public func requestExit() {
+        // Yeni bir çıkış isteği (✕, kaydırma) bekleyen bağlantıyı düşürür: onay penceresi kapanırsa açılmasın
+        linkAfterExit = nil
+        exitRequest += 1
+    }
 
     /// Açık turda en az bir cevap verildi mi; tur ekranı bildirir (tur-ekranlari.md). Yeni ekranda sıfırlanır.
     public var roundHasAnswers = false
@@ -211,6 +215,11 @@ public final class AppModel {
         roundHasAnswers = false
         roundAnswered = 0
         scroll.didBack(to: nav.back())
+        // Tur açıkken gelen meydan okuma bağlantısı: çıkış onaylandı, bağlantı şimdi açılır
+        if let link = linkAfterExit {
+            linkAfterExit = nil
+            openLink(link)
+        }
     }
 
     /// Açık sekmeye alt menüden tekrar dokunuldu: her istekte artar, o sekmenin sayfası en üste kayar
@@ -255,6 +264,75 @@ public final class AppModel {
         guard link == .today else { return .home }
         startQuiz(.all)
         return .startedRound
+    }
+
+    // MARK: Meydan okuma bağlantısı
+    /// Bağlantıdan açılışın sonucu (meydan-okuma-baglantisi.md)
+    public enum LinkOpen: Equatable, Sendable {
+        /// Geçerli kod: meydan okumanın turu başladı ("Kabul et"e basmakla aynı)
+        case startedChallenge
+        /// Kod bozuk: Arkadaşına meydan oku ekranı, kutuda kod ve "Kod geçersiz"
+        case invalidCode
+        /// Bağlantıda kod yok: Arkadaşına meydan oku ekranı boş
+        case challengeScreen
+        /// Günün meydan okuması ekranı
+        case daily
+        /// Tanıtım bitmemiş: bağlantı bekletildi, tanıtım bitince açılır
+        case afterOnboarding
+        /// Cevaplanmış bir tur açık: turun çıkış onayı soruldu; "Çık" denirse bağlantı açılır, "Devam et" denirse açılmaz
+        case confirmingExit
+    }
+
+    /// Bağlantıdan gelen geçersiz kod: Arkadaşına meydan oku ekranı kutuya yazar, uyarıyı gösterir ve boşaltır
+    public struct ChallengePrefill: Equatable, Sendable {
+        public let code: String
+        public let error: String
+    }
+    public var challengePrefill: ChallengePrefill?
+    @ObservationIgnored private var linkAfterOnboarding: ChallengeLink?
+    @ObservationIgnored private var linkAfterExit: ChallengeLink?
+
+    /// Paylaşılan meydan okuma bağlantısına dokunuldu (`…/m/KOD`, `…/g`). Tanıtım bitmemişse bekletilir; cevaplanmış
+    /// bir tur açıksa önce turun çıkış onayı sorulur (cevap verilmemişse sormadan çıkılır). Sonra Ana sayfa › Oyunlar
+    /// üstünde ilgili ekran açılır; geçerli kodda tur doğrudan başlar.
+    @discardableResult
+    public func openChallengeLink(_ link: ChallengeLink) -> LinkOpen {
+        if showOnboarding {
+            linkAfterOnboarding = link
+            return .afterOnboarding
+        }
+        if nav.current.confirmsExit {
+            if roundHasAnswers {
+                requestExit()
+                linkAfterExit = link
+                return .confirmingExit
+            }
+            back()
+        }
+        return openLink(link)
+    }
+
+    /// Turun çıkış onayında "Devam et": bekleyen bağlantı açılmaz
+    public func stayInRound() { linkAfterExit = nil }
+
+    @discardableResult
+    private func openLink(_ link: ChallengeLink) -> LinkOpen {
+        if nav.current != .home || !nav.stack.isEmpty { go(.home) }
+        go(.games)
+        switch link {
+        case .daily:
+            go(.gameDaily)
+            return .daily
+        case let .challenge(code):
+            go(.gameChallenge)
+            guard !code.isEmpty else { return .challengeScreen }
+            guard let ch = ChallengeCode.decode(code) else {
+                challengePrefill = ChallengePrefill(code: GameScreens.sanitizeCode(code), error: GameScreens.invalidCode)
+                return .invalidCode
+            }
+            startGame(.challenge(category: ch.category, level: ch.level, seed: ch.seed, opponent: ch))
+            return .startedChallenge
+        }
     }
 
     /// Ana sayfadaki seviye kartı: Ayarlar açılır, seviye seçim penceresi açık gelir (kullanici-testi-revize-2.md §3).
@@ -504,7 +582,8 @@ public final class AppModel {
     }
 
     /// Tanıtım bitti ya da atlandı: Ana sayfa en üstten açılır (R12). Öğretmen yolunda ("Ben öğretmenim") öğretmen
-    /// kodu ekranı açılır; oradan geri dönülünce Profil. Nasıl bittiği kullanım olayına girer.
+    /// kodu ekranı açılır; oradan geri dönülünce Profil. Tanıtım sırasında meydan okuma bağlantısı geldiyse onun yerine
+    /// bağlantı açılır. Nasıl bittiği kullanım olayına girer.
     public func finishOnboarding(_ end: OnboardingEnd = .done) {
         let openTeacher = end == .teacher
         settings.onboarded = true
@@ -512,6 +591,12 @@ public final class AppModel {
         showOnboarding = false
         go(.home)
         scrollTopRequest += 1
+        // Tanıtım sırasında gelen meydan okuma bağlantısı şimdi açılır (öğretmen yolunda da bağlantı önce gelir)
+        if let link = linkAfterOnboarding {
+            linkAfterOnboarding = nil
+            openLink(link)
+            return
+        }
         if openTeacher {
             go(.profile)
             go(.teacher)
