@@ -12,6 +12,7 @@ import { Ozet } from "./Ozet.jsx"
 import { GunlukKare, GUNLUK } from "./Gunluk.jsx"
 import { Kapak, KAPAKLAR } from "./Kapak.jsx"
 import { Biliyor, BILIYOR_KARE } from "./Biliyor.jsx"
+import { Biliyor2, BILIYOR2_KARE } from "./Biliyor2.jsx"
 import { RitimReels, RitimKapak, RITIM_SURE } from "./Ritim.jsx"
 import { Piyano, PIYANO_KARE } from "./Piyano.jsx"
 import { Kaydet, KAYDET_KARE } from "./Kaydet.jsx"
@@ -35,6 +36,7 @@ const Root = () => (
     {KAPAKLAR.map((ad) => <Still key={ad} id={`Kapak-${ad}`} component={Kapak} defaultProps={{ ad }} width={1080} height={1920} />)}
     <Composition id="BildinReels" component={BildinReels} durationInFrames={BILDIN_SURE} fps={30} width={1080} height={1920} />
     {[...Array(BILIYOR_KARE)].map((_, i) => <Still key={"b" + i} id={`Biliyor1-${i + 1}`} component={Biliyor} defaultProps={{ no: i + 1 }} width={1080} height={1350} />)}
+    {[...Array(BILIYOR2_KARE)].map((_, i) => <Still key={"b2" + i} id={`Biliyor2-${i + 1}`} component={Biliyor2} defaultProps={{ no: i + 1 }} width={1080} height={1350} />)}
     <Composition id="RitimReels" component={RitimReels} durationInFrames={RITIM_SURE} fps={30} width={1080} height={1920} />
     <Still id="RitimKapak" component={RitimKapak} width={1080} height={1920} />
     {[...Array(KAYDET_KARE)].map((_, i) => <Still key={"k" + i} id={`Kaydet1-${i + 1}`} component={Kaydet} defaultProps={{ no: i + 1 }} width={1080} height={1350} />)}

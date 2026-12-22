@@ -61,14 +61,14 @@ export const Klavye = ({ x = 70, y, w = 940, h = 440, vurgu = {}, adlar = true }
   )
 }
 
-const Ust = ({ sayfa }) => (
+export const Ust = ({ sayfa }) => (
   <>
     <div style={{ position: "absolute", left: 72, top: 90, ...mono(28) }}>BUNU BİLİYOR MUYDUN? · {sayfa}</div>
     <Imza top={90} />
   </>
 )
-const Baslik = ({ top = 190, size = 96, children }) => <div style={{ position: "absolute", left: 66, right: 66, top, ...yaz(size) }}>{children}</div>
-const Satir = ({ top, size = 44, children }) => <div style={{ position: "absolute", left: 72, right: 80, top, ...govde(size) }}>{children}</div>
+export const Baslik = ({ top = 190, size = 96, children }) => <div style={{ position: "absolute", left: 66, right: 66, top, ...yaz(size) }}>{children}</div>
+export const Satir = ({ top, size = 44, children }) => <div style={{ position: "absolute", left: 72, right: 80, top, ...govde(size) }}>{children}</div>
 
 const AMBER = M.amber
 const MOR = "#C4B5FD"
