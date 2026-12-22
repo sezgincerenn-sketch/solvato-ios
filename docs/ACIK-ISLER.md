@@ -14,11 +14,14 @@ taşı. Son güncelleme: 21 Aralık 2026.
   Google kapalı testle ilgili sorular sorar (kaç kişi, ne geri bildirim, ne düzeldi). Claude cevap taslağı hazırlar;
   örnekler: Google girişi (imza anahtarı kaydı eksikti, 16 Aralık), telefonu yan çevirince kesilen ipucu, Android'de
   sayılmayan çalışma süresi (15 Aralık).
-- **Ceren'in kararı (21 Aralık):** Android önce **şu anki sürümle** yayına çıkar; Ocak güncellemesi (2012 ve sonrası:
-  meydan okuma bağlantısı, puan ver, Öğren'e ritim/beşliler) yayından sonra güncelleme olarak gelir. Üretim onayı
-  gelene kadar 2012 ve sonrası Play'e yüklenmez.
-- **Onaydan sonra:** şu anki sürüm **Üretim**'e "Kitaplıktan ekle" ile → yayın. Sonra `CLAUDE.md`'ye Android için
-  "yayındaki derleme" satırı eklenir (iOS'taki 2045 satırı gibi).
+- **Ceren'in kararı (22 Aralık; 21 Aralık'taki "önce şu anki sürümle yayın" kararının yerine):** üretime 31 Aralık
+  civarında başvurulur, ama onay gelince Android **hemen herkese açılmaz**. Herkese açılış, kişisel veri değişikliği
+  (madde 6, `veri-kullanici-hesabinda.md`) bitene kadar bekler; böylece Android kullanıcılarının kişisel verisi
+  sunucumuza hiç girmez. Yayına Ocak güncellemesini ve bu değişikliği içeren sürüm çıkar.
+- Üretim onayı gelene kadar 2012 ve sonrası Play'e yüklenmez; kapalı test durdurulmaz.
+- **Onaydan sonra:** onayın bir süresi var mı Play Console'da bakılır (doğrulanmadı). Yeni sürüm önce aynı testçilere
+  gider (giriş ve kayıt değişiyor), sonra **Üretim**'e "Kitaplıktan ekle" ile → yayın. Sonra `CLAUDE.md`'ye Android
+  için "yayındaki derleme" satırı eklenir (iOS'taki 2045 satırı gibi).
 - **Sürümler:** Android sürüm kodu = 2000 + "Dahili test" iş akışı koşu numarası. Dahili testte 2008 yayında (16
   Aralık). 2009 (teşhis için gösterilen imza parmak izleri kaldırılmış temiz sürüm) GitHub'da derlendi, Play'e
   yüklenmedi; Ceren'in kararı: bir sonraki düzeltmeyle birlikte yüklenecek. Kapalı testte inceleme görmüş son sürüm
@@ -73,6 +76,14 @@ taşı. Son güncelleme: 21 Aralık 2026.
 - Yapıldı: puan ver penceresi (`puan-ver.md`, iOS + Android, 21 Aralık).
 - Yapıldı: meydan okuma kodu tur sonrası kutuda kalıyordu, düzeltildi (17 Aralık).
 - Alınmadı: metronom ("şimdilik koymayalım"). Seviye atlama bildirimi zaten tur sonucunda var.
+
+## 6. Kişisel veri sunucumuzda kalmasın (Ceren, 21 Aralık)
+
+- Sebep: KVKK yurt dışına aktarım; Cloudflare ücretsiz planda standart sözleşme imzalanamıyor. Ceren girişi korumak,
+  ücret ödememek istiyor; panel kimliksiz sayımlarla kalabilir.
+- Doküman: `docs/ozellikler/veri-kullanici-hesabinda.md` (Ceren onayladı, 22 Aralık; uygulanmadı). Uygulama: Ocak
+  güncellemesi TestFlight'ta denenip bitince.
+- Avukat yok; gelir başlayınca (Solvato Plus'tan önce) KVKK avukatından tek seferlik görüş.
 
 ## 4. Küçük açık konular
 
