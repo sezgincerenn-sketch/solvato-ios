@@ -78,7 +78,7 @@ taşı. Son güncelleme: 21 Aralık 2026.
 
 - Sebep: KVKK yurt dışına aktarım; Cloudflare ücretsiz planda standart sözleşme imzalanamıyor. Ceren girişi korumak,
   ücret ödememek istiyor; panel kimliksiz sayımlarla kalabilir.
-- Doküman: `docs/ozellikler/veri-kullanici-hesabinda.md` (taslak, Ceren'in onayını bekliyor). Uygulama: Ocak
+- Doküman: `docs/ozellikler/veri-kullanici-hesabinda.md` (Ceren onayladı, 22 Aralık; uygulanmadı). Uygulama: Ocak
   güncellemesi TestFlight'ta denenip bitince.
 - Avukat yok; gelir başlayınca (Solvato Plus'tan önce) KVKK avukatından tek seferlik görüş.
 

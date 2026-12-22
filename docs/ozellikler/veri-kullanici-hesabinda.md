@@ -1,6 +1,6 @@
 # Kişisel veri sunucumuzda kalmasın: ilerleme kullanıcının kendi hesabında, kullanım verisi kimliksiz
 
-Durum: **taslak, Ceren'in onayını bekliyor** (21 Aralık 2026). Uygulama Ocak güncellemesi TestFlight'ta denenip bittikten
+Durum: **Ceren onayladı (22 Aralık 2026), uygulanmadı.** Uygulama Ocak güncellemesi TestFlight'ta denenip bittikten
 sonra, iOS ve Android birlikte. Sunucu `solvato-admin`. Bitince `inceleyici` ajanının karşılaştıracağı ölçüttür.
 
 ## Amaç
