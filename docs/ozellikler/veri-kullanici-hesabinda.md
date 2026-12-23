@@ -83,6 +83,9 @@ bölümü, "Çıkış yap", "Hesabı sil", profildeki ad, bütün ders, oyun ve 
   (`AuthorizationClient`, Google kimlik kitaplığı; yeni üçüncü taraf kod yok, bağımlılık kuralı içinde).
 - Çevrimdışı: bugünkü gibi; değişiklik bekler, bağlantı gelince eşitlenir. Drive/iCloud hatası kullanıcıya yalnız Hesap
   bölümünde küçük notla gösterilir ("Son eşitleme: …").
+- **Google Drive dolu:** ilerleme telefonda kalır, uygulama çalışmaya devam eder; Hesap bölümünde "Google Drive'ında yer
+  yok, ilerlemen yalnız bu cihazda." Yer açılınca eşitleme kendiliğinden sürer ve not kalkar. **Uygulayıcı doğrular:**
+  iCloud anahtar-değer deposu kullanıcının iCloud alanından sayılmıyor mu (beklenen: sayılmıyor).
 - Çıkış: bugünkü gibi cihazdaki ilerleme silinir; buluttaki kalır. Google'da yerel belirteç silinir.
 - Apple ile girişte Apple belirteci alınmaz (yetki kodu sunucuya gönderilmez, belirtece çevrilmez); hesap silmede
   iptal edilecek belirteç olmaz. **Uygulayıcı doğrular:** App Store kuralı 5.1.1(v) bunu kabul ediyor mu; kabul
@@ -152,6 +155,8 @@ bölümü, "Çıkış yap", "Hesabı sil", profildeki ad, bütün ders, oyun ve 
       ve Android) aynı hesapla girince ilerleme geliyor.
 - [ ] Apple ile giriş: ilerleme iCloud'da; iPad'de aynı Apple kimliğiyle geliyor; iCloud kapalıyken not görünüyor.
 - [ ] Drive izni verilmezse uyarı ve "Tekrar dene"; Misafir devam ediyor.
+- [ ] Drive "yer yok" hatası verince ilerleme telefonda kalıyor, Hesap bölümünde uyarı görünüyor; yer açılınca eşitleme
+      sürüyor (test).
 - [ ] `SyncTests` değişmeden geçiyor; yeni depolama katmanı için çakışma testi (iki cihaz aynı anda yazar, hiçbir tur
       kaybolmaz).
 - [ ] Hesabı sil: Drive dosyası / iCloud kaydı siliniyor, Google izni geri alınıyor, cihaz Misafir'e dönüyor.
