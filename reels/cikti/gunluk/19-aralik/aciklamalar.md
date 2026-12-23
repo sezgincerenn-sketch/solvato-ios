@@ -8,4 +8,4 @@
      doğru **8**.
 - 3. karede boş alana App Store **bağlantı çıkartması** ekle.
 - Paylaştıktan sonra üç kareyi **Kolay hatırla** öne çıkan hikâyesine ekle.
-- Nota adları ve vuruşlar uygulamadaki Çalış › Nota değerleri dersiyle aynı (4/4 ölçüde dörtlük = 1 vuruş).
+- Nota adları ve vuruşlar uygulamadaki Öğren › Nota değerleri dersiyle aynı (4/4 ölçüde dörtlük = 1 vuruş).

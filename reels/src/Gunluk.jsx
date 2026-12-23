@@ -7,6 +7,7 @@ import { M, yaz, mono, govde, Kabuk, Solfie, Telefon, Yer } from "./Lansman.jsx"
 import { Magaza } from "./Ozet.jsx"
 import { Glif } from "./Hafta.jsx"
 import { NotaPorte } from "./Bildin.jsx"
+import { Klavye, N } from "./Biliyor.jsx"
 
 /** Tek nota değeri (SMuFL): baş, yukarı sap, bayrak. `tur`: 1 birlik, 2 ikilik, 4 dörtlük, 8 sekizlik, 16 onaltılık.
  *  (x, y) başın sol kenarı ve ortası; sp aralık boyu */
@@ -771,6 +772,67 @@ const SERI = {
         <Solfie x={360} y={830} boy={360} />
         <Magaza y={1270} takip={false} />
         <Yer top={1470} h={150} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
+      </>
+    ),
+  ],
+  /** 24 Aralık, mini ders (Öğren › Diyez ve bemol) + test. Uygulamadaki kural: "Her siyah tuşun iki adı vardır (aynı
+   *  ses)." Soru: Fa♯ ile hangi nota aynı tuşta? Cevap Sol♭, üçüncü karede (birinci karede Fa♯ satırı boş kalır) */
+  diyez: [
+    () => (
+      <>
+        <Ust etiket="KOLAY HATIRLA" />
+        <Baslik top={380} size={96}>
+          Her siyah tuşun <span style={{ color: M.mor400 }}>iki adı</span> vardır.
+        </Baslik>
+        <Satir top={620} size={42}>
+          Diyez notayı yarım ses yükseltir, bemol yarım ses alçaltır. İkisi aynı siyah tuşta buluşur.
+        </Satir>
+        <Klavye y={840} h={380} vurgu={{ "Do+": { renk: M.amber }, "Re+": { renk: M.amber }, "Fa+": { renk: M.mor400 }, "Sol+": { renk: M.amber }, "La+": { renk: M.amber } }} />
+        <Kart top={1270} h={380}>
+          {[
+            [["Do", "d"], ["Re", "b"]],
+            [["Re", "d"], ["Mi", "b"]],
+            [["Fa", "d"], null],
+            [["Sol", "d"], ["La", "b"]],
+            [["La", "d"], ["Si", "b"]],
+          ].map(([a, b], i) => (
+            <div key={i} style={{ position: "absolute", left: i < 3 ? 60 : 560, top: 34 + (i % 3) * 108, ...yaz(54, b ? M.text : M.mor600), whiteSpace: "nowrap" }}>
+              <N ad={a[0]} t={a[1]} boy={54} /> = {b ? <N ad={b[0]} t={b[1]} boy={54} /> : "?"}
+            </div>
+          ))}
+        </Kart>
+      </>
+    ),
+    ({ yer }) => (
+      <>
+        <Ust etiket="ŞİMDİ SEN DENE" />
+        <Baslik top={400} size={112}>
+          <N ad="Fa" t="d" boy={112} /> ile hangi nota
+          <br />
+          aynı tuşta?
+        </Baslik>
+        <Klavye y={860} h={420} vurgu={{ Fa: { renk: "#C4B5FD" }, "Fa+": { renk: M.amber, yazi: <><N ad="Fa" t="d" boy={42} /> = ?</> } }} />
+        <Yer top={1340} h={240} yazi="TEST ÇIKARTMASI: Sol♭ / Mi / Sol (doğru: Sol♭)" goster={yer} />
+        <Satir top={1640} size={40}>
+          Cevap bir sonraki karede.
+        </Satir>
+      </>
+    ),
+    ({ yer }) => (
+      <>
+        <Ust etiket="CEVAP" />
+        <Baslik top={400} size={130}>
+          Cevap: <span style={{ color: M.amberYazi }}><N ad="Sol" t="b" boy={130} />.</span>
+        </Baslik>
+        <Klavye y={740} h={380} vurgu={{ Fa: { renk: "#C4B5FD" }, Sol: { renk: "#C4B5FD" }, "Fa+": { renk: M.amber, yazi: <><N ad="Fa" t="d" boy={42} /> = <N ad="Sol" t="b" boy={42} /></> } }} />
+        <Satir top={1170} size={44}>
+          Fa'yı yarım ses yükseltince de, Sol'ü yarım ses alçaltınca da aynı siyah tuşa basarsın.
+        </Satir>
+        <Satir top={1380} size={38}>
+          Bu kart Solfado'da, Öğren bölümünde.
+        </Satir>
+        <Magaza y={1470} takip={false} />
+        <Yer top={1630} h={120} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
       </>
     ),
   ],

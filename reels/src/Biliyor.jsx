@@ -18,7 +18,7 @@ const Isaret = ({ t, boy, renk = "currentColor" }) => {
   )
 }
 /** Nota adı ve işareti: <N ad="Mi" t="d" boy={…} /> → Mi♯ */
-const N = ({ ad, t, boy }) => (
+export const N = ({ ad, t, boy }) => (
   <span style={{ whiteSpace: "nowrap" }}>
     {ad}
     {t && <Isaret t={t} boy={boy} />}
