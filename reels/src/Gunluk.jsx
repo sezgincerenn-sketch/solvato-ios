@@ -787,7 +787,7 @@ const SERI = {
         <Satir top={620} size={42}>
           Diyez notayı yarım ses yükseltir, bemol yarım ses alçaltır. İkisi aynı siyah tuşta buluşur.
         </Satir>
-        <Klavye y={900} h={360} vurgu={{ "Do+": { renk: M.amber }, "Re+": { renk: M.amber }, "Fa+": { renk: M.amber }, "Sol+": { renk: M.amber }, "La+": { renk: M.amber } }} />
+        <Klavye y={880} h={400} vurgu={Object.fromEntries([["Do", "Re"], ["Re", "Mi"], ["Fa", "Sol"], ["Sol", "La"], ["La", "Si"]].map(([d, b]) => [d + "+", { renk: M.amber, adlar: [<N key="d" ad={d} t="d" boy={28} />, <N key="b" ad={b} t="b" boy={28} />], boy: 28 }]))} />
         <Kart top={1300} h={400}>
           {[
             [["Do", "d"], ["Re", "b"]],

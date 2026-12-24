@@ -25,7 +25,8 @@ export const N = ({ ad, t, boy }) => (
   </span>
 )
 
-/** Bir oktavlık klavye (Do'dan Do'ya, 8 beyaz tuş). `vurgu`: tuş adı → { renk, yazi } ; siyahlar "Do+" gibi */
+/** Bir oktavlık klavye (Do'dan Do'ya, 8 beyaz tuş). `vurgu`: tuş adı → { renk, yazi, adlar } ; siyahlar "Do+" gibi;
+ *  `adlar` siyah tuşun içine alt alta yazılır (Do♯ / Re♭) */
 const BEYAZ = ["Do", "Re", "Mi", "Fa", "Sol", "La", "Si", "Do'"]
 const SIYAH = [["Do+", 0], ["Re+", 1], ["Fa+", 3], ["Sol+", 4], ["La+", 5]]
 export const Klavye = ({ x = 70, y, w = 940, h = 440, vurgu = {}, adlar = true }) => {
@@ -43,7 +44,11 @@ export const Klavye = ({ x = 70, y, w = 940, h = 440, vurgu = {}, adlar = true }
       })}
       {SIYAH.map(([ad, i]) => {
         const v = vurgu[ad]
-        return <div key={ad} style={{ position: "absolute", left: (i + 1) * bw - sw / 2 - 3, top: 0, width: sw, height: sh, borderRadius: "0 0 16px 16px", background: v ? v.renk : "#0F172A", boxShadow: v ? `0 0 0 4px ${v.renk}` : "none" }} />
+        return (
+          <div key={ad} style={{ position: "absolute", left: (i + 1) * bw - sw / 2 - 3, top: 0, width: sw, height: sh, borderRadius: "0 0 16px 16px", background: v ? v.renk : "#0F172A", boxShadow: v ? `0 0 0 4px ${v.renk}` : "none", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-end", paddingBottom: 16, gap: 2 }}>
+            {v?.adlar?.map((a, k) => <div key={k} style={{ ...yaz(v.boy ?? 24, "#0F172A", { letterSpacing: "-0.03em", lineHeight: 1.1 }) }}>{a}</div>)}
+          </div>
+        )
       })}
       {/* Mi–Fa ve Si–Do arasında siyah tuş yok: istenirse işaretlenir */}
       {Object.entries(vurgu)
