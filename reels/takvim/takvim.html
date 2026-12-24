@@ -201,7 +201,7 @@ const GUNAD = ["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"]
 const AY = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"]
 const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")
 // Günde tek Story: uygulamayı anlatan Story'lerle (öne çıkanlar) mini ders, anket, soru, Ritmi Tut ve soru kutusu sırayla
-const MI = i => { const [a,alt,kc,s] = MINI[i]; return {etk:"Mini ders + test", grup:7, ad:a+": "+alt, det:"1–2 karede konu, sonra \"Şimdi sen dene: "+s+"\" (test çıkartması), cevap sonraki karede.", kanca:kc, yon:"\"Bu kart Solfado'da Öğren bölümünde.\""} }
+const MI = i => { const [a,alt,kc,s] = MINI[i]; return {etk:"Kolay hatırla", grup:7, ad:a+": "+alt, det:"Testsiz: 1. karede bilgi kartı, bütün cevaplarıyla; 2. karede dersin uygulamadaki gerçek ekranı ve App Store bağlantısı.", kanca:kc, yon:"\"Bu kart Solfado'da Öğren bölümünde.\""} }
 const AN = i => ({etk:"Anket", ad:ANKET[i], det:"İkinci karede kısa bilgi; sonuç bir sonraki içeriğin konusunu belirler.", yon:"\"İkisini de Solfado'da çalış.\""})
 const TE = i => { const [c,s] = TEST[i]; return {etk:"Test", ad:c+": "+s, det:"3 şık, cevap sonraki karede.", yon:"\"Her gün yeni sorular Solfado'da.\""} }
 const RI = i => ({etk:"Ritmi Tut", ad:RITIM[i], det:"Oyunun kısa ekran kaydı ve kaydırma çubuğu (\"Kaç vuruş tutarsın?\"); \"Arkadaşını etiketle\".", yon:"\"Ritmi Tut, Solfado'da.\""})
@@ -213,7 +213,7 @@ const OGR = OGRETICI.map(([g,a,t],i) => ({id:"ogr-"+(i+1), tur:"story", grup:g, 
 // Story'leri izleyen 100'ü geçince döner (Ceren, 14 Aralık).
 const LISTE = {id:"liste", tur:"story", ad:"Şimdi App Store'da: liste Story'si", det:"Hazır. App Store bağlantı çıkartmasıyla."}
 const ILK = [OGR[0], LISTE, ETK[0], OGR[1], ETK[1], OGR[2], ETK[2], OGR[3]]
-const MIN = ETK.filter(e => e.etk === "Mini ders + test").slice(1)
+const MIN = ETK.filter(e => e.etk === "Kolay hatırla").slice(1)
 const KUYRUK = []
 for (let i = 4, m = 0; i < OGR.length || m < MIN.length; ) {
   if (OGR[i]) KUYRUK.push(OGR[i++])

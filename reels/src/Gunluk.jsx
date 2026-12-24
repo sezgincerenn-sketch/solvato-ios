@@ -775,8 +775,8 @@ const SERI = {
       </>
     ),
   ],
-  /** 24 Aralık, mini ders (Öğren › Diyez ve bemol) + test. Uygulamadaki kural: "Her siyah tuşun iki adı vardır (aynı
-   *  ses)." Soru: Fa♯ ile hangi nota aynı tuşta? Cevap Sol♭, üçüncü karede; o kare beş eşleşmenin tamamını gösterir (öne çıkanda tek kare yeter, Ceren 24 Aralık) */
+  /** 24 Aralık, Kolay hatırla (Öğren › Diyez ve bemol), testsiz (Ceren, 24 Aralık): bilgi kartı tek karede, ikinci kare
+   *  dersin gerçek ekranı. Kural uygulamadan: "Her siyah tuşun iki adı vardır (aynı ses)." */
   diyez: [
     () => (
       <>
@@ -787,48 +787,8 @@ const SERI = {
         <Satir top={620} size={42}>
           Diyez notayı yarım ses yükseltir, bemol yarım ses alçaltır. İkisi aynı siyah tuşta buluşur.
         </Satir>
-        <Klavye y={840} h={380} vurgu={{ "Do+": { renk: M.amber }, "Re+": { renk: M.amber }, "Fa+": { renk: M.mor400 }, "Sol+": { renk: M.amber }, "La+": { renk: M.amber } }} />
-        <Kart top={1270} h={380}>
-          {[
-            [["Do", "d"], ["Re", "b"]],
-            [["Re", "d"], ["Mi", "b"]],
-            [["Fa", "d"], null],
-            [["Sol", "d"], ["La", "b"]],
-            [["La", "d"], ["Si", "b"]],
-          ].map(([a, b], i) => (
-            <div key={i} style={{ position: "absolute", left: i < 3 ? 60 : 560, top: 34 + (i % 3) * 108, ...yaz(54, b ? M.text : M.mor600), whiteSpace: "nowrap" }}>
-              <N ad={a[0]} t={a[1]} boy={54} /> = {b ? <N ad={b[0]} t={b[1]} boy={54} /> : "?"}
-            </div>
-          ))}
-        </Kart>
-      </>
-    ),
-    ({ yer }) => (
-      <>
-        <Ust etiket="ŞİMDİ SEN DENE" />
-        <Baslik top={400} size={112}>
-          <N ad="Fa" t="d" boy={112} /> ile hangi nota
-          <br />
-          aynı tuşta?
-        </Baslik>
-        <Klavye y={860} h={420} vurgu={{ Fa: { renk: "#C4B5FD" }, "Fa+": { renk: M.amber, yazi: <><N ad="Fa" t="d" boy={42} /> = ?</> } }} />
-        <Yer top={1340} h={240} yazi="TEST ÇIKARTMASI: Sol♭ / Mi / Sol (doğru: Sol♭)" goster={yer} />
-        <Satir top={1640} size={40}>
-          Cevap bir sonraki karede.
-        </Satir>
-      </>
-    ),
-    ({ yer }) => (
-      <>
-        <Ust etiket="CEVAP" />
-        <Baslik top={400} size={130}>
-          Cevap: <span style={{ color: M.amberYazi }}><N ad="Sol" t="b" boy={130} />.</span>
-        </Baslik>
-        <Satir top={600} size={44}>
-          Fa'yı yarım ses yükseltince de, Sol'ü yarım ses alçaltınca da aynı siyah tuşa basarsın.
-        </Satir>
-        <Kart top={800} h={500}>
-          <div style={{ position: "absolute", left: 50, top: 36, ...mono(26) }}>BEŞ SİYAH TUŞ, İKİŞER AD</div>
+        <Klavye y={900} h={360} vurgu={{ "Do+": { renk: M.amber }, "Re+": { renk: M.amber }, "Fa+": { renk: M.amber }, "Sol+": { renk: M.amber }, "La+": { renk: M.amber } }} />
+        <Kart top={1300} h={400}>
           {[
             [["Do", "d"], ["Re", "b"]],
             [["Re", "d"], ["Mi", "b"]],
@@ -836,16 +796,27 @@ const SERI = {
             [["Sol", "d"], ["La", "b"]],
             [["La", "d"], ["Si", "b"]],
           ].map(([a, b], i) => (
-            <div key={i} style={{ position: "absolute", left: i < 3 ? 40 : 530, top: 100 + (i % 3) * 124, padding: "10px 22px", borderRadius: 24, background: i === 2 ? "rgba(245,158,11,.22)" : "transparent", ...yaz(54), whiteSpace: "nowrap" }}>
+            <div key={i} style={{ position: "absolute", left: i < 3 ? 60 : 550, top: 40 + (i % 3) * 112, ...yaz(54), whiteSpace: "nowrap" }}>
               <N ad={a[0]} t={a[1]} boy={54} /> = <N ad={b[0]} t={b[1]} boy={54} />
             </div>
           ))}
         </Kart>
-        <Satir top={1350} size={38}>
-          Bu kart Solfado'da, Öğren bölümünde.
+      </>
+    ),
+    ({ yer }) => (
+      <>
+        <Ust etiket="KOLAY HATIRLA" />
+        <Baslik top={380} size={104}>
+          Dokun,
+          <br />
+          <span style={{ color: M.mor400 }}>dinle, gör.</span>
+        </Baslik>
+        <Satir top={640} size={44}>
+          Öğren bölümündeki Diyez ve bemol dersinde bir siyah tuşa basınca notayı portede görür, sesini duyarsın.
         </Satir>
-        <Magaza y={1440} takip={false} />
-        <Yer top={1610} h={120} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
+        <Telefon ekran="ders-diyez" w={430} x={50} y={880} don={-3} />
+        <Magaza x={555} y={1080} takip={false} />
+        {yer && <div style={{ position: "absolute", left: 555, right: 60, top: 1280, height: 220, borderRadius: 32, border: `5px dashed ${M.mor400}`, display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", padding: 20, ...mono(26) }}>BAĞLANTI ÇIKARTMASI</div>}
       </>
     ),
   ],
