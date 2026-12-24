@@ -18,6 +18,7 @@ import { Piyano, PIYANO_KARE } from "./Piyano.jsx"
 import { Kaydet, KAYDET_KARE } from "./Kaydet.jsx"
 import { BildinReels, BildinKapak, BILDIN_SURE } from "./Bildin.jsx"
 import { KulakReels, KulakKapak, KULAK_SURE } from "./BildinKulak.jsx"
+import { AkorReels, AkorKapak, AKOR_SURE } from "./BildinAkor.jsx"
 import { EkranReels, EkranKapak, EKRAN_SURE } from "./Ekran.jsx"
 import { SimdiKaydir, SimdiHikaye, SimdiCoskuHikaye, SimdiReels, SIMDI_KARE, SIMDI_SURE } from "./Simdi.jsx"
 
@@ -44,6 +45,8 @@ const Root = () => (
     <Still id="BildinKapak" component={BildinKapak} width={1080} height={1920} />
     <Composition id="KulakReels" component={KulakReels} durationInFrames={KULAK_SURE} fps={30} width={1080} height={1920} />
     <Still id="KulakKapak" component={KulakKapak} width={1080} height={1920} />
+    <Composition id="AkorReels" component={AkorReels} durationInFrames={AKOR_SURE} fps={30} width={1080} height={1920} />
+    <Still id="AkorKapak" component={AkorKapak} width={1080} height={1920} />
     <Composition id="EkranReels" component={EkranReels} durationInFrames={EKRAN_SURE} fps={30} width={1080} height={1920} />
     <Still id="EkranKapak" component={EkranKapak} width={1080} height={1920} />
     <Still id="SimdiHikaye" component={SimdiHikaye} width={1080} height={1920} />
