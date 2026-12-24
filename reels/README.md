@@ -53,6 +53,8 @@ kaydedilir, kurgu burada (Linux) yapılır.
 - **Story (14 Aralık, Ceren):** takipçi az, Story'yi 10 kişi kadar izliyor. 15 Aralık'tan itibaren yalnız öne çıkanlara
   girecek Story'ler (öğretici konular, Kolay hatırla mini dersleri), haftada 4 (Sal, Per, Cmt, Paz). Anket, test,
   Ritmi Tut ve soru kutusu Story'leri izleyen düzenli olarak 100'ü geçince döner; hazırlananlar `cikti/gunluk/bekleyen/`.
+- **Kolay hatırla cevap karesi (24 Aralık, Ceren):** mini derste soru boş bırakılabilir ("?"), ama cevap karesi
+  konunun tüm cevaplarını tek karede gösterir; öne çıkanda o kare tek başına başvuru kartı olur.
 - **Tam cümle (15 Aralık, Ceren):** karelerdeki ve açıklamalardaki metinler yüklemi olan, anlamlı cümleler. "Solfado'da
   her gün birkaç dakika: nota, ritim, kulak." gibi yarım bırakılmış, iki noktayla sıralanmış kesik cümle yok. Yalnız
   başlık ve küçük etiketler kısa olabilir.

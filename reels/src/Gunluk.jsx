@@ -776,7 +776,7 @@ const SERI = {
     ),
   ],
   /** 24 Aralık, mini ders (Öğren › Diyez ve bemol) + test. Uygulamadaki kural: "Her siyah tuşun iki adı vardır (aynı
-   *  ses)." Soru: Fa♯ ile hangi nota aynı tuşta? Cevap Sol♭, üçüncü karede (birinci karede Fa♯ satırı boş kalır) */
+   *  ses)." Soru: Fa♯ ile hangi nota aynı tuşta? Cevap Sol♭, üçüncü karede; o kare beş eşleşmenin tamamını gösterir (öne çıkanda tek kare yeter, Ceren 24 Aralık) */
   diyez: [
     () => (
       <>
@@ -824,15 +824,28 @@ const SERI = {
         <Baslik top={400} size={130}>
           Cevap: <span style={{ color: M.amberYazi }}><N ad="Sol" t="b" boy={130} />.</span>
         </Baslik>
-        <Klavye y={740} h={380} vurgu={{ Fa: { renk: "#C4B5FD" }, Sol: { renk: "#C4B5FD" }, "Fa+": { renk: M.amber, yazi: <><N ad="Fa" t="d" boy={42} /> = <N ad="Sol" t="b" boy={42} /></> } }} />
-        <Satir top={1170} size={44}>
+        <Satir top={600} size={44}>
           Fa'yı yarım ses yükseltince de, Sol'ü yarım ses alçaltınca da aynı siyah tuşa basarsın.
         </Satir>
-        <Satir top={1380} size={38}>
+        <Kart top={800} h={500}>
+          <div style={{ position: "absolute", left: 50, top: 36, ...mono(26) }}>BEŞ SİYAH TUŞ, İKİŞER AD</div>
+          {[
+            [["Do", "d"], ["Re", "b"]],
+            [["Re", "d"], ["Mi", "b"]],
+            [["Fa", "d"], ["Sol", "b"]],
+            [["Sol", "d"], ["La", "b"]],
+            [["La", "d"], ["Si", "b"]],
+          ].map(([a, b], i) => (
+            <div key={i} style={{ position: "absolute", left: i < 3 ? 40 : 530, top: 100 + (i % 3) * 124, padding: "10px 22px", borderRadius: 24, background: i === 2 ? "rgba(245,158,11,.22)" : "transparent", ...yaz(54), whiteSpace: "nowrap" }}>
+              <N ad={a[0]} t={a[1]} boy={54} /> = <N ad={b[0]} t={b[1]} boy={54} />
+            </div>
+          ))}
+        </Kart>
+        <Satir top={1350} size={38}>
           Bu kart Solfado'da, Öğren bölümünde.
         </Satir>
-        <Magaza y={1470} takip={false} />
-        <Yer top={1630} h={120} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
+        <Magaza y={1440} takip={false} />
+        <Yer top={1610} h={120} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
       </>
     ),
   ],
