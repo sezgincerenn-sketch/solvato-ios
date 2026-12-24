@@ -99,16 +99,22 @@ bölümü, "Çıkış yap", "Hesabı sil", profildeki ad, bütün ders, oyun ve 
   sıra numarası ya da cihazı ayırt eden bir alan olmaz; zaman yalnız **gün**.
 - Sayımlar cihazda hesaplanır, bir kez gider:
   - `active_day` (günde bir kez), `active_week` (takvim haftasında bir kez), `install` (ilk açılışta bir kez).
-  - `return` (kurulumdan 7. ve 30. gün içinde ilk açılışta bir kez; alanlar: `day: 7|30`, `cohortWeek`). Kurulum tarihi
-    yalnız cihazda.
-  - Bugünkü olaylar (`open`, tanıtım adımları ve sonu, tur sonu/çıkışı, ders açma, çalışma süresi, öğretmen kodu,
-    hatırlatma, hesap olayları) kimliksiz ve gün hassasiyetinde. `open`'daki XP 5 basamağa yuvarlanır (0, 1–499,
-    500–1999, 2000–4999, 5000+).
+  - `return`: kurulumdan tam 1, 7 ve 30 gün sonraki günde açılırsa, her biri bir kez (panelin bugünkü tanımı; alanlar:
+    `day: 1|7|30`, `cohortWeek`). Kurulum tarihi yalnız cihazda.
+  - `first`: cihazda ilk kez olunca bir kez; alan `what: round_started|round_finished|account|teacher_code|reminder`.
+    Hunideki "Sonrası" sayıları bundan gelir.
+  - `week_profile`: takvim haftasında bir kez, haftanın ilk açılışında. Ünvan, uygulama sürümü, işletim sistemi sürümü,
+    tema, büyük yazı, VoiceOver/TalkBack, dil **ayrı ayrı** sayımlar olarak gider (tek kayıtta birleşmez; birleşimi az
+    kullanıcıda bir cihazı ayırt edebilir). Ünvan ve "Cihaz ve sürüm" tabloları bundan okunur.
+  - Yeni sürüme güncellenen eski kurulumlar `install`, `return` ve daha önce yaptıkları için `first` göndermez.
+  - Bugünkü olaylar (tanıtım adımları ve sonu, tur sonu/çıkışı, ders açma, çalışma süresi, öğretmen kodu,
+    hatırlatma, hesap olayları) kimliksiz ve gün hassasiyetinde. `open` kalkar (yerine
+    `active_day` ve `week_profile`); XP gönderilmez, yalnız ünvan.
 - Sunucu: IP yalnız Cloudflare'in istek sınırı sayacında, saklanmaz ve günlüğe yazılmaz (bugünkü gibi). Kimlik
   olmadığından istek sınırı cihaz başına değil IP başına (sayaç saklanmaz).
 - Panel: günlük/haftalık aktif = `active_day`/`active_week` sayısı; kurulum = `install`; geri gelme = `return` /
   o haftanın `install`; ortalama çalışma süresi = toplam / günlük aktif. Tanıtım hunisi, konu, ders, yanlış nota
-  tabloları olay sayısıyla. **Gider:** tek cihazın yolculuğu (ör. tanıtımı bitirip ilk turu oynayanlar), seviye
+  tabloları olay sayısıyla. Ünvan ve cihaz dağılımı haftalık. **Gider:** tek cihazın yolculuğu, konu başına farklı cihaz sayısı, seviye
   dağılımında "son seviye" (yerine tanıtım sonundaki seviye sayımı).
 - `scripts/aylik-durum.py` ve büyüme panosu yeni tablolardan okur; geçmiş aylar için eski rakamlar panoda kalır.
 
@@ -162,7 +168,7 @@ bölümü, "Çıkış yap", "Hesabı sil", profildeki ad, bütün ders, oyun ve 
 - [ ] Hesabı sil: Drive dosyası / iCloud kaydı siliniyor, Google izni geri alınıyor, cihaz Misafir'e dönüyor.
 - [ ] Geçiş: eski sunucu hesabıyla güncellenen uygulama ilerlemeyi kaybetmeden buluta taşıyor ve sunucudaki hesap
       siliniyor (sunucuda `users` satırı yok).
-- [ ] Kullanım olaylarında kimlik yok, zaman gün; `active_day` günde bir, `install` bir, `return` 7/30. günde bir kez
+- [ ] Kullanım olaylarında kimlik yok, zaman gün; `active_day` günde bir, `install` bir, `return` 1/7/30. günde bir kez, `first` her tür için bir kez, `week_profile` haftada bir
       gidiyor (çekirdek testleri). Panel bu sayılardan aynı başlıkları gösteriyor.
 - [ ] Eski sürümün (2045) olayları ve mesajları sunucuya kaydedilmiyor (sunucu testi).
 - [ ] Bize yaz e-posta uygulamasını hazır alıcı/konu/sürüm satırıyla açıyor; e-posta uygulaması yoksa adres ve
