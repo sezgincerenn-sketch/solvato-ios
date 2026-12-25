@@ -829,7 +829,7 @@ const SERI = {
   ],
   /** 26 Aralık, öğretici (öne çıkan: İlerleme): İlerleme ekranı nasıl okunur? Başlıklar ProgressContent'ten (Bu hafta /
    *  Bu ay / Tümü, Doğruluk, Süre · Tur · Soru, Serin, Konular ve "Çalış"). Kesitler uygulamanın ekran görüntüsünden;
-   *  zorlandığın notalar ve son turlar ertesi günün Story'si (ogr-10) */
+   *  Ceren'in isteğiyle (26 Aralık) konular, zorlandığın notalar ve son turlar da burada (ogr-10 bununla birleşti) */
   ilerleme: [
     () => (
       <>
@@ -873,20 +873,48 @@ const SERI = {
         <Kesit ekran="ilerleme-seri" top={940} />
       </>
     ),
+    () => (
+      <>
+        <Ust etiket="İLERLEME · 1" />
+        <Baslik top={380} size={104}>
+          Bütün konular
+          <br />
+          <span style={{ color: M.mor400 }}>tek listede.</span>
+        </Baslik>
+        <Satir top={640} size={44}>
+          Her konunun doğruluğu ayrı yazar; Sol ve Fa anahtarında ek çizgilerdeki notalar da gösterilir. Çalış düğmesine dokunursan o konuda yeni bir tur başlar.
+        </Satir>
+        <Kesit ekran="ilerleme-konular" top={1000} />
+      </>
+    ),
+    () => (
+      <>
+        <Ust etiket="İLERLEME · 1" />
+        <Baslik top={380} size={104}>
+          Zorlandığın
+          <br />
+          <span style={{ color: M.mor400 }}>notalar.</span>
+        </Baslik>
+        <Satir top={640} size={44}>
+          En çok yanıldığın notalar portede, doğruluk oranıyla görünür. Bu notaları çalış düğmesi yalnız onlardan bir tur hazırlar.
+        </Satir>
+        <Kesit ekran="ilerleme-zor" top={920} x={120} w={840} />
+      </>
+    ),
     ({ yer }) => (
       <>
         <Ust etiket="İLERLEME · 1" />
-        <Baslik top={400} size={112}>
-          Zayıf konunu
+        <Baslik top={380} size={104}>
+          Son turlarını
           <br />
-          <span style={{ color: M.mor400 }}>çalış.</span>
+          <span style={{ color: M.mor400 }}>tekrar çöz.</span>
         </Baslik>
-        <Satir top={680} size={44}>
-          Konular listesinde her konunun doğruluğu yazar. Çalış düğmesine dokunursan o konuda yeni bir tur başlar.
+        <Satir top={640} size={44}>
+          Son turlar listesinde puanını ve süreni görürsün. Bir tura dokunursan aynı konuda yeni bir tur başlar.
         </Satir>
-        <Solfie x={360} y={880} boy={340} />
-        <Magaza y={1290} takip={false} />
-        <Yer top={1470} h={150} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
+        <Kesit ekran="ilerleme-turlar" top={900} x={120} w={840} />
+        <Magaza y={1440} takip={false} />
+        <Yer top={1610} h={120} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
       </>
     ),
   ],
