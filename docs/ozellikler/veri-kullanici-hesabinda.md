@@ -109,12 +109,12 @@ bölümü, "Çıkış yap", "Hesabı sil", profildeki ad, bütün ders, oyun ve 
   - Yeni sürüme güncellenen eski kurulumlar `install`, `return` ve daha önce yaptıkları için `first` göndermez.
   - Bugünkü olaylar (tanıtım adımları ve sonu, tur sonu/çıkışı, ders açma, çalışma süresi, öğretmen kodu,
     hatırlatma, hesap olayları) kimliksiz ve gün hassasiyetinde. `open` kalkar (yerine
-    `active_day` ve `week_profile`); XP gönderilmez, yalnız ünvan.
+    `active_day` ve `week_profile`); XP gönderilmez, yalnız ünvan ve son ünvana yaklaşıp yaklaşmadığı (evet/hayır, eşik panelin bugünkü `NEAR_XP`'si; telefonda hesaplanır, `week_profile` içinde ayrı sayım).
 - Sunucu: IP yalnız Cloudflare'in istek sınırı sayacında, saklanmaz ve günlüğe yazılmaz (bugünkü gibi). Kimlik
   olmadığından istek sınırı cihaz başına değil IP başına (sayaç saklanmaz).
 - Panel: günlük/haftalık aktif = `active_day`/`active_week` sayısı; kurulum = `install`; geri gelme = `return` /
   o haftanın `install`; ortalama çalışma süresi = toplam / günlük aktif. Tanıtım hunisi, konu, ders, yanlış nota
-  tabloları olay sayısıyla. Ünvan ve cihaz dağılımı haftalık. **Gider:** tek cihazın yolculuğu, konu başına farklı cihaz sayısı, seviye
+  tabloları olay sayısıyla. Ünvan ve cihaz dağılımı haftalık: seçilen aralığın **son tam haftası** gösterilir, haftalar toplanmaz (aynı cihaz her hafta yeniden sayılırdı). **Gider:** tek cihazın yolculuğu, konu başına farklı cihaz sayısı, seviye
   dağılımında "son seviye" (yerine tanıtım sonundaki seviye sayımı).
 - `scripts/aylik-durum.py` ve büyüme panosu yeni tablolardan okur; geçmiş aylar için eski rakamlar panoda kalır.
 
@@ -124,8 +124,17 @@ bölümü, "Çıkış yap", "Hesabı sil", profildeki ad, bütün ders, oyun ve 
   (oradaki varsa `Sync.merge`), sonra sunucudaki hesabı siler (`DELETE /account`). Google kullanıcısı Drive iznini
   vermek için bir kez Google penceresini görür: "Solfado artık ilerlemeni kendi Google hesabında saklıyor. Devam etmek
   için izin ver."; Apple kullanıcısı bir şey görmez. İzin verilmezse ilerleme cihazda kalır, kullanıcı Misafir olur.
+- **Önce yaz, sonra sil:** sunucudaki hesap ancak Drive'a yazılan belge geri okunup doğrulanınca silinir. iCloud'da
+  yükleme doğrulanamaz: iCloud kapalıysa sunucudaki hesap silinmez, 60 günün sonunda silinir. Yarıda kalan geçiş
+  sonraki açılışta yeniden denenir.
+- **İkinci cihaz:** ilk cihaz geçince sunucudaki hesap gider, öteki cihazın oturumu 401 alır. Eski sürümde cihaz bugünkü
+  gibi Misafir'e döner, ilerleme telefonda kalır (`endSession(wipe: false, keepSync: true)`). Yeni sürümde 401 geçişi
+  durdurmaz: telefondaki ilerleme saklanan eşitleme kaydıyla (cihaz kimliği, taban) buluttaki belgeyle birleşir. "Dosya
+  varsa Misafir ilerlemesi silinir" kuralı, saklanan eşitleme kaydı olan cihazda **uygulanmaz** (bugünkü `begin` gibi).
+- **60 günden sonra güncelleyen:** sunucuda hesap yoktur; telefondaki ilerleme aynı adımla Drive'a/iCloud'a yazılır.
+  Yalnız sunucuda kalmış ilerleme (telefon değişmiş, uygulama silinmiş) geri gelmez.
 - Sunucu, yeni sürüm yayınlanınca: `POST /auth/*` ve `POST /account` yeni hesap açmaz (eski sürüme "bağlanamadı"
-  döner); `PUT /sync` kaydetmez; `GET /sync` ve `DELETE /account` geçiş için 60 gün çalışır. `POST /v1/events`
+  döner); `PUT /sync` kaydetmez ve **hata döner** (başarı dönerse eski sürüm değişikliği gönderilmiş sayar, ilerleme kaybolur); `GET /sync` ve `DELETE /account` geçiş için 60 gün çalışır. `POST /v1/events`
   (eski sürümün kimlikli olayları) kaydetmeden 204 döner. `POST /v1/messages` kaydetmeden döner.
 - Hemen silinir: eski kullanım tabloları (`an_devices`, `an_events`, `an_days`), `messages` (Ceren son mesajları
   okuduktan sonra). 60 gün sonra: `users`, `identities`, `sessions`, `docs` tabloları ve hesap yolları silinir.
@@ -168,6 +177,8 @@ bölümü, "Çıkış yap", "Hesabı sil", profildeki ad, bütün ders, oyun ve 
 - [ ] Hesabı sil: Drive dosyası / iCloud kaydı siliniyor, Google izni geri alınıyor, cihaz Misafir'e dönüyor.
 - [ ] Geçiş: eski sunucu hesabıyla güncellenen uygulama ilerlemeyi kaybetmeden buluta taşıyor ve sunucudaki hesap
       siliniyor (sunucuda `users` satırı yok).
+- [ ] Geçiş sınırları (test): bulut yazımı başarısızsa sunucudaki hesap silinmiyor; ikinci cihazın gönderilmemiş turları
+      kaybolmuyor ve iki kez sayılmıyor; 60 günden sonra güncelleyenin telefondaki ilerlemesi buluta yazılıyor.
 - [ ] Kullanım olaylarında kimlik yok, zaman gün; `active_day` günde bir, `install` bir, `return` 1/7/30. günde bir kez, `first` her tür için bir kez, `week_profile` haftada bir
       gidiyor (çekirdek testleri). Panel bu sayılardan aynı başlıkları gösteriyor.
 - [ ] Eski sürümün (2045) olayları ve mesajları sunucuya kaydedilmiyor (sunucu testi).
