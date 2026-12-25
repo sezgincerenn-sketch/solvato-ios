@@ -63,12 +63,9 @@ const Porte = ({ x, y, w = 940, sp = 44, anahtar, adlar = false }) => {
 /** Beyaz, yuvarlak köşeli kart */
 const Kart = ({ top, h, children }) => <div style={{ position: "absolute", left: 50, right: 50, top, height: h, borderRadius: 48, background: M.hap, boxShadow: "0 30px 70px rgba(46,16,101,.12), 0 0 0 2px rgba(124,58,237,.14)" }}>{children}</div>
 const Cumle = ({ children }) => <div style={{ position: "absolute", left: 52, right: 40, top: 108, ...govde(34, M.mor600) }}>{children}</div>
-/** Uygulama ekranından büyütülmüş kesit (public/lansman/<ekran>.jpg), yuvarlak köşeli ve gölgeli */
-const Kesit = ({ ekran, top, x = 60, w = 960 }) => (
-  <div style={{ position: "absolute", left: x, top, width: w, borderRadius: 48, overflow: "hidden", background: "#F6F7F9", boxShadow: "0 30px 70px rgba(46,16,101,.16), 0 0 0 2px rgba(124,58,237,.14)" }}>
-    <Img src={staticFile(`lansman/${ekran}.jpg`)} style={{ width: "100%", display: "block" }} />
-  </div>
-)
+/** Uygulama ekranından büyütülmüş kesit (public/lansman/<ekran>.png, kartın dışı şeffaf); çerçeve eklenmez, uygulamanın
+ *  kendi kartı görünür (Ceren, 26 Aralık) */
+const Kesit = ({ ekran, top, x = 60, w = 960 }) => <Img src={staticFile(`lansman/${ekran}.png`)} style={{ position: "absolute", left: x, top, width: w, display: "block" }} />
 const KartAd = ({ children }) => <div style={{ position: "absolute", left: 50, top: 40, ...yaz(52, M.text, { letterSpacing: "-0.02em" }) }}>{children}</div>
 
 // MARK: Story kareleri
