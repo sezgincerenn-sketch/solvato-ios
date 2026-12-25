@@ -3,6 +3,7 @@
 // Kolay hatırla cümleleri uygulamanın Öğren kartlarından birebir. Kesik çizgili kutular Instagram çıkartmalarının yeri
 // (storyboard'da görünür, son çıktıda `yer: false`). 6 Aralık; 10–12 Aralık Story'leri 10 Aralık.
 import React from "react"
+import { Img, staticFile } from "remotion"
 import { M, yaz, mono, govde, Kabuk, Solfie, Telefon, Yer } from "./Lansman.jsx"
 import { Magaza } from "./Ozet.jsx"
 import { Glif } from "./Hafta.jsx"
@@ -62,6 +63,12 @@ const Porte = ({ x, y, w = 940, sp = 44, anahtar, adlar = false }) => {
 /** Beyaz, yuvarlak köşeli kart */
 const Kart = ({ top, h, children }) => <div style={{ position: "absolute", left: 50, right: 50, top, height: h, borderRadius: 48, background: M.hap, boxShadow: "0 30px 70px rgba(46,16,101,.12), 0 0 0 2px rgba(124,58,237,.14)" }}>{children}</div>
 const Cumle = ({ children }) => <div style={{ position: "absolute", left: 52, right: 40, top: 108, ...govde(34, M.mor600) }}>{children}</div>
+/** Uygulama ekranından büyütülmüş kesit (public/lansman/<ekran>.jpg), yuvarlak köşeli ve gölgeli */
+const Kesit = ({ ekran, top, x = 60, w = 960 }) => (
+  <div style={{ position: "absolute", left: x, top, width: w, borderRadius: 48, overflow: "hidden", background: "#F6F7F9", boxShadow: "0 30px 70px rgba(46,16,101,.16), 0 0 0 2px rgba(124,58,237,.14)" }}>
+    <Img src={staticFile(`lansman/${ekran}.jpg`)} style={{ width: "100%", display: "block" }} />
+  </div>
+)
 const KartAd = ({ children }) => <div style={{ position: "absolute", left: 50, top: 40, ...yaz(52, M.text, { letterSpacing: "-0.02em" }) }}>{children}</div>
 
 // MARK: Story kareleri
@@ -817,6 +824,69 @@ const SERI = {
         <Telefon ekran="ders-diyez" w={430} x={50} y={880} don={-3} />
         <Magaza x={555} y={1080} takip={false} />
         {yer && <div style={{ position: "absolute", left: 555, right: 60, top: 1280, height: 220, borderRadius: 32, border: `5px dashed ${M.mor400}`, display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", padding: 20, ...mono(26) }}>BAĞLANTI ÇIKARTMASI</div>}
+      </>
+    ),
+  ],
+  /** 26 Aralık, öğretici (öne çıkan: İlerleme): İlerleme ekranı nasıl okunur? Başlıklar ProgressContent'ten (Bu hafta /
+   *  Bu ay / Tümü, Doğruluk, Süre · Tur · Soru, Serin, Konular ve "Çalış"). Kesitler uygulamanın ekran görüntüsünden;
+   *  zorlandığın notalar ve son turlar ertesi günün Story'si (ogr-10) */
+  ilerleme: [
+    () => (
+      <>
+        <Ust etiket="İLERLEME · 1" />
+        <Baslik top={380} size={104}>
+          İlerleme ekranı
+          <br />
+          <span style={{ color: M.mor400 }}>nasıl okunur?</span>
+        </Baslik>
+        <Satir top={640} size={44}>
+          Alttaki İlerleme sekmesinde ne kadar çalıştığını ve hangi konuda ne durumda olduğunu görürsün.
+        </Satir>
+        <Telefon ekran="ilerleme" w={520} x={280} y={920} don={-3} />
+      </>
+    ),
+    () => (
+      <>
+        <Ust etiket="İLERLEME · 1" />
+        <Baslik top={380} size={104}>
+          Doğruluğun
+          <br />
+          <span style={{ color: M.mor400 }}>tek bakışta.</span>
+        </Baslik>
+        <Satir top={640} size={44}>
+          Bu hafta, Bu ay ya da Tümü'nü seç. Halka doğru cevap oranını gösterir; altındaki kutularda süre, tur ve soru sayısı yazar.
+        </Satir>
+        <Kesit ekran="ilerleme-donem" top={980} />
+      </>
+    ),
+    () => (
+      <>
+        <Ust etiket="İLERLEME · 1" />
+        <Baslik top={380} size={104}>
+          Haftan
+          <br />
+          <span style={{ color: M.mor400 }}>Serin kartında.</span>
+        </Baslik>
+        <Satir top={640} size={44}>
+          Hedefini tamamladığın günler yeşil işaretlenir. Altında bu hafta kaç gün çalıştığın ve kaç soru çözdüğün yazar.
+        </Satir>
+        <Kesit ekran="ilerleme-seri" top={940} />
+      </>
+    ),
+    ({ yer }) => (
+      <>
+        <Ust etiket="İLERLEME · 1" />
+        <Baslik top={400} size={112}>
+          Zayıf konunu
+          <br />
+          <span style={{ color: M.mor400 }}>çalış.</span>
+        </Baslik>
+        <Satir top={680} size={44}>
+          Konular listesinde her konunun doğruluğu yazar. Çalış düğmesine dokunursan o konuda yeni bir tur başlar.
+        </Satir>
+        <Solfie x={360} y={880} boy={340} />
+        <Magaza y={1290} takip={false} />
+        <Yer top={1470} h={150} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
       </>
     ),
   ],
