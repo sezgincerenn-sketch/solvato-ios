@@ -109,12 +109,12 @@ bölümü, "Çıkış yap", "Hesabı sil", profildeki ad, bütün ders, oyun ve 
   - Yeni sürüme güncellenen eski kurulumlar `install`, `return` ve daha önce yaptıkları için `first` göndermez.
   - Bugünkü olaylar (tanıtım adımları ve sonu, tur sonu/çıkışı, ders açma, çalışma süresi, öğretmen kodu,
     hatırlatma, hesap olayları) kimliksiz ve gün hassasiyetinde. `open` kalkar (yerine
-    `active_day` ve `week_profile`); XP gönderilmez, yalnız ünvan.
+    `active_day` ve `week_profile`); XP gönderilmez, yalnız ünvan ve son ünvana yaklaşıp yaklaşmadığı (evet/hayır, eşik panelin bugünkü `NEAR_XP`'si; telefonda hesaplanır, `week_profile` içinde ayrı sayım).
 - Sunucu: IP yalnız Cloudflare'in istek sınırı sayacında, saklanmaz ve günlüğe yazılmaz (bugünkü gibi). Kimlik
   olmadığından istek sınırı cihaz başına değil IP başına (sayaç saklanmaz).
 - Panel: günlük/haftalık aktif = `active_day`/`active_week` sayısı; kurulum = `install`; geri gelme = `return` /
   o haftanın `install`; ortalama çalışma süresi = toplam / günlük aktif. Tanıtım hunisi, konu, ders, yanlış nota
-  tabloları olay sayısıyla. Ünvan ve cihaz dağılımı haftalık. **Gider:** tek cihazın yolculuğu, konu başına farklı cihaz sayısı, seviye
+  tabloları olay sayısıyla. Ünvan ve cihaz dağılımı haftalık: seçilen aralığın **son tam haftası** gösterilir, haftalar toplanmaz (aynı cihaz her hafta yeniden sayılırdı). **Gider:** tek cihazın yolculuğu, konu başına farklı cihaz sayısı, seviye
   dağılımında "son seviye" (yerine tanıtım sonundaki seviye sayımı).
 - `scripts/aylik-durum.py` ve büyüme panosu yeni tablolardan okur; geçmiş aylar için eski rakamlar panoda kalır.
 
