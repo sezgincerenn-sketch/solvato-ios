@@ -10,8 +10,7 @@
 > Klavyede üç tuş yanıyor ve akor çalıyor. Hangi akor olduğunu 3 saniyede bulmaya çalış. Beş sorudan kaç tanesini
 > bildiğini yoruma yaz.
 >
-> Her Cuma yeni 5 soru geliyor. Akor soruları ve akor kartları Solfado'da; bağlantı profilde. Çok yakında Google
-> Play'de.
+> Her Cuma yeni 5 soru geliyor. Akor soruları ve akor kartları Solfado'da, App Store'da. Çok yakında Google Play'de.
 >
 > #kulakeğitimi #akor #müzikteorisi #solfej #müzisyen
 
