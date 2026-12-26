@@ -9,7 +9,7 @@
 > Haftada bir kez uzun uzun çalışmak yerine her gün birkaç dakika çalışmayı dene. Başlamak kolaylaşır, öğrendiğin
 > notalar aklında kalır ve çalışmak zamanla alışkanlığa dönüşür. Derse de hazır gelirsin.
 >
-> Senin günlük hedefin kaç dakika? Yoruma yaz. Solfado'da günlük hedefini kendin seçersin; Solfado App Store'da. Çok
+> Senin günlük hedefin kaç soru? Yoruma yaz. Solfado'da günlük hedefini 10, 20, 30 ya da 50 soru olarak seçersin; Solfado App Store'da. Çok
 > yakında Google Play'de.
 >
 > #piyano #piyanodersi #müzikeğitimi #çocuklarvemüzik #müzik
