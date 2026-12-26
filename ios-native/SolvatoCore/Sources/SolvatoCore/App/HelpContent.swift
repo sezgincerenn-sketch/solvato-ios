@@ -1,6 +1,6 @@
 // Ayarlar › Yardım ve destek ekranının metinleri: kısa sık sorulan sorular (kullanici-testi-revize.md madde 10). Ekran
 // Solvato/Screens/HelpScreen.swift. Cevaplardaki kurallar uygulamanın kendi kurallarıyla aynı (testli): seri günlük hedefle
-// artar, seviye son 50 soruda %80 doğruyla açılır, veriler yalnız telefonda.
+// artar, seviye son 50 soruda %80 doğruyla açılır, veriler telefonda ya da kullanıcının kendi hesabında.
 import Foundation
 
 public struct HelpItem: Equatable, Sendable {
@@ -11,7 +11,7 @@ public struct HelpItem: Equatable, Sendable {
 public enum HelpContent {
     public static let title = "Yardım ve destek"
 
-    // MARK: Bize yaz (uygulama içi form, kullanici-testi-revize-2.md §4; adres görünmez)
+    // MARK: Bize yaz (e-posta uygulamasını açar)
     public static let contactTitle = SupportContent.title
     public static let contactNote = SupportContent.intro
 
@@ -49,7 +49,7 @@ public enum HelpContent {
         HelpItem(
             question: "Verilerim nerede, silinir mi?",
             answer:
-                "İlerlemen ve ayarların yalnız bu telefonda saklanır, hiçbir yere gönderilmez. Uygulamayı silersen onlar da silinir. Baştan başlamak istersen Ayarlar › İlerlemeyi sıfırla."
+                "Misafirken ilerlemen ve ayarların yalnız bu telefonda saklanır; uygulamayı silersen onlar da silinir. Hesap açarsan kendi Google hesabında ya da iCloud'unda saklanır, biz göremeyiz. Hepsini silmek için Ayarlar › Hesap › Hesabı sil; baştan başlamak için Ayarlar › İlerlemeyi sıfırla."
         ),
     ]
 }

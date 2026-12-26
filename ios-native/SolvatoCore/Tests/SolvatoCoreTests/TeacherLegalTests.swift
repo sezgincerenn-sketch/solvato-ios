@@ -93,6 +93,9 @@ final class TeacherLegalTests: XCTestCase {
     func testLegalTexts() {
         XCTAssertEqual(Legal.privacy.map(\.title), ["Özet", "Cihazında tutulan bilgiler", "Hesap", "Kullanım verisi", "Bize yaz", "İzinler", "Paylaşım", "Çocuklar", "KVKK", "Değişiklikler"])
         XCTAssertEqual(Legal.licenses.map(\.name), ["Bravura", "Outfit", "JetBrains Mono"])
+        let all = Legal.privacy.flatMap(\.body).joined(separator: "\n")
+        XCTAssertTrue(all.contains("Sunucumuz seni tanıtan hiçbir veri almaz."))
+        for old in ["kendi sunucumuzda saklanır", "cihaz numarası gider", "formundan"] { XCTAssertFalse(all.contains(old), old) }
         XCTAssertTrue(Legal.licenses.allSatisfy { ($0.text ?? "").count > 500 })
     }
 }
@@ -111,51 +114,24 @@ final class HelpContentTests: XCTestCase {
                 "Verilerim nerede, silinir mi?",
             ])
         XCTAssertTrue(HelpContent.items[1].answer.contains("son 50 sorunun en az %80'ini"))
+        XCTAssertTrue(HelpContent.items[6].answer.contains("kendi Google hesabında ya da iCloud'unda"))
         XCTAssertEqual(AccessibilityText.disclosure(expanded: true), "genişletilmiş")
         XCTAssertEqual(AccessibilityText.disclosure(expanded: false), "daraltılmış")
     }
 }
 
-/// "Bize yaz" formu (kullanici-testi-revize-2.md §4): metinler, denetim, giden gövde
+/// "Bize yaz": e-posta uygulaması hazır alıcı, konu ve sürüm satırıyla açılır
 final class SupportTests: XCTestCase {
-    func testTexts() {
+    func testMail() throws {
         XCTAssertEqual(SupportContent.title, "Bize yaz")
         XCTAssertEqual(AppView.contact.title, "Bize yaz")
-        XCTAssertEqual(SupportContent.intro, "Bir sorun ya da önerin mi var? Yaz, okuyalım.")
-        XCTAssertEqual(SupportContent.counter(String(repeating: "a", count: 120)), "120/1000")
-        XCTAssertEqual(SupportContent.limited(String(repeating: "a", count: 1200)).count, 1000)
-        XCTAssertEqual(SupportContent.resultText(.sent), "Mesajın bize ulaştı. Teşekkürler!")
-        XCTAssertEqual(
-            SupportContent.resultText(.offline), "İnternet bağlantısı yok. Mesajın burada duruyor; bağlanınca yeniden gönder.")
-        XCTAssertTrue(SupportContent.clearsForm(.sent))
-        XCTAssertFalse(SupportContent.clearsForm(.offline))
-        XCTAssertEqual(SupportContent.result(status: 201), .sent)
-        XCTAssertEqual(SupportContent.result(status: 429), .tooMany)
-        XCTAssertEqual(SupportContent.result(status: 500), .failed)
-        // Adresimiz hiçbir metinde yok
-        let all = [SupportContent.intro, SupportContent.emailLabel, SupportContent.emailNote, HelpContent.contactNote]
-        XCTAssertFalse(all.contains { $0.contains("@") })
-    }
-
-    func testValidation() {
-        XCTAssertTrue(SupportContent.isValidEmail(""))
-        XCTAssertTrue(SupportContent.isValidEmail(" veli@ornek.com "))
-        XCTAssertFalse(SupportContent.isValidEmail("veli"))
-        XCTAssertFalse(SupportContent.isValidEmail("@ornek.com"))
-        XCTAssertFalse(SupportContent.isValidEmail("ve li@ornek.com"))
-        XCTAssertFalse(SupportContent.isValidEmail("a@b@c"))
-        XCTAssertFalse(SupportContent.canSend(message: "   ", email: ""), "boş mesajda pasif")
-        XCTAssertTrue(SupportContent.canSend(message: "Ses gelmiyor", email: ""))
-        XCTAssertFalse(SupportContent.canSend(message: "Ses gelmiyor", email: "yanlis"))
-        XCTAssertFalse(SupportContent.canSend(message: String(repeating: "a", count: 1001), email: ""))
-    }
-
-    /// Yalnız mesaj, (varsa) e-posta, sürümler ve cihaz türü gider; kimlik ya da ad yok
-    func testBody() {
-        let b = SupportContent.body(message: "  Ses gelmiyor\n", email: "", appVersion: "1.0 (2042)", iosVersion: "26.1", form: .tablet)
-        XCTAssertEqual(b.serialized, #"{"message":"Ses gelmiyor","app":"1.0 (2042)","ios":"26.1","form":"tablet"}"#)
-        let e = SupportContent.body(message: "Merhaba", email: " veli@ornek.com ", appVersion: "1.0", iosVersion: "26.1", form: .phone)
-        XCTAssertEqual(e.object?.keys, ["message", "email", "app", "ios", "form"])
-        XCTAssertEqual(e["email"]?.string, "veli@ornek.com")
+        XCTAssertEqual(SupportContent.noMail, "E-posta uygulaması bulunamadı. Bize şu adresten yazabilirsin:")
+        let line = SupportContent.versionLine(app: "1.1 (2050)", os: "iOS 18.2", form: .phone)
+        XCTAssertEqual(line, "Uygulama 1.1 (2050) · iOS 18.2 · telefon")
+        XCTAssertTrue(SupportContent.versionLine(app: "1.1", os: "iOS 18.2", form: .tablet).hasSuffix("· tablet"))
+        let url = try XCTUnwrap(SupportContent.mailURL(versionLine: line))
+        XCTAssertTrue(url.absoluteString.hasPrefix("mailto:solfado.destek@gmail.com?subject=Solfado%20destek&body=%0D%0A"))
+        let q = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems
+        XCTAssertEqual(q?.last?.value, "\r\n\r\n\r\n" + line)
     }
 }

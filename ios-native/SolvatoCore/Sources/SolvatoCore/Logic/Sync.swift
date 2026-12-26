@@ -1,6 +1,6 @@
 // Cihazlar arası eşitleme: hesaptaki ilerleme belgesi ve birleştirme kuralları (docs/ozellikler/hesap.md "Kurallar").
-// Ağdan bağımsız: Solvato/Account/AccountService belgeyi sunucudan alır, `Sync.merge` ile telefondakiyle birleştirir,
-// sonucu hem telefona yazar hem sunucuya gönderir. Kurallar burada, örnekleri SyncTests'te.
+// Buluttan bağımsız: `CloudSync` belgeyi kullanıcının bulutundan (Google Drive ya da iCloud) alır, `Sync.merge` ile
+// telefondakiyle birleştirir, sonucu hem telefona hem buluta yazar. Kurallar burada, örnekleri SyncTests'te.
 //
 // İstatistikler cihaz payıyla tutulur: belgede her cihazın kendi eklediği istatistik ayrı durur (yalnız o cihaz yazar).
 // Hesaptaki toplam = cihaz paylarının birleşimi. Böylece bir tur yalnız onu çözen cihazın payında bir kez sayılır, iki
@@ -18,7 +18,7 @@ public struct Stamped: Equatable, Sendable {
     }
 }
 
-/// Hesaptaki ilerleme belgesi (sunucuda tek JSON olarak saklanır; `GET/PUT /sync`)
+/// Hesaptaki ilerleme belgesi (kullanıcının bulutunda tek JSON)
 public struct SyncDocument: Equatable, Sendable {
     /// İlerlemeyi sıfırla her seferinde bir artırır; daha eski dönemin payları geçersiz
     public var epoch = 0
@@ -108,8 +108,8 @@ public enum Sync {
     }
 
     // MARK: Birleştirme
-    /// Telefondaki veriyi hesaptaki belgeyle birleştirir. Dönüş: telefona yazılacak veri, yeni eşitleme kaydı ve sunucuya
-    /// gönderilecek belge. `remote` nil ise hesap boş (ilk bağlanma). `now` ms.
+    /// Telefondaki veriyi hesaptaki belgeyle birleştirir. Dönüş: telefona yazılacak veri, yeni eşitleme kaydı ve buluta
+    /// yazılacak belge. `remote` nil ise hesap boş (ilk bağlanma). `now` ms.
     public static func merge(local: SyncLocal, state: SyncState, remote: SyncDocument?, now: Int)
         -> (local: SyncLocal, state: SyncState, upload: SyncDocument)
     {
@@ -123,7 +123,7 @@ public enum Sync {
             st.baseline = emptyStats
             st.epoch = doc.epoch
         } else if doc.epoch < st.epoch {
-            // Bu telefonda sıfırlandı, sunucu henüz bilmiyor: eski dönemin payları silinir
+            // Bu telefonda sıfırlandı, bulut henüz bilmiyor: eski dönemin payları silinir
             doc.epoch = st.epoch
             doc.devices = OrderedMap()
         }
@@ -302,7 +302,7 @@ public enum Sync {
     }
 }
 
-// MARK: - JSON (sunucuya giden belge ve telefondaki kayıt)
+// MARK: - JSON (buluta giden belge ve telefondaki kayıt)
 extension Stamped {
     var json: JSON { .object(OrderedMap([("v", value), ("t", .number(Double(at)))])) }
     init?(json: JSON?) {
@@ -326,7 +326,7 @@ extension DailyRecord {
 }
 
 extension SyncDocument {
-    /// Biçim sürümü: sunucu belgeyi okumaz, yalnız saklar; uygulama tanımadığı sürümü değiştirmez
+    /// Biçim sürümü: uygulama tanımadığı sürümü değiştirmez
     public static let format = 1
 
     public var json: JSON {

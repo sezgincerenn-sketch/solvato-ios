@@ -1,6 +1,6 @@
 // Hesap ve eşitleme (docs/ozellikler/hesap.md): birleştirme kuralları iki cihazla (telefon, iPad), Misafir ilerlemesinin
 // hesaba eklenmesi, çevrimdışı turların kaybolmadan ve iki kez sayılmadan birleşmesi, ayarlarda son değiştirilen, sıfırlama,
-// günün meydan okuması; yaş kontrolü, Google adresi, sunucu yanıtları ve kayıtların JSON'u.
+// günün meydan okuması; yaş kontrolü, Google adresi, eski sunucunun yanıtı ve kayıtların JSON'u.
 import Foundation
 import XCTest
 
@@ -359,8 +359,8 @@ final class SyncTests: XCTestCase {
         XCTAssertEqual(SyncState(json: try JSON.parse(phone.state.json.serialized)), phone.state)
         let acc = AccountRecord(provider: .google)
         XCTAssertEqual(AccountRecord(json: try JSON.parse(acc.json.serialized)), acc)
-        // Sunucuya giden belgede doğum yılı, e-posta, Apple/Google adı yok
-        let text = AccountAPI.syncBody(version: 3, doc: doc).serialized
+        // Buluta giden belgede doğum yılı, e-posta, Apple/Google adı yok
+        let text = doc.json.serialized
         for word in ["birth", "email", "year", "givenName"] { XCTAssertFalse(text.contains(word), word) }
     }
 
@@ -376,7 +376,7 @@ final class SyncTests: XCTestCase {
         XCTAssertEqual(AccountText.yearLabel(2012), "Doğum yılın, 2012")
     }
 
-    /// Google: istemci kimliğinden dönüş adresi, giriş adresi (openid profile, PKCE; e-posta yok), dönüşte kod ve state kontrolü
+    /// Google: istemci kimliğinden dönüş adresi, giriş adresi (openid profile ve Drive'ın gizli klasörü, PKCE; e-posta yok), dönüşte kod ve state kontrolü
     func testGoogleURLs() async throws {
         let id = "123-abc.apps.googleusercontent.com"
         let r = AccountConfig.googleRedirect(clientId: id)
@@ -385,7 +385,7 @@ final class SyncTests: XCTestCase {
         let url = try XCTUnwrap(AccountConfig.googleAuthURL(clientId: id, challenge: "CH", state: "ST"))
         let q = Dictionary(uniqueKeysWithValues: URLComponents(url: url, resolvingAgainstBaseURL: false)!.queryItems!.map { ($0.name, $0.value!) })
         XCTAssertEqual(url.host, "accounts.google.com")
-        XCTAssertEqual(q["scope"], "openid profile")
+        XCTAssertEqual(q["scope"], "openid profile https://www.googleapis.com/auth/drive.appdata")
         XCTAssertEqual(q["code_challenge"], "CH")
         XCTAssertEqual(q["code_challenge_method"], "S256")
         XCTAssertEqual(q["redirect_uri"], r.uri)
@@ -394,14 +394,8 @@ final class SyncTests: XCTestCase {
         XCTAssertNil(AccountConfig.googleCode(from: back, state: "OTHER"))
     }
 
-    /// Sunucu yanıtları
+    /// Eski sunucunun yanıtı (geçiş)
     func testAPIResponses() async throws {
-        XCTAssertEqual(AccountAPI.authResult(try JSON.parse(#"{"session":"S1"}"#)), .session("S1"))
-        XCTAssertEqual(AccountAPI.authResult(try JSON.parse(#"{"ticket":"T1"}"#)), .newAccount(ticket: "T1", name: nil))
-        XCTAssertEqual(
-            AccountAPI.authResult(try JSON.parse(#"{"ticket":"T1","name":"  Ayşe Nur "}"#)), .newAccount(ticket: "T1", name: "Ayşe Nur"))
-        XCTAssertEqual(AccountAPI.authResult(try JSON.parse(#"{"ticket":"T1","name":" "}"#)), .newAccount(ticket: "T1", name: nil))
-        XCTAssertNil(AccountAPI.authResult(try JSON.parse("{}")))
         let empty = try XCTUnwrap(AccountAPI.syncResponse(try JSON.parse(#"{"version":0,"doc":null}"#)))
         XCTAssertEqual(empty.version, 0)
         XCTAssertNil(empty.doc)
@@ -423,7 +417,19 @@ final class SyncTests: XCTestCase {
         XCTAssertEqual(AccountText.welcomeTitle, "Solfado'ya hoş geldin")
         XCTAssertEqual(AccountText.guestNote, "Girişsiz başlarsın; ilerlemen bu cihazda tutulur.")
         XCTAssertTrue(AccountText.offline.contains("Ayarlar'dan"))
-        XCTAssertTrue(AccountText.privacyNote.contains("e-posta adresin ve doğum yılın saklanmaz"))
+        XCTAssertTrue(AccountText.privacyNote.contains("E-posta adresin ve doğum yılın saklanmaz"))
+        XCTAssertEqual(AccountText.storage(.google), "İlerlemen Google hesabında saklanır.")
+        XCTAssertEqual(AccountText.storage(.apple), "İlerlemen iCloud'unda saklanır.")
+        XCTAssertEqual(AccountText.statusLine(.google, .full), "Google ile giriş yapıldı")
+        let t = epochMs(clock.date(year: 2026, month: 12, day: 26).addingTimeInterval(9 * 3600 + 300))
+        XCTAssertEqual(AccountText.problem(.offline, lastSyncAt: t, clock: clock), "Son eşitleme: 26 Aralık 09.05")
+        XCTAssertNil(AccountText.problem(.offline, lastSyncAt: 0, clock: clock))
+        XCTAssertNil(AccountText.problem(.synced, lastSyncAt: t, clock: clock))
+        XCTAssertEqual(
+            AccountText.problem(.full, lastSyncAt: t, clock: clock), "Google Drive'ında yer yok, ilerlemen yalnız bu cihazda.")
+        XCTAssertTrue(AccountText.problem(.iCloudOff, lastSyncAt: 0, clock: clock)!.hasPrefix("iCloud kapalı: ilerlemen yalnız bu cihazda."))
+        XCTAssertTrue(AccountText.deleteConfirm(.google).hasPrefix("Google hesabındaki Solfado ilerlemen kalıcı olarak silinir."))
+        XCTAssertTrue(AccountText.deleteConfirm(.apple).hasPrefix("iCloud'undaki Solfado ilerlemen kalıcı olarak silinir."))
         XCTAssertEqual(AccountText.status(.offline), "Çevrimdışı · bağlanınca eşitlenecek")
         XCTAssertEqual(
             AccountText.resetWarning(signedIn: true),

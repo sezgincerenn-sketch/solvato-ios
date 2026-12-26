@@ -3,12 +3,12 @@
 # .github/workflows/native-ekranlar.yml koşar; bir kural bozulursa hata koduyla biter (iş kırmızı olur).
 #   python3 scripts/native-guvenlik.py                 # kaynak: ağ API'leri, dış adresler, bağımlılıklar, gizlilik bildirimi
 #   python3 scripts/native-guvenlik.py --paket X.app   # derlenmiş paket: ATS gevşetmesi yok, gizlilik bildirimi pakette
-# Kurallar: ağ isteği yalnız hesap kodunda (Solvato/Account/AccountNetwork.swift), anonim kullanım verisinde
-# (Solvato/Analytics/AnalyticsNetwork.swift) ve Bize yaz formunda (Solvato/Support/SupportNetwork.swift; adresi
-# AnalyticsConfig.serverBase'den alır, kullanici-testi-revize-2.md §4), yalnız kendi sunucumuza (AccountConfig.serverBase,
-# AnalyticsConfig.serverBase: `https://…workers.dev`; docs/ozellikler/hesap.md, analitik.md); Google'ın giriş sayfası yalnız sistemin
-# güvenli penceresinde açılır. Misafirde hiç istek yok. App Store bağlantısı ve meydan okuma bağlantısı yalnız
-# paylaşılan metnin içinde (AppStoreLink.swift, ChallengeLink.swift); üçüncü taraf kod yok (yalnız SolvatoCore); gizlilik bildirimi yalnız kullanılan API'leri beyan eder.
+# Kurallar (docs/ozellikler/veri-kullanici-hesabinda.md): ağ isteği yalnız hesap kodunda (Solvato/Account/AccountNetwork.swift:
+# kullanıcının Google Drive'ı, Google belirteci ve 60 günlük geçiş için kendi sunucumuz) ve kimliksiz kullanım sayımlarında
+# (Solvato/Analytics/AnalyticsNetwork.swift, kendi sunucumuz). iCloud'a sistem yazar (Solvato/Account/ICloudBox.swift).
+# Google'ın giriş sayfası yalnız sistemin güvenli penceresinde; e-posta uygulamasını yalnız Solvato/Support/MailOpener.swift
+# açar. App Store ve meydan okuma bağlantısı yalnız paylaşılan metnin içinde (AppStoreLink.swift, ChallengeLink.swift);
+# üçüncü taraf kod yok (yalnız SolvatoCore); gizlilik bildirimi yalnız kullanılan API'leri beyan eder.
 import plistlib
 import re
 import subprocess
@@ -30,20 +30,29 @@ FORBIDDEN = [
     (r"\bopenURL\b", "openURL"),
     (r"UIApplication\.shared\.open\(", "UIApplication.open"),
     (r"(?<![A-Za-z])Link\([^)]*destination:", "SwiftUI Link"),
+    (r"\bNSUbiquitousKeyValueStore\b", "iCloud"),
+    (r"mailto:", "mailto"),
     (r"\bData\(contentsOf:\s*URL\(string:", "uzak adresten veri"),
 ]
-# Ağ isteği yapan API'lere yalnız bu dosyalarda izin var (hesap ve kullanım verisi: kendi sunucumuz)
+# Ağa çıkan ya da dışarıyı açan API'lere yalnız bu dosyalarda izin var
 NETWORK_ALLOWED = {
     "Solvato/Account/AccountNetwork.swift": {"URLSession"},
+    "Solvato/Account/ICloudBox.swift": {"iCloud"},
     "Solvato/Analytics/AnalyticsNetwork.swift": {"URLSession"},
-    "Solvato/Support/SupportNetwork.swift": {"URLSession"},
+    "SolvatoCore/Sources/SolvatoCore/App/Support.swift": {"mailto"},
+    "Solvato/Support/MailOpener.swift": {"UIApplication.open"},
 }
-# Dış adres yalnız burada: paylaşım metnine giren App Store bağlantısı; hesapta kendi sunucumuz ve Google'ın giriş sayfası
+# Dış adres yalnız burada: paylaşım metnine giren App Store bağlantısı; hesapta kendi sunucumuz (geçiş) ve Google (giriş
+# sayfası, belirteç, kullanıcının Drive'ı)
 SERVER_URL = r"https://[a-z0-9-]+(\.[a-z0-9-]+)*\.workers\.dev"
 URL_ALLOWED = {
     "SolvatoCore/Sources/SolvatoCore/Logic/AppStoreLink.swift": [r"https://apps\.apple\.com/"],
     "SolvatoCore/Sources/SolvatoCore/App/Account.swift": [SERVER_URL + r"$", r"https://accounts\.google\.com/o/oauth2/v2/auth$"],
     "SolvatoCore/Sources/SolvatoCore/App/Analytics.swift": [SERVER_URL + r"$"],
+    "SolvatoCore/Sources/SolvatoCore/App/GoogleSession.swift": [r"https://oauth2\.googleapis\.com/(token|revoke)$"],
+    "SolvatoCore/Sources/SolvatoCore/Logic/DriveStore.swift": [
+        r"https://www\.googleapis\.com/(upload/)?drive/v3/files$", r"https://www\.googleapis\.com/auth/drive\.appdata$",
+    ],
     # Meydan okuma bağlantısı (meydan-okuma-baglantisi.md): yalnız paylaşılan metnin son satırı, uygulama istek atmaz
     "SolvatoCore/Sources/SolvatoCore/Logic/ChallengeLink.swift": [SERVER_URL + r"$"],
 }
@@ -53,17 +62,9 @@ PRIVACY_APIS = {
     "NSPrivacyAccessedAPICategorySystemBootTime": ["35F9.1"],
 }
 
-# Toplanan veri türleri → (amaçlar, kullanıcıya bağlı mı). Hesap (hesap.md): kimlik ve ilerleme, bağlı, yalnız
-# uygulamanın çalışması için. Kullanım verisi (analitik.md): olaylar ve rastgele cihaz kimliği, bağlı değil, analitik.
-# Bize yaz (kullanici-testi-revize-2.md §4): mesaj (Customer Support) ve isteğe bağlı e-posta (Email Address), e-posta
-# kişiyi tanıttığı için bağlı sayılır, yalnız cevap vermek için (App Functionality). Hiçbiri takip için değil.
+# Toplanan veri türleri → (amaçlar, kullanıcıya bağlı mı): yalnız kimliksiz kullanım sayımları (analitik.md)
 COLLECTED = {
-    "NSPrivacyCollectedDataTypeUserID": (["NSPrivacyCollectedDataTypePurposeAppFunctionality"], True),
-    "NSPrivacyCollectedDataTypeOtherUserContent": (["NSPrivacyCollectedDataTypePurposeAppFunctionality"], True),
     "NSPrivacyCollectedDataTypeProductInteraction": (["NSPrivacyCollectedDataTypePurposeAnalytics"], False),
-    "NSPrivacyCollectedDataTypeDeviceID": (["NSPrivacyCollectedDataTypePurposeAnalytics"], False),
-    "NSPrivacyCollectedDataTypeEmailAddress": (["NSPrivacyCollectedDataTypePurposeAppFunctionality"], True),
-    "NSPrivacyCollectedDataTypeCustomerSupport": (["NSPrivacyCollectedDataTypePurposeAppFunctionality"], True),
 }
 
 # Widget uzantısı (widget.md): veri toplamaz, required reason API kullanmaz

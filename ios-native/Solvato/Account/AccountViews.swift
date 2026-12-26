@@ -23,6 +23,7 @@ struct AccountChoice: View {
     @State private var pending: AccountService.Pending?
     @State private var tooYoung = false
     @State private var message: String?
+    @State private var driveDenied = false
     @State private var year = AccountChoice.thisYear
     @State private var showPrivacy = false
 
@@ -44,6 +45,10 @@ struct AccountChoice: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .disabled(account.busy)
         .sheet(isPresented: $showPrivacy) { privacySheet }
+        .alert(AccountText.driveDenied, isPresented: $driveDenied) {
+            Button(AccountText.retry) { run(.google) }
+            Button(AccountText.cancel, role: .cancel) {}
+        }
     }
 
     // MARK: Karşılama
@@ -176,6 +181,7 @@ struct AccountChoice: View {
             switch out {
             case .signedIn, .created: onDone(out)
             case let .needsAge(pend): pending = pend
+            case .driveDenied: driveDenied = true
             case .cancelled: break  // aynı sayfada kalınır, mesaj yok
             case .offline: message = AccountText.offline
             case .failed: message = AccountText.failed
@@ -208,7 +214,7 @@ struct AccountChoice: View {
 
     private func confirmAge() {
         guard let p = pending else { return }
-        // Doğum yılı yalnız burada kontrol edilir; 13 yaş altında sunucuya hiçbir şey gitmez
+        // Doğum yılı yalnız burada kontrol edilir; 13 yaş altında buluta hiçbir şey yazılmaz
         guard AccountAge.isOldEnough(birthYear: year, currentYear: currentYear) else {
             tooYoung = true
             return
@@ -302,7 +308,7 @@ struct AccountPage: View {
     }
 }
 
-/// Ayarlar › Hesap (Diğer'in üstünde): Misafire "Hesap aç"; hesaplıya giriş türü ve eşitleme durumu, Çıkış yap ve
+/// Ayarlar › Hesap (Diğer'in üstünde): Misafire "Hesap aç"; hesaplıya giriş türü, eşitleme durumu ve ilerlemenin nerede saklandığı, Çıkış yap ve
 /// Hesabı sil (onaylı)
 struct SettingsAccountGroup: View {
     @Environment(AccountService.self) private var account
@@ -317,13 +323,13 @@ struct SettingsAccountGroup: View {
                 .fullScreenCover(isPresented: $open) { AccountPage { open = false } }
                 .alert(AccountText.signOutConfirm, isPresented: $confirmSignOut) {
                     Button(AccountText.signOut, role: .destructive) {
-                        Task { error = await account.signOut() ? nil : AccountText.signOutOffline }
+                        Task { error = await account.signOut() }
                     }
                     Button(AccountText.cancel, role: .cancel) {}
                 }
-                .alert(AccountText.deleteConfirm, isPresented: $confirmDelete) {
+                .alert(AccountText.deleteConfirm(account.record?.provider ?? .google), isPresented: $confirmDelete) {
                     Button(AccountText.delete, role: .destructive) {
-                        Task { error = await account.deleteAccount() ? nil : AccountText.deleteFailed }
+                        Task { error = await account.deleteAccount() }
                     }
                     Button(AccountText.cancel, role: .cancel) {}
                 }
@@ -334,7 +340,9 @@ struct SettingsAccountGroup: View {
     private var group: some View {
             SettingsGroup(title: AccountText.settingsGroup) {
                 if let r = account.record {
-                    InfoRow(title: AccountText.statusLine(r.provider, account.status))
+                    InfoRow(
+                        title: AccountText.statusLine(r.provider, account.status),
+                        sub: [AccountText.storage(r.provider), account.problem].compactMap { $0 }.joined(separator: "\n"))
                     SettingsDivider()
                     LinkRow(title: AccountText.signOut) { confirmSignOut = true }
                     SettingsDivider()

@@ -109,6 +109,11 @@ struct AppRoot: View {
         // Güncellemeyle gelen kullanıcı: Ana sayfada bir kez "Yeni: adsız kullanım verisi" (analitik.md)
         .onChange(of: noticeReady, initial: true) { _, ready in if ready { analytics.showNotice() } }
         .overlay { ToastView(model: account.toast) }
+        // Eski sürümden gelen Google hesabı: ilerleme kullanıcının Drive'ına taşınır, bir kez izin istenir
+        .alert(AccountText.movePrompt, isPresented: $account.askMove) {
+            Button(AccountText.moveAllow) { Task { await account.allowMove() } }
+            Button(AccountText.cancel, role: .cancel) { account.refuseMove() }
+        }
         .overlay { ToastView(model: analytics.toast, multiline: true) }
         .environment(account)
         .environment(analytics)

@@ -4,7 +4,9 @@
      Anahtar zinciri grupları (widget.md): ilk sıradaki uygulamanın kendi grubu, grup belirtmeden yazılan hesap kayıtları
      orada kalır (widget göremez); ikincisi widget'la ortak, yalnız sayı özeti (Shared/WidgetStore.swift).
      Evrensel bağlantı (meydan-okuma-baglantisi.md): meydan okuma bağlantıları uygulamada açılır; sunucu
-     /.well-known/apple-app-site-association dosyasını verir. App ID'de "Associated Domains" yeteneğini testflight.yml açar. -->
+     /.well-known/apple-app-site-association dosyasını verir. App ID'de "Associated Domains" yeteneğini testflight.yml açar.
+     iCloud anahtar-değer deposu (veri-kullanici-hesabinda.md): Apple ile girenin ilerlemesi kendi iCloud'unda; App ID'de
+     "iCloud" yeteneğini testflight.yml açar. -->
 <plist version="1.0">
 <dict>
 	<key>com.apple.developer.applesignin</key>
@@ -15,6 +17,8 @@
 	<array>
 		<string>applinks:solvato.solfado.workers.dev</string>
 	</array>
+	<key>com.apple.developer.ubiquity-kvstore-identifier</key>
+	<string>$(TeamIdentifierPrefix)$(CFBundleIdentifier)</string>
 	<key>keychain-access-groups</key>
 	<array>
 		<string>$(AppIdentifierPrefix)com.solvato.app</string>

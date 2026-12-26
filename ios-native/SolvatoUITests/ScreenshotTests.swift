@@ -312,9 +312,9 @@ final class ScreenshotTests: XCTestCase {
     @MainActor
     func testHukuk() throws { try teacherLegalShots(["gizlilik", "lisanslar", "yardim", "yardim-acik"]) }
 
-    /// Yardım ve destek › Bize yaz formu (kullanici-testi-revize-2.md §4): boş ve yazılmış hali (gönderilmez)
+    /// Yardım ve destek › Bize yaz: simülatörde e-posta uygulaması yok, adres ve "Kopyala" görünür
     @MainActor
-    func testBizeYaz() throws { try teacherLegalShots(["bize-yaz", "bize-yaz-dolu"]) }
+    func testBizeYaz() throws { try teacherLegalShots(["bize-yaz"]) }
 
     @MainActor
     private func teacherLegalShots(_ names: [String]) throws {
@@ -344,21 +344,13 @@ final class ScreenshotTests: XCTestCase {
                     app.buttons["Seviyem nasıl yükselir?"].firstMatch.tap()
                     Thread.sleep(forTimeInterval: 0.4)
                 case "lisanslar": open(app, "Lisanslar")
-                case "bize-yaz", "bize-yaz-dolu":
+                case "bize-yaz":
                     open(app, "Yardım ve destek")
                     let b = app.buttons["Bize yaz"].firstMatch
                     for _ in 0..<6 where !(b.exists && b.isHittable) { app.swipeUp() }
                     b.tap()
                     Thread.sleep(forTimeInterval: 0.6)
-                    if name == "bize-yaz-dolu" {
-                        let field = app.textViews["Mesaj"].exists ? app.textViews["Mesaj"] : app.textFields["Mesaj"]
-                        field.tap()
-                        field.typeText("Kulak sorularında ses bazen geç geliyor.")
-                        let mail = app.textFields["Cevap istersen e-postan (isteğe bağlı)"]
-                        mail.tap()
-                        mail.typeText("veli")
-                        Thread.sleep(forTimeInterval: 0.3)
-                    }
+                    XCTAssertTrue(app.buttons["Kopyala"].waitForExistence(timeout: 5), "adres ekranı açılmadı")
                 default:
                     open(app, "Öğretmen kodu")
                     let field = app.textFields["Öğretmen kodu"]

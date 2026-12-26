@@ -80,6 +80,11 @@ jobs:
             app-store-connect bundle-ids enable-capabilities "$APP_ID" --capability "Associated Domains" \
               || { echo "::error::Associated Domains açılamadı. Apple Developer › Identifiers › com.solvato.app › Associated Domains işaretleyip Save'e bas."; exit 1; }
           fi
+          # Apple ile girenin ilerlemesi kendi iCloud'unda (veri-kullanici-hesabinda.md): App ID'de "iCloud" açık olmalı
+          if ! app-store-connect bundle-ids capabilities "$APP_ID" --json | grep -q '"ICLOUD"'; then
+            app-store-connect bundle-ids enable-capabilities "$APP_ID" --capability "iCloud" \
+              || { echo "::error::iCloud açılamadı. Apple Developer › Identifiers › com.solvato.app › iCloud işaretleyip Save'e bas."; exit 1; }
+          fi
           app-store-connect fetch-signing-files com.solvato.app --type IOS_APP_STORE --create
           keychain add-certificates
           xcode-project use-profiles --project ios-native/Solvato.xcodeproj

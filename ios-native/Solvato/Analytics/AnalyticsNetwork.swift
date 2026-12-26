@@ -1,4 +1,4 @@
-// Analitik olaylarının gönderimi (docs/ozellikler/analitik.md): kendi sunucumuza (AnalyticsConfig.serverBase) tek HTTPS
+// Kimliksiz kullanım sayımlarının gönderimi (docs/ozellikler/analitik.md): kendi sunucumuza (AnalyticsConfig.serverBase) tek HTTPS
 // isteği, çerez ve önbellek yok. Uygulamada analitik ağ isteği yalnız bu dosyada (scripts/native-guvenlik.py denetler);
 // kullanım verisi kapalıyken hiç çağrılmaz. Hata kullanıcıya gösterilmez.
 import Foundation

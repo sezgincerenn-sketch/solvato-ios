@@ -1,21 +1,21 @@
-// Hesap (docs/ozellikler/hesap.md): ayarlar (sunucu adresi), oturum durumu, yaş kontrolü, sunucu isteklerinin gövdeleri
-// ve yanıtları, karşılama ekranının kuralı, Apple/Google adından öneri, kullanıcıya görünen metinler. Ağ ve Apple/Google
-// pencereleri Solvato/Account/ altında; ekranlar Solvato/Account/AccountViews.swift (karşılama, Hesap aç, Ayarlar ›
-// Hesap). Sunucunun sözleşmesi docs/ozellikler/hesap-api.md.
+// Hesap (docs/ozellikler/hesap.md, veri-kullanici-hesabinda.md): ilerleme kullanıcının kendi bulutunda (Google Drive ya
+// da iCloud), sunucumuzda değil. Burada: Google giriş adresi, oturum kaydı, yaş kontrolü, karşılama ekranının kuralı, eski
+// sunucu hesabından geçişin istekleri (60 gün), kullanıcıya görünen metinler. Buluta erişim CloudSync, DriveStore,
+// ICloudStore, GoogleSession; ekranlar Solvato/Account/AccountViews.swift.
 import Foundation
 
-/// Hesap özelliğinin ayarları. Sunucu adresi ve Google istemci kimliği girilene kadar hesap kapalı: hiçbir hesap ekranı
-/// görünmez, uygulama bugünkü gibi (Misafir) çalışır, ağ kodu çağrılmaz.
+/// Hesap özelliğinin ayarları. Google istemci kimliği nil yapılırsa hesap kapanır: hiçbir hesap ekranı görünmez, uygulama
+/// Misafir olarak çalışır.
 public enum AccountConfig {
-    /// Kendi sunucumuz (Cloudflare Worker, solvato-admin). Güvenlik taraması yalnız `*.workers.dev` adresine izin
-    /// verir. nil yapılırsa hesap kapanır.
+    /// Kendi sunucumuz (Cloudflare Worker, solvato-admin): hesapta yalnız eski sürümden geçiş için. Güvenlik taraması
+    /// yalnız `*.workers.dev` adresine izin verir.
     public static let serverBase: String? = "https://solvato.solfado.workers.dev"
     /// Google Cloud Console'daki iOS OAuth istemcisinin kimliği ("…apps.googleusercontent.com")
     public static let googleClientId: String? = "874226265896-9s7gfduaiv1bo0kbo25q0pd30hq1aqoe.apps.googleusercontent.com"
 
-    public static var enabled: Bool { serverBase != nil && googleClientId != nil }
+    public static var enabled: Bool { googleClientId != nil }
 
-    /// Google'ın giriş sayfası (sistemin güvenli tarayıcı penceresinde açılır; uygulama Google'a istek göndermez)
+    /// Google'ın giriş sayfası (sistemin güvenli tarayıcı penceresinde açılır)
     public static let googleAuthorize = "https://accounts.google.com/o/oauth2/v2/auth"
 
     /// iOS istemcisinin dönüş adresi: kimliğin ters yazımı ("com.googleusercontent.apps.123-abc:/oauth2redirect")
@@ -24,15 +24,15 @@ public enum AccountConfig {
         return (scheme, scheme + ":/oauth2redirect")
     }
 
-    /// Google giriş sayfasının adresi (OAuth + PKCE). Kimlik ve ad istenir (openid profile; ad yalnız yeni hesapta
-    /// telefona öneri olarak gelir, sunucuda saklanmaz); e-posta istenmez.
+    /// Google giriş sayfasının adresi (OAuth + PKCE). Kimlik ve ad (openid profile; ad yalnız yeni
+    /// hesapta telefona öneri olarak gelir) ve Drive'ın yalnız Solfado'ya ait gizli klasörü istenir; e-posta istenmez.
     public static func googleAuthURL(clientId: String, challenge: String, state: String) -> URL? {
         var c = URLComponents(string: googleAuthorize)
         c?.queryItems = [
             URLQueryItem(name: "client_id", value: clientId),
             URLQueryItem(name: "redirect_uri", value: googleRedirect(clientId: clientId).uri),
             URLQueryItem(name: "response_type", value: "code"),
-            URLQueryItem(name: "scope", value: "openid profile"),
+            URLQueryItem(name: "scope", value: "openid profile " + DriveStore.scope),
             URLQueryItem(name: "code_challenge", value: challenge),
             URLQueryItem(name: "code_challenge_method", value: "S256"),
             URLQueryItem(name: "state", value: state),
@@ -53,25 +53,36 @@ public enum AccountProvider: String, Sendable, CaseIterable {
     case apple, google
 }
 
-/// Telefondaki hesap kaydı (`solvato_account_v1`). Oturum anahtarı burada değil, Keychain'de.
+/// Telefondaki hesap kaydı (`solvato_account_v1`). Belirteçler burada değil, Anahtar Zinciri'nde.
 public struct AccountRecord: Equatable, Sendable {
     public static let storageKey = "solvato_account_v1"
     public var provider: AccountProvider
     /// Apple kimliği (kimlik iptalini açılışta sormak için; Google'da boş)
     public var appleUser: String
+    /// İlerleme kullanıcının bulutunda. false: eski sürümün sunucu hesabı, geçiş bekliyor.
+    public var cloud: Bool
+    /// Geçişin ilk denendiği an (ms; 0 = denenmedi)
+    public var movingSince: Int
 
-    public init(provider: AccountProvider, appleUser: String = "") {
+    public init(provider: AccountProvider, appleUser: String = "", cloud: Bool = true, movingSince: Int = 0) {
         self.provider = provider
         self.appleUser = appleUser
+        self.cloud = cloud
+        self.movingSince = movingSince
     }
 
     public var json: JSON {
-        .object(OrderedMap([("provider", .string(provider.rawValue)), ("appleUser", .string(appleUser))]))
+        .object(
+            OrderedMap([
+                ("provider", .string(provider.rawValue)), ("appleUser", .string(appleUser)), ("cloud", .bool(cloud)),
+                ("movingSince", .number(Double(movingSince))),
+            ]))
     }
 
     public init?(json: JSON) {
         guard let p = json["provider"]?.string.flatMap(AccountProvider.init(rawValue:)) else { return nil }
-        self.init(provider: p, appleUser: json["appleUser"]?.string ?? "")
+        self.init(
+            provider: p, appleUser: json["appleUser"]?.string ?? "", cloud: json["cloud"]?.bool ?? false, movingSince: json["movingSince"]?.int ?? 0)
     }
 }
 
@@ -106,46 +117,22 @@ public enum AccountAge {
     public static func years(currentYear: Int) -> [Int] { Array(stride(from: currentYear, through: currentYear - 100, by: -1)) }
 }
 
-/// Sunucu istekleri ve yanıtları (hesap-api.md)
+/// Eski sunucu hesabından geçiş (60 gün; hesap-api.md). Yeni hesap açılmaz, belge gönderilmez: yalnız okunur ve silinir.
 public enum AccountAPI {
     public enum Path {
-        public static let apple = "/auth/apple"
-        public static let google = "/auth/google"
-        public static let account = "/account"
         public static let sync = "/sync"
+        /// Kullanıcı hesabını sildi: Apple'daki izin de kaldırılır
+        public static let account = "/account"
+        /// İlerleme buluta taşındı: sunucudaki kayıt silinir, Apple izni kalır (uygulama girişli kalsın)
+        public static let moved = "/account/moved"
     }
 
-    /// Apple: kimlik belgesi, tek kullanımlık kod (sunucu Apple'dan yenileme anahtarı alır; hesap silinince iptal eder)
-    public static func appleBody(identityToken: String, authorizationCode: String, nonce: String) -> JSON {
-        .object(
-            OrderedMap([
-                ("identityToken", .string(identityToken)), ("authorizationCode", .string(authorizationCode)),
-                ("nonce", .string(nonce)),
-            ]))
+    /// iCloud'da "belge yok" ne zaman kesin sayılır: ilk indirme bitti ya da geçiş ilk denendiğinden beri bir gün geçti
+    public static func settled(downloaded: Bool, movingSince: Int, now: Int) -> Bool {
+        downloaded || (movingSince > 0 && now - movingSince >= 24 * 3600 * 1000)
     }
 
-    /// Google: kod ve PKCE doğrulayıcısı (kodu sunucu Google'da kimlik belgesiyle değiştirir)
-    public static func googleBody(code: String, codeVerifier: String, redirectUri: String) -> JSON {
-        .object(
-            OrderedMap([("code", .string(code)), ("codeVerifier", .string(codeVerifier)), ("redirectUri", .string(redirectUri))]))
-    }
-
-    public static func createBody(ticket: String) -> JSON { .object(OrderedMap([("ticket", .string(ticket))])) }
-
-    /// Giriş yanıtı: var olan hesap → oturum; yeni kimlik → hesap açmak için bilet (sunucu henüz hiçbir şey saklamadı).
-    /// Google'da yeni kimliğin yanıtında ilk ad da gelebilir (`name`; sunucu kimlik belgesinden okur, saklamaz).
-    public enum AuthResult: Equatable, Sendable {
-        case session(String)
-        case newAccount(ticket: String, name: String?)
-    }
-
-    public static func authResult(_ j: JSON) -> AuthResult? {
-        if let s = j["session"]?.string { return .session(s) }
-        if let t = j["ticket"]?.string { return .newAccount(ticket: t, name: AccountName.suggestion(j["name"]?.string)) }
-        return nil
-    }
-
-    /// `GET /sync` ve 409 yanıtı: sürüm ve belge (hesap boşsa belge yok)
+    /// `GET /sync` yanıtı: sürüm ve belge (hesap boşsa belge yok)
     /// Belge uygulamanın tanımadığı yeni bir biçimdeyse nil (üzerine yazılmaz; uygulama güncellenince eşitlenir)
     public static func syncResponse(_ j: JSON) -> (version: Int, doc: SyncDocument?)? {
         guard let v = j["version"]?.int else { return nil }
@@ -153,17 +140,16 @@ public enum AccountAPI {
         let doc = j["doc"].flatMap { $0 == .null ? nil : SyncDocument(json: $0) }
         return (v, doc)
     }
-
-    /// `PUT /sync`: bilinen sürüm ve yeni belge; sürüm değiştiyse sunucu 409 ile güncelini döner
-    public static func syncBody(version: Int, doc: SyncDocument) -> JSON {
-        .object(OrderedMap([("version", .number(Double(version))), ("doc", doc.json)]))
-    }
 }
 
 /// Eşitleme durumu (Ayarlar › Hesap'taki satır)
 public enum SyncStatus: Equatable, Sendable {
     case synced
     case offline
+    /// Google Drive'da yer yok
+    case full
+    /// Cihazda (ya da Solfado için) iCloud kapalı
+    case iCloudOff
 }
 
 /// Hesap ekranlarının yazıları
@@ -186,7 +172,7 @@ public enum AccountText {
     public static let failed = "Giriş yapılamadı. Biraz sonra yeniden dene."
     /// Gizlilik duyurusu (hesap sayfasında; gizlilik metni "Değişiklikler": veri toplayan özellik uygulamada duyurulur)
     public static let privacyNote =
-        "Yeni: isteğe bağlı hesap. Hesap açarsan ilerlemen ve ayarların sunucumuzda saklanır; e-posta adresin ve doğum yılın saklanmaz. Misafirken hiçbir şey gönderilmez."
+        "Hesap isteğe bağlı. İlerlemen ve ayarların kendi Google hesabında ya da iCloud'unda saklanır; bize gelmez, biz göremeyiz. E-posta adresin ve doğum yılın saklanmaz."
     public static let privacyLink = "Gizlilik politikası"
     public static let close = "Kapat"
 
@@ -207,17 +193,57 @@ public enum AccountText {
     public static func status(_ s: SyncStatus) -> String {
         s == .synced ? "Az önce eşitlendi" : "Çevrimdışı · bağlanınca eşitlenecek"
     }
-    /// Giriş türü ve eşitleme durumu tek satır: "Apple ile giriş yapıldı · Az önce eşitlendi"
-    public static func statusLine(_ p: AccountProvider, _ s: SyncStatus) -> String { signedIn(p) + " · " + status(s) }
+    /// Giriş türü ve eşitleme durumu tek satır: "Apple ile giriş yapıldı · Az önce eşitlendi". Yer yokken ve iCloud
+    /// kapalıyken yalnız giriş türü (nedeni `problem` yazar).
+    public static func statusLine(_ p: AccountProvider, _ s: SyncStatus) -> String {
+        s == .synced || s == .offline ? signedIn(p) + " · " + status(s) : signedIn(p)
+    }
+    public static func storage(_ p: AccountProvider) -> String {
+        p == .apple ? "İlerlemen iCloud'unda saklanır." : "İlerlemen Google hesabında saklanır."
+    }
+    /// Eşitleme sürmüyorsa küçük not. `lastSyncAt` ms, 0 = hiç eşitlenmedi.
+    public static func problem(_ s: SyncStatus, lastSyncAt: Int, clock: DayClock) -> String? {
+        switch s {
+        case .synced: return nil
+        case .full: return "Google Drive'ında yer yok, ilerlemen yalnız bu cihazda."
+        case .iCloudOff:
+            return "iCloud kapalı: ilerlemen yalnız bu cihazda. Diğer cihazlarına taşımak için Ayarlar › [adın] › iCloud'dan Solfado'yu aç."
+        case .offline:
+            guard lastSyncAt > 0 else { return nil }
+            let c = clock.calendar.dateComponents([.month, .day, .hour, .minute], from: dateFromMs(lastSyncAt))
+            return "Son eşitleme: \(c.day!) \(ProfileText.months[c.month! - 1]) " + String(format: "%02d.%02d", c.hour!, c.minute!)
+        }
+    }
+
+    // Drive izni
+    public static let driveDenied =
+        "Solfado ilerlemeni Google hesabına kaydedemedi. Giriş için Drive iznini vermen gerekiyor."
+    public static let retry = "Tekrar dene"
+    // Eski sürümden geçiş (Google)
+    public static let movePrompt =
+        "Solfado artık ilerlemeni kendi Google hesabında saklıyor. Devam etmek için izin ver."
+    public static let moveAllow = "İzin ver"
     public static let signOut = "Çıkış yap"
     public static let signOutConfirm = "Çıkış yapılsın mı? Bu telefondaki ilerleme silinir; hesabındaki ilerleme korunur."
     public static let delete = "Hesabı sil"
-    public static let deleteConfirm =
-        "Hesabın ve sunucudaki bütün ilerlemen kalıcı olarak silinir. Bu telefondaki ilerleme kalır ve Misafir olarak devam edersin."
+    /// Apple bizden belirteç istemeden giriş yaptırdığı için iznini yalnız kullanıcı kaldırabilir (Apple TN3194)
+    public static func deleteConfirm(_ p: AccountProvider) -> String {
+        p == .apple
+            ? "iCloud'undaki Solfado ilerlemen kalıcı olarak silinir. Bu cihazdaki ilerleme de silinir. Apple ile giriş iznini de kaldırmak için: Ayarlar › [adın] › Apple ile Giriş › Solfado."
+            : "Google hesabındaki Solfado ilerlemen kalıcı olarak silinir. Bu cihazdaki ilerleme de silinir."
+    }
     public static let cancel = "Vazgeç"
-    public static let signOutOffline =
-        "Çıkış yapılamadı: bu telefonda henüz hesabına gönderilmemiş ilerleme var. İnternete bağlanıp yeniden dene."
+    /// Gönderilmemiş ilerleme varken çıkış yapılmaz: cihazdaki silinir, buluttaki eksik kalırdı
+    public static func signOutBlocked(_ s: SyncStatus) -> String {
+        switch s {
+        case .full: "Çıkış yapılamadı: Google Drive'ında yer yok, ilerlemen yalnız bu telefonda. Yer açıp yeniden dene."
+        case .iCloudOff: "Çıkış yapılamadı: iCloud kapalı, ilerlemen yalnız bu telefonda. iCloud'dan Solfado'yu açıp yeniden dene."
+        case .synced, .offline:
+            "Çıkış yapılamadı: bu telefonda henüz hesabına gönderilmemiş ilerleme var. İnternete bağlanıp yeniden dene."
+        }
+    }
     public static let deleteFailed = "Hesap silinemedi. İnternet bağlantını kontrol edip yeniden dene."
+    public static let deleteICloudOff = "Hesap silinemedi: iCloud kapalı. iCloud'dan Solfado'yu açıp yeniden dene."
 
     /// İlerlemeyi sıfırla uyarısı (hesaplıysa ek cümleyle)
     public static func resetWarning(signedIn: Bool) -> String {

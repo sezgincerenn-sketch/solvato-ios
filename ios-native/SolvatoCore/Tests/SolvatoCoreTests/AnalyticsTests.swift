@@ -1,6 +1,6 @@
-// Anonim kullanım analitiği (analitik.md): olayların alanları listedekilerden ibaret (ad, hesap kimliği, öğretmen kodu
-// hiçbir olayda yok), sıra ve parti sınırları, kapatınca silinme ve yeni kimlik, kullanıcı görmeden gönderilmemesi,
-// çalışma süresinin günde bir kez gönderilmesi, AppModel'in tetiklediği olaylar.
+// Kimliksiz kullanım sayımları (analitik.md): olayların alanları listedekilerden ibaret (cihaz numarası, saat, ad, öğretmen
+// kodu hiçbir olayda yok), günde bir / haftada bir / bir kez kuralları, güncellemeyle gelen kurulumlar, sıra ve parti
+// sınırları, kapatınca silinme, kullanıcı görmeden gönderilmemesi, AppModel'in tetiklediği olaylar.
 import Foundation
 import XCTest
 
@@ -8,24 +8,20 @@ import XCTest
 
 @MainActor
 final class AnalyticsTests: XCTestCase {
-    private let ctx = AnalyticsContext(version: "1.1", form: .phone)
-    private let t0 = Date(timeIntervalSince1970: 1_795_000_000)
     private let clock = DayClock(timeZone: TimeZone(identifier: "Europe/Istanbul")!)
-
-    private func ids() -> () -> String {
-        var n = 0
-        return {
-            n += 1
-            return "cihaz-\(n)"
-        }
-    }
+    private let profile = AnalyticsProfile(xp: 1200, app: "1.1", os: "ios-18.2", theme: .dark, largeText: true, voiceOver: false, turkish: true)
 
     private func names(_ s: AnalyticsState) -> [String] { s.queue.compactMap { $0["name"]?.string } }
+    /// 18 Kasım 2026 Çarşamba + `d` gün
+    private func at(_ d: Int, hour: Double = 10) -> Now {
+        Now(clock.date(year: 2026, month: 11, day: 18 + d).addingTimeInterval(hour * 3600), clock: clock)
+    }
+    private func fresh() -> AnalyticsState { .start(saved: nil, onboarded: false, done: []) }
 
     // MARK: Alanlar
     func testEveryEventHasOnlyListedFields() {
         let all: [AnalyticsEvent] = [
-            .open(ios: "18.2", theme: .dark, largeText: true, voiceOver: false, turkish: true, xp: 1200),
+            .activeDay, .activeWeek, .install, .returned(day: 7, cohortWeek: "2026-11-16"), .first(.account), .weekProfile(field: "rank", value: "5"),
             .onboardingStep(.setup), .onboardingEnd(.skipped, level: 2, clef: .bass, goal: 20),
             .roundEnd(kind: .topic, topic: "treble", level: 1, questions: 10, correct: 7, seconds: 31, wrongNotes: ["treble:70"]),
             .roundExit(kind: .chord, topic: "chords", answered: 3), .lessonOpen("notes-treble"), .studyTime(seconds: 60),
@@ -34,39 +30,33 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertEqual(Set(all.map(\.name)), Set(AnalyticsEvent.schema.keys), "her olayın şeması var")
         for e in all {
             XCTAssertEqual(e.props.keys, AnalyticsEvent.schema[e.name], e.name)
-            let j = AnalyticsState.eventJSON(e, device: "d", seq: 1, time: 60, context: ctx)
-            XCTAssertEqual(j.object?.keys, ["device", "seq", "name", "time", "version", "platform", "form", "props"])
-            XCTAssertEqual(j["platform"]?.string, "ios")
+            let j = AnalyticsState.eventJSON(e, day: "2026-11-18")
+            XCTAssertEqual(j.object?.keys, ["name", "day", "props"], "kimlik, numara, saat yok")
         }
+        let body = AnalyticsState.body([], form: .tablet)
+        XCTAssertEqual(body.serialized, #"{"platform":"ios","form":"tablet","counts":[]}"#)
+        XCTAssertEqual(AnalyticsConfig.path, "/v1/counts")
     }
 
-    func testOpenCarriesRankAndXP() {
-        // Açılışta ünvan (1–15, Ranks ile) ve toplam XP gider (panel-unvan.md)
-        func props(_ xp: Int) -> JSON? {
-            AnalyticsState.eventJSON(
-                .open(ios: "18.2", theme: .dark, largeText: false, voiceOver: false, turkish: true, xp: xp), device: "d", seq: 1, time: 60,
-                context: ctx)["props"]
+    func testProfileCarriesRankNotXP() {
+        func f(_ xp: Int) -> [String: String] {
+            var p = profile
+            p.xp = xp
+            return Dictionary(uniqueKeysWithValues: p.fields.map { ($0.field, $0.value) })
         }
-        XCTAssertEqual(props(0)?["rank"]?.int, 1)
-        XCTAssertEqual(props(0)?["xp"]?.int, 0)
-        XCTAssertEqual(props(1200)?["rank"]?.int, 5)
-        XCTAssertEqual(props(1200)?["xp"]?.int, 1200)
-        XCTAssertEqual(props(21_990)?["rank"]?.int, 14)
-        XCTAssertEqual(props(22_000)?["rank"]?.int, 15)
-        XCTAssertEqual(props(250_000)?["rank"]?.int, 15)
-        XCTAssertEqual(props(-5)?["xp"]?.int, 0, "eksi XP gönderilmez")
+        XCTAssertEqual(
+            f(1200), ["rank": "5", "nearLast": "false", "app": "1.1", "os": "ios-18.2", "theme": "dark", "largeText": "true", "voiceOver": "false", "lang": "tr"])
+        XCTAssertEqual(f(-5)["rank"], "1")
+        XCTAssertEqual(f(19_999)["nearLast"], "false")
+        XCTAssertEqual(f(20_000)["nearLast"], "true")
+        XCTAssertEqual(f(22_000)["nearLast"], "false", "son ünvanda")
+        XCTAssertEqual(f(22_000)["rank"], "15")
         XCTAssertEqual(Ranks.all.count, 15, "panel listesi (solvato-admin stats.ts RANKS) de 15")
     }
 
     func testNoPersonalDataInEvents() async {
-        // Adı, öğretmen kodu ve hesap olan bir öğrencinin bütün olayları: hiçbirinde ad ya da kod geçmez
-        let store = MemoryStore()
-        let p = Persistence(store: store)
-        let wed = clock.date(year: 2026, month: 11, day: 18).addingTimeInterval(10 * 3600)
-        let c = clock
-        let m = AppModel(persistence: p, random: seededRandom(3), clock: { Now(wed, clock: c) })
-        var events: [AnalyticsEvent] = []
-        m.onTrack = { events.append($0) }
+        // Adı, öğretmen kodu ve hesabı olan bir öğrencinin bütün olayları: hiçbirinde ad ya da kod geçmez
+        let (m, events) = model()
         m.settings.name = "Zeynep Öztürk"
         m.settings.teacherCode = "AB12-CD34"
         m.finishOnboarding(.done)
@@ -75,55 +65,145 @@ final class AnalyticsTests: XCTestCase {
         m.openLesson("notes-treble")
         m.settings.removeTeacherCode()
         m.track(.account(.created))
-        var s = AnalyticsState()
-        for e in events { s.record(e, at: t0, day: "2026-11-18", context: ctx) }
-        let text = AnalyticsState.body(s.queue).serialized
-        for secret in ["Zeynep", "Öztürk", "AB12", "CD34", "apple", "google"] {
+        var s = fresh()
+        for e in events() { s.record(e, day: "2026-11-18") }
+        let text = AnalyticsState.body(s.queue, form: .phone).serialized
+        for secret in ["Zeynep", "Öztürk", "AB12", "CD34", "apple", "google", "device", "seq", "time\""] {
             XCTAssertFalse(text.contains(secret), secret)
         }
         XCTAssertEqual(
-            events.map(\.name), ["teacher_code", "onboarding_end", "round_end", "lesson_open", "teacher_code", "account"])
+            events().map(\.name), ["teacher_code", "onboarding_end", "round_end", "lesson_open", "teacher_code", "account"])
+    }
+
+    // MARK: Bir kez, günde bir, haftada bir
+    func testOpenedCounts() {
+        var s = fresh()
+        s.opened(at(0), profile: profile)
+        XCTAssertEqual(names(s), ["install", "active_day", "active_week"] + Array(repeating: "week_profile", count: 8))
+        let first = s.queue.count
+        s.opened(at(0, hour: 22), profile: profile)
+        XCTAssertEqual(s.queue.count, first, "aynı gün ikinci açılış sayılmaz")
+
+        // Kaydedilip okununca da bir kez
+        s = AnalyticsState(json: s.json)
+        var after: [Int: [String]] = [:]
+        for d in 1...40 {
+            let n = s.queue.count
+            s.opened(at(d), profile: profile)
+            after[d] = Array(names(s).dropFirst(n).filter { $0 != "week_profile" })
+        }
+        XCTAssertEqual(after[1], ["active_day", "return"])
+        XCTAssertEqual(after[2], ["active_day"])
+        XCTAssertEqual(after[5], ["active_day", "active_week"], "pazartesi")
+        XCTAssertEqual(after[7], ["active_day", "return"])
+        XCTAssertEqual(after[30], ["active_day", "return"])
+        XCTAssertEqual(names(s).filter { $0 == "return" }.count, 3)
+        XCTAssertEqual(names(s).filter { $0 == "install" }.count, 1)
+        XCTAssertEqual(names(s).filter { $0 == "active_day" }.count, 41)
+        XCTAssertEqual(names(s).filter { $0 == "active_week" }.count, 7, "7 pazartesi haftası")
+        XCTAssertEqual(names(s).filter { $0 == "week_profile" }.count, 56)
+        let r = s.queue.filter { $0["name"]?.string == "return" }
+        XCTAssertEqual(r.compactMap { $0["props"]?["day"]?.int }, [1, 7, 30])
+        XCTAssertTrue(r.allSatisfy { $0["props"]?["cohortWeek"]?.string == "2026-11-16" })
+        XCTAssertEqual(r.last?["day"]?.string, "2026-12-18")
+    }
+
+    func testReturnOnlyOnExactDay() {
+        var s = fresh()
+        s.opened(at(0), profile: profile)
+        s.opened(at(3), profile: profile)
+        s.opened(at(8), profile: profile)
+        XCTAssertFalse(names(s).contains("return"))
+    }
+
+    func testFirstsOncePerKind() {
+        var s = fresh()
+        let round = AnalyticsEvent.roundEnd(kind: .topic, topic: "treble", level: 1, questions: 10, correct: 7, seconds: 31, wrongNotes: [])
+        for e in [
+            .roundExit(kind: .topic, topic: "bass", answered: 2), round, round, .account(.signout), .account(.signin), .account(.created),
+            .teacherCode(applied: false), .teacherCode(applied: true), .teacherCode(applied: true), .reminder(on: false), .reminder(on: true),
+        ] as [AnalyticsEvent] { s.record(e, day: "2026-11-18") }
+        XCTAssertEqual(
+            s.queue.filter { $0["name"]?.string == "first" }.compactMap { $0["props"]?["what"]?.string },
+            ["round_started", "round_finished", "account", "teacher_code", "reminder"])
+    }
+
+    /// Eski sürümden güncellenen kurulum: cihaz numarası ve bekleyen eski olaylar atılır; kurulum, geri gelme ve daha önce
+    /// yapılmış ilkler sayılmaz
+    func testUpgrade() async throws {
+        let store = MemoryStore()
+        let p = Persistence(store: store)
+        store.write(
+            AnalyticsState.storageKey,
+            #"{"enabled":true,"device":"cihaz-1","seq":9,"queue":[{"device":"cihaz-1","seq":9,"name":"open"}],"noticed":true,"needsNotice":false}"#)
+        let now = at(0), m = AppModel(persistence: p, random: seededRandom(3), clock: { now })
+        m.stats.totalSessions = 4
+        m.settings.reminder = true
+        var s = m.startAnalytics()
+        XCTAssertTrue(s.noticed)
+        XCTAssertTrue(s.queue.isEmpty)
+        XCTAssertFalse(s.json.serialized.contains("cihaz-1"), "numara silinir")
+        for d in [0, 1, 7, 30] { s.opened(at(d), profile: profile) }
+        s.record(.roundExit(kind: .topic, topic: "bass", answered: 2), day: "2026-12-18")
+        s.record(.reminder(on: true), day: "2026-12-18")
+        s.record(.teacherCode(applied: true), day: "2026-12-18")
+        XCTAssertFalse(names(s).contains("install"))
+        XCTAssertFalse(names(s).contains("return"))
+        XCTAssertEqual(s.queue.filter { $0["name"]?.string == "first" }.compactMap { $0["props"]?["what"]?.string }, ["teacher_code"])
+        p.save(s)
+        XCTAssertEqual(m.startAnalytics(), s)
+    }
+
+    func testDisabledKeepsRemembering() {
+        // Kapalıyken ilk kez yapılan şey, açıldıktan sonra "ilk" sayılmaz
+        var s = fresh()
+        _ = s.setEnabled(false, day: "2026-11-18")
+        s.record(.reminder(on: true), day: "2026-11-18")
+        XCTAssertTrue(s.queue.isEmpty)
+        _ = s.setEnabled(true, day: "2026-11-18")
+        s.record(.reminder(on: true), day: "2026-11-18")
+        XCTAssertEqual(names(s), ["reminder"])
     }
 
     // MARK: Sıra
     func testQueueLimitsAndBatches() {
         var s = AnalyticsState()
         s.noticed = true
-        for i in 0..<1005 { s.record(.lessonOpen("l\(i)"), at: t0, day: "2026-11-18", context: ctx, newId: ids()) }
+        func lesson(_ i: Int) -> String? { s.queue[i]["props"]?["lesson"]?.string }
+        for i in 1...1005 { s.record(.lessonOpen("l\(i)"), day: "2026-11-18") }
         XCTAssertEqual(s.queue.count, AnalyticsConfig.queueLimit, "dolunca en eskiler atılır")
-        XCTAssertEqual(s.queue.first?["seq"]?.int, 6)
-        XCTAssertEqual(s.device, "cihaz-1", "kimlik bir kez oluşur")
+        XCTAssertEqual(lesson(0), "l6")
         let b = s.batch!
-        XCTAssertEqual(b.count, 200)
-        // Gönderilirken yeni olay geldi: yalnız gönderilenler çıkar
-        s.record(.lessonOpen("yeni"), at: t0, day: "2026-11-18", context: ctx)
-        s.acknowledge(through: b.last!["seq"]!.int!, device: "cihaz-1")
+        XCTAssertEqual(b.events.count, 200)
+        // Gönderilirken yeni olay geldi (dolu sıradan bir eski düştü): yalnız gönderilenler çıkar
+        s.record(.lessonOpen("yeni"), day: "2026-11-18")
+        s.acknowledge(b)
         XCTAssertEqual(s.queue.count, 801)
-        XCTAssertEqual(s.queue.first?["seq"]?.int, 206)
-        // Kimlik değiştiyse (kapatılıp açıldı) eski yanıt sırayı silmez
-        s.acknowledge(through: 10_000, device: "eski")
+        XCTAssertEqual(lesson(0), "l206")
+        s.acknowledge(b)
         XCTAssertEqual(s.queue.count, 801)
-    }
-
-    func testTimeRoundedToMinute() {
-        var s = AnalyticsState()
-        s.record(.lessonOpen("x"), at: Date(timeIntervalSince1970: 125), day: "d", context: ctx)
-        XCTAssertEqual(s.queue[0]["time"]?.int, 120)
+        // Gönderilirken kapatılıp açıldı: eski yanıt yeni sırayı silmez
+        let old = s.batch!
+        _ = s.setEnabled(false, day: "2026-11-18")
+        _ = s.setEnabled(true, day: "2026-11-18")
+        s.record(.lessonOpen("x"), day: "2026-11-18")
+        s.acknowledge(old)
+        XCTAssertEqual(s.queue.count, 1)
     }
 
     func testNothingSentBeforeUserSawToggle() {
         // Yeni kurulum: tanıtım adımları sıraya girer, tanıtım bitene kadar gönderilmez
-        var s = AnalyticsState.initial(onboarded: false)
+        var s = fresh()
         XCTAssertFalse(s.needsNotice)
-        s.record(.onboardingStep(.intro), at: t0, day: "d", context: ctx)
+        s.record(.onboardingStep(.intro), day: "2026-11-18")
         XCTAssertNil(s.batch)
         s.onboardingFinished(.skipped)
         XCTAssertNotNil(s.batch)
 
         // Güncellemeyle gelen kullanıcı: Ana sayfa bildirimi görünene kadar gönderilmez; tanıtımı atlaması yetmez
-        var u = AnalyticsState.initial(onboarded: true)
+        var u = AnalyticsState.start(saved: nil, onboarded: true, done: [])
         XCTAssertTrue(u.needsNotice)
-        u.record(.lessonOpen("x"), at: t0, day: "d", context: ctx)
+        u.record(.lessonOpen("x"), day: "2026-11-18")
         u.onboardingFinished(.skipped)
         XCTAssertNil(u.batch)
         u.noticeShown()
@@ -131,59 +211,58 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertNotNil(u.batch)
     }
 
-    func testTurnOffDeletesQueueAndIdentity() {
+    func testTurnOffDeletesQueue() {
         var s = AnalyticsState()
         s.noticed = true
-        s.record(.lessonOpen("x"), at: t0, day: "d", context: ctx, newId: { "eski" })
-        s.record(.studyTime(seconds: 30), at: t0, day: "d", context: ctx)
-        let last = s.setEnabled(false, at: t0, context: ctx)
-        XCTAssertEqual(last?.count, 1, "yalnız son olay")
-        XCTAssertEqual(last?[0]["name"]?.string, "analytics_off")
-        XCTAssertEqual(last?[0]["device"]?.string, "eski")
-        XCTAssertNil(s.device)
+        s.record(.lessonOpen("x"), day: "2026-11-18")
+        s.record(.studyTime(seconds: 30), day: "2026-11-18")
+        let last = s.setEnabled(false, day: "2026-11-18")
+        XCTAssertEqual(last?.map(\.serialized), [#"{"name":"analytics_off","day":"2026-11-18","props":{}}"#], "yalnız son olay")
         XCTAssertTrue(s.queue.isEmpty)
         XCTAssertEqual(s.studySeconds, 0)
         // Kapalıyken hiçbir şey kaydedilmez
-        s.record(.lessonOpen("y"), at: t0, day: "d", context: ctx)
+        s.record(.lessonOpen("y"), day: "2026-11-18")
+        s.opened(at(0), profile: profile)
         XCTAssertTrue(s.queue.isEmpty)
         XCTAssertNil(s.batch)
-        // Yeniden açılınca yeni kimlik
-        XCTAssertNil(s.setEnabled(true, at: t0, context: ctx))
-        s.record(.lessonOpen("z"), at: t0, day: "d", context: ctx, newId: { "yeni" })
-        XCTAssertEqual(s.queue.first?["device"]?.string, "yeni")
+        XCTAssertNil(s.setEnabled(true, day: "2026-11-18"))
+        s.record(.lessonOpen("z"), day: "2026-11-18")
+        XCTAssertEqual(s.queue.count, 1)
     }
 
     func testTurnOffInOnboardingSendsNothing() {
-        var s = AnalyticsState.initial(onboarded: false)
-        s.record(.onboardingStep(.intro), at: t0, day: "d", context: ctx)
-        XCTAssertNil(s.setEnabled(false, at: t0, context: ctx), "kullanıcı henüz izin vermedi: kapatma olayı da gitmez")
+        var s = fresh()
+        s.record(.onboardingStep(.intro), day: "2026-11-18")
+        XCTAssertNil(s.setEnabled(false, day: "2026-11-18"), "kullanıcı henüz izin vermedi: kapatma olayı da gitmez")
         s.onboardingFinished(.done)
         XCTAssertNil(s.batch)
     }
 
     func testStudyTimeOncePerDay() {
         var s = AnalyticsState()
-        s.record(.studyTime(seconds: 100), at: t0, day: "2026-11-18", context: ctx)
-        s.record(.studyTime(seconds: 50), at: t0.addingTimeInterval(3600), day: "2026-11-18", context: ctx)
+        s.record(.studyTime(seconds: 100), day: "2026-11-18")
+        s.record(.studyTime(seconds: 50), day: "2026-11-18")
         XCTAssertTrue(s.queue.isEmpty, "gün bitmeden gönderilmez")
-        s.record(.open(ios: "18", theme: .system, largeText: false, voiceOver: false, turkish: true, xp: 0), at: t0.addingTimeInterval(86400), day: "2026-11-19", context: ctx)
-        XCTAssertEqual(names(s), ["study_time", "open"])
+        s.opened(at(1), profile: profile)
+        XCTAssertEqual(names(s).prefix(2), ["study_time", "active_day"])
         XCTAssertEqual(s.queue[0]["props"]?["seconds"]?.int, 150)
-        XCTAssertEqual(s.queue[0]["time"]?.int, AnalyticsState.minute(t0.addingTimeInterval(3600)), "o günün zamanıyla")
-        s.rollStudy(day: "2026-11-20", context: ctx)
-        XCTAssertEqual(s.queue.count, 2, "çalışılmayan gün için olay yok")
+        XCTAssertEqual(s.queue[0]["day"]?.string, "2026-11-18", "o günün tarihiyle")
+        let n = s.queue.count
+        s.rollStudy(day: "2026-11-20")
+        XCTAssertEqual(s.queue.count, n, "çalışılmayan gün için olay yok")
     }
 
     func testStateRoundTrip() {
-        var s = AnalyticsState.initial(onboarded: true)
-        s.record(.lessonOpen("x"), at: t0, day: "d", context: ctx)
-        s.record(.studyTime(seconds: 9), at: t0, day: "d", context: ctx)
+        var s = fresh()
+        s.opened(at(0), profile: profile)
+        s.record(.reminder(on: true), day: "2026-11-18")
+        s.record(.studyTime(seconds: 9), day: "2026-11-18")
         XCTAssertEqual(AnalyticsState(json: try! JSON.parse(s.json.serialized)), s)
         // Kayıt çıkışta silinmez
         let p = Persistence(store: MemoryStore())
         p.save(s)
         p.wipeAll()
-        XCTAssertEqual(p.loadAnalytics(), s)
+        XCTAssertEqual(p.loadAnalytics(), s.json)
     }
 
     // MARK: AppModel

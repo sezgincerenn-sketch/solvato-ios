@@ -1,7 +1,8 @@
-// Hesabın ağ ve kimlik katmanı (docs/ozellikler/hesap.md, sunucu sözleşmesi hesap-api.md): oturum anahtarı Keychain'de
-// (yalnız bu cihaz, yedeğe girmez), kendi sunucumuza HTTPS istekleri, Apple ile giriş (AuthenticationServices) ve Google
-// ile giriş (sistemin güvenli tarayıcı penceresi, OAuth + PKCE; Google kütüphanesi yok). Uygulamada ağ isteği yalnız bu
-// dosyada ve yalnız AccountConfig.serverBase adresine gider (scripts/native-guvenlik.py denetler). Misafirde hiç çağrılmaz.
+// Hesabın ağ ve kimlik katmanı (docs/ozellikler/hesap.md, veri-kullanici-hesabinda.md): belirteçler Keychain'de (yalnız bu
+// cihaz, yedeğe girmez); Google'a HTTPS istekleri (belirteç ve kullanıcının kendi Drive'ı; adresler SolvatoCore'da,
+// GoogleSession ve DriveStore), eski sunucu hesabından geçişin istekleri, Apple ile giriş (AuthenticationServices) ve Google
+// ile giriş (sistemin güvenli tarayıcı penceresi, OAuth + PKCE; Google kütüphanesi yok). İlerleme ve kimlik kendi
+// sunucumuza hiç gitmez (scripts/native-guvenlik.py adresleri denetler). Misafirde hiç çağrılmaz.
 import AuthenticationServices
 import CryptoKit
 import Foundation
@@ -9,14 +10,19 @@ import SolvatoCore
 import UIKit
 
 // MARK: - Keychain
-enum SessionKeychain {
+enum SessionKeychain: String {
+    /// Eski sürümün sunucu oturumu (geçiş bitince silinir)
+    case server = "session"
+    /// Google yenileme belirteci
+    case google
+
     private static let service = "com.solvato.app.session"
 
-    private static var query: [String: Any] {
-        [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service, kSecAttrAccount as String: "session"]
+    private var query: [String: Any] {
+        [kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: Self.service, kSecAttrAccount as String: rawValue]
     }
 
-    static func read() -> String? {
+    func read() -> String? {
         var q = query
         q[kSecReturnData as String] = true
         q[kSecMatchLimit as String] = kSecMatchLimitOne
@@ -25,7 +31,7 @@ enum SessionKeychain {
         return String(data: d, encoding: .utf8)
     }
 
-    static func write(_ token: String?) {
+    func write(_ token: String?) {
         SecItemDelete(query as CFDictionary)
         guard let token else { return }
         var q = query
@@ -36,51 +42,22 @@ enum SessionKeychain {
     }
 }
 
-// MARK: - Sunucu
-enum AccountError: Error, Equatable {
-    /// İnternet yok ya da sunucuya ulaşılamadı
-    case offline
-    /// Oturum geçersiz (hesap silinmiş, Apple kimliği iptal edilmiş)
-    case unauthorized
-    /// Eşitlemede belge değişmiş (409)
-    case conflict(JSON)
-    case failed
-    case cancelled
-}
-
-/// Kendi sunucumuza JSON istekleri
-struct AccountServer {
-    let base: String
-
-    func send(_ method: String, _ path: String, body: JSON? = nil, token: String? = nil) async throws(AccountError) -> JSON {
-        guard let url = URL(string: base + path) else { throw .failed }
+// MARK: - Google istekleri
+enum CloudNetwork {
+    /// SolvatoCore'un hazırladığı isteği gönderir (`CloudHTTP`)
+    @MainActor
+    static func send(_ request: CloudRequest) async throws -> CloudResponse {
+        guard let url = URL(string: request.url) else { throw CloudError.failed }
         var r = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
-        r.httpMethod = method
-        if let body {
-            r.httpBody = Data(body.serialized.utf8)
-            r.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        }
-        if let token { r.setValue("Bearer " + token, forHTTPHeaderField: "Authorization") }
-        let data: Data
-        let response: URLResponse
-        do {
-            (data, response) = try await Self.session.data(for: r)
-        } catch {
-            throw .offline
-        }
-        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
-        let json = (try? JSON.parse(data)) ?? .null
-        switch status {
-        case 200..<300: return json
-        case 401, 403: throw .unauthorized
-        case 409: throw .conflict(json)
-        case 500...: throw .offline
-        default: throw .failed
-        }
+        r.httpMethod = request.method
+        r.httpBody = request.body
+        for (k, v) in request.headers { r.setValue(v, forHTTPHeaderField: k) }
+        guard let (data, response) = try? await session.data(for: r) else { throw CloudError.offline }
+        return CloudResponse(status: (response as? HTTPURLResponse)?.statusCode ?? 0, body: data)
     }
 
     /// Çerez ve önbellek tutmayan oturum
-    private static let session: URLSession = {
+    static let session: URLSession = {
         let c = URLSessionConfiguration.ephemeral
         c.httpCookieStorage = nil
         c.urlCache = nil
@@ -89,27 +66,62 @@ struct AccountServer {
     }()
 }
 
+// MARK: - Eski sunucu (yalnız geçiş)
+enum AccountError: Error, Equatable {
+    /// İnternet yok ya da sunucuya ulaşılamadı
+    case offline
+    /// Oturum geçersiz: hesap silinmiş
+    case unauthorized
+    /// Yol yok (60 gün dolunca kalkar; silme yolu eski sunucuda henüz yok)
+    case missing
+    case failed
+    case cancelled
+}
+
+/// Kendi sunucumuza geçiş istekleri: yalnız oku ve sil, gövde yok
+struct AccountServer {
+    let base: String
+
+    func send(_ method: String, _ path: String, token: String) async throws(AccountError) -> JSON {
+        guard let url = URL(string: base + path) else { throw .failed }
+        var r = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
+        r.httpMethod = method
+        r.setValue("Bearer " + token, forHTTPHeaderField: "Authorization")
+        let data: Data
+        let response: URLResponse
+        do {
+            (data, response) = try await CloudNetwork.session.data(for: r)
+        } catch {
+            throw .offline
+        }
+        let status = (response as? HTTPURLResponse)?.statusCode ?? 0
+        let json = (try? JSON.parse(data)) ?? .null
+        switch status {
+        case 200..<300: return json
+        case 401, 403: throw .unauthorized
+        case 404: throw .missing
+        case 500...: throw .offline
+        default: throw .failed
+        }
+    }
+}
+
 // MARK: - Apple ile giriş
+/// Yalnız cihazda: kimlik belgesi ve yetki kodu alınmaz, hiçbir yere gönderilmez
 struct AppleCredential {
-    let identityToken: String
-    let authorizationCode: String
-    let nonce: String
     let user: String
-    /// İlk ad: Apple yalnız ilk yetkilendirmede verir; yalnız telefonda öneri olarak kullanılır, sunucuya gönderilmez
+    /// İlk ad: Apple yalnız ilk yetkilendirmede verir; yalnız telefonda öneri olarak kullanılır
     let givenName: String?
 }
 
 @MainActor
 final class AppleSignIn: NSObject, ASAuthorizationControllerDelegate, ASAuthorizationControllerPresentationContextProviding {
     private var continuation: CheckedContinuation<AppleCredential, Error>?
-    private var nonce = ""
 
     /// Apple penceresi; yalnız ad istenir (yeni hesapta "Adın" kutusuna öneri), e-posta istenmez
     func run() async throws -> AppleCredential {
-        nonce = Pkce.random()
         let req = ASAuthorizationAppleIDProvider().createRequest()
         req.requestedScopes = [.fullName]
-        req.nonce = Pkce.sha256(nonce)
         let c = ASAuthorizationController(authorizationRequests: [req])
         c.delegate = self
         c.presentationContextProvider = self
@@ -121,14 +133,11 @@ final class AppleSignIn: NSObject, ASAuthorizationControllerDelegate, ASAuthoriz
 
     nonisolated func authorizationController(controller: ASAuthorizationController, didCompleteWithAuthorization auth: ASAuthorization) {
         let cred = auth.credential as? ASAuthorizationAppleIDCredential
-        let token = cred?.identityToken.flatMap { String(data: $0, encoding: .utf8) }
-        let code = cred?.authorizationCode.flatMap { String(data: $0, encoding: .utf8) }
         let user = cred?.user
         let given = cred?.fullName?.givenName
         MainActor.assumeIsolated {
-            if let token, let code, let user {
-                continuation?.resume(
-                    returning: AppleCredential(identityToken: token, authorizationCode: code, nonce: nonce, user: user, givenName: given))
+            if let user {
+                continuation?.resume(returning: AppleCredential(user: user, givenName: given))
             } else {
                 continuation?.resume(throwing: AccountError.failed)
             }
@@ -166,7 +175,7 @@ struct GoogleCredential {
 final class GoogleSignIn: NSObject, ASWebAuthenticationPresentationContextProviding {
     private var session: ASWebAuthenticationSession?
 
-    /// Google'ın giriş sayfası sistemin güvenli penceresinde; dönüşte kod (sunucu kimlik belgesiyle değiştirir)
+    /// Google'ın giriş sayfası sistemin güvenli penceresinde; dönüşte kod (GoogleSession.exchange belirtece çevirir)
     func run(clientId: String) async throws -> GoogleCredential {
         let verifier = Pkce.random()
         let state = Pkce.random()
@@ -199,7 +208,7 @@ final class GoogleSignIn: NSObject, ASWebAuthenticationPresentationContextProvid
 }
 
 // MARK: - Yardımcılar
-/// PKCE doğrulayıcısı ve Apple nonce'u
+/// PKCE doğrulayıcısı
 enum Pkce {
     /// 32 rastgele bayt, base64url
     static func random() -> String {
@@ -208,7 +217,6 @@ enum Pkce {
         return base64url(Data(b))
     }
     static func challenge(_ verifier: String) -> String { base64url(Data(SHA256.hash(data: Data(verifier.utf8)))) }
-    static func sha256(_ s: String) -> String { SHA256.hash(data: Data(s.utf8)).map { String(format: "%02x", $0) }.joined() }
     static func base64url(_ d: Data) -> String {
         d.base64EncodedString().replacingOccurrences(of: "+", with: "-").replacingOccurrences(of: "/", with: "_")
             .replacingOccurrences(of: "=", with: "")

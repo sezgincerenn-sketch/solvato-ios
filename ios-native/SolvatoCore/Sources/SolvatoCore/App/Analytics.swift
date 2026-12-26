@@ -1,19 +1,23 @@
-// Anonim kullanım analitiği (docs/ozellikler/analitik.md): gönderilen olayların listesi ve alanları (tek yer), telefondaki
-// sıra (`solvato_analytics_v1`: anahtar, rastgele cihaz kimliği, bekleyen olaylar), toplu gönderim kuralları ve
-// metinler. Ağ Solvato/Analytics/AnalyticsNetwork.swift'te, akış AnalyticsService'te; olaylar AppModel.track'ten gelir.
-// Ad, hesap kimliği, e-posta, öğretmen kodu, IP, konum, cihaz adı ya da modeli hiçbir olaya girmez (AnalyticsTests).
+// Kimliksiz kullanım sayımları (docs/ozellikler/analitik.md, veri-kullanici-hesabinda.md): gönderilen olayların listesi
+// ve alanları (tek yer), telefondaki sıra (`solvato_analytics_v1`), bir kez / günde bir / haftada bir kuralları, toplu
+// gönderim ve metinler. Olaylarda cihazı ya da kişiyi ayırt eden hiçbir alan yok (numara, sıra, saat yok; zaman yalnız gün).
+// Ağ Solvato/Analytics/AnalyticsNetwork.swift'te, akış AnalyticsService'te; olaylar AppModel.track'ten gelir (AnalyticsTests).
 import Foundation
 
 public enum AnalyticsConfig {
-    /// Kendi sunucumuz (hesapla aynı Worker, solvato-admin). nil yapılırsa hiçbir şey gönderilmez.
+    /// Kendi sunucumuz (Cloudflare Worker, solvato-admin). nil yapılırsa hiçbir şey gönderilmez.
     public static let serverBase: String? = "https://solvato.solfado.workers.dev"
-    public static let path = "/v1/events"
+    public static let path = "/v1/counts"
     /// Bir istekte en çok olay
     public static let batchLimit = 200
     /// Telefonda bekleyen en çok olay (dolarsa en eskiler atılır)
     public static let queueLimit = 1000
     /// Yanlış nota konumları: turda en çok
     public static let wrongNotesLimit = 10
+    /// Son ünvana bu kadar XP kalınca "yaklaştı" sayılır (panelin eşiği)
+    public static let nearXP = 2000
+    /// Kurulumdan kaç gün sonraki açılış sayılır
+    public static let returnDays = [1, 7, 30]
 }
 
 /// Cihaz türü
@@ -21,14 +25,43 @@ public enum DeviceForm: String, Sendable {
     case phone, tablet
 }
 
-/// Olaylara eklenen sabit bilgiler: uygulama sürümü ve cihaz türü (platform hep `ios`)
-public struct AnalyticsContext: Equatable, Sendable {
-    public var version: String
-    public var form: DeviceForm
-    public init(version: String, form: DeviceForm) {
-        self.version = version
-        self.form = form
+/// Haftalık dağılım sayımları için telefonun o anki durumu. Her alan ayrı bir sayım olarak gider, birlikte görünmez.
+public struct AnalyticsProfile: Equatable, Sendable {
+    public var xp: Int
+    /// Uygulama sürümü ("1.1") ve işletim sistemi ("ios-18.2")
+    public var app: String
+    public var os: String
+    public var theme: ThemeMode
+    public var largeText: Bool
+    public var voiceOver: Bool
+    public var turkish: Bool
+    public init(xp: Int, app: String, os: String, theme: ThemeMode, largeText: Bool, voiceOver: Bool, turkish: Bool) {
+        self.xp = xp
+        self.app = app
+        self.os = os
+        self.theme = theme
+        self.largeText = largeText
+        self.voiceOver = voiceOver
+        self.turkish = turkish
     }
+
+    /// XP gönderilmez: yalnız ünvanın sırası (1–15) ve son ünvana yaklaşıp yaklaşmadığı
+    public var fields: [(field: String, value: String)] {
+        let xp = max(0, xp), rank = Ranks.from(xp: xp).rank, last = Ranks.all.last!.min
+        return [
+            ("rank", "\(rank)"), ("nearLast", "\(xp < last && xp >= last - AnalyticsConfig.nearXP)"), ("app", app), ("os", os),
+            ("theme", theme.rawValue), ("largeText", "\(largeText)"), ("voiceOver", "\(voiceOver)"), ("lang", turkish ? "tr" : "other"),
+        ]
+    }
+}
+
+/// Cihazda ilk kez olunca bir kez sayılanlar (`first`)
+public enum FirstTime: String, Sendable, CaseIterable {
+    case roundStarted = "round_started"
+    case roundFinished = "round_finished"
+    case account
+    case teacherCode = "teacher_code"
+    case reminder
 }
 
 /// Turun türü (round_end, round_exit)
@@ -64,8 +97,15 @@ public enum AccountAction: String, Sendable {
 
 /// Gönderilen olaylar. Alanlar `props`'ta; başka hiçbir şey eklenmez.
 public enum AnalyticsEvent: Equatable, Sendable {
-    /// Açılış. `xp`: telefondaki toplam XP; ünvan (1–15) bundan `Ranks` ile hesaplanır (docs/ozellikler/panel-unvan.md)
-    case open(ios: String, theme: ThemeMode, largeText: Bool, voiceOver: Bool, turkish: Bool, xp: Int)
+    /// O gün / o takvim haftası ilk açılış
+    case activeDay, activeWeek
+    /// İlk kurulum (bir kez)
+    case install
+    /// Kurulumdan tam 1, 7 ya da 30 gün sonra açıldı; `cohortWeek`: kurulum haftasının pazartesisi
+    case returned(day: Int, cohortWeek: String)
+    case first(FirstTime)
+    /// Haftalık dağılımın tek alanı
+    case weekProfile(field: String, value: String)
     case onboardingStep(OnboardingStep)
     case onboardingEnd(OnboardingEnd, level: Int, clef: ClefChoice, goal: Int)
     case roundEnd(kind: RoundKind, topic: String, level: Int, questions: Int, correct: Int, seconds: Int, wrongNotes: [String])
@@ -81,7 +121,12 @@ public enum AnalyticsEvent: Equatable, Sendable {
 
     public var name: String {
         switch self {
-        case .open: "open"
+        case .activeDay: "active_day"
+        case .activeWeek: "active_week"
+        case .install: "install"
+        case .returned: "return"
+        case .first: "first"
+        case .weekProfile: "week_profile"
         case .onboardingStep: "onboarding_step"
         case .onboardingEnd: "onboarding_end"
         case .roundEnd: "round_end"
@@ -97,7 +142,12 @@ public enum AnalyticsEvent: Equatable, Sendable {
 
     /// Olay adı → izin verilen alanlar (sunucu da yalnız bunları kabul eder: solvato-admin worker/src/analytics.ts)
     public static let schema: [String: [String]] = [
-        "open": ["ios", "theme", "largeText", "voiceOver", "lang", "rank", "xp"],
+        "active_day": [],
+        "active_week": [],
+        "install": [],
+        "return": ["day", "cohortWeek"],
+        "first": ["what"],
+        "week_profile": ["field", "value"],
         "onboarding_step": ["step"],
         "onboarding_end": ["result", "level", "clef", "goal"],
         "round_end": ["kind", "topic", "level", "questions", "correct", "seconds", "wrong"],
@@ -113,12 +163,14 @@ public enum AnalyticsEvent: Equatable, Sendable {
     public var props: OrderedMap<JSON> {
         func n(_ i: Int) -> JSON { .number(Double(i)) }
         switch self {
-        case let .open(ios, theme, large, vo, tr, xp):
-            let xp = max(0, xp)
-            return OrderedMap([
-                ("ios", .string(ios)), ("theme", .string(theme.rawValue)), ("largeText", .bool(large)), ("voiceOver", .bool(vo)),
-                ("lang", .string(tr ? "tr" : "other")), ("rank", n(Ranks.from(xp: xp).rank)), ("xp", n(xp)),
-            ])
+        case .activeDay, .activeWeek, .install, .analyticsOff:
+            return OrderedMap()
+        case let .returned(day, week):
+            return OrderedMap([("day", n(day)), ("cohortWeek", .string(week))])
+        case let .first(f):
+            return OrderedMap([("what", .string(f.rawValue))])
+        case let .weekProfile(field, value):
+            return OrderedMap([("field", .string(field)), ("value", .string(value))])
         case let .onboardingStep(s):
             return OrderedMap([("step", .string(s.analyticsName))])
         case let .onboardingEnd(r, level, clef, goal):
@@ -140,8 +192,6 @@ public enum AnalyticsEvent: Equatable, Sendable {
             return OrderedMap([("action", .string(on ? "on" : "off"))])
         case let .account(a):
             return OrderedMap([("action", .string(a.rawValue))])
-        case .analyticsOff:
-            return OrderedMap()
         }
     }
 }
@@ -156,6 +206,20 @@ extension OnboardingStep {
         case .teacher: "teacher"
         case .setup: "setup"
         case .done: "done"
+        }
+    }
+}
+
+extension AnalyticsEvent {
+    /// Bu olay hangi "ilk kez" sayımlarını getirir
+    var firsts: [FirstTime] {
+        switch self {
+        case .roundEnd: [.roundStarted, .roundFinished]
+        case .roundExit: [.roundStarted]
+        case .account(.created), .account(.signin): [.account]
+        case .teacherCode(applied: true): [.teacherCode]
+        case .reminder(on: true): [.reminder]
+        default: []
         }
     }
 }
@@ -187,105 +251,156 @@ public enum RoundAnalytics {
     public static func seconds(_ ms: [Int]) -> Int { Int((Double(ms.reduce(0, +)) / 1000).rounded()) }
 }
 
-/// Telefondaki analitik kaydı: anahtar, cihaz kimliği, sıra numarası, bekleyen olaylar, bugünkü çalışma süresi.
-/// Ayarlar'da değil ayrı kayıtta: hesapla eşitlenmez ve çıkışta (telefon boşalınca) silinmez.
+/// Telefondaki kayıt: anahtar, bekleyen olaylar, bugünkü çalışma süresi ve "bir kez" sayımlarının işaretleri. İşaretler
+/// ve kurulum günü yalnız telefonda durur. Ayarlar'da değil ayrı kayıtta: eşitlenmez ve çıkışta silinmez.
 public struct AnalyticsState: Equatable, Sendable {
     public static let storageKey = "solvato_analytics_v1"
+    /// Kaydın biçimi: 2 = kimliksiz. Daha eskisi cihaz numarası taşırdı; okunurken numara ve bekleyenler atılır.
+    static let format = 2
 
     /// "Kullanım verisi paylaş"
     public var enabled = true
-    /// Rastgele cihaz kimliği; ilk olayda oluşur, kapatınca silinir
-    public var device: String?
-    /// Son verilen sıra numarası (sunucu aynı olayı iki kez saymaz: cihaz + numara)
-    public var seq = 0
     /// Gönderilmeyi bekleyen olaylar (en eski önde)
-    public var queue: [JSON] = []
+    public private(set) var queue: [JSON] = []
+    /// Şimdiye kadar sıradan çıkan olay sayısı (yalnız bellekte; gönderilirken sıra değişirse yanlış olay silinmesin)
+    private var removed = 0
     /// Kullanıcı anahtarı gördü (tanıtım ya da Ana sayfa bildirimi): ancak bundan sonra gönderilir
     public var noticed = false
     /// Güncellemeyle gelen kullanıcı: Ana sayfada bir kez bildirim gösterilecek
     public var needsNotice = false
-    /// Çalışma süresi: gün, o günün toplamı (sn), son sayıldığı an (sn)
-    public var studyDay = ""
-    public var studySeconds = 0
-    public var studyAt = 0
+    /// Çalışma süresi: gün ve o günün toplamı (sn)
+    public private(set) var studyDay = ""
+    public private(set) var studySeconds = 0
+    /// Kurulum günü; güncellemeyle gelen kurulumda boş (kurulum ve geri gelme sayılmaz)
+    public private(set) var installDay = ""
+    /// Kurulum henüz sayılmadı (yalnız yeni kurulumda true başlar)
+    public private(set) var isNew = false
+    /// En son sayılan gün ve hafta (pazartesi)
+    public private(set) var activeDay = ""
+    public private(set) var activeWeek = ""
+    /// Daha önce olmuş "ilk"ler
+    public private(set) var done: Set<FirstTime> = []
 
     public init() {}
 
-    /// İlk kez açılış (kayıt yok): tanıtımı daha önce bitirmiş kullanıcı güncellemeyle geldi, bildirim görecek
-    public static func initial(onboarded: Bool) -> AnalyticsState {
+    /// Uygulama açılırken kayıt. `saved` yoksa yeni kurulum ya da analitik öncesi sürümden güncelleme (tanıtım bitmiş);
+    /// eski biçimdeyse güncelleme. Güncellemede kurulum, geri gelme ve daha önce yapılmış ilkler (`done`) sayılmaz.
+    public static func start(saved: JSON?, onboarded: Bool, done: Set<FirstTime>) -> AnalyticsState {
+        if let saved, saved["format"]?.int ?? 0 >= format { return AnalyticsState(json: saved) }
         var s = AnalyticsState()
-        s.needsNotice = onboarded
+        if let saved {
+            s.enabled = saved["enabled"]?.bool ?? true
+            s.noticed = saved["noticed"]?.bool ?? false
+            s.needsNotice = saved["needsNotice"]?.bool ?? false
+            s.done = done
+        } else if onboarded {
+            s.needsNotice = true
+            s.done = done
+        } else {
+            s.isNew = true
+        }
         return s
     }
 
-    /// Dakikaya yuvarlanmış zaman (sn)
-    public static func minute(_ d: Date) -> Int { Int(d.timeIntervalSince1970 / 60) * 60 }
-
-    /// Olay sıraya girer (kapalıysa hiçbir şey olmaz). Çalışma süresi gün gün toplanır; gün değişince önceki günün
-    /// toplamı tek `study_time` olayı olur. Kimlik yoksa `newId` ile oluşur.
-    public mutating func record(
-        _ e: AnalyticsEvent, at date: Date, day: String, context: AnalyticsContext, newId: () -> String = { UUID().uuidString }
-    ) {
+    /// Uygulama açıldı ya da öne geldi: gün, hafta, kurulum, geri gelme ve haftalık dağılım gerekiyorsa bir kez sayılır
+    public mutating func opened(_ now: Now, profile: AnalyticsProfile) {
+        let day = now.clock.dayKey(now.date)
+        rollStudy(day: day)
         guard enabled else { return }
-        if device == nil { device = newId() }
-        rollStudy(day: day, context: context)
+        if isNew {
+            isNew = false
+            installDay = day
+            append(.install, day: day)
+        }
+        guard day != activeDay else { return }
+        activeDay = day
+        append(.activeDay, day: day)
+        if let install = Self.date(installDay, now.clock) {
+            let passed = now.clock.calendar.dateComponents([.day], from: install, to: now.clock.startOfDay(now.date)).day ?? 0
+            if AnalyticsConfig.returnDays.contains(passed) {
+                append(.returned(day: passed, cohortWeek: Self.monday(install, now.clock)), day: day)
+            }
+        }
+        let week = Self.monday(now.date, now.clock)
+        guard week != activeWeek else { return }
+        activeWeek = week
+        append(.activeWeek, day: day)
+        for f in profile.fields { append(.weekProfile(field: f.field, value: f.value), day: day) }
+    }
+
+    /// Olay sıraya girer (kapalıysa yalnız "ilk kez" işaretlenir). Çalışma süresi gün gün toplanır; gün değişince önceki
+    /// günün toplamı tek `study_time` olayı olur.
+    public mutating func record(_ e: AnalyticsEvent, day: String) {
+        let new = e.firsts.filter { !done.contains($0) }
+        done.formUnion(new)
+        guard enabled else { return }
+        rollStudy(day: day)
         if case let .studyTime(s) = e {
             guard s > 0 else { return }
             studyDay = day
             studySeconds += s
-            studyAt = Self.minute(date)
             return
         }
-        append(e, time: Self.minute(date), context: context)
+        append(e, day: day)
+        for f in new { append(.first(f), day: day) }
     }
 
-    /// Gün değiştiyse önceki günün çalışma süresi sıraya girer (zamanı o gün son sayılan an)
-    public mutating func rollStudy(day: String, context: AnalyticsContext) {
+    /// Gün değiştiyse önceki günün çalışma süresi o günün tarihiyle sıraya girer
+    public mutating func rollStudy(day: String) {
         guard enabled, !studyDay.isEmpty, studyDay != day else { return }
-        if studySeconds > 0 { append(.studyTime(seconds: studySeconds), time: studyAt, context: context) }
+        if studySeconds > 0 { append(.studyTime(seconds: studySeconds), day: studyDay) }
         studyDay = ""
         studySeconds = 0
-        studyAt = 0
     }
 
-    private mutating func append(_ e: AnalyticsEvent, time: Int, context: AnalyticsContext) {
-        guard let device else { return }
-        seq += 1
-        queue.append(Self.eventJSON(e, device: device, seq: seq, time: time, context: context))
-        if queue.count > AnalyticsConfig.queueLimit { queue.removeFirst(queue.count - AnalyticsConfig.queueLimit) }
+    private mutating func append(_ e: AnalyticsEvent, day: String) {
+        queue.append(Self.eventJSON(e, day: day))
+        drop(queue.count - AnalyticsConfig.queueLimit)
     }
 
-    /// Bir olayın gönderilen hâli: kimlik, numara, ad, zaman, sürüm, platform, cihaz türü, alanlar
-    public static func eventJSON(_ e: AnalyticsEvent, device: String, seq: Int, time: Int, context: AnalyticsContext) -> JSON {
-        .object(
-            OrderedMap([
-                ("device", .string(device)), ("seq", .number(Double(seq))), ("name", .string(e.name)), ("time", .number(Double(time))),
-                ("version", .string(context.version)), ("platform", .string("ios")), ("form", .string(context.form.rawValue)),
-                ("props", .object(e.props)),
-            ]))
+    private mutating func drop(_ n: Int) {
+        guard n > 0 else { return }
+        queue.removeFirst(n)
+        removed += n
     }
 
-    /// Gönderilecek parti (en çok 200 olay); kapalıyken, kullanıcı henüz görmeden ya da sıra boşken nil
-    public var batch: [JSON]? {
+    private static func monday(_ d: Date, _ clock: DayClock) -> String { clock.dayKey(clock.periodRange(.week, now: d).from) }
+    private static func date(_ day: String, _ clock: DayClock) -> Date? {
+        let p = day.split(separator: "-").compactMap { Int($0) }
+        return p.count == 3 ? clock.date(year: p[0], month: p[1], day: p[2]) : nil
+    }
+
+    /// Bir olayın gönderilen hâli: ad, gün, alanlar. Başka hiçbir şey yok.
+    public static func eventJSON(_ e: AnalyticsEvent, day: String) -> JSON {
+        .object(OrderedMap([("name", .string(e.name)), ("day", .string(day)), ("props", .object(e.props))]))
+    }
+
+    /// Gönderilecek parti: olaylar ve gönderilince sıradan nereye kadar çıkılacağı
+    public struct Batch: Equatable, Sendable {
+        public let events: [JSON]
+        let end: Int
+    }
+
+    /// En çok 200 olay; kapalıyken, kullanıcı henüz görmeden ya da sıra boşken nil
+    public var batch: Batch? {
         guard enabled, noticed, !queue.isEmpty else { return nil }
-        return Array(queue.prefix(AnalyticsConfig.batchLimit))
+        let e = Array(queue.prefix(AnalyticsConfig.batchLimit))
+        return Batch(events: e, end: removed + e.count)
     }
 
-    /// İstek gövdesi
-    public static func body(_ events: [JSON]) -> JSON { .object(OrderedMap([("events", .array(events))])) }
-
-    /// Sunucu aldı: bu numaraya kadar olanlar sıradan çıkar (gönderilirken yeni gelenler kalır)
-    public mutating func acknowledge(through last: Int, device d: String) {
-        guard d == device else { return }
-        queue.removeAll { ($0["seq"]?.int ?? 0) <= last }
+    /// İstek gövdesi: platform, cihaz türü (telefon / tablet) ve sayımlar
+    public static func body(_ events: [JSON], platform: String = "ios", form: DeviceForm) -> JSON {
+        .object(OrderedMap([("platform", .string(platform)), ("form", .string(form.rawValue)), ("counts", .array(events))]))
     }
+
+    /// Sunucu aldı: partidekiler sıradan çıkar (gönderilirken yeni gelenler kalır)
+    public mutating func acknowledge(_ b: Batch) { drop(min(b.end - removed, queue.count)) }
 
     /// Kullanıcı gördü (tanıtım bitti ya da Ana sayfa bildirimi gösterildi). Güncellemeyle gelen kullanıcıda bildirim
     /// gösterilmeden tanıtımın atlanması yetmez (yalnız "Başlayalım"la biten tanıtım Ayarların kartını göstermiştir).
     public mutating func onboardingFinished(_ end: OnboardingEnd) {
         if needsNotice && end != .done { return }
-        noticed = true
-        needsNotice = false
+        noticeShown()
     }
 
     public mutating func noticeShown() {
@@ -293,53 +408,60 @@ public struct AnalyticsState: Equatable, Sendable {
         needsNotice = false
     }
 
-    /// Anahtar açıldı ya da kapandı. Kapanınca bekleyen olaylar, kimlik ve süre silinir; kullanıcı daha önce gönderime
-    /// izin vermişse son olay (`analytics_off`) döner, yalnız o gönderilir. Açılınca yeni kimlik ilk olayda oluşur.
-    public mutating func setEnabled(_ on: Bool, at date: Date, context: AnalyticsContext) -> [JSON]? {
+    /// Anahtar açıldı ya da kapandı. Kapanınca bekleyen olaylar ve süre silinir; kullanıcı daha önce gönderime izin
+    /// vermişse son olay (`analytics_off`) döner, yalnız o gönderilir.
+    public mutating func setEnabled(_ on: Bool, day: String) -> [JSON]? {
         guard on != enabled else { return nil }
-        if on {
-            enabled = true
-            device = nil
-            return nil
-        }
-        var last: [JSON]?
-        if noticed, let device {
-            last = [Self.eventJSON(.analyticsOff, device: device, seq: seq + 1, time: Self.minute(date), context: context)]
-        }
-        enabled = false
-        device = nil
-        queue = []
+        enabled = on
+        guard !on else { return nil }
+        drop(queue.count)
         studyDay = ""
         studySeconds = 0
-        studyAt = 0
-        return last
+        return noticed ? [Self.eventJSON(.analyticsOff, day: day)] : nil
     }
 
     // MARK: Kayıt
     public var json: JSON {
         var o = OrderedMap<JSON>()
+        o["format"] = .number(Double(Self.format))
         o["enabled"] = .bool(enabled)
-        if let device { o["device"] = .string(device) }
-        o["seq"] = .number(Double(seq))
         o["queue"] = .array(queue)
         o["noticed"] = .bool(noticed)
         o["needsNotice"] = .bool(needsNotice)
         o["studyDay"] = .string(studyDay)
         o["studySeconds"] = .number(Double(studySeconds))
-        o["studyAt"] = .number(Double(studyAt))
+        o["installDay"] = .string(installDay)
+        o["isNew"] = .bool(isNew)
+        o["activeDay"] = .string(activeDay)
+        o["activeWeek"] = .string(activeWeek)
+        o["done"] = .array(FirstTime.allCases.filter(done.contains).map { .string($0.rawValue) })
         return .object(o)
     }
 
-    public init(json j: JSON) {
+    init(json j: JSON) {
         enabled = j["enabled"]?.bool ?? true
-        device = j["device"]?.string
-        seq = j["seq"]?.int ?? 0
         queue = j["queue"]?.array ?? []
         noticed = j["noticed"]?.bool ?? false
         needsNotice = j["needsNotice"]?.bool ?? false
         studyDay = j["studyDay"]?.string ?? ""
         studySeconds = j["studySeconds"]?.int ?? 0
-        studyAt = j["studyAt"]?.int ?? 0
+        installDay = j["installDay"]?.string ?? ""
+        isNew = j["isNew"]?.bool ?? false
+        activeDay = j["activeDay"]?.string ?? ""
+        activeWeek = j["activeWeek"]?.string ?? ""
+        done = Set((j["done"]?.array ?? []).compactMap { $0.string.flatMap(FirstTime.init(rawValue:)) })
+    }
+}
+
+extension AppModel {
+    /// Kullanım sayımlarının kaydı (uygulama açılırken bir kez)
+    public func startAnalytics() -> AnalyticsState {
+        var done: Set<FirstTime> = []
+        if stats.totalSessions > 0 { done.formUnion([.roundStarted, .roundFinished]) }
+        if persistence.loadAccount() != nil || persistence.loadSyncState() != nil { done.insert(.account) }
+        if !settings.teacherCode.isEmpty { done.insert(.teacherCode) }
+        if settings.reminder { done.insert(.reminder) }
+        return .start(saved: persistence.loadAnalytics(), onboarded: settings.onboarded, done: done)
     }
 }
 
@@ -347,8 +469,9 @@ public struct AnalyticsState: Equatable, Sendable {
 public enum AnalyticsText {
     public static let cardTitle = "Gizlilik"
     public static let toggle = "Uygulamayı geliştirmemize yardım et"
-    public static let toggleSub = "Hangi ekranların kullanıldığını adsız olarak paylaşır. Adın ve ilerlemen kimseyle eşleştirilmez."
+    public static let toggleSub =
+        "Solfado'yu geliştirebilmemiz için hangi ekranların ne kadar kullanıldığını kimliksiz sayılar olarak gönderir. Seni ya da cihazını tanıtan hiçbir şey gitmez."
     public static let settingsRow = "Kullanım verisi paylaş"
-    public static let settingsSub = "Adsız; ayrıntı Gizlilik'te"
+    public static let settingsSub = "Kimliksiz sayılar; ayrıntı Gizlilik'te"
     public static let notice = "Yeni: adsız kullanım verisi. Ayarlar'dan kapatabilirsin."
 }

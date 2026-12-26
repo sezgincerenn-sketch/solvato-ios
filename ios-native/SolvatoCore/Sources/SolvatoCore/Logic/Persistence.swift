@@ -2,7 +2,7 @@
 // Anahtar adları ve içerik biçimi web'deki localStorage ile aynı (README, CLAUDE.md: adlar değişmez).
 // Her anahtar Application Support/Solvato altında bir dosya; dosyalar veri korumalı yazılır (telefon kilitliyken
 // şifreli, açılmadan okunamaz). Son açılan ders iCloud yedeğine girmeyen alt klasörde. Hesap açıksa eşitleme kaydı
-// (`solvato_sync_v1`) ve hesap kaydı (`solvato_account_v1`) da burada; oturum anahtarı Keychain'de (hesap.md).
+// (`solvato_sync_v1`) ve hesap kaydı (`solvato_account_v1`) da burada; belirteçler Keychain'de (hesap.md).
 // Analitik kaydı `solvato_analytics_v1` (analitik.md).
 import Foundation
 
@@ -150,15 +150,20 @@ public struct Persistence: Sendable {
     // MARK: Hesap
     public func loadSyncState() -> SyncState? { store.read(SyncState.storageKey).flatMap { try? JSON.parse($0) }.flatMap(SyncState.init(json:)) }
     public func save(_ s: SyncState?) { store.write(SyncState.storageKey, s?.json.serialized) }
+    /// Son eşitlenen belgenin kopyası (`solvato_sync_doc_v1`): iCloud henüz inmediyse öteki cihazların payı buradan
+    public static let syncDocumentKey = "solvato_sync_doc_v1"
+    public func loadSyncDocument() -> SyncDocument? {
+        store.read(Self.syncDocumentKey).flatMap { try? JSON.parse($0) }.map(SyncDocument.init(json:))
+    }
+    public func save(_ d: SyncDocument?) { store.write(Self.syncDocumentKey, d?.json.serialized) }
     public func loadAccount() -> AccountRecord? {
         store.read(AccountRecord.storageKey).flatMap { try? JSON.parse($0) }.flatMap(AccountRecord.init(json:))
     }
     public func save(_ a: AccountRecord?) { store.write(AccountRecord.storageKey, a?.json.serialized) }
 
-    // MARK: Analitik (solvato_analytics_v1; analitik.md). Çıkışta silinmez: anahtar ve cihaz kimliği hesaptan bağımsız
-    public func loadAnalytics() -> AnalyticsState? {
-        store.read(AnalyticsState.storageKey).flatMap { try? JSON.parse($0) }.map(AnalyticsState.init(json:))
-    }
+    // MARK: Kullanım sayımları (solvato_analytics_v1; analitik.md). Çıkışta silinmez: anahtar hesaptan bağımsız.
+    // Kaydın yorumu (eski biçim dahil) `AppModel.startAnalytics`te
+    public func loadAnalytics() -> JSON? { store.read(AnalyticsState.storageKey).flatMap { try? JSON.parse($0) } }
     public func save(_ a: AnalyticsState) { store.write(AnalyticsState.storageKey, a.json.serialized) }
 
     // MARK: Gizlilik onayı (solvato_privacy_consent_v1): tanıtımın ilk adımında "okudum, onaylıyorum" işaretlendiği gün
@@ -170,7 +175,7 @@ public struct Persistence: Sendable {
     /// Uygulamanın bütün kayıtları (çıkışta silinir; analitik kaydı ve gizlilik onayı hariç)
     public static let allKeys = [
         Settings.storageKey, AppStats.storageKey, ThemeMode.storageKey, Games.dailyStorageKey, rotateHintKey, lastLessonKey,
-        SyncState.storageKey, AccountRecord.storageKey,
+        SyncState.storageKey, syncDocumentKey, AccountRecord.storageKey,
     ]
 
     /// Ayarlar › Çıkış yap: telefon ilk kurulum gibi boşalır
