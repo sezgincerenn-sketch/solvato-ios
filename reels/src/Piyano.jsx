@@ -7,16 +7,16 @@ import { Magaza } from "./Ozet.jsx"
 import { Glif } from "./Hafta.jsx"
 import { Klavye } from "./Biliyor.jsx"
 
-const Ust = ({ sayfa }) => (
+export const Ust = ({ sayfa }) => (
   <>
     <div style={{ position: "absolute", left: 72, top: 90, ...mono(28) }}>NEDEN PİYANO? · {sayfa}</div>
     <Imza top={90} />
   </>
 )
-const Kart = ({ top = 760, h = 440, children }) => <div style={{ position: "absolute", left: 60, right: 60, top, height: h, borderRadius: 52, background: M.hap, boxShadow: "0 30px 70px rgba(46,16,101,.10), 0 0 0 2px rgba(124,58,237,.12)", overflow: "hidden" }}>{children}</div>
+export const Kart = ({ top = 760, h = 440, children }) => <div style={{ position: "absolute", left: 60, right: 60, top, height: h, borderRadius: 52, background: M.hap, boxShadow: "0 30px 70px rgba(46,16,101,.10), 0 0 0 2px rgba(124,58,237,.12)", overflow: "hidden" }}>{children}</div>
 
 /** Kazanım karesi: büyük sıra numarası, başlık, cümle, altta çizim */
-const Kazanim = ({ no, sayfa, baslik, cumle, children }) => (
+export const Kazanim = ({ no, sayfa, baslik, cumle, children }) => (
   <>
     <Ust sayfa={sayfa} />
     <div style={{ position: "absolute", left: 66, top: 170, ...yaz(150, M.mor400) }}>{String(no).padStart(2, "0")}</div>

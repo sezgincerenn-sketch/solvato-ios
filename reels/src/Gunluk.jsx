@@ -915,6 +915,77 @@ const SERI = {
       </>
     ),
   ],
+  /** 27 Aralık, öğretici (öne çıkan: İlerleme): XP ve ünvanlar. Rank.swift: 15 ünvan (Yeni Başlayan 0 … Efsane 22.000 XP),
+   *  Progress: her doğru 10 XP; tur sonucu "Bu turda +20 XP. Ritim Tutan ünvanına 210 XP kaldı." (ResultContent) */
+  xp: [
+    () => (
+      <>
+        <Ust etiket="İLERLEME · 2" />
+        <Baslik top={380} size={104}>
+          XP ve ünvanlar
+          <br />
+          <span style={{ color: M.mor400 }}>nedir?</span>
+        </Baslik>
+        <Satir top={640} size={44}>
+          Her doğru cevap sana XP kazandırır. Biriken XP'n ünvanını yükseltir; ünvanını Profil'de görürsün.
+        </Satir>
+        <Telefon ekran="profil" w={520} x={280} y={900} don={-3} />
+      </>
+    ),
+    () => (
+      <>
+        <Ust etiket="İLERLEME · 2" />
+        <Baslik top={380} size={104}>
+          Her doğru
+          <br />
+          <span style={{ color: M.mor400 }}>10 XP.</span>
+        </Baslik>
+        <Satir top={640} size={44}>
+          Tur bitince o turda kaç XP kazandığını ve bir sonraki ünvana kaç XP kaldığını görürsün.
+        </Satir>
+        <Kesit ekran="sonuc-xp" top={900} x={110} w={860} />
+        <Kesit ekran="sonuc-unvan" top={1180} x={110} w={860} />
+      </>
+    ),
+    () => (
+      <>
+        <Ust etiket="İLERLEME · 2" />
+        <Baslik top={380} size={96}>
+          15 ünvan, <span style={{ color: M.mor400 }}>Efsane'ye kadar.</span>
+        </Baslik>
+        <Kart top={640} h={1060}>
+          {[
+            ["Yeni Başlayan", "0"], ["Meraklı", "100"], ["Nota Avcısı", "300"], ["Çırak", "600"], ["Porte Gezgini", "1.000"],
+            ["Ritim Tutan", "1.500"], ["Kulağı Açık", "2.200"], ["Kendinden Emin", "3.000"], ["Hızlı Okuyucu", "4.000"],
+            ["Deşifreci", "5.500"], ["Solist", "7.500"], ["Maestro Adayı", "10.000"], ["Maestro", "13.000"], ["Virtüöz", "17.000"],
+            ["Efsane", "22.000"],
+          ].map(([ad, xp], i) => (
+            <div key={ad} style={{ position: "absolute", left: 50, right: 50, top: 40 + i * 66, height: 60, display: "flex", alignItems: "center", gap: 24 }}>
+              <div style={{ width: 52, height: 52, borderRadius: 26, background: i === 14 ? M.amber : "rgba(124,58,237,.12)", display: "grid", placeItems: "center", ...yaz(26, i === 14 ? M.text : M.mor600) }}>{i + 1}</div>
+              <div style={{ flex: 1, ...yaz(38) }}>{ad}</div>
+              <div style={{ ...mono(28, M.ikincil), letterSpacing: "0.04em" }}>{xp} XP</div>
+            </div>
+          ))}
+        </Kart>
+      </>
+    ),
+    ({ yer }) => (
+      <>
+        <Ust etiket="İLERLEME · 2" />
+        <Baslik top={400} size={104}>
+          Seviye başka,
+          <br />
+          <span style={{ color: M.mor400 }}>ünvan başka.</span>
+        </Baslik>
+        <Satir top={680} size={44}>
+          Başlangıç, Orta ve İleri seviyeleri doğru cevap oranınla açılır. Ünvanın ise topladığın XP ile yükselir.
+        </Satir>
+        <Solfie x={360} y={900} boy={340} />
+        <Magaza y={1300} takip={false} />
+        <Yer top={1480} h={150} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
+      </>
+    ),
+  ],
 }
 export const GUNLUK = Object.fromEntries(Object.entries(SERI).map(([k, v]) => [k, v.length]))
 

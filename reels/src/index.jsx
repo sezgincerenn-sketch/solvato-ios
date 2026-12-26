@@ -15,6 +15,7 @@ import { Biliyor, BILIYOR_KARE } from "./Biliyor.jsx"
 import { Biliyor2, BILIYOR2_KARE } from "./Biliyor2.jsx"
 import { RitimReels, RitimKapak, RITIM_SURE } from "./Ritim.jsx"
 import { Piyano, PIYANO_KARE } from "./Piyano.jsx"
+import { Piyano2, PIYANO2_KARE } from "./Piyano2.jsx"
 import { Kaydet, KAYDET_KARE } from "./Kaydet.jsx"
 import { BildinReels, BildinKapak, BILDIN_SURE } from "./Bildin.jsx"
 import { KulakReels, KulakKapak, KULAK_SURE } from "./BildinKulak.jsx"
@@ -42,6 +43,7 @@ const Root = () => (
     <Still id="RitimKapak" component={RitimKapak} width={1080} height={1920} />
     {[...Array(KAYDET_KARE)].map((_, i) => <Still key={"k" + i} id={`Kaydet1-${i + 1}`} component={Kaydet} defaultProps={{ no: i + 1 }} width={1080} height={1350} />)}
     {[...Array(PIYANO_KARE)].map((_, i) => <Still key={"p" + i} id={`Piyano1-${i + 1}`} component={Piyano} defaultProps={{ no: i + 1 }} width={1080} height={1350} />)}
+    {[...Array(PIYANO2_KARE)].map((_, i) => <Still key={"p2" + i} id={`Piyano2-${i + 1}`} component={Piyano2} defaultProps={{ no: i + 1 }} width={1080} height={1350} />)}
     <Still id="BildinKapak" component={BildinKapak} width={1080} height={1920} />
     <Composition id="KulakReels" component={KulakReels} durationInFrames={KULAK_SURE} fps={30} width={1080} height={1920} />
     <Still id="KulakKapak" component={KulakKapak} width={1080} height={1920} />
