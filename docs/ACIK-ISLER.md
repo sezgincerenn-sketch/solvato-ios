@@ -85,6 +85,12 @@ Kod yazıldı (26 Aralık; iOS, Android, sunucu, site; `docs/ozellikler/veri-kul
 denenmedi, sunucu yayına alınmadı, hiçbir veri silinmedi.** Çalışma dalı `claude/confident-franklin-38fpln`; site
 `main`e gidince kendiliğinden yayınlanır, yani `main`e geçiş yeni sürümün yayınına yakın yapılır (Ceren'in kararı).
 
+**Ceren'in kararı (26 Aralık):** Ocak güncellemesinin TestFlight denemesi bitince bu dal, `main`e alınmadan, deneme için
+TestFlight'a gönderilir (`testflight.yml`, ref = dal adı; iş akışında dal kısıtı yok). Önce `main`deki yenilikler dala
+birleştirilir. Ocak denemesi bitmeden başlatılmaz. Android'de paket aynı dalla derlenir (`dahili-test.yml`), ama Play'e
+yükleme madde 1'deki kurala bağlı (üretim onayı gelmeden yüklenmez). Sunucu o gün hâlâ eski olacağı için eski hesabın
+sunucudan silinmesi ve kullanım sayıları bu denemede görülemez; yayın gününden sonra bakılır.
+
 **Denemeden önce (Ceren):**
 
 1. console.cloud.google.com → Solfado projesi → **API'ler ve Hizmetler › Kitaplık** → "Google Drive API" → **Etkinleştir**.
