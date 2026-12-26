@@ -1,7 +1,7 @@
 # Açık işler
 
 Yarım kalan ve tarihi gelince yapılacak işler; yeni oturum buradan devam eder. Biten maddeyi silip ilgili dokümana
-taşı. Son güncelleme: 21 Aralık 2026.
+taşı. Son güncelleme: 26 Aralık 2026.
 
 ## 1. Android üretim başvurusu (31 Aralık civarı)
 
@@ -50,13 +50,15 @@ taşı. Son güncelleme: 21 Aralık 2026.
   - `datasets/hedefler`: aylık hedefler, CSV. Değişmez.
   - `files/index.html`: sayfa. `#degerlendirme` bölümünde her ay için kısa bir not var.
 - **Adımlar:**
-  1. `python3 scripts/aylik-durum.py > aylik-durum.json` (D1'den ay ay kurulum, haftalık aktif, 7/30. gün geri gelme,
-     öğretmen kodu).
+  1. Yeni sunucu yayına alınana kadar `python3 scripts/aylik-durum-eski.py > aylik-durum.json`. Sonra
+     `python3 scripts/aylik-durum.py onceki.json > aylik-durum.json`; `onceki.json` panodaki son dosya (geçmiş ayların
+     rakamları oradan taşınır).
   2. JSON'u pano yapıtına `upload_asset` ile yükle.
   3. `datasets/gerceklesen` belgesinde `source.url`'i yeni adrese ve `updated.at`'i bugüne çevir.
   4. `files/index.html`'deki `#degerlendirme` bölümüne biten ayın notunu ekle (hedefe göre durum, öne çıkan şey).
      Önce panodaki dosyayı oku, sonra yaz.
-- Panel tanımları: haftalık aktif = ay sonundaki (ay sürüyorsa bugünkü) son 7 gün; geri gelme panelle aynı (tam o gün).
+- Tanımlar: haftalık aktif = eski düzende ay sonundaki son 7 gün, yeni düzende ay içinde biten son tam hafta; geri gelme
+  panelle aynı (tam o gün). Yeni düzende aylık aktif bilinemez (boş kalır).
 
 ## 5. Ocak güncellemesi (Ceren, 17 Aralık)
 
@@ -79,11 +81,49 @@ taşı. Son güncelleme: 21 Aralık 2026.
 
 ## 6. Kişisel veri sunucumuzda kalmasın (Ceren, 21 Aralık)
 
-- Sebep: KVKK yurt dışına aktarım; Cloudflare ücretsiz planda standart sözleşme imzalanamıyor. Ceren girişi korumak,
-  ücret ödememek istiyor; panel kimliksiz sayımlarla kalabilir.
-- Doküman: `docs/ozellikler/veri-kullanici-hesabinda.md` (Ceren onayladı, 22 Aralık; uygulanmadı). Uygulama: Ocak
-  güncellemesi TestFlight'ta denenip bitince.
-- Avukat yok; gelir başlayınca (Solvato Plus'tan önce) KVKK avukatından tek seferlik görüş.
+Kod yazıldı (26 Aralık; iOS, Android, sunucu, site; `docs/ozellikler/veri-kullanici-hesabinda.md`). **Telefonda
+denenmedi, sunucu yayına alınmadı, hiçbir veri silinmedi.** Çalışma dalı `claude/confident-franklin-38fpln`; site
+`main`e gidince kendiliğinden yayınlanır, yani `main`e geçiş yeni sürümün yayınına yakın yapılır (Ceren'in kararı).
+
+**Denemeden önce (Ceren):**
+
+1. console.cloud.google.com → Solfado projesi → **API'ler ve Hizmetler › Kitaplık** → "Google Drive API" → **Etkinleştir**.
+2. Aynı projede **Google Auth Platform › Veri erişimi** (Data Access) → **Kapsam ekle** → `…/auth/drive.appdata` → Kaydet.
+3. **Google Auth Platform › Kitle** (Audience) → yayın durumu **Üretimde** (In production) olmalı; "Test" ise izin 7 günde
+   bir düşer.
+4. iCloud yeteneğini `testflight.yml` açar. Derleme imza hatası verirse: developer.apple.com → **Identifiers** →
+   `com.solvato.app` → **iCloud** işaretle → Save.
+
+**Telefonda denenecekler:**
+
+- Google: iPhone'da gir, tur çöz; Android'de aynı hesapla gir, ilerleme gelmeli; ters yönde de. (İki uygulamanın aynı
+  Drive klasörünü görmesi bekleniyor ama Google bunu açıkça yazmıyor.)
+- Google penceresinde Drive kutusu işaretlenmezse "Tekrar dene / Vazgeç".
+- Apple: iPhone'da gir, iPad'de ilerleme gelmeli. iCloud **açıkken** "iCloud kapalı" notu çıkmamalı; kapatınca çıkmalı.
+- Android'de telefonda iki Google hesabı varken giriş; uygulamayı kapatıp aç, eşitleme doğru hesapla sürmeli.
+- Hesabı sil (iki platform); öteki cihaz Misafir olmalı, ilerlemesi kalmalı.
+- **Geçiş:** 1.0'da hesap açılmış telefonu güncelle; ilerleme kaybolmamalı.
+- Bize yaz: e-posta uygulaması olan ve olmayan telefonda.
+
+**Yeni sürümün yayınlandığı gün** (daha önce yapılırsa mağazadaki sürümde giriş durur; ayrıntı `solvato-admin` `README.md`
+"Yayın sırası"):
+
+1. Ceren panelde son Bize yaz mesajlarını okur.
+2. Sunucu yayına alınır (`db:migrate`, `deploy`, `deploy:panel`).
+3. `python3 scripts/aylik-durum-eski.py > eski.json`; çıktı panoya yüklenir (madde 3). Tablolar silinince bir daha
+   çıkarılamaz.
+4. Ceren'in o anki açık onayıyla eski kullanım tabloları ve mesajlar silinir (**geri alınamaz**); sonra
+   `scripts/aylik-durum-eski.py` repodan silinir. Madde 2'deki robot temizliğine de gerek kalmaz.
+5. App Store Connect gizlilik beyanı (`APP-STORE-KONTROL.md` 10.3) ve Play veri güvenliği (`PLAY-REHBERI.md`) yeni hâliyle.
+6. `site/ayarlar.json` "guncelleme" tarihi yayın gününe çekilir.
+
+**Yayından 60 gün sonra:** Ceren'in onayıyla sunucudaki eski hesaplar silinir; sunucudaki geçiş yolları, uygulamalardaki geçiş
+kodu (`CloudSync.migrate`, eski oturum anahtarı) ve `hukuk.json`'daki geçiş cümleleri kaldırılır.
+
+**Sürekli:** gizlilik metni destek e-postalarının 12 ay sonra silineceğini söylüyor; Ceren Gmail'de eskileri elle siler
+(aylık değerlendirmede hatırlat).
+
+Avukat yok; gelir başlayınca (Solvato Plus'tan önce) KVKK avukatından tek seferlik görüş.
 
 ## 4. Küçük açık konular
 
@@ -92,6 +132,5 @@ taşı. Son güncelleme: 21 Aralık 2026.
   (`docs/PLAY-REHBERI.md` 5b).
 - **Google girişi:** Play imza anahtarı bir gün yine değişirse yeni SHA-1 için de Cloud'da Android istemcisi aç
   (`docs/PLAY-REHBERI.md` 5a).
-- **Web'den hesap silme sayfasında Apple ile giriş:** Apple Services ID kurulmadı.
 - Ceren'in daha önce sorduğu, cevabı bekleyen iki konu: "responsive" sorusu (büyük ihtimalle tablet düzeni) ve bir
   meydan okuma ekran görüntüsünde görünen "0 sn" satırı.

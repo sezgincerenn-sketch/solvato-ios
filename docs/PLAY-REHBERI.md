@@ -56,7 +56,7 @@ Play'e gönderilen her paket bu anahtarla imzalanır. Bilgisayar gerekmez; GitHu
 
 ## 5. Google ile giriş ve otomatik yükleme
 
-**a) Google ile giriş** (Android'deki "Google ile devam et" ve hesap silme sayfası için). **Tamam, 11 Aralık:** web
+**a) Google ile giriş** (Android'deki "Google ile devam et" için). **Tamam, 11 Aralık:** web
 istemcisi uygulamaya, sunucuya ve siteye girildi.
 
 1. Play Console → **Test et ve yayınla › Kurulum › Uygulama imzalama** → "Uygulama imzalama anahtarı sertifikası"
@@ -180,15 +180,13 @@ Genel sorular:
 
 Toplanan veri türleri (hepsi **paylaşılmıyor**, **geçici değil**):
 
-| Play'deki tür                                | Ne                                                | İsteğe bağlı mı            | Amaç                               |
-| -------------------------------------------- | ------------------------------------------------- | -------------------------- | ---------------------------------- |
-| Kişisel bilgiler › Kullanıcı kimlikleri      | Google'ın verdiği hesap numarası (hesap açılırsa) | Evet                       | Uygulama işlevleri, Hesap yönetimi |
-| Kişisel bilgiler › Ad                        | Profilde yazılan ad (hesap açılırsa eşitlenir)    | Evet                       | Uygulama işlevleri                 |
-| Kişisel bilgiler › E-posta adresi            | Bize yaz'da yazılırsa                             | Evet                       | Uygulama işlevleri (cevap vermek)  |
-| Mesajlar › Diğer uygulama içi mesajlar       | Bize yaz mesajı                                   | Evet                       | Uygulama işlevleri                 |
-| Uygulama etkinliği › Uygulama etkileşimleri  | Kullanım verisi (tur, ders, ekran olayları)       | Evet (Ayarlar'dan kapanır) | Analiz                             |
-| Uygulama etkinliği › Diğer kullanıcı içeriği | İlerleme ve ayarlar (hesap açılırsa)              | Evet                       | Uygulama işlevleri                 |
-| Cihaz veya diğer kimlikler                   | Kullanım verisindeki rastgele kurulum numarası    | Evet (Ayarlar'dan kapanır) | Analiz                             |
+| Play'deki tür                               | Ne                                             | İsteğe bağlı mı            | Amaç   |
+| ------------------------------------------- | ---------------------------------------------- | -------------------------- | ------ |
+| Uygulama etkinliği › Uygulama etkileşimleri | Kimliksiz kullanım sayıları (tur, ders, ekran) | Evet (Ayarlar'dan kapanır) | Analiz |
+
+Tablo **yeni sürümle** geçerli (`veri-kullanici-hesabinda.md`, 26 Aralık). Eskiden işaretlenen öbür türler (kullanıcı
+kimlikleri, ad, e-posta, uygulama içi mesajlar, diğer kullanıcı içeriği, cihaz kimlikleri) kaldırılır: ilerleme kullanıcının
+kendi Drive'ına yazılır, bize gelmez; Bize yaz kullanıcının kendi e-posta uygulamasını açar.
 
 Toplanmayanlar: konum, fotoğraf, kişiler, takvim, finans, sağlık, ses kaydı, reklam kimliği, cihaz modeli.
 
@@ -211,7 +209,7 @@ katıldığı günden sayılır.
    bağlantısıyla katılanlar başta sayıldı (14 Aralık, 7), sonra sayı her gün düştü (17 Aralık: 11 → 9); herkese kapalı
    testin bağlantısı gönderildi. Sayı Kontrol paneli › Üretime erişim'de.
 4. **14 gün** boyunca uygulama yüklü kalmalı ve kullanılmalı. Google bu sürede geri bildirim ve kullanım arar; Bize yaz
-   mesajları ve kullanım verisi panelde görünür.
+   e-postaları (Gmail) ve kullanım sayıları (panel) buradan izlenir.
 
 ## 9. Üretim başvurusu ve yayın
 

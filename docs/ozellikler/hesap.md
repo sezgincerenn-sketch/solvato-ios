@@ -1,5 +1,9 @@
 # Hesap ve cihazlar arası ilerleme
 
+> **Güncel düzen `veri-kullanici-hesabinda.md` (26 Aralık 2026):** ilerleme sunucumuzda değil, kullanıcının kendi Google
+> Drive'ında ya da iCloud'unda. Bu dokümandan ekranlar, 13 yaş kuralı, birleştirme ve Misafir kuralları geçerli; sunucu,
+> oturum ve gizlilik beyanı bölümleri eski sürümü anlatır.
+
 Durum: **uygulama tarafı yazıldı, kapalı (29 Kasım 2026)**; sunucu ve Ceren'in hesap işleri bekliyor (aşağıda
 "Açmadan önce"). Sürüm **1.0** (Ceren, 25 Kasım: "çekilsin").
 Yalnız native iOS (`ios-native/`); sunucu `solvato-admin` reposunda (Cloudflare). Bitince `inceleyici` ajanının

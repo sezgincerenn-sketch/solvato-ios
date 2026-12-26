@@ -26,7 +26,7 @@ işler `docs/ACIK-ISLER.md`'de; yeni oturumda önce ona bak.
   kendi `CLAUDE.md`'si var). Eski React kopyası orada `react-arsiv` dalında. `SolvatoCore`'da bir kural ya da metin
   değişirse Android `core`'daki karşılığı da değişir; ortak veri dosyaları (soru bankası, altın tablolar, `hukuk.json`,
   `smufl.json`, yazı tipleri) Android'e oradaki `scripts/ortak-dosyalar.py` ile kopyalanır, elle düzenlenmez.
-- `solvato-admin`: analitik sunucusu, veritabanı ve admin paneli (1.1, `docs/PLAN.md`).
+- `solvato-admin`: kimliksiz kullanım sayımları, admin paneli ve meydan okuma bağlantı sayfaları.
 - **`solvato` reposu yedek: ona hiçbir şekilde dokunma** (commit, push, dal, etiket yok). Bugünkü React sürümünün
   çalışan kopyası olarak olduğu gibi kalır. Değişiklikler yalnızca `solvato-ios` ve `solvato-android`'de.
 - **Birebir uyum:** native sürüm React sürümüyle birebir aynı yazıldı (aynı ekranlar, metinler, renkler, ölçüler,
@@ -96,12 +96,15 @@ Prettier'dan geçer.
   `privacy` (uygulama ve site aynı metni gösterir).
 - Altın tablolar (`Fixtures/altin/`), `soru-bankasi.json`, `smufl.json`, `senaryolar.json` React'tan döküldü; üreten
   betikler `web-arsiv` dalında. Artık elle düzenlenir; testleri de birlikte güncelle.
-- Uygulama hiçbir yere ağ isteği göndermez ("Data Not Collected"). Bir şey gönderen özellik eklenecekse önce Ceren'e sor.
+- Ağ isteği yalnız: Google (giriş ve kullanıcının kendi Drive'ı), Apple (iCloud), kendi sunucumuz (kimliksiz sayımlar ve
+  60 günlük geçiş). `scripts/native-guvenlik.py` başka adrese izin vermez. **Sunucumuza kişisel veri gitmez**
+  (`docs/ozellikler/veri-kullanici-hesabinda.md`); yeni bir şey gönderen özellik için önce Ceren'e sor.
 
 ## Ürün ilkeleri (kısa)
 
 - Uygulama **öğretmenle birlikte** kullanılan bir pratik aracı; dersin yerini almaz.
-- Sunucu yok, hesap yok, veri toplanmaz (mağaza gizlilik beyanları buna dayanıyor).
+- Hesap isteğe bağlı; ilerleme kullanıcının kendi Google Drive'ında ya da iCloud'unda. Sunucumuz yalnız kimliksiz sayımlar
+  alır (mağaza gizlilik beyanları buna dayanıyor).
 - Yayında **reklam yok**. Önce büyüme, sonra Solvato Plus ve öğretmen paneli (`docs/URUN.md`).
 - Solfie (maskot) az görünür: tanıtım, tur sonucu, kutlama. Her ekrana ekleme.
 - Instagram Reels: kurallar ve araçlar `reels/README.md`'de. **Her içerikten önce storyboard paylaş**, onaysız üretme.

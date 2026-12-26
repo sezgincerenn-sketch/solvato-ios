@@ -61,7 +61,7 @@ paylaşımı ve ana ekran widget'ı.
 ## Kurallar ve sınır durumları
 
 - **Hesap**: yalnız Misafir ve Google. Aynı Google hesabı iPhone'da ve Android'de **aynı Solfado hesabıdır** (Android
-  OAuth istemcisi iOS'unkiyle aynı Google Cloud projesinde açılır, böylece kullanıcı kimliği aynı kalır). Eşitleme,
+  OAuth istemcisi iOS'unkiyle aynı Google Cloud projesinde açılır, böylece kullanıcı kimliği aynı kalır). İlerleme kullanıcının Drive'ında (`veri-kullanici-hesabinda.md`). Eşitleme,
   hesap silme, 13 yaş kuralı, var olan hesaba girince Misafir ilerlemesinin silinmesi: `hesap.md` ile aynı.
 - **Çevrimdışı**: her şey çalışır; kullanım verisi sıraya alınır (en çok 1000), eşitleme sonra denenir. Kullanıcıya hata
   gösterilmez (iOS ile aynı).
@@ -75,10 +75,9 @@ paylaşımı ve ana ekran widget'ı.
 
 - **Dil ve arayüz**: Kotlin + Jetpack Compose. Yalnız Android platformu ve Google'ın AndroidX/Jetpack kütüphaneleri
   (Compose, Glance, Credential Manager ve Google kimlik kütüphanesi, gerekirse WorkManager). Başka üçüncü taraf kod,
-  analitik ya da reklam SDK'sı **yok**. Ağ isteği yalnız kendi sunucumuza (`HttpURLConnection`), iOS'taki üç yerden
-  (hesap, kullanım verisi, Bize yaz).
-- **Kullanım verisi olayları** iOS'takiyle aynı adlar ve alanlarla gider; `open` olayında ünvan (`rank`, 1–15) ve toplam
-  XP (`xp`) de var (`panel-unvan.md`).
+  analitik ya da reklam SDK'sı **yok**. Ağ isteği yalnız Google Drive'a (kullanıcının kendi hesabı) ve kendi
+  sunucumuza (kimliksiz sayımlar, 60 günlük geçiş); `HttpURLConnection` (`veri-kullanici-hesabinda.md`).
+- **Kullanım verisi** iOS'takiyle aynı kimliksiz sayımlar (`veri-kullanici-hesabinda.md`).
 - **Modüller**:
   - `core`: saf Kotlin/JVM; `SolvatoCore`'un karşılığı (mantık, metinler, VoiceOver/TalkBack metinleri, nota çizim
     verisi, ses sentezi, kalıcılık biçimi). Linux'ta testli. `SolvatoCore` testlerinin hepsi aynı girdi ve beklentilerle
@@ -104,19 +103,14 @@ paylaşımı ve ana ekran widget'ı.
 
 ## Sunucu ve site (solvato-admin, site)
 
-- **Google girişi**: Android'in Credential Manager'dan aldığı kimlik belgesi (web istemci kimliği hedefli) sunucuda
-  doğrulanır; iOS'un mevcut akışı değişmez. Yeni ayar `GOOGLE_WEB_CLIENT_ID` (gizli değil). Credential Manager "[16] Account
-  reauth failed" verirse (iki testçide, 14 Aralık) Google Play hizmetlerinin eski hesap penceresiyle bir kez daha
-  denenir (`play-services-auth`, aynı web istemci kimliği); o da olmazsa hata kodu `eski-<durum>` (10 = imza/istemci ayarı). Kök sebep (16 Aralık) Cloud'da Play'in imza
-  zincirindeki ilk anahtarın (C8:69…) Android istemcisinin olmamasıydı; üç Play anahtarı da eklenince giriş çalıştı
-  (`PLAY-REHBERI.md` 5a).
+- **Google girişi**: hesap Credential Manager ile seçilir, Drive izni Google'ın yetkilendirme penceresiyle
+  (`AuthorizationClient`) istenir; belirteç yalnız telefonda, sunucuya gitmez. Credential Manager "[16] Account reauth
+  failed" verirse Google Play hizmetlerinin eski hesap penceresiyle bir kez daha denenir. Play'in üç imza anahtarı için de
+  Cloud'da Android istemcisi olmalı (`PLAY-REHBERI.md` 5a).
 - **Admin paneli**: üstte platform süzgeci (Hepsi / iOS / Android); "Cihaz" bölümünde iOS sürümü yerine Android için
   Android sürümü. Kullanım verisi zaten `platform: android` kabul ediyor.
-- **Hesap silme sayfası** (Google Play şartı: hesap açılabilen uygulamada web'den silme isteği bağlantısı): sitede
-  `/hesap-silme/` sayfası; uygulamadaki Hesabı sil adımlarını anlatır ve sayfada Google ya da Apple ile giriş yapılarak
-  hesap silinir (Ceren'in kararı, 7 Aralık: sunucu e-posta saklamadığı için e-postayla gelen istek bir hesaba
-  bağlanamaz). Tarayıcıdaki kimlik belgesi sunucunun `POST /web/delete` yoluna gider. Metin `scripts/site.mjs`'te;
-  düğmeler `site/ayarlar.json`'daki `googleWebClientId` / `appleServicesId` doluysa görünür.
+- **Hesap silme sayfası** (Google Play şartı): sitede `/hesap-silme/`; uygulamadaki Hesabı sil adımını ve uygulama yokken
+  Google/Apple hesabından silme yolunu anlatır. Sunucuya bağlı web formu kalktı (26 Aralık). Metin `scripts/site.mjs`'te.
 
 ## Bilinçli farklar (iOS'a göre)
 
@@ -187,14 +181,14 @@ Kaba tahmin: A0–A6 birkaç hafta; ardından 14 günlük kapalı test ve Google
       hatırlatma yine gelir.
 - [ ] Kullanım verisi `platform: android` ile gelir; panelde platform süzgeci Android sayılarını ayırır; Ayarlar'dan
       kapatınca hiçbir istek gitmez.
-- [ ] Bize yaz mesajı panele düşer.
+- [ ] Bize yaz e-posta uygulamasını hazır alıcı, konu ve sürüm satırıyla açar; e-posta uygulaması yoksa adres ve Kopyala.
 - [ ] Ana ekran widget'ı (küçük, orta) seri ve hedefi gösterir; dokununca bugünün turu başlar; açık tur ve tanıtım
       korunur.
 - [ ] Sessiz modda ses gelir; Ritmi Tut dokunuşları gecikme düzeltmesiyle doğru değerlendirilir (gerçek cihazda
       denenir).
 - [ ] TalkBack bütün düğmeleri ve piyano tuşlarını iOS'taki VoiceOver metinleriyle okur; en büyük yazı boyutunda taşma
       yok.
-- [ ] Ağ taraması: yalnız kendi sunucumuza giden üç dosya; başka adres, analitik ya da reklam kütüphanesi yok.
+- [ ] Ağ taraması: yalnız kendi sunucumuz ve Google (giriş, Drive); başka adres, analitik ya da reklam kütüphanesi yok.
 - [ ] Uygulama boyutu (AAB'den indirilen) 25 MB'ı aşmaz; soğuk açılış orta segment telefonda 1,5 sn'nin altında.
 - [ ] Dahili test kanalına CI'dan imzalı sürüm yüklenir.
 
@@ -219,8 +213,7 @@ Kaba tahmin: A0–A6 birkaç hafta; ardından 14 günlük kapalı test ve Google
 
 ## Gizlilik etkisi
 
-- **Yeni veri türü yok.** Android'de toplanan veri iOS'takinin aynısı: hesap (Google kimliği, ilerleme, ayarlar),
-  anonim kullanım verisi (rastgele cihaz numarası, `platform: android`, Android sürümü), Bize yaz.
+- **iOS ile aynı** (`veri-kullanici-hesabinda.md`): sunucumuza kişisel veri gelmez, yalnız kimliksiz sayımlar.
 - **Gizlilik metni** (`hukuk.json`) iki platformu da kapsayacak şekilde güncellenir: "iOS sürümü" → "işletim sistemi
   sürümü (iOS ya da Android)", "Apple ya da Google" ifadeleri Android'de yalnız Google için geçerli olacak şekilde.
   Anlam değişmiyor ama metin avukatın okuduğu metin olduğu için **değişiklik yayından önce Ceren'e gösterilir**; uygulama

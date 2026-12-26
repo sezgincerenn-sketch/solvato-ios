@@ -1,8 +1,8 @@
 # Solfado (kod adı Solvato)
 
 Piyano öğrencileri için nota okuma, ritim, akor ve müzik terimleri pratiği. iPhone ve iPad uygulaması: **Swift +
-SwiftUI** (`ios-native/`), yalnız Apple çatıları, üçüncü taraf kod yok. İlerleme telefonda; isteğe bağlı hesapla kendi
-sunucumuzda (aşağıda "Hesap"). Anonim kullanım verisi Ayarlar'dan kapatılabilir (aşağıda "Kullanım verisi").
+SwiftUI** (`ios-native/`), yalnız Apple çatıları, üçüncü taraf kod yok. İlerleme telefonda; isteğe bağlı hesapla
+kullanıcının kendi Google Drive'ında ya da iCloud'unda (aşağıda "Hesap"). Kimliksiz kullanım verisi Ayarlar'dan kapatılabilir (aşağıda "Kullanım verisi").
 
 Uygulama 21–27 Kasım 2026'da React + Capacitor sürümünden birebir native'e taşındı (`docs/PLAN.md` Paket 0,
 `docs/ozellikler/native-ios.md`). React kodu main'den silindi; son hâli **`web-arsiv`** dalında (Android işi başlayınca
@@ -141,27 +141,30 @@ ios-native/
 - **Ayarlar düzeni (yalnız native, `docs/ozellikler/ayarlar.md`):** dört kart (Çalışma · Sorular · Ses ve bildirim ·
   Diğer); satırda o anki değer, dokununca seçim penceresi (`UI/SettingsRows.swift`, değer yazıları `SettingsText`).
   Çalışılacak notalar ayrı ekran (`AppView.notes`). Hatırlatma saati Ayarlar'da satır ("19:00 ›"), tanıtımda büyük kutu.
-- **Hesap (1.0, `docs/ozellikler/hesap.md`; açık):** Misafir / Apple / Google; ilerleme kendi sunucumuzda
-  (`solvato-admin`, `https://solvato.solfado.workers.dev`, sözleşme `hesap-api.md`). `AccountConfig.serverBase` nil
-  yapılırsa hesap kapanır: ekran yok, ağ isteği yok. Var olan hesaba girişte cihazdaki Misafir ilerlemesi silinir
-  (`AppModel.discardGuestProgress`). Kurallar `SolvatoCore`: `Logic/Sync.swift` (belge, cihaz paylarıyla birleştirme), `App/Account.swift`
-  (yaş, istekler, metinler); uygulama `Solvato/Account/` (servis, Keychain, Apple/Google girişi, ekranlar). Ağ kodu
-  yalnız `AccountNetwork.swift`'te (güvenlik taraması). Yeni kayıtlar `solvato_sync_v1`, `solvato_account_v1`;
-  `AppModel.onChange` eşitlenen veri değişince haber verir. Revize 1: hesap açıkken uygulama karşılama ekranıyla açılır
-  (`AccountWelcome`, `AccountChoice(mode: .welcome)`; Misafir seçilince `Settings.welcomeDone`, eşitlenmez); hesap
-  Ayarlar › Hesap'ta (Profil'de kart yok). Yeni hesapta Apple/Google'ın ilk adı "Adın" kutusuna öneri
-  (`AccountName`; Apple'dan doğrudan, Google'da sunucu yanıtındaki `name`, saklanmaz). Google logosu
+- **Hesap (`docs/ozellikler/veri-kullanici-hesabinda.md`, ekranlar ve kurallar `hesap.md`):** Misafir / Apple / Google.
+  Hesap = kullanıcının kendi bulutu: Google'da Drive'ın gizli uygulama klasöründe `solfado-ilerleme.json`
+  (`Logic/DriveStore.swift`, izin `drive.appdata`), Apple'da iCloud anahtar-değer deposu (`Logic/ICloudStore.swift`, anahtar
+  `solvato_syncDoc`). Sunucumuza kimlik, ad ya da ilerleme gitmez. Okuma, birleştirme, yazma, çakışma ve başka cihazda
+  silme kuralları `Logic/CloudSync.swift`; belge ve cihaz paylarıyla birleştirme `Logic/Sync.swift`; yaş ve metinler
+  `App/Account.swift`; Google adresleri ve belirteçler `App/GoogleSession.swift`. Uygulama `Solvato/Account/` (servis, Keychain,
+  Apple/Google girişi, ekranlar; ağ yalnız `AccountNetwork.swift`'te). Var olan hesaba girişte cihazdaki Misafir ilerlemesi
+  silinir (`AppModel.discardGuestProgress`); saklanan eşitleme kaydı (`solvato_sync_v1`) olan cihazda silinmez, birleşir.
+  **Geçiş:** eski sürümün sunucudaki hesabı ilk açılışta buluta yazılır, geri okunup doğrulanınca sunucudan silinir
+  (`CloudSync.migrate`; yeni sürümden 60 gün sonra bu kod kaldırılır, `docs/ACIK-ISLER.md` 6). Kayıtlar `solvato_sync_v1`,
+  `solvato_account_v1`; `AppModel.onChange` eşitlenen veri değişince haber verir. Uygulama karşılama ekranıyla açılır
+  (`AccountWelcome`, `AccountChoice(mode: .welcome)`; Misafir seçilince `Settings.welcomeDone`, eşitlenmez); hesap Ayarlar ›
+  Hesap'ta. Yeni hesapta Apple/Google'ın ilk adı "Adın" kutusuna öneri (`AccountName`, yalnız cihazda). Google logosu
   `Assets.xcassets/GoogleG`.
-- **Kullanım verisi (1.1, `docs/ozellikler/analitik.md`):** anonim olaylar kendi sunucumuza (`solvato-admin`
-  `POST /v1/events`; panel aynı repoda). Olay listesi ve alanları tek yerde: `SolvatoCore/App/Analytics.swift`
-  (`AnalyticsEvent`, sunucu şeması `AnalyticsEvent.schema` ile aynı; kayıt `AnalyticsState`, anahtar
-  `solvato_analytics_v1`: anahtar açık/kapalı, rastgele cihaz kimliği, sıra; hesapla eşitlenmez, çıkışta silinmez).
-  Olayları `AppModel.track` üretir (tur sonu ve yarıda çıkış, ders, tanıtım sonu, öğretmen kodu, hatırlatma, çalışma
-  süresi); tanıtım adımları ve hesap olayları ekranlardan/hesap servisinden. Uygulama `Solvato/Analytics/`
-  (`AnalyticsService`: açılışta ve arka plana geçerken en çok 200'lük partiler; ağ yalnız `AnalyticsNetwork.swift`'te).
-  Tanıtımda Ayarların'ın altında Gizlilik kartı, Ayarlar › Diğer'de "Kullanım verisi paylaş"; güncellemeyle gelen
-  kullanıcıya Ana sayfada bir kez bildirim, görünmeden hiçbir şey gitmez. UI test senaryolarında hiçbir şey kaydedilmez.
-  1.0.1'den `open` olayında ünvan ve toplam XP de gider; admin panelinde "Ünvanlar" bölümü (`docs/ozellikler/panel-unvan.md`).
+- **Kullanım verisi (`veri-kullanici-hesabinda.md` "Kullanım verisi"):** kimliksiz sayımlar kendi sunucumuza (`solvato-admin`
+  `POST /v1/counts`; panel aynı repoda). Cihaz numarası, sıra numarası ve saat yok, yalnız gün. Sayım listesi ve alanları tek
+  yerde: `SolvatoCore/App/Analytics.swift` (sunucudaki `analytics.ts` ile aynı; kayıt `AnalyticsState`, anahtar
+  `solvato_analytics_v1`: açık/kapalı, kurulum günü ve "bir kez" gidenlerin işaretleri; hepsi telefonda kalır). Bir kez
+  gidenler: `install`, `active_day` (gün), `active_week` ve `week_profile` (hafta), `return` (1/7/30. gün), `first`.
+  Olayları `AppModel.track` üretir; tanıtım adımları ve hesap olayları ekranlardan/hesap servisinden. Uygulama
+  `Solvato/Analytics/` (`AnalyticsService`: açılışta ve arka plana geçerken en çok 200'lük partiler; ağ yalnız
+  `AnalyticsNetwork.swift`'te). Tanıtımda Gizlilik kartı, Ayarlar › Diğer'de "Kullanım verisi paylaş"; güncellemeyle gelen
+  kullanıcıya bir kez bildirim, görünmeden hiçbir şey gitmez. UI test senaryolarında hiçbir şey kaydedilmez. Aylık özet
+  `scripts/aylik-durum.py`.
 - **Mesaj alanı (soru ve akor turu, `docs/ozellikler/kullanici-testi-revize-2.md` §2):** soru kartının boyu cevaptan
   ve ipucundan bağımsız; kartın hemen altında yüksekliği ayrılmış tek alan (`UI/QuizMessageArea`): cevaptan önce ipucu,
   doğruda "Doğru! Bu nota Sol", yanlışta "Senin cevabın: Fa · Doğru cevap: Sol" ve açıklama, süre dolunca "Süre doldu ·
@@ -204,11 +207,9 @@ ios-native/
   meydan oku ekranı kutu dolu ve uyarılı (`challengePrefill`), `/g` Günün meydan okuması; tanıtımda bekletilir, cevaplı
   turda önce çıkış onayı (`stayInRound`). Yüklü değilse sunucu telefonu doğrudan mağazaya yönlendirir, bilgisayarda
   indirme sayfası (`solvato-admin` `links.ts`). App ID'deki "Associated Domains" yeteneğini `testflight.yml` açar.
-- **Bize yaz (`kullanici-testi-revize-2.md` §4):** Ayarlar › Yardım ve destek › Bize yaz uygulama içi form
-  (`AppView.contact`, `Screens/ContactScreen.swift`); adresimiz görünmez. Metinler, e-posta denetimi ve giden gövde
-  (mesaj, isteğe bağlı e-posta, uygulama ve iOS sürümü, cihaz türü) `SolvatoCore/App/Support.swift`; gönderim
-  `Solvato/Support/SupportNetwork.swift` (`POST /v1/messages`, hesapla aynı sunucu; ağ yalnız bu dosyada). Sunucu
-  tarafı ve admin panelindeki Mesajlar bölümü `solvato-admin`'de.
+- **Bize yaz (`veri-kullanici-hesabinda.md`):** Ayarlar › Yardım ve destek › Bize yaz telefonun e-posta uygulamasını hazır
+  alıcı, konu ve sürüm satırıyla açar (`Solvato/Support/MailOpener.swift`, metinler `SolvatoCore/App/Support.swift`). E-posta
+  uygulaması yoksa adres ve "Kopyala" (`AppView.contact`, `Screens/ContactScreen.swift`). Uygulama mesaj göndermez.
 - **Turdan çıkış (yalnız native, `docs/ozellikler/tur-ekranlari.md`):** ✕ ve kenardan kaydırma `AppModel.exitRound`'u
   çağırır: turda cevap verildiyse (`roundHasAnswers`, ekran `hasAnswers`'tan bildirir) onay açılır, yoksa sormadan geri
   dönülür. Akor düellosunda da ✕.

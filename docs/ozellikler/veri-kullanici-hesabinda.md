@@ -1,7 +1,7 @@
 # Kişisel veri sunucumuzda kalmasın: ilerleme kullanıcının kendi hesabında, kullanım verisi kimliksiz
 
-Durum: **Ceren onayladı (22 Aralık 2026), uygulanmadı.** Uygulama Ocak güncellemesi TestFlight'ta denenip bittikten
-sonra, iOS ve Android birlikte. Sunucu `solvato-admin`. Bitince `inceleyici` ajanının karşılaştıracağı ölçüttür.
+Durum: **kodu yazıldı (26 Aralık 2026), telefonda denenmedi**; sunucu yayına alınmadı, eski veriler silinmedi. Ceren
+onayladı 22 Aralık. Yayın sırası ve denemeler `docs/ACIK-ISLER.md` 6. Sunucu `solvato-admin`. Bitince `inceleyici` ajanının karşılaştıracağı ölçüttür.
 
 ## Amaç
 
@@ -121,7 +121,7 @@ bölümü, "Çıkış yap", "Hesabı sil", profildeki ad, bütün ders, oyun ve 
 ### Sunucu ve geçiş (60 gün)
 
 - Yeni sürüm ilk açılışta, oturum varsa: sunucudan belgeyi **bir kez** okur (`GET /sync`), Drive'a/iCloud'a yazar
-  (oradaki varsa `Sync.merge`), sonra sunucudaki hesabı siler (`DELETE /account`). Google kullanıcısı Drive iznini
+  (oradaki varsa `Sync.merge`), sonra sunucudaki hesabı siler (`DELETE /account/moved`; `DELETE /account` Apple iznini de kaldırırdı). Google kullanıcısı Drive iznini
   vermek için bir kez Google penceresini görür: "Solfado artık ilerlemeni kendi Google hesabında saklıyor. Devam etmek
   için izin ver."; Apple kullanıcısı bir şey görmez. İzin verilmezse ilerleme cihazda kalır, kullanıcı Misafir olur.
 - **Önce yaz, sonra sil:** sunucudaki hesap ancak Drive'a yazılan belge geri okunup doğrulanınca silinir. iCloud'da
@@ -150,6 +150,14 @@ bölümü, "Çıkış yap", "Hesabı sil", profildeki ad, bütün ders, oyun ve 
   giriş › Solfado." Sunucuya bağlı web silme formu kalkar.
 - App Store gizlilik beyanı: bağlı veri yok; "Usage Data", bağlı olmayan, amaç Analytics. Google Play veri güvenliği
   formu buna göre. (Ceren girer; adımlar uygulamada yazılır.)
+
+## Uygularken doğrulananlar (26 Aralık 2026)
+
+- **Apple izni:** hesap silinince Apple'daki giriş izni sunucusuz geri alınamaz; Apple'ın kuralı bu durumda kullanıcıyı
+  elle kaldırmaya yönlendirmeyi kabul ediyor. Bu yüzden Apple'ın silme onayında bir cümle daha var (dokümanda yoktu).
+- **iCloud yeri:** anahtar-değer deposu kullanıcının iCloud kotasından düşmez (uygulama başına 1 MB sınırı var).
+- **Doğrulanamayan, telefonda denenecek:** iPhone ile Android'in aynı Drive klasörünü görmesi (beklenen, Google açıkça
+  yazmıyor); "iCloud kapalı" algısı; telefonda iki Google hesabı varken Android'in doğru hesabı sessizce kullanması.
 
 ## Ceren'in yapacakları (uygulama sırasında adım adım yazılır)
 

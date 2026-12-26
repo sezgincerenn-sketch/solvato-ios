@@ -1,5 +1,9 @@
 # Anonim kullanım analitiği ve admin paneli
 
+> **Güncel düzen `veri-kullanici-hesabinda.md` (26 Aralık 2026):** cihaz kimliği ve tek tek olaylar yok, yalnız kimliksiz
+> günlük sayımlar (`POST /v1/counts`). Bu dokümandan anahtarın davranışı ve panel girişi geçerli; cihaz kimliği, `open`
+> olayı, tablolar ve gizlilik beyanı bölümleri eski sürümü anlatır.
+
 Durum: **uygulandı (29 Kasım 2026)**; panel girişi için Cloudflare Zero Trust kurulumu bekliyor ("Ceren'in
 yapacakları"). Sürüm **1.1** (`docs/PLAN.md` Paket 4, `docs/URUN.md` "Veri
 (1.1)"). Uygulama tarafı `ios-native/`, sunucu ve panel `solvato-admin` (hesap sunucusuyla aynı Worker ve D1). Bitince

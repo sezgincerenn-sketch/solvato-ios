@@ -1,5 +1,9 @@
 # Hesap sunucusu sözleşmesi (solvato-admin)
 
+> **Eski sürümlerin sözleşmesi (26 Aralık 2026).** Yeni sürüm yalnız geçiş için `GET /sync` ve `DELETE /account/moved`
+> kullanır (60 gün); giriş, `POST /account` ve `PUT /sync` yeni sunucuda 503 döner. Güncel düzen
+> `veri-kullanici-hesabinda.md`, yollar `solvato-admin` `README.md`.
+
 Uygulama tarafı yazıldı (29 Kasım 2026, `docs/ozellikler/hesap.md`); sunucu bu sözleşmeye göre `solvato-admin`
 reposunda yazılacak (Cloudflare Worker + D1). Uygulamadaki karşılıkları: `SolvatoCore/App/Account.swift`
 (`AccountAPI`, istek gövdeleri ve yanıtların okunması), `SolvatoCore/Logic/Sync.swift` (belge ve birleştirme),
