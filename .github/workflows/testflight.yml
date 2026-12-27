@@ -82,8 +82,20 @@ jobs:
           fi
           # Apple ile girenin ilerlemesi kendi iCloud'unda (veri-kullanici-hesabinda.md): App ID'de "iCloud" açık olmalı
           if ! app-store-connect bundle-ids capabilities "$APP_ID" --json | grep -q '"ICLOUD"'; then
-            app-store-connect bundle-ids enable-capabilities "$APP_ID" --capability "iCloud" \
+            # Komut satırı aracı iCloud'un zorunlu sürüm ayarını göndermiyor (Apple 409 döner); aynı aracın istemcisiyle gönderilir
+            python3 - "$APP_ID" <<'PY' \
               || { echo "::error::iCloud açılamadı. Apple Developer › Identifiers › com.solvato.app › iCloud işaretleyip Save'e bas."; exit 1; }
+          import os, sys
+          from codemagic.apple.app_store_connect import AppStoreConnectApiClient
+          c = AppStoreConnectApiClient(os.environ["APP_STORE_CONNECT_KEY_IDENTIFIER"],
+                                       os.environ["APP_STORE_CONNECT_ISSUER_ID"], os.environ["APP_STORE_CONNECT_PRIVATE_KEY"])
+          c.session.post(f"{c.API_URL}/bundleIdCapabilities", json={"data": {
+              "type": "bundleIdCapabilities",
+              "attributes": {"capabilityType": "ICLOUD", "settings": [
+                  {"key": "ICLOUD_VERSION", "options": [{"key": "XCODE_6", "enabled": True}]}]},
+              "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": sys.argv[1]}}}}})
+          print("iCloud açıldı")
+          PY
           fi
           app-store-connect fetch-signing-files com.solvato.app --type IOS_APP_STORE --create
           keychain add-certificates
