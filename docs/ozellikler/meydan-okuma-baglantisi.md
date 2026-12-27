@@ -15,7 +15,7 @@ mevcut sunucumuzun adresi (Ceren, 17 Aralık; alan adı satın alınmayacak).
 
 - Arkadaşına meydan oku, "Kodu gönder": bugünkü metnin sonuna bir satır eklenir:
   `https://solvato.solfado.workers.dev/m/ABCD-EFGH`. Kod metinde kalmaya devam eder (bağlantı açılmazsa elle girilir).
-- "Sonucu gönder" (rövanş): sonuna `https://solvato.solfado.workers.dev/m/` eklenir; kodsuz bağlantı Arkadaşına meydan oku ekranını açar (Ceren, 27 Aralık).
+- "Sonucu gönder" (rövanş): sonuna `https://solvato.solfado.workers.dev/m/` eklenir; kodsuz bağlantı Arkadaşına meydan oku ekranını açar (Ceren, 27 Aralık). Bağlantı sayfası ve önizleme kartı kodsuzken "Solfado'da meydan okuma" der (sunucu yayın gününde güncellenir).
 - **Üç mesaj aynı kalıpta** (Ceren, 27 Aralık): `🎹 Solfado · başlık`, `Karışık · 2/10 · 5 sn`, renkli kareler, varsa tek cümle, bağlantı. Başlıklar: "Günün meydan okuması #40", "Ayşe sana meydan okuyor!" (kod en üstte), "Meydan okuma sonucu".
 - **Mesajda tek bağlantı** (Ceren, 27 Aralık): bu mesajlarda mağaza satırı yok; uygulama yüklü değilse aynı bağlantı mağazaya götürür. WhatsApp'a da `https://` ile gider (yoksa `.dev` adresi dokunulabilir olmuyor). iPhone'da paylaşım menüsündeki "Kopyala" yalnız kodu alır (Android'de menü mesajın tamamını kopyalar).
 - Günün meydan okuması, "Sonucu paylaş": sonuna `https://solvato.solfado.workers.dev/g` eklenir (bugünün meydan
