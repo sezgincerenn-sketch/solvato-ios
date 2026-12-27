@@ -91,6 +91,8 @@ struct AccountChoice: View {
                 .overlay { if account.busy { ProgressView().controlSize(.large) } }
             }
             .scrollBounceBehavior(.basedOnSize)
+            // Mor düğmenin parıltısı kaydırma alanının kenarında düz kesilmesin
+            .scrollClipDisabled()
         }
     }
 
