@@ -434,6 +434,7 @@ final class SyncTests: XCTestCase {
             AccountText.problem(.full, lastSyncAt: t, clock: clock), "Google Drive'ında yer yok, ilerlemen yalnız bu cihazda.")
         XCTAssertTrue(AccountText.problem(.iCloudOff, lastSyncAt: 0, clock: clock)!.hasPrefix("iCloud kapalı: ilerlemen yalnız bu cihazda."))
         XCTAssertTrue(AccountText.problem(.iCloudOff, lastSyncAt: 0, clock: clock)!.contains("cihazının Ayarlar uygulamasında"), "Solfado'nun Ayarlar'ı sanılmasın")
+        XCTAssertTrue(AccountText.driveAskBody.contains("Google Drive kutusu çıkarsa işaretle"), "kutu boş gelir")
         XCTAssertTrue(AccountText.deleteConfirm(.google).hasPrefix("Google hesabındaki Solfado ilerlemen kalıcı olarak silinir."))
         XCTAssertTrue(AccountText.deleteConfirm(.apple).hasPrefix("iCloud'undaki Solfado ilerlemen kalıcı olarak silinir."))
         XCTAssertEqual(AccountText.status(.offline), "Çevrimdışı · bağlanınca eşitlenecek")

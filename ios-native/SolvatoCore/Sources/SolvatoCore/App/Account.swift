@@ -232,6 +232,11 @@ public enum AccountText {
     }
 
     // Drive izni
+    /// "Google ile devam et"e basınca, Google'ın sayfasından önce (Ceren, 27 Aralık: boş Drive kutusu ürkütebilir)
+    public static let driveAskTitle = "Google senden izin isteyecek"
+    public static let driveAskBody =
+        "İlerlemen kendi Google hesabında saklanacak. Google'ın sayfasında Google Drive kutusu çıkarsa işaretle.\n\nBu izin yalnız Solfado'nun kendi kaydı için: Drive'ındaki dosyalarını, fotoğraflarını ve e-postalarını göremeyiz."
+    public static let driveAskContinue = "Devam et"
     public static let driveDenied =
         "Solfado ilerlemeni Google hesabına kaydedemedi. Giriş için Drive iznini vermen gerekiyor."
     public static let retry = "Tekrar dene"

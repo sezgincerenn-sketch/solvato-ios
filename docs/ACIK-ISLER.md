@@ -107,7 +107,7 @@ sayıları bu denemede görülemez; yayın gününden sonra bakılır.
 Bize yaz (Mail'deki hata telefondaki gönderen hesabındandı), öğretmen kodu, Beşliler çemberi, Şehirlerle ritim. **2057'de geçti
 (Ceren, 27 Aralık: "Her şey doğru"; WhatsApp mesajları, oynanmış kod uyarısı, Hesabı sil penceresi ve karşılama ekranı görüntüyle):**
 kod, sonuç ve günün mesajları WhatsApp'a yazı, kareler ve bağlantıyla gidiyor (Kasım'daki sorun geri gelmedi). **2057'de olmayan:**
-"iCloud kapalı" notunun yeni cümlesi (`a10d4b0`). **Denenemeyen:** açıklayıcı taşıma penceresi ve "Google izni ver" satırı; 1.0'da
+"iCloud kapalı" notunun yeni cümlesi (`a10d4b0`). **2059'da bakılacak:** "Google ile devam et"e basınca çıkan "Google senden izin isteyecek" penceresi (2058'de yok). **Denenemeyen:** açıklayıcı taşıma penceresi ve "Google izni ver" satırı; 1.0'da
 Google ile girilmiş, güncellenmemiş bir telefon ister.
 
 Aşağıdakilerden iPhone/iPad'le ilgili olanlar yukarıdakilerle denendi; Android'dekiler Android paketini bekler.

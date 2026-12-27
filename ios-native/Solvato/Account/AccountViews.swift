@@ -23,6 +23,8 @@ struct AccountChoice: View {
     @State private var pending: AccountService.Pending?
     @State private var tooYoung = false
     @State private var message: String?
+    /// Google'ın sayfasından önceki açıklama (Drive kutusu)
+    @State private var askDrive = false
     @State private var driveDenied = false
     @State private var year = AccountChoice.thisYear
     @State private var showPrivacy = false
@@ -45,6 +47,12 @@ struct AccountChoice: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .disabled(account.busy)
         .sheet(isPresented: $showPrivacy) { privacySheet }
+        .alert(AccountText.driveAskTitle, isPresented: $askDrive) {
+            Button(AccountText.driveAskContinue) { run(.google) }
+            Button(AccountText.cancel, role: .cancel) {}
+        } message: {
+            Text(AccountText.driveAskBody)
+        }
         .alert(AccountText.driveDenied, isPresented: $driveDenied) {
             Button(AccountText.retry) { run(.google) }
             Button(AccountText.cancel, role: .cancel) {}
@@ -78,7 +86,7 @@ struct AccountChoice: View {
                     AppButton(AccountText.guest, size: .lg, block: true, action: onGuest)
                     note(AccountText.guestNote).padding(.bottom, Space.s3)
                     errorText
-                    GoogleButton { run(.google) }
+                    GoogleButton { askDrive = true }
                     AppleButton { run(.apple) }
                     note(AccountText.mergeNote)
                     Spacer(minLength: Space.s4)
@@ -133,7 +141,7 @@ struct AccountChoice: View {
             VStack(spacing: Space.s3) {
                 errorText
                 AppleButton { run(.apple) }
-                GoogleButton { run(.google) }
+                GoogleButton { askDrive = true }
                 AppButton("‹ Geri", variant: .ghost, size: .lg, block: true, action: onGuest)
                     .accessibilityLabel("Geri")
             }

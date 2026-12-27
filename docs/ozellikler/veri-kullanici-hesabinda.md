@@ -39,6 +39,7 @@ bölümü, "Çıkış yap", "Hesabı sil", profildeki ad, bütün ders, oyun ve 
 - Google'ın izin penceresinde bugünkü satırlara ek olarak Drive satırı çıkar (metni Google'ın: kabaca "Google
   Drive'ınızdaki kendi yapılandırma verilerini görme, oluşturma ve silme"). İzin verilmezse: "Solfado ilerlemeni Google
   hesabına kaydedemedi. Giriş için Drive iznini vermen gerekiyor." + "Tekrar dene" / "Vazgeç" (Misafir devam eder).
+- Google'ın sayfasında Drive kutusu **boş** gelir (Ceren'in telefonu, 27 Aralık). Bu yüzden "Google ile devam et"e basınca önce şu pencere çıkar (Ceren, 27 Aralık): "Google senden izin isteyecek" / "İlerlemen kendi Google hesabında saklanacak. Google'ın sayfasında Google Drive kutusu çıkarsa işaretle. Bu izin yalnız Solfado'nun kendi kaydı için: Drive'ındaki dosyalarını, fotoğraflarını ve e-postalarını göremeyiz." + "Vazgeç" (solda) / "Devam et" (sağda). Apple'da çıkmaz.
 - Bugünkü kural sürer: yeni hesapta (Drive'da Solfado dosyası yoksa) telefondaki ilerleme hesaba taşınır; dosya varsa
   telefondaki Misafir ilerlemesi silinir, hesaptaki gelir ve tanıtım atlanır (`hesap.md`).
 
