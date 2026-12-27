@@ -15,6 +15,7 @@ mevcut sunucumuzun adresi (Ceren, 17 Aralık; alan adı satın alınmayacak).
 
 - Arkadaşına meydan oku, "Kodu gönder": bugünkü metnin sonuna bir satır eklenir:
   `https://solvato.solfado.workers.dev/m/ABCD-EFGH`. Kod metinde kalmaya devam eder (bağlantı açılmazsa elle girilir).
+- **Mesajda tek bağlantı** (Ceren, 27 Aralık): bu iki mesajda mağaza satırı yok; uygulama yüklü değilse aynı bağlantı mağazaya götürür. WhatsApp'a da `https://` ile gider (yoksa `.dev` adresi dokunulabilir olmuyor). iPhone'da paylaşım menüsündeki "Kopyala" yalnız kodu alır (Android'de menü mesajın tamamını kopyalar).
 - Günün meydan okuması, "Sonucu paylaş": sonuna `https://solvato.solfado.workers.dev/g` eklenir (bugünün meydan
   okumasını açar).
 
@@ -54,7 +55,7 @@ mevcut sunucumuzun adresi (Ceren, 17 Aralık; alan adı satın alınmayacak).
 
 ## Kabul ölçütleri
 
-- [ ] iPhone'da Notlar'a yazılan `…/m/<geçerli kod>` bağlantısına dokununca Solfado açılıyor ve o meydan okumanın turu
+- [x] iPhone'da Notlar'a yazılan `…/m/<geçerli kod>` bağlantısına dokununca Solfado açılıyor ve o meydan okumanın turu
       başlıyor (TestFlight'ta elle).
 - [ ] Geçersiz kodlu bağlantı Arkadaşına meydan oku ekranını kutu dolu ve "geçersiz" uyarısıyla açıyor.
 - [ ] `…/g` Günün meydan okuması ekranını açıyor.

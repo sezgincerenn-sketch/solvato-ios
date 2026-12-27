@@ -21,6 +21,8 @@ struct AppButton<Icon: View>: View {
     var shareText: String?
     /// Paylaşım metninin son satırı: meydan okumayı uygulamada açan bağlantı (meydan-okuma-baglantisi.md)
     var shareLink: String?
+    /// Paylaşım menüsündeki "Kopyala" yalnız bunu alır (meydan okuma kodu); yoksa metnin tamamı
+    var shareCopy: String?
     let icon: Icon
     let action: () -> Void
 
@@ -45,11 +47,12 @@ struct AppButton<Icon: View>: View {
     /// Paylaşım düğmesi: sistemin paylaşım menüsünü açar
     init(
         _ title: String, variant: ButtonVariant = .primary, block: Bool = false, share text: String, link: String? = nil,
-        @ViewBuilder icon: () -> Icon
+        copy: String? = nil, @ViewBuilder icon: () -> Icon
     ) {
         self.init(title, variant: variant, block: block, action: {}, icon: icon)
         shareText = text
         shareLink = link
+        shareCopy = copy
     }
 
     private var radius: Double { size == .lg ? Radius.lg : Radius.md }
@@ -58,7 +61,7 @@ struct AppButton<Icon: View>: View {
     var body: some View {
         Group {
             if let shareText {
-                ShareTextLink(text: AppStoreLink.appended(to: shareText, link: shareLink)) { label }
+                ShareTextLink(text: AppStoreLink.appended(to: shareText, link: shareLink), copy: shareCopy) { label }
             } else {
                 Button(action: action) { label }
             }

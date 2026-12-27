@@ -1,7 +1,7 @@
 // Metin paylaşma düğmesi: sistemin paylaşım menüsünü açar; içerik yalnız düz metin olarak verilir. SwiftUI ShareLink
 // metindeki App Store bağlantısını ayrıca bağlantı olarak da sunuyordu; WhatsApp'ta menüden kişi seçilince yalnız
 // bağlantı gidiyordu (kullanici-testi-revize.md madde 12). Kullanıldığı yer: AppButton (share:), Profil ve İlerleme'deki
-// haftalık rapor. WhatsApp'a bağlantı "https://" olmadan gider (AppStoreLink.forWhatsApp). Uygulama kendisi bir şey
+// haftalık rapor. WhatsApp'a mağaza bağlantısı "https://" olmadan gider (AppStoreLink.forWhatsApp). Uygulama kendisi bir şey
 // göndermez; seçilen uygulama gönderir.
 import LinkPresentation
 import SolvatoCore
@@ -11,6 +11,8 @@ import UniformTypeIdentifiers
 
 struct ShareTextLink<Label: View>: View {
     let text: String
+    /// Menüdeki "Kopyala" yalnız bunu alır (meydan okuma kodu); yoksa metnin tamamı
+    var copy: String?
     @ViewBuilder let label: Label
     @State private var anchor = ShareAnchor()
 
@@ -25,7 +27,7 @@ struct ShareTextLink<Label: View>: View {
         // uygulamanın açık penceresi kullanılır, iPad'de menü sağ üstten açılır
         let anchored = anchor.view.flatMap { $0.window != nil ? $0 : nil }
         guard let top = Presenter.top(from: anchored) else { return }
-        let sheet = UIActivityViewController(activityItems: [PlainTextShareItem(text: text)], applicationActivities: nil)
+        let sheet = UIActivityViewController(activityItems: [PlainTextShareItem(text: text, copy: copy)], applicationActivities: nil)
         if let popover = sheet.popoverPresentationController {
             if let anchored {
                 popover.sourceView = anchored
@@ -42,12 +44,17 @@ struct ShareTextLink<Label: View>: View {
 /// Paylaşılan içerik: her uygulamaya tek parça düz metin (kod, açıklama ve bağlantı birlikte)
 private final class PlainTextShareItem: NSObject, UIActivityItemSource {
     let text: String
-    init(text: String) { self.text = text }
+    let copy: String?
+    init(text: String, copy: String?) {
+        self.text = text
+        self.copy = copy
+    }
 
     func activityViewControllerPlaceholderItem(_ controller: UIActivityViewController) -> Any { text }
 
     func activityViewController(_ controller: UIActivityViewController, itemForActivityType type: UIActivity.ActivityType?) -> Any? {
-        AppStoreLink.isWhatsApp(type?.rawValue) ? AppStoreLink.forWhatsApp(text) : text
+        if type == .copyToPasteboard, let copy { return copy }
+        return AppStoreLink.isWhatsApp(type?.rawValue) ? AppStoreLink.forWhatsApp(text) : text
     }
 
     func activityViewController(_ controller: UIActivityViewController, dataTypeIdentifierForActivityType type: UIActivity.ActivityType?) -> String {

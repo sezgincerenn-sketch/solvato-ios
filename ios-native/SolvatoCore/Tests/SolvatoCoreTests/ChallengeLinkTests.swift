@@ -72,7 +72,9 @@ final class ChallengeLinkTests: XCTestCase {
         XCTAssertEqual(c.shareLink, "https://solvato.solfado.workers.dev/m/\(shared)")
         let msg = AppStoreLink.appended(to: c.shareText, link: c.shareLink)
         XCTAssertTrue(msg.hasPrefix(shared + "\n"), "kod metinde kalır, en üstte")
-        XCTAssertTrue(msg.hasSuffix("\n\n\(AppStoreLink.line)\nhttps://solvato.solfado.workers.dev/m/\(shared)"), "bağlantı son satır")
+        XCTAssertTrue(msg.hasSuffix("\n\nhttps://solvato.solfado.workers.dev/m/\(shared)"), "bağlantı son satır")
+        XCTAssertFalse(msg.contains("apps.apple.com"), "tek bağlantı: mağaza satırı yok")
+        XCTAssertEqual(c.shareCopy, shared, "Kopyala yalnız kodu alır")
         XCTAssertEqual(GameScreens.pastedCode(msg), shared, "bütün mesaj yapıştırılsa da kod bulunur")
         XCTAssertNotEqual(code, "")
 
@@ -83,10 +85,12 @@ final class ChallengeLinkTests: XCTestCase {
 
         let compare = GameResultContent(
             ctx: .challenge(category: .treble, level: 2, seed: 1234, opponent: sample), results: answers, name: "", dailyStreak: 0)
+        XCTAssertNil(daily.shareCopy)
+        XCTAssertNil(compare.shareCopy)
         XCTAssertNil(compare.shareLink, "Sonucu gönder: bağlantı yok")
         XCTAssertEqual(AppStoreLink.appended(to: "A", link: nil), AppStoreLink.appended(to: "A"))
-        // WhatsApp: bağlantı "https://" olmadan, yine son satırda
-        XCTAssertTrue(AppStoreLink.forWhatsApp(msg).hasSuffix("\nsolvato.solfado.workers.dev/m/\(shared)"))
+        // WhatsApp: "https://" kalır, yoksa adres dokunulabilir olmuyor
+        XCTAssertEqual(AppStoreLink.forWhatsApp(msg), msg)
     }
 
     // MARK: Uygulamada açma

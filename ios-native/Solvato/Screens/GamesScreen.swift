@@ -206,7 +206,7 @@ struct GameResultScreen: View {
                         content(c)
                         Spacer(minLength: 0)
                         VStack(spacing: Space.s2) {
-                            AppButton(c.shareLabel, block: true, share: c.shareText, link: c.shareLink) { Icon(.share, size: 18) }
+                            AppButton(c.shareLabel, block: true, share: c.shareText, link: c.shareLink, copy: c.shareCopy) { Icon(.share, size: 18) }
                             if case .compare = c.kind {
                                 AppButton("Sen de ona meydan oku", variant: .secondary, block: true) {
                                     if let g = model.game { model.startNewChallenge(g.category) }

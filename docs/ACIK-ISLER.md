@@ -106,8 +106,9 @@ sayıları bu denemede görülemez; yayın gününden sonra bakılır.
 **2056'da geçti (Ceren, 27 Aralık):** Google hesabının taşınması (XP aynı), Ayarlar › Hesap satırı, iki cihazda eşitleme,
 Bize yaz (Mail'deki hata telefondaki gönderen hesabındandı), öğretmen kodu, Beşliler çemberi, Şehirlerle ritim. **Sonraki
 derlemede bakılacak (2056'da yok):** açıklayıcı taşıma penceresi, "Google izni ver" satırı, karşılamadaki düğmenin gölgesi,
-Şehirlerle ritim'de satıra dokununca hemen çalma. **Açık:** WhatsApp'a giden meydan okuma mesajında uygulamayı açan
-adres dokunulabilir değil (`https://` siliniyor, WhatsApp `.dev` adresini bağlantı yapmıyor); yalnız App Store satırı açılıyor.
+Şehirlerle ritim'de satıra dokununca hemen çalma. Meydan okuma mesajlarında tek bağlantı (`https://` ile). **Özellikle bak:** paylaşım menüsünden WhatsApp'ı seçince yazı da gidiyor
+mu, yalnız bağlantı mı (Kasım'daki sorun geri gelebilir; öyleyse günün sonucundaki renkli kareler kaybolur). Menüdeki
+"Kopyala" yalnız kodu almalı. Bağlantının kendisi 2056'da çalıştı.
 
 - Google: iPhone'da gir, tur çöz; Android'de aynı hesapla gir, ilerleme gelmeli; ters yönde de. (İki uygulamanın aynı
   Drive klasörünü görmesi bekleniyor ama Google bunu açıkça yazmıyor.)

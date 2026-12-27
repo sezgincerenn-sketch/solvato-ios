@@ -78,6 +78,11 @@ public struct GameResultContent: Sendable {
     public let shareText: String
     /// Paylaşım metninin son satırı (meydan-okuma-baglantisi.md): günlükte `…/g`, yeni kodda `…/m/KOD`; karşılaştırmada yok
     public let shareLink: String?
+    /// Paylaşım menüsünde "Kopyala"nın aldığı metin: yeni meydan okumada yalnız kod; yoksa metnin tamamı kopyalanır
+    public var shareCopy: String? {
+        if case let .newChallenge(code) = kind { return code }
+        return nil
+    }
     public let dailyStreak: Int
 
     public init(ctx: GameContext, results: [RoundAnswer], name: String, dailyStreak: Int) {
