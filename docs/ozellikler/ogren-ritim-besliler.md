@@ -38,7 +38,7 @@ hece kalın):
 Terazi şehir değil (Ceren, 27 Aralık): öğretmenlerin bilinen dizisi "Ankara, Karaman, Gelibolu, Terazi"nin son kelimesi;
 senkobu (ortadaki hece uzun) öğretir. Bu yüzden açıklama "Her kelime…" der; dersin adı "Kelimelerle ritim" kalır.
 
-- **Satıra dokununca** o kalıp metronom tıkıyla (60 BPM, 4 vuruş: önce bir ölçü tık, sonra kalıp dört kez) çalar; çalan
+- **Satıra dokununca** o kalıp metronom tıkıyla (60 BPM: sayma yok, kalıp dokunur dokunmaz dört kez; Ceren 27 Aralık) çalar; çalan
   hece sırayla renklenir, daire dilimleri yanar.
 - Altta **"Birlikte vur"** düğmesi: seçili satırın kalıbı için Ritmi Tut'taki gibi dokunma alanı açılır (bir ölçü tık
   sayımı, sonra kalıp dört kez). Sonuçta "8/12 vuruş yerinde" ve "Tekrar" / "Bitti". Değerlendirme Ritmi Tut'un
