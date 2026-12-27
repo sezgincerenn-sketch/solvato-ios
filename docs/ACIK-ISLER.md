@@ -86,7 +86,7 @@ denenmedi, sunucu yayına alınmadı, hiçbir veri silinmedi.** Çalışma dalı
 `main`e gidince kendiliğinden yayınlanır, yani `main`e geçiş yeni sürümün yayınına yakın yapılır (Ceren'in kararı).
 
 **Durum (27 Aralık):** Ceren Ocak yenilikleriyle birlikte tek seferde denemeye karar verdi. Derleme **2056** bu daldan (`main`
-birleştirilmiş, `ee1bc3e`) TestFlight'a yüklendi; iCloud yeteneği açıldı. Aşağıdaki Google Cloud adımlarını Ceren yaptı
+birleştirilmiş, `ee1bc3e`) TestFlight'a yüklendi, ardından düzeltmelerle **2057**; iCloud yeteneği açıldı. Aşağıdaki Google Cloud adımlarını Ceren yaptı
 (27 Aralık). Hesap kısmında ciddi sorun çıkarsa Ocak yenilikleri `main`den tek başına yayınlanabilir. Android paketi hazırlanmadı;
 Play'e yükleme madde 1'deki kurala bağlı, yüklemeden önce Ceren'e sorulur. O zamana kadar aynı Google hesabıyla iPhone
 (Drive) ile Android (eski sunucu) eşitlenmez. Sunucu hâlâ eski olduğu için eski hesabın sunucudan silinmesi ve kullanım
@@ -104,8 +104,8 @@ sayıları bu denemede görülemez; yayın gününden sonra bakılır.
 **Telefonda denenecekler:**
 
 **2056'da geçti (Ceren, 27 Aralık):** Google hesabının taşınması (XP aynı), Ayarlar › Hesap satırı, iki cihazda eşitleme,
-Bize yaz (Mail'deki hata telefondaki gönderen hesabındandı), öğretmen kodu, Beşliler çemberi, Şehirlerle ritim. **Sonraki
-derlemede bakılacak (2056'da yok):** açıklayıcı taşıma penceresi, "Google izni ver" satırı, karşılamadaki düğmenin gölgesi,
+Bize yaz (Mail'deki hata telefondaki gönderen hesabındandı), öğretmen kodu, Beşliler çemberi, Şehirlerle ritim. **2057'de
+bakılacak (`3a08b03`, 27 Aralık'ta TestFlight'a yüklendi):** açıklayıcı taşıma penceresi, "Google izni ver" satırı, karşılamadaki düğmenin gölgesi,
 Şehirlerle ritim'de satıra dokununca hemen çalma. Meydan okuma mesajlarında tek bağlantı (`https://` ile). **Özellikle bak:** paylaşım menüsünden WhatsApp'ı seçince yazı da gidiyor
 mu, yalnız bağlantı mı (Kasım'daki sorun geri gelebilir; öyleyse günün sonucundaki renkli kareler kaybolur). Menüdeki
 "Kopyala" yalnız kodu almalı. "Sonucu gönder" mesajındaki bağlantı Arkadaşına meydan oku ekranını açmalı; oynanmış kod "Bu meydan okumayı zaten oynadın." demeli. Bağlantının kendisi 2056'da çalıştı.
