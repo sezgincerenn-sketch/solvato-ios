@@ -81,8 +81,8 @@ taşı. Son güncelleme: 26 Aralık 2026.
 
 ## 6. Kişisel veri sunucumuzda kalmasın (Ceren, 21 Aralık)
 
-Kod yazıldı (26 Aralık; iOS, Android, sunucu, site; `docs/ozellikler/veri-kullanici-hesabinda.md`). **Telefonda
-denenmedi, sunucu yayına alınmadı, hiçbir veri silinmedi.** Çalışma dalı `claude/confident-franklin-38fpln`; site
+Kod yazıldı (26 Aralık; iOS, Android, sunucu, site; `docs/ozellikler/veri-kullanici-hesabinda.md`). **iPhone'da
+denendi (27 Aralık), Android'de denenmedi; sunucu yayına alınmadı, hiçbir veri silinmedi.** Çalışma dalı `claude/confident-franklin-38fpln`; site
 `main`e gidince kendiliğinden yayınlanır, yani `main`e geçiş yeni sürümün yayınına yakın yapılır (Ceren'in kararı).
 
 **Durum (27 Aralık):** Ceren Ocak yenilikleriyle birlikte tek seferde denemeye karar verdi. Derleme **2056** bu daldan (`main`
@@ -104,11 +104,13 @@ sayıları bu denemede görülemez; yayın gününden sonra bakılır.
 **Telefonda denenecekler:**
 
 **2056'da geçti (Ceren, 27 Aralık):** Google hesabının taşınması (XP aynı), Ayarlar › Hesap satırı, iki cihazda eşitleme,
-Bize yaz (Mail'deki hata telefondaki gönderen hesabındandı), öğretmen kodu, Beşliler çemberi, Şehirlerle ritim. **2057'de
-bakılacak (`3a08b03`, 27 Aralık'ta TestFlight'a yüklendi):** açıklayıcı taşıma penceresi, "Google izni ver" satırı, karşılamadaki düğmenin gölgesi,
-Şehirlerle ritim'de satıra dokununca hemen çalma. Meydan okuma mesajlarında tek bağlantı (`https://` ile). **Özellikle bak:** paylaşım menüsünden WhatsApp'ı seçince yazı da gidiyor
-mu, yalnız bağlantı mı (Kasım'daki sorun geri gelebilir; öyleyse günün sonucundaki renkli kareler kaybolur). Menüdeki
-"Kopyala" yalnız kodu almalı. "Sonucu gönder" mesajındaki bağlantı Arkadaşına meydan oku ekranını açmalı; oynanmış kod "Bu meydan okumayı zaten oynadın." demeli. Bağlantının kendisi 2056'da çalıştı.
+Bize yaz (Mail'deki hata telefondaki gönderen hesabındandı), öğretmen kodu, Beşliler çemberi, Şehirlerle ritim. **2057'de geçti
+(Ceren, 27 Aralık: "Her şey doğru"; WhatsApp mesajları, oynanmış kod uyarısı, Hesabı sil penceresi ve karşılama ekranı görüntüyle):**
+kod, sonuç ve günün mesajları WhatsApp'a yazı, kareler ve bağlantıyla gidiyor (Kasım'daki sorun geri gelmedi). **2057'de olmayan:**
+"iCloud kapalı" notunun yeni cümlesi (`a10d4b0`). **Denenemeyen:** açıklayıcı taşıma penceresi ve "Google izni ver" satırı; 1.0'da
+Google ile girilmiş, güncellenmemiş bir telefon ister.
+
+Aşağıdakilerden iPhone/iPad'le ilgili olanlar yukarıdakilerle denendi; Android'dekiler Android paketini bekler.
 
 - Google: iPhone'da gir, tur çöz; Android'de aynı hesapla gir, ilerleme gelmeli; ters yönde de. (İki uygulamanın aynı
   Drive klasörünü görmesi bekleniyor ama Google bunu açıkça yazmıyor.)
