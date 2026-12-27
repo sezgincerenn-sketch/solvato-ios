@@ -105,7 +105,7 @@ sayıları bu denemede görülemez; yayın gününden sonra bakılır.
 
 **2056'da geçti (Ceren, 27 Aralık):** Google hesabının taşınması (XP aynı), Ayarlar › Hesap satırı, iki cihazda eşitleme.
 Bize yaz Mail'i açtı ama gönderim "smtp.gmail.com" hatasıyla durdu; öteki maillerin gidip gitmediğine bakılacak. **Sonraki
-derlemede bakılacak (2056'da yok):** açıklayıcı taşıma penceresi, "Google izni ver" satırı, karşılamadaki düğmenin gölgesi.
+derlemede bakılacak (2056'da yok):** açıklayıcı taşıma penceresi, "Google izni ver" satırı, karşılamadaki düğmenin gölgesi, Yardım ve destek'te adres ve "Kopyala".
 
 - Google: iPhone'da gir, tur çöz; Android'de aynı hesapla gir, ilerleme gelmeli; ters yönde de. (İki uygulamanın aynı
   Drive klasörünü görmesi bekleniyor ama Google bunu açıkça yazmıyor.)

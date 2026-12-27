@@ -350,7 +350,8 @@ final class ScreenshotTests: XCTestCase {
                     for _ in 0..<6 where !(b.exists && b.isHittable) { app.swipeUp() }
                     b.tap()
                     Thread.sleep(forTimeInterval: 0.6)
-                    XCTAssertTrue(app.buttons["Kopyala"].waitForExistence(timeout: 5), "adres ekranı açılmadı")
+                    let noMail = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "E-posta uygulaması bulunamadı")).firstMatch
+                    XCTAssertTrue(noMail.waitForExistence(timeout: 5), "adres ekranı açılmadı")
                 default:
                     open(app, "Öğretmen kodu")
                     let field = app.textFields["Öğretmen kodu"]

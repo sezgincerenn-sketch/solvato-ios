@@ -66,6 +66,7 @@ bölümü, "Çıkış yap", "Hesabı sil", profildeki ad, bütün ders, oyun ve 
 - Ayarlar › Yardım ve destek › "Bize yaz" e-posta uygulamasını açar: alıcı solfado.destek@gmail.com, konu "Solfado
   destek", gövdenin altında "Uygulama 1.x (20xx) · iOS 18.2 · telefon" satırı (kullanıcı silebilir).
 - E-posta uygulaması yoksa ekran: "E-posta uygulaması bulunamadı. Bize şu adresten yazabilirsin:" + adres + "Kopyala".
+- "Bize yaz" düğmesinin altında adres ve "Kopyala" her zaman görünür (Ceren, 27 Aralık): e-posta uygulaması çalışmayan da bize ulaşabilsin.
 
 ## Kurallar ve sınır durumları
 

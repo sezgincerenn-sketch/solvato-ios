@@ -1,6 +1,6 @@
 // Ayarlar › Yardım ve destek: kısa sık sorulan sorular, açılır-kapanır satırlar (kullanici-testi-revize.md madde 10).
 // Başlık ve "‹ Ayarlar" geri düğmesi Apple'ın gezinme çubuğunda. En altta "Bize yaz": e-posta uygulamasını açar
-// (Support/MailOpener); yoksa adresin yazdığı ekran (ContactScreen). Metinler SolvatoCore HelpContent'te.
+// (Support/MailOpener); yoksa adresin yazdığı ekran (ContactScreen). Altında adres ve "Kopyala". Metinler SolvatoCore HelpContent'te.
 import SolvatoCore
 import SwiftUI
 
@@ -38,7 +38,7 @@ struct HelpScreen: View {
         .background(ThemeColor.bg.color)
     }
 
-    /// Bize yaz: kısa not ve e-posta uygulamasını açan düğme
+    /// Bize yaz: kısa not, e-posta uygulamasını açan düğme, adres ve "Kopyala"
     private var contact: some View {
         VStack(alignment: .leading, spacing: Space.s3) {
             Text(HelpContent.contactNote)
@@ -48,6 +48,7 @@ struct HelpScreen: View {
             AppButton(HelpContent.contactTitle, block: true) {
                 Task { if !(await MailOpener.open()) { model.go(.contact) } }
             }
+            SupportAddress(variant: .secondary).padding(.top, Space.s1)
         }
         .padding(.horizontal, Space.s1)
     }
