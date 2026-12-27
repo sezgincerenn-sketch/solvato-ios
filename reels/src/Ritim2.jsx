@@ -233,7 +233,7 @@ const Kapanis = () => {
         <br />
         <span style={{ color: M.mor400 }}>Solfado'da.</span>
       </div>
-      <div style={{ position: "absolute", left: 70, top: 780, right: 90, ...govde(52), opacity: o(12) }}>Sırada Bursa ve Sinop var.</div>
+      <div style={{ position: "absolute", left: 70, top: 780, right: 90, ...govde(52), opacity: o(12) }}>Sırada Bursa, Sinop ve Terazi var.</div>
       <Logo x={70} y={1060} boy={130} s={yay(f, 30)} />
       <Ad x={220} y={1070} size={110} />
       <div style={{ opacity: o(40) }}>

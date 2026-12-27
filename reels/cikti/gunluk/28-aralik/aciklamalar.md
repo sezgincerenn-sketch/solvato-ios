@@ -12,7 +12,7 @@ rulosundan ekle"). Önerilen saat 19:00–21:00.
 > dört eşit onaltılık; dört hece bir vuruşa sığar.
 >
 > Videonun sonundaki iki ölçüyü metronomla birlikte oku. Kaydet, ritim çalışırken yeniden aç; ritim öğrenen bir
-> arkadaşına da gönder. Sırada Bursa ve Sinop var.
+> arkadaşına da gönder. Sırada Bursa, Sinop ve Terazi var.
 >
 > Ritim pratiği Solfado'da; Solfado App Store'da. Çok yakında Google Play'de.
 >
