@@ -272,7 +272,7 @@ public final class AppModel {
         /// Geçerli kod: meydan okumanın turu başladı ("Kabul et"e basmakla aynı)
         case startedChallenge
         /// Kod bozuk: Arkadaşına meydan oku ekranı, kutuda kod ve "Kod geçersiz"
-        case invalidCode
+        case invalidCode, alreadyPlayed
         /// Bağlantıda kod yok: Arkadaşına meydan oku ekranı boş
         case challengeScreen
         /// Günün meydan okuması ekranı
@@ -326,13 +326,21 @@ public final class AppModel {
         case let .challenge(code):
             go(.gameChallenge)
             guard !code.isEmpty else { return .challengeScreen }
-            guard let ch = ChallengeCode.decode(code) else {
-                challengePrefill = ChallengePrefill(code: GameScreens.sanitizeCode(code), error: GameScreens.invalidCode)
-                return .invalidCode
+            if let error = acceptChallenge(code) {
+                challengePrefill = ChallengePrefill(code: GameScreens.sanitizeCode(code), error: error)
+                return error == GameScreens.alreadyPlayed ? .alreadyPlayed : .invalidCode
             }
-            startGame(.challenge(category: ch.category, level: ch.level, seed: ch.seed, opponent: ch))
             return .startedChallenge
         }
+    }
+
+    /// Arkadaşın kodu ("Kabul et" ya da bağlantı): tur başlar. Başlamazsa kutunun altındaki uyarı döner: kod geçersiz ya
+    /// da bu telefonda oynanmış (kendi hazırladığı kod dahil; yarıda bırakılan tur sayılmaz)
+    public func acceptChallenge(_ code: String) -> String? {
+        guard let ch = ChallengeCode.decode(code) else { return GameScreens.invalidCode }
+        guard !persistence.hasPlayedChallenge(ch.category, level: ch.level, seed: ch.seed) else { return GameScreens.alreadyPlayed }
+        startGame(.challenge(category: ch.category, level: ch.level, seed: ch.seed, opponent: ch))
+        return nil
     }
 
     /// Ana sayfadaki seviye kartı: Ayarlar açılır, seviye seçim penceresi açık gelir (kullanici-testi-revize-2.md §3).
@@ -436,9 +444,12 @@ public final class AppModel {
         stats = out.stats
         roundsCompleted += 1
         if let game {
-            if case let .daily(date, _, _, _) = game {
+            switch game {
+            case let .daily(date, _, _, _):
                 let sum = Games.summarize(results.map { ($0.correct, $0.timeMs) })
                 persistence.saveDaily(DailyRecord(date: date, correct: sum.correct, sec: sum.sec, marks: sum.marks))
+            case let .challenge(category, level, seed, _):
+                persistence.markChallengePlayed(category, level: level, seed: seed)
             }
             nav.replace(.gameresult)
         } else {

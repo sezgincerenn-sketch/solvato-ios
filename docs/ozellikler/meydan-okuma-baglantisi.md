@@ -15,7 +15,9 @@ mevcut sunucumuzun adresi (Ceren, 17 Aralık; alan adı satın alınmayacak).
 
 - Arkadaşına meydan oku, "Kodu gönder": bugünkü metnin sonuna bir satır eklenir:
   `https://solvato.solfado.workers.dev/m/ABCD-EFGH`. Kod metinde kalmaya devam eder (bağlantı açılmazsa elle girilir).
-- **Mesajda tek bağlantı** (Ceren, 27 Aralık): bu iki mesajda mağaza satırı yok; uygulama yüklü değilse aynı bağlantı mağazaya götürür. WhatsApp'a da `https://` ile gider (yoksa `.dev` adresi dokunulabilir olmuyor). iPhone'da paylaşım menüsündeki "Kopyala" yalnız kodu alır (Android'de menü mesajın tamamını kopyalar).
+- "Sonucu gönder" (rövanş): sonuna `https://solvato.solfado.workers.dev/m/` eklenir; kodsuz bağlantı Arkadaşına meydan oku ekranını açar (Ceren, 27 Aralık).
+- **Üç mesaj aynı kalıpta** (Ceren, 27 Aralık): `🎹 Solfado · başlık`, `Karışık · 2/10 · 5 sn`, renkli kareler, varsa tek cümle, bağlantı. Başlıklar: "Günün meydan okuması #40", "Ayşe sana meydan okuyor!" (kod en üstte), "Meydan okuma sonucu".
+- **Mesajda tek bağlantı** (Ceren, 27 Aralık): bu mesajlarda mağaza satırı yok; uygulama yüklü değilse aynı bağlantı mağazaya götürür. WhatsApp'a da `https://` ile gider (yoksa `.dev` adresi dokunulabilir olmuyor). iPhone'da paylaşım menüsündeki "Kopyala" yalnız kodu alır (Android'de menü mesajın tamamını kopyalar).
 - Günün meydan okuması, "Sonucu paylaş": sonuna `https://solvato.solfado.workers.dev/g` eklenir (bugünün meydan
   okumasını açar).
 
@@ -25,6 +27,7 @@ mevcut sunucumuzun adresi (Ceren, 17 Aralık; alan adı satın alınmayacak).
   yazıp "Kabul et"e basmakla aynı). Kod bozuksa Arkadaşına meydan oku ekranı açılır, kutuda kod ve "Kod geçersiz"
   uyarısı görünür.
 - `/g`: Günün meydan okuması ekranı açılır. Bugün oynandıysa sonuç ve "Yeni meydan okuma yarın" görünür.
+- **Her kod aynı telefonda bir kez oynanır** (Ceren, 27 Aralık): bağlantıyla ya da elle girilsin, tur bittiyse yeniden başlamaz; Arkadaşına meydan oku ekranı açılır, kutunun altında "Bu meydan okumayı zaten oynadın." yazar. Kendi hazırladığı kod da oynanmış sayılır; yarıda bırakılan tur sayılmaz. Kayıt yalnız telefonda (`solvato_played_challenges_v1`), eşitlenmez, çıkışta silinir.
 - Tanıtım (ilk açılış) bitmemişse bağlantı bekletilir, tanıtım bitince açılır.
 - O sırada bir tur oynanıyorsa önce bugünkü çıkış onayı sorulur.
 

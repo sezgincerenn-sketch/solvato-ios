@@ -108,7 +108,7 @@ Bize yaz (Mail'deki hata telefondaki gönderen hesabındandı), öğretmen kodu,
 derlemede bakılacak (2056'da yok):** açıklayıcı taşıma penceresi, "Google izni ver" satırı, karşılamadaki düğmenin gölgesi,
 Şehirlerle ritim'de satıra dokununca hemen çalma. Meydan okuma mesajlarında tek bağlantı (`https://` ile). **Özellikle bak:** paylaşım menüsünden WhatsApp'ı seçince yazı da gidiyor
 mu, yalnız bağlantı mı (Kasım'daki sorun geri gelebilir; öyleyse günün sonucundaki renkli kareler kaybolur). Menüdeki
-"Kopyala" yalnız kodu almalı. Bağlantının kendisi 2056'da çalıştı.
+"Kopyala" yalnız kodu almalı. "Sonucu gönder" mesajındaki bağlantı Arkadaşına meydan oku ekranını açmalı; oynanmış kod "Bu meydan okumayı zaten oynadın." demeli. Bağlantının kendisi 2056'da çalıştı.
 
 - Google: iPhone'da gir, tur çöz; Android'de aynı hesapla gir, ilerleme gelmeli; ters yönde de. (İki uygulamanın aynı
   Drive klasörünü görmesi bekleniyor ama Google bunu açıkça yazmıyor.)

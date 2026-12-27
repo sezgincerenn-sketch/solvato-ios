@@ -87,7 +87,8 @@ final class ChallengeLinkTests: XCTestCase {
             ctx: .challenge(category: .treble, level: 2, seed: 1234, opponent: sample), results: answers, name: "", dailyStreak: 0)
         XCTAssertNil(daily.shareCopy)
         XCTAssertNil(compare.shareCopy)
-        XCTAssertNil(compare.shareLink, "Sonucu gönder: bağlantı yok")
+        XCTAssertEqual(compare.shareLink, "https://solvato.solfado.workers.dev/m/", "Sonucu gönder: rövanş bağlantısı")
+        XCTAssertEqual(link(compare.shareLink!), .challenge(code: ""), "Arkadaşına meydan oku ekranı boş açılır")
         XCTAssertEqual(AppStoreLink.appended(to: "A", link: nil), AppStoreLink.appended(to: "A"))
         // WhatsApp: "https://" kalır, yoksa adres dokunulabilir olmuyor
         XCTAssertEqual(AppStoreLink.forWhatsApp(msg), msg)
@@ -106,6 +107,35 @@ final class ChallengeLinkTests: XCTestCase {
         XCTAssertNil(m.challengePrefill)
         m.back()
         XCTAssertEqual(m.nav.current, .gameChallenge)
+    }
+
+    /// Aynı kod bir kez oynanır: bağlantıyla da elle de; yarıda bırakılan tur sayılmaz
+    func testChallengePlayedOnce() async {
+        let m = model()
+        let code = ChallengeCode.encode(sample)
+        let results = { m.sessionQuestions.map { SessionResult(question: $0, correct: true, timeMs: 1000) } }
+        XCTAssertNil(m.acceptChallenge(code))
+        m.back()
+        XCTAssertEqual(m.openChallengeLink(.challenge(code: code)), .startedChallenge, "yarıda bırakılan sayılmaz")
+        m.completeQuiz(results())
+        XCTAssertEqual(m.nav.current, .gameresult)
+        XCTAssertEqual(m.openChallengeLink(.challenge(code: code)), .alreadyPlayed)
+        XCTAssertEqual(m.nav.current, .gameChallenge)
+        XCTAssertEqual(m.challengePrefill, .init(code: code, error: "Bu meydan okumayı zaten oynadın."))
+        XCTAssertEqual(m.acceptChallenge(code), GameScreens.alreadyPlayed)
+        // Aynı sorular, başka sonuçla gelen kod da
+        var other = sample
+        other.correct = sample.correct == 0 ? 1 : 0
+        XCTAssertEqual(m.acceptChallenge(ChallengeCode.encode(other)), GameScreens.alreadyPlayed)
+        // Kendi hazırladığı kod
+        m.startNewChallenge(.treble)
+        m.completeQuiz(results())
+        guard case let .newChallenge(own)? = m.gameResult?.kind else { return XCTFail() }
+        XCTAssertEqual(m.acceptChallenge(own), GameScreens.alreadyPlayed)
+        // Yeni açılışta da hatırlanır; çıkışta silinir
+        XCTAssertEqual(AppModel(persistence: m.persistence).acceptChallenge(code), GameScreens.alreadyPlayed)
+        m.persistence.wipeAll()
+        XCTAssertNil(m.acceptChallenge(code))
     }
 
     func testInvalidCodeOpensScreenWithWarning() async {

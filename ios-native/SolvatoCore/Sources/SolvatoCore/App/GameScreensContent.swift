@@ -6,14 +6,22 @@ import Foundation
 public enum GameScreens {
     public static let invalidCode = "Kod geçersiz. 8 karakteri kontrol et."
 
+    /// Aynı kod aynı telefonda bir kez oynanır (AppModel.acceptChallenge)
+    public static let alreadyPlayed = "Bu meydan okumayı zaten oynadın."
+
     /// Listedeki günün meydan okuması satırı
     public static func dailySub(_ today: DailyInfo) -> String { "Herkese aynı \(Games.length) soru · bugün \(today.category.label)" }
     public static func dailyStatus(_ played: DailyRecord?) -> String {
         played.map { "Bugün oynandı · \($0.correct)/\(Games.length)" } ?? "Bugün henüz oynanmadı"
     }
 
+    /// Paylaşılan oyun mesajlarının ortak kalıbı (Ceren, 27 Aralık: üçü tutarlı): başlık, sonuç, renkli kareler
+    static func shareText(title: String, category: GameCategory, correct: Int, sec: Int, marks: String) -> String {
+        "🎹 Solfado · \(title)\n\(category.label) · \(correct)/\(Games.length) · \(Games.formatSeconds(sec))\n\(marks)"
+    }
+
     public static func dailyShareText(no: Int, category: GameCategory, correct: Int, sec: Int, marks: String) -> String {
-        "🎹 Solfado · Günün meydan okuması #\(no)\n\(category.label) · \(correct)/\(Games.length) · \(Games.formatSeconds(sec))\n\(marks)"
+        shareText(title: "Günün meydan okuması #\(no)", category: category, correct: correct, sec: sec, marks: marks)
     }
 
     /// Bugün oynandıysa sonucun altında: üst üste kaç gündür oynandığı (2 ve üstü)
@@ -76,7 +84,8 @@ public struct GameResultContent: Sendable {
     public let badgeColor: PaletteColor
     public let shareLabel: String
     public let shareText: String
-    /// Paylaşım metninin son satırı (meydan-okuma-baglantisi.md): günlükte `…/g`, yeni kodda `…/m/KOD`; karşılaştırmada yok
+    /// Paylaşım metninin son satırı (meydan-okuma-baglantisi.md): günlükte `…/g`, yeni kodda `…/m/KOD`,
+    /// karşılaştırmada rövanş için `…/m/`
     public let shareLink: String?
     /// Paylaşım menüsünde "Kopyala"nın aldığı metin: yeni meydan okumada yalnız kod; yoksa metnin tamamı kopyalanır
     public var shareCopy: String? {
@@ -91,8 +100,7 @@ public struct GameResultContent: Sendable {
         sec = sum.sec
         marks = results.map(\.correct)
         self.dailyStreak = dailyStreak
-        let cat = ctx.category.label
-        categoryLabel = cat
+        categoryLabel = ctx.category.label
         let n = Games.length
         let fmt = Games.formatSeconds
         switch ctx {
@@ -114,9 +122,12 @@ public struct GameResultContent: Sendable {
             shareLink = ChallengeLink.url(code: code)
             let who = name.trimmingCharacters(in: .whitespacesAndNewlines)
             // Kod en üstte, tek başına (R30)
-            shareText =
-                "\(code)\n\n\(who.isEmpty ? "Bir arkadaşın" : who) sana meydan okuyor! 🎹\n\(cat): \(sum.correct)/\(n) · \(fmt(sum.sec))\nGeçebilir misin? Solfado'da Oyunlar › \"Sana kod mu geldi?\" kısmına kodu yapıştır."
-        case let .challenge(_, _, _, o?):
+            shareText = "\(code)\n\n"
+                + GameScreens.shareText(
+                    title: "\(who.isEmpty ? "Bir arkadaşın" : who) sana meydan okuyor!", category: category, correct: sum.correct,
+                    sec: sum.sec, marks: sum.marks)
+                + "\nGeçebilir misin? Bağlantıya dokun ya da kodu Oyunlar'a yapıştır."
+        case let .challenge(category, _, _, o?):
             // Önce doğru sayısı, eşitse süre; ikisi de eşitse berabere
             let win: Bool? = sum.correct != o.correct ? sum.correct > o.correct : sum.sec != o.sec ? sum.sec < o.sec : nil
             kind = .compare(opponent: o, win: win)
@@ -129,14 +140,17 @@ public struct GameResultContent: Sendable {
             }
             title = win == nil ? "Berabere!" : win! ? "Kazandın!" : "Bu sefer o kazandı"
             shareLabel = "Sonucu gönder"
-            shareLink = nil
-            func score(_ c: Int, _ s: Int) -> String { "\(c)/\(n) (\(fmt(s)))" }
-            switch win {
-            case nil: shareText = "\(cat) meydan okumasında berabere kaldık: ikimiz de \(sum.correct)/\(n), \(fmt(sum.sec)) 🤝"
-            case true?: shareText = "\(cat) meydan okumanı geçtim: \(score(sum.correct, sum.sec)), sen \(score(o.correct, o.sec)) 😎"
-            case false?:
-                shareText = "\(cat) meydan okumanda \(score(sum.correct, sum.sec)) yaptım. Sen \(o.correct)/\(n) ile kazandın, rövanş istiyorum!"
-            }
+            shareLink = ChallengeLink.rematchURL
+            let theirs = "\(o.correct)/\(n) · \(fmt(o.sec))"
+            let line =
+                switch win {
+                case nil: "Berabere kaldık, sen de aynısını yapmıştın 🤝"
+                case true?: "Seni geçtim! Sen: \(theirs) 😎"
+                case false?: "Sen kazandın: \(theirs). Rövanş istiyorum!"
+                }
+            shareText =
+                GameScreens.shareText(
+                    title: "Meydan okuma sonucu", category: category, correct: sum.correct, sec: sum.sec, marks: sum.marks) + "\n" + line
         }
     }
 

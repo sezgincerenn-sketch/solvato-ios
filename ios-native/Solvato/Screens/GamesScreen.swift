@@ -160,7 +160,7 @@ struct ChallengeGameScreen: View {
                 }
             }
         }
-        // Geçersiz kodlu meydan okuma bağlantısı (meydan-okuma-baglantisi.md): kutuda kod, altında uyarı
+        // Geçersiz ya da oynanmış kodlu meydan okuma bağlantısı (meydan-okuma-baglantisi.md): kutuda kod, altında uyarı
         .onAppear(perform: applyPrefill)
         .onChange(of: model.challengePrefill) { _, _ in applyPrefill() }
     }
@@ -174,13 +174,12 @@ struct ChallengeGameScreen: View {
     }
 
     private func accept() {
-        guard let ch = ChallengeCode.decode(code) else {
-            err = GameScreens.invalidCode
+        if let error = model.acceptChallenge(code) {
+            err = error
             return
         }
-        // Tur bitip bu ekrana dönülünce kod kutusu boş olsun; aynı kod yanlışlıkla yeniden oynanmasın
+        // Tur bitip bu ekrana dönülünce kod kutusu boş olsun
         code = ""
-        model.startGame(.challenge(category: ch.category, level: ch.level, seed: ch.seed, opponent: ch))
     }
 }
 

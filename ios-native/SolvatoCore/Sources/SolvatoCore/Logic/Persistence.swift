@@ -137,6 +137,21 @@ public struct Persistence: Sendable {
 
     public func dailyStreak(now: Now) -> Int { Games.dailyStreak(Set(loadDaily().keys), now: now) }
 
+    // MARK: Oynanan meydan okumalar (solvato_played_challenges_v1): konu, seviye ve tohum; eşitlenmez, bu telefonun
+    public static let playedChallengesKey = "solvato_played_challenges_v1"
+    static let playedLimit = 1000
+    private static func playedID(_ c: GameCategory, _ level: Int, _ seed: Int) -> String { "\(c.rawValue)-\(level)-\(seed)" }
+    private func playedChallenges() -> [String] {
+        store.read(Self.playedChallengesKey)?.split(separator: "\n").map(String.init) ?? []
+    }
+    public func hasPlayedChallenge(_ c: GameCategory, level: Int, seed: Int) -> Bool {
+        playedChallenges().contains(Self.playedID(c, level, seed))
+    }
+    public func markChallengePlayed(_ c: GameCategory, level: Int, seed: Int) {
+        guard !hasPlayedChallenge(c, level: level, seed: seed) else { return }
+        store.write(Self.playedChallengesKey, (playedChallenges() + [Self.playedID(c, level, seed)]).suffix(Self.playedLimit).joined(separator: "\n"))
+    }
+
     // MARK: "Yan çevir" ipucu (notalik_rotate_hint_v1): kaç kez gösterildi, 99 = bir daha gösterme
     public func rotateHintCount() -> Int { store.read(Self.rotateHintKey).flatMap { Int($0) } ?? 0 }
     public func bumpRotateHint(done: Bool = false) {
@@ -175,7 +190,7 @@ public struct Persistence: Sendable {
     /// Uygulamanın bütün kayıtları (çıkışta silinir; analitik kaydı ve gizlilik onayı hariç)
     public static let allKeys = [
         Settings.storageKey, AppStats.storageKey, ThemeMode.storageKey, Games.dailyStorageKey, rotateHintKey, lastLessonKey,
-        SyncState.storageKey, syncDocumentKey, AccountRecord.storageKey,
+        SyncState.storageKey, syncDocumentKey, AccountRecord.storageKey, playedChallengesKey,
     ]
 
     /// Ayarlar › Çıkış yap: telefon ilk kurulum gibi boşalır

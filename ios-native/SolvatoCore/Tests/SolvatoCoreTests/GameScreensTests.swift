@@ -47,14 +47,22 @@ final class GameScreensTests: XCTestCase {
         let o = Challenge(category: .rhythm, level: 2, seed: 9, correct: 6, sec: 50)
         let win = GameResultContent(ctx: .challenge(category: .rhythm, level: 2, seed: 9, opponent: o), results: rs, name: "", dailyStreak: 0)
         XCTAssertEqual(win.title, "Kazandın!")
-        XCTAssertEqual(win.shareText, "Ritim meydan okumanı geçtim: 7/10 (42 sn), sen 6/10 (50 sn) 😎")
+        XCTAssertEqual(win.shareText, "🎹 Solfado · Meydan okuma sonucu\nRitim · 7/10 · 42 sn\n🟩🟩🟩🟩🟩🟩🟩🟥🟥🟥\nSeni geçtim! Sen: 6/10 · 50 sn 😎")
+        let result = { (correct: Int, sec: Int) in
+            GameResultContent(
+                ctx: .challenge(category: .rhythm, level: 2, seed: 9, opponent: Challenge(category: .rhythm, level: 2, seed: 9, correct: correct, sec: sec)),
+                results: rs, name: "", dailyStreak: 0
+            ).shareText
+        }
+        XCTAssertEqual(result(8, 50), "🎹 Solfado · Meydan okuma sonucu\nRitim · 7/10 · 42 sn\n🟩🟩🟩🟩🟩🟩🟩🟥🟥🟥\nSen kazandın: 8/10 · 50 sn. Rövanş istiyorum!")
+        XCTAssertEqual(result(7, 42), "🎹 Solfado · Meydan okuma sonucu\nRitim · 7/10 · 42 sn\n🟩🟩🟩🟩🟩🟩🟩🟥🟥🟥\nBerabere kaldık, sen de aynısını yapmıştın 🤝")
         let mine = GameResultContent(ctx: .challenge(category: .rhythm, level: 2, seed: 9, opponent: nil), results: rs, name: " Ayşe ", dailyStreak: 0)
         guard case let .newChallenge(code) = mine.kind else { return XCTFail() }
         XCTAssertEqual(ChallengeCode.decode(code)?.correct, 7)
         // R30: kod en üstte, tek başına; mesajın tamamı yapıştırılsa da kod bulunur
         XCTAssertEqual(
             mine.shareText,
-            "\(code)\n\nAyşe sana meydan okuyor! 🎹\nRitim: 7/10 · 42 sn\nGeçebilir misin? Solfado'da Oyunlar › \"Sana kod mu geldi?\" kısmına kodu yapıştır.")
+            "\(code)\n\n🎹 Solfado · Ayşe sana meydan okuyor!\nRitim · 7/10 · 42 sn\n🟩🟩🟩🟩🟩🟩🟩🟥🟥🟥\nGeçebilir misin? Bağlantıya dokun ya da kodu Oyunlar'a yapıştır.")
         XCTAssertEqual(GameScreens.pastedCode(mine.shareText), code)
         XCTAssertEqual(GameScreens.pastedCode("  \(code.lowercased())  "), code)
     }

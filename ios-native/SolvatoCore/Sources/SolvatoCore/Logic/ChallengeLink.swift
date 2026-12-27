@@ -16,6 +16,8 @@ public enum ChallengeLink: Equatable, Sendable {
     public static let base = "https://solvato.solfado.workers.dev"
     /// "Kodu gönder" metninin son satırı
     public static func url(code: String) -> String { "\(base)/m/\(code)" }
+    /// "Sonucu gönder" (rövanş) metninin son satırı: kodsuz, Arkadaşına meydan oku ekranını açar
+    public static let rematchURL = "\(base)/m/"
     /// "Sonucu paylaş" (günün meydan okuması) metninin son satırı
     public static let dailyURL = "\(base)/g"
 

@@ -203,8 +203,8 @@ ios-native/
 - **Meydan okuma bağlantısı (`meydan-okuma-baglantisi.md`):** "Kodu gönder" ve günün meydan okumasında "Sonucu paylaş"
   metninin son satırı `https://solvato.solfado.workers.dev/m/KOD` ya da `/g` (`SolvatoCore/Logic/ChallengeLink.swift`,
   `AppStoreLink.appended(to:link:)`); bu mesajlarda mağaza satırı yok, paylaşım menüsündeki "Kopyala" yalnız kodu alır (`GameResultContent.shareCopy`). Uygulama yüklüyse evrensel bağlantıyla açılır (`Solvato.entitlements`
-  `applinks:`; `AppRoot` `onOpenURL` → `AppModel.openChallengeLink`): geçerli kodda tur başlar, bozuk kodda Arkadaşına
-  meydan oku ekranı kutu dolu ve uyarılı (`challengePrefill`), `/g` Günün meydan okuması; tanıtımda bekletilir, cevaplı
+  `applinks:`; `AppRoot` `onOpenURL` → `AppModel.openChallengeLink`): geçerli kodda tur başlar, bozuk ya da bu telefonda oynanmış
+  kodda (`AppModel.acceptChallenge`) Arkadaşına meydan oku ekranı kutu dolu ve uyarılı (`challengePrefill`), `/g` Günün meydan okuması; tanıtımda bekletilir, cevaplı
   turda önce çıkış onayı (`stayInRound`). Yüklü değilse sunucu telefonu doğrudan mağazaya yönlendirir, bilgisayarda
   indirme sayfası (`solvato-admin` `links.ts`). App ID'deki "Associated Domains" yeteneğini `testflight.yml` açar.
 - **Bize yaz (`veri-kullanici-hesabinda.md`):** Ayarlar › Yardım ve destek › Bize yaz telefonun e-posta uygulamasını hazır
