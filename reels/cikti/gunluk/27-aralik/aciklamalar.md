@@ -1,10 +1,10 @@
 # 27 Aralık (Pazar)
 
-## Post: Neden piyano? #2, Günde birkaç dakika neden yeter? (7 kare, kaydırmalı)
+## Post: Neden piyano? #2, Haftada bir uzun çalışmak neden yetmez? (7 kare, kaydırmalı)
 
 `27-aralik-post-neden-piyano-2-1..7.png`, sırayla yükle. Önerilen saat 19:00–21:00.
 
-> Haftada bir uzun çalışmak neden yetmiyor?
+> Haftada bir uzun çalışmak neden yetmez?
 >
 > Yeni öğrendiğimiz şeylerin çoğunu ilk bir iki günde unuturuz; bunu 1885'te Hermann Ebbinghaus gösterdi. Ertesi gün
 > kısa bir tekrar unutmayı yavaşlatır. Yeni çalışılan parmak hareketleri de uykuda pekişir: her gün biraz çalışan, her
