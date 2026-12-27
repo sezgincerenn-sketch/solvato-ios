@@ -209,7 +209,7 @@ ios-native/
   indirme sayfası (`solvato-admin` `links.ts`). App ID'deki "Associated Domains" yeteneğini `testflight.yml` açar.
 - **Bize yaz (`veri-kullanici-hesabinda.md`):** Ayarlar › Yardım ve destek › Bize yaz telefonun e-posta uygulamasını hazır
   alıcı, konu ve sürüm satırıyla açar (`Solvato/Support/MailOpener.swift`, metinler `SolvatoCore/App/Support.swift`). E-posta
-  uygulaması yoksa adres ve "Kopyala" (`AppView.contact`, `Screens/ContactScreen.swift`). Adres ve "Kopyala" yardım sayfasında "Bize yaz"ın altında da durur (`UI/SupportAddress.swift`). Uygulama mesaj göndermez.
+  uygulaması yoksa adres ve "Kopyala" (`AppView.contact`, `Screens/ContactScreen.swift`). Uygulama mesaj göndermez.
 - **Turdan çıkış (yalnız native, `docs/ozellikler/tur-ekranlari.md`):** ✕ ve kenardan kaydırma `AppModel.exitRound`'u
   çağırır: turda cevap verildiyse (`roundHasAnswers`, ekran `hasAnswers`'tan bildirir) onay açılır, yoksa sormadan geri
   dönülür. Akor düellosunda da ✕.
