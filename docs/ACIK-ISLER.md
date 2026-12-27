@@ -85,11 +85,12 @@ Kod yazıldı (26 Aralık; iOS, Android, sunucu, site; `docs/ozellikler/veri-kul
 denenmedi, sunucu yayına alınmadı, hiçbir veri silinmedi.** Çalışma dalı `claude/confident-franklin-38fpln`; site
 `main`e gidince kendiliğinden yayınlanır, yani `main`e geçiş yeni sürümün yayınına yakın yapılır (Ceren'in kararı).
 
-**Ceren'in kararı (26 Aralık):** Ocak güncellemesinin TestFlight denemesi bitince bu dal, `main`e alınmadan, deneme için
-TestFlight'a gönderilir (`testflight.yml`, ref = dal adı; iş akışında dal kısıtı yok). Önce `main`deki yenilikler dala
-birleştirilir. Ocak denemesi bitmeden başlatılmaz. Android'de paket aynı dalla derlenir (`dahili-test.yml`), ama Play'e
-yükleme madde 1'deki kurala bağlı (üretim onayı gelmeden yüklenmez). Sunucu o gün hâlâ eski olacağı için eski hesabın
-sunucudan silinmesi ve kullanım sayıları bu denemede görülemez; yayın gününden sonra bakılır.
+**Durum (27 Aralık):** Ceren Ocak yenilikleriyle birlikte tek seferde denemeye karar verdi. Derleme **2056** bu daldan (`main`
+birleştirilmiş, `ee1bc3e`) TestFlight'a yüklendi; iCloud yeteneği açıldı. Aşağıdaki Google Cloud adımlarını Ceren yaptı
+(27 Aralık). Hesap kısmında ciddi sorun çıkarsa Ocak yenilikleri `main`den tek başına yayınlanabilir. Android paketi hazırlanmadı;
+Play'e yükleme madde 1'deki kurala bağlı, yüklemeden önce Ceren'e sorulur. O zamana kadar aynı Google hesabıyla iPhone
+(Drive) ile Android (eski sunucu) eşitlenmez. Sunucu hâlâ eski olduğu için eski hesabın sunucudan silinmesi ve kullanım
+sayıları bu denemede görülemez; yayın gününden sonra bakılır.
 
 **Denemeden önce (Ceren):**
 
