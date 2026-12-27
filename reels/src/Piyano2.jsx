@@ -1,6 +1,6 @@
 // "Neden piyano? #2" (kaydırmalı gönderi, 1080×1350, 27 Aralık): günde birkaç dakika neden yeter? Ceren'in isteğiyle
 // derin anlatım: unutma eğrisi (Ebbinghaus, 1885), aralıklı tekrar, hareketlerin uykuda pekişmesi, yorgunken hatalı
-// tekrar, örnek 10 dakika, alışkanlık ve öğretmenle haftalık rapor. Eğriler şemadır, sayı ve ölçek yok. Kapak iki
+// tekrar, örnek 10 dakika ve öğretmenle haftalık rapor; 7 kare, kaydet/gönder çağrısı son karede. Eğriler şemadır, sayı ve ölçek yok. Kapak iki
 // satırlık hafta çizimi (#1'in numaralı listesine ve Diyez'in klavyesine benzemesin).
 import React from "react"
 import { M, yaz, mono, govde, Kabuk, Logo, Ad } from "./Lansman.jsx"
@@ -106,17 +106,12 @@ const KARELER = [
     </>
   ),
   () => (
-    <Kazanim no={1} sayfa="2/9" baslik="Unutmak en çok ilk günlerde olur." cumle="Psikolog Hermann Ebbinghaus 1885'te bunu kendi üzerinde deneyerek gösterdi: yeni öğrenilen bir şeyin çoğu ilk bir iki günde unutulur. Haftada bir çalışınca dersin büyük kısmı bir sonraki çalışmaya kadar silinir.">
-      <Egri top={800} />
-    </Kazanim>
-  ),
-  () => (
-    <Kazanim no={2} sayfa="3/9" baslik="Her tekrar unutmayı yavaşlatır." cumle="Aynı şeyi ertesi gün yeniden görünce hatırlamak kolaylaşır ve sonraki unutma daha yavaş olur. Buna aralıklı tekrar denir. Her gün birkaç dakika, bu tekrarı kendiliğinden yapar.">
+    <Kazanim no={1} sayfa="2/7" baslik="Unutmak ilk günlerde hızlıdır." cumle="Psikolog Hermann Ebbinghaus 1885'te gösterdi: yeni öğrenilen bir şeyin çoğu ilk bir iki günde unutulur. Ertesi gün kısa bir tekrar bu unutmayı yavaşlatır ve her tekrardan sonra daha geç unutursun. Buna aralıklı tekrar denir.">
       <Egri top={800} ikisi />
     </Kazanim>
   ),
   () => (
-    <Kazanim no={3} sayfa="4/9" baslik="Parmakların uykuda da öğrenir." cumle="Araştırmalar, yeni çalışılan parmak hareketlerinin uykuda pekiştiğini gösteriyor. Haftada bir çalışan bir gece bu fırsatı yakalar; her gün biraz çalışan her gece yakalar.">
+    <Kazanim no={2} sayfa="3/7" baslik="Parmakların uykuda da öğrenir." cumle="Araştırmalar, yeni çalışılan parmak hareketlerinin uykuda pekiştiğini gösteriyor. Haftada bir çalışan bir gece bu fırsatı yakalar; her gün biraz çalışan her gece yakalar.">
       <Kart top={760} h={400}>
         {[["HAFTADA BİR", [0, 0, 0, 0, 0, 0, 1]], ["HER GÜN", [1, 1, 1, 1, 1, 1, 1]]].map(([ad, dizi], r) => (
           <div key={ad} style={{ position: "absolute", left: 50, right: 50, top: 40 + r * 170 }}>
@@ -132,7 +127,7 @@ const KARELER = [
     </Kazanim>
   ),
   () => (
-    <Kazanim no={4} sayfa="5/9" baslik="Kısa çalışmada dikkat taze kalır." cumle="Yorulunca hata artar. Aynı hatayı tekrar tekrar çalmak da parmaklara yanlışı öğretir. Dikkatin dağılmadan bitirdiğin kısa bir çalışma, uzun ve yorgun bir çalışmadan daha çok işe yarar.">
+    <Kazanim no={3} sayfa="4/7" baslik="Kısa çalışmada dikkat taze kalır." cumle="Yorulunca hata artar. Aynı hatayı tekrar tekrar çalmak da parmaklara yanlışı öğretir. Dikkatin dağılmadan bitirdiğin kısa bir çalışma, uzun ve yorgun bir çalışmadan daha çok işe yarar.">
       <Kart top={760} h={380}>
         <div style={{ position: "absolute", left: 50, right: 50, top: 60, display: "flex", gap: 14, alignItems: "flex-end", height: 230 }}>
           {[1, 1, 1, 1, 0.92, 0.82, 0.7, 0.58, 0.46, 0.36].map((v, i) => (
@@ -145,14 +140,14 @@ const KARELER = [
     </Kazanim>
   ),
   () => (
-    <Kazanim no={5} sayfa="6/9" baslik="Örnek bir 10 dakika." cumle="Her gün aynı sırayla çalışırsan ne yapacağını düşünmekle vakit kaybetmezsin. Sırayı öğretmeninle birlikte belirleyebilirsin.">
+    <Kazanim no={4} sayfa="5/7" baslik="Örnek bir 10 dakika." cumle="Her gün aynı sırayla çalışırsan ne yapacağını düşünmekle vakit kaybetmezsin. Sırayı öğretmeninle birlikte belirleyebilirsin.">
       <div style={{ position: "absolute", left: 60, right: 60, top: 640 }}>
         {[
           ["2 dk", "Isınma", "Bildiğin bir gamı ya da alıştırmayı yavaşça çal."],
           ["3 dk", "Nota ve ritim", "Solfado'da bir tur çöz: nota okuma, ritim, kulak."],
           ["5 dk", "Parça", "Ödevindeki parçanın en zor iki ölçüsünü çalış."],
         ].map(([sure, ad, alt], i) => (
-          <div key={ad} style={{ display: "flex", gap: 34, alignItems: "flex-start", padding: "24px 10px", borderTop: i ? "2px solid rgba(124,58,237,.14)" : "none" }}>
+          <div key={ad} style={{ display: "flex", gap: 34, alignItems: "flex-start", padding: "34px 10px", borderTop: i ? "2px solid rgba(124,58,237,.14)" : "none" }}>
             <div style={{ width: 150, ...yaz(60, M.mor600) }}>{sure}</div>
             <div style={{ flex: 1 }}>
               <div style={{ ...yaz(50) }}>{ad}</div>
@@ -160,27 +155,11 @@ const KARELER = [
             </div>
           </div>
         ))}
-        <div style={{ marginTop: 28, padding: "24px 34px", borderRadius: 28, background: "rgba(251,191,36,.16)", ...yaz(36, M.amberYazi) }}>Bu planı kaydet, çalışmaya otururken aç.</div>
       </div>
     </Kazanim>
   ),
   () => (
-    <Kazanim no={6} sayfa="7/9" baslik="Alışkanlığı kolaylaştır." cumle="Çalışmayı her gün yaptığın bir şeye bağla: okuldan dönünce ya da akşam yemeğinden önce. Hedefi küçük tut; bir gün kaçırırsan ertesi gün kaldığın yerden devam et.">
-      <Kart top={760} h={340}>
-        <div style={{ position: "absolute", left: 50, right: 50, top: 70, display: "flex", justifyContent: "space-between" }}>
-          {GUN.map((g, i) => (
-            <div key={g} style={{ textAlign: "center" }}>
-              <div style={{ width: 96, height: 96, borderRadius: 48, background: i === 3 ? "rgba(124,58,237,.12)" : M.amber, display: "grid", placeItems: "center", ...yaz(44, M.text) }}>{i === 3 ? "" : "✓"}</div>
-              <div style={{ marginTop: 18, ...govde(30, M.ikincil) }}>{g}</div>
-            </div>
-          ))}
-        </div>
-        <div style={{ position: "absolute", left: 50, top: 250, ...mono(24) }}>BİR GÜN KAÇTI, ERTESİ GÜN DEVAM</div>
-      </Kart>
-    </Kazanim>
-  ),
-  () => (
-    <Kazanim no={7} sayfa="8/9" baslik="Öğretmeninle haftayı birlikte görün." cumle="Her gün biraz çalıştıysan derste yeni konuya geçebilirsiniz; ders geçen haftayı hatırlamakla geçmez. Solfado'daki haftalık raporu Profil'den öğretmenine gönderebilirsin.">
+    <Kazanim no={5} sayfa="6/7" baslik="Öğretmeninle haftayı birlikte görün." cumle="Her gün biraz çalıştıysan derste yeni konuya geçebilirsiniz; ders geçen haftayı hatırlamakla geçmez. Solfado'daki haftalık raporu Profil'den öğretmenine gönderebilirsin.">
       <Kart top={760} h={340}>
         <div style={{ position: "absolute", left: 50, right: 50, top: 70, display: "flex", justifyContent: "space-between" }}>
           {GUN.map((g, i) => (
@@ -196,16 +175,19 @@ const KARELER = [
   ),
   () => (
     <>
-      <Ust sayfa="9/9" />
+      <Ust sayfa="7/7" />
       <div style={{ position: "absolute", left: 66, right: 66, top: 220, ...yaz(124) }}>
         Günlük hedefini
         <br />
         <span style={{ color: M.mor400 }}>sen seç.</span>
       </div>
       <div style={{ position: "absolute", left: 72, right: 90, top: 560, ...govde(46) }}>Solfado'da günlük hedefin 10, 20, 30 ya da 50 soru olabilir. Hedefini tamamladığın her gün serin bir artar.</div>
-      <Logo x={70} y={880} boy={110} />
-      <Ad x={196} y={888} size={92} />
-      <Magaza y={1060} takip={false} />
+      <div style={{ position: "absolute", left: 66, right: 66, top: 760, padding: "30px 36px", borderRadius: 32, background: "rgba(251,191,36,.16)", ...yaz(40, M.amberYazi), lineHeight: 1.3 }}>
+        Bu gönderiyi kaydet, çalışmaya otururken aç. Haftada bir çalışan bir arkadaşına da gönder.
+      </div>
+      <Logo x={70} y={990} boy={100} />
+      <Ad x={186} y={996} size={84} />
+      <Magaza y={1125} takip={false} />
     </>
   ),
 ]

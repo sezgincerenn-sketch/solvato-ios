@@ -34,10 +34,11 @@ Yüzeysel içerik yok. Her Reels, gönderi ve Story şunları taşır:
   olunmayan bilgi yumuşak yazılır.
 - **Merak ettir, geçtirme:** gönderide her kare bir sonrakine bağlanır (numaralı adımlar, "kaydır", cevabı sonraki
   karede); Reels'te cevap hemen verilmez, geri sayım ya da tahmin anı olur. Kare ve sahne sayısı konunun gerektirdiği
-  kadar; dolgu kare yok.
+  kadar; dolgu kare yok. Kaydırmalı gönderi en çok 7 kare (benzer kareler birleştirilir).
 - **Kaydettir ve gönderttir:** içerikte saklanmaya değer bir parça olur (tablo, tek karede özet, örnek çalışma planı)
   ve bunu söyleyen tam bir cümle bulunur ("Bu tabloyu kaydet, derste işine yarar.", "Piyano çalışan bir arkadaşına
   gönder."). Açıklama metni de kancayla başlar, öğrettiğini kısaca özetler ve kaydetme ya da gönderme çağrısıyla biter.
+  Bu çağrı yalnız ilk ya da son karede olur; ara karelere "kaydet" yazılmaz (Ceren, 27 Aralık).
 - **Sıkmadan:** kısa cümleler, karede tek fikir, gerçek uygulama ekranı gerektiği yerde.
 
 ## Video dilleri

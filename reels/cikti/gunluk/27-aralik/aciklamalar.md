@@ -1,8 +1,8 @@
 # 27 Aralık (Pazar)
 
-## Post: Neden piyano? #2, Günde birkaç dakika neden yeter? (9 kare, kaydırmalı)
+## Post: Neden piyano? #2, Günde birkaç dakika neden yeter? (7 kare, kaydırmalı)
 
-`27-aralik-post-neden-piyano-2-1..9.png`, sırayla yükle. Önerilen saat 19:00–21:00.
+`27-aralik-post-neden-piyano-2-1..7.png`, sırayla yükle. Önerilen saat 19:00–21:00.
 
 > Haftada bir uzun çalışmak neden yetmiyor?
 >
@@ -10,8 +10,8 @@
 > kısa bir tekrar unutmayı yavaşlatır. Yeni çalışılan parmak hareketleri de uykuda pekişir: her gün biraz çalışan, her
 > gece bu fırsatı yakalar. Kısa çalışmada dikkat taze kalır, yorgunken yapılan hatalar parmaklara yerleşmez.
 >
-> Kaydır: örnek bir 10 dakika, alışkanlık kurmanın yolları ve öğretmeninle haftayı birlikte görmek. 10 dakikalık
-> planı kaydet, çalışmaya otururken aç. Haftada bir uzun çalışan bir arkadaşın varsa ona da gönder.
+> Kaydır: örnek bir 10 dakika, öğretmeninle haftayı birlikte görmek. Kaydet, çalışmaya otururken
+> aç. Haftada bir uzun çalışan bir arkadaşın varsa ona da gönder.
 >
 > Senin günlük hedefin kaç soru? Yoruma yaz. Solfado'da günlük hedefini 10, 20, 30 ya da 50 soru olarak seçersin;
 > Solfado App Store'da. Çok yakında Google Play'de.
