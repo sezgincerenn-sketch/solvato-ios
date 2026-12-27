@@ -249,7 +249,7 @@ public enum AccountText {
     /// Apple bizden belirteç istemeden giriş yaptırdığı için iznini yalnız kullanıcı kaldırabilir (Apple TN3194)
     public static func deleteConfirm(_ p: AccountProvider) -> String {
         p == .apple
-            ? "iCloud'undaki Solfado ilerlemen kalıcı olarak silinir. Bu cihazdaki ilerleme de silinir. Apple ile giriş iznini de kaldırmak için: Ayarlar › [adın] › Apple ile Giriş › Solfado."
+            ? "iCloud'undaki Solfado ilerlemen kalıcı olarak silinir. Bu cihazdaki ilerleme de silinir.\n\nApple ile giriş iznini de kaldırmak istersen iPhone'un Ayarlar uygulamasında en üstteki adına dokun, \"Apple ile Giriş\"ten Solfado'yu sil."
             : "Google hesabındaki Solfado ilerlemen kalıcı olarak silinir. Bu cihazdaki ilerleme de silinir."
     }
     public static let cancel = "Vazgeç"
