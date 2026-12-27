@@ -160,14 +160,18 @@ profil bağlantısı App Store'a gidiyor. 2–3 gün sonra 8 karelik kaydırmal�
 
 ## Ritimle oku (Ceren'in eşleşmesi, 9 Aralık)
 
-| Kelime   | Nota değerleri                   | Okunuş                                  |
-| -------- | -------------------------------- | --------------------------------------- |
-| Van      | 1 dörtlük                        | Tek vuruş (Van)                         |
-| Tatvan   | 2 sekizlik                       | İki eşit yarım vuruş (Tat-van)          |
-| Ankara   | 1 sekizlik + 2 onaltılık         | İlk hece uzun (An-ka-ra)                |
-| Karaman  | 2 onaltılık + 1 sekizlik         | Son hece uzun (Ka-ra-man)               |
-| Gelibolu | 4 onaltılık                      | Dört eşit, hızlı (Ge-li-bo-lu)          |
-| Terazi   | onaltılık + sekizlik + onaltılık | Ortadaki hece uzun, senkoplu (Te-ra-zi) |
+Uygulamadaki "Şehirlerle ritim" dersiyle aynı (`SolvatoCore` `CityRhythm.swift`); Terazi 27 Aralık'ta çıktı, yerine
+Bursa ve Sinop.
+
+| Kelime   | Nota değerleri               | Okunuş                         |
+| -------- | ---------------------------- | ------------------------------ |
+| Van      | 1 dörtlük                    | Tek vuruş (Van)                |
+| Tatvan   | 2 sekizlik                   | İki eşit yarım vuruş (Tat-van) |
+| Ankara   | 1 sekizlik + 2 onaltılık     | İlk hece uzun (An-ka-ra)       |
+| Karaman  | 2 onaltılık + 1 sekizlik     | Son hece uzun (Ka-ra-man)      |
+| Gelibolu | 4 onaltılık                  | Dört eşit, hızlı (Ge-li-bo-lu) |
+| Bursa    | noktalı sekizlik + onaltılık | İlk hece çok uzun (Bur-sa)     |
+| Sinop    | onaltılık + noktalı sekizlik | Son hece uzun (Si-nop)         |
 
 ## Araçlar
 

@@ -1,6 +1,6 @@
 // "Ritimle oku #2" (Reels, 1080×1920, 28 Aralık): Ankara, Karaman, Gelibolu. Kanca "Ankara ile Karaman'ın ritmi aynı
 // mı?", 3-2-1 tahmin anı, iki kelime çalınır, cevap kartı (hece sayısı aynı, uzun hecenin yeri farklı), Gelibolu, sonda
-// beş şehirle iki karışık ölçü. 100 BPM, vuruş 18 kare; ses ses/ritim-2.py, zamanlar aynı. Notalar vuruşa göre değil
+// beş şehirle iki karışık ölçü. Kapanış: sırada Bursa ve Sinop (Şehirlerle ritim dersi). 100 BPM, vuruş 18 kare; ses ses/ritim-2.py, zamanlar aynı. Notalar vuruşa göre değil
 // hece sayısına göre yerleşir (onaltılıklar sıkışmasın). Logo yalnız kapanışta; kapakta yok.
 import React from "react"
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion"
@@ -233,7 +233,7 @@ const Kapanis = () => {
         <br />
         <span style={{ color: M.mor400 }}>Solfado'da.</span>
       </div>
-      <div style={{ position: "absolute", left: 70, top: 780, right: 90, ...govde(52), opacity: o(12) }}>Sırada Terazi var; ortadaki hecesi uzun.</div>
+      <div style={{ position: "absolute", left: 70, top: 780, right: 90, ...govde(52), opacity: o(12) }}>Sırada Bursa ve Sinop var.</div>
       <Logo x={70} y={1060} boy={130} s={yay(f, 30)} />
       <Ad x={220} y={1070} size={110} />
       <div style={{ opacity: o(40) }}>
