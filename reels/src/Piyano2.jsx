@@ -95,11 +95,11 @@ const KARELER = [
     <>
       <Ust sayfa="#2" />
       <div style={{ position: "absolute", left: 66, right: 66, top: 200, ...yaz(108) }}>
-        Haftada bir uzun
+        Her gün biraz
         <br />
-        çalışmak <span style={{ color: M.mor400 }}>neden</span>
+        çalışmak seni
         <br />
-        <span style={{ color: M.mor400 }}>yetmez?</span>
+        <span style={{ color: M.mor400 }}>hızlı ilerletir.</span>
       </div>
       <div style={{ position: "absolute", left: 72, right: 90, top: 590, ...govde(44) }}>Beş nedenini kaydırarak gör.</div>
       <Hafta top={770} etiket="HAFTADA BİR, UZUN" boy={[0, 0, 0, 0, 0, 0, 1]} renk="#C4B5FD" h={110} />
