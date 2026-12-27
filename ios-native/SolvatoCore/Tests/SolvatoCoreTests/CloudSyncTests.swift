@@ -211,6 +211,19 @@ final class CloudSyncTests: XCTestCase {
         XCTAssertTrue(AccountRecord(provider: .google).cloud)
     }
 
+    /// "Şimdi değil" diyene üç gün sonra yeniden sorulur; taşınmış hesaba hiç sorulmaz
+    func testAsksMoveAgain() throws {
+        let day = 24 * 3600 * 1000
+        var r = AccountRecord(provider: .google, cloud: false)
+        XCTAssertTrue(r.asksMove(now: day))
+        r.moveAskedAt = day
+        XCTAssertFalse(r.asksMove(now: day * 4 - 1))
+        XCTAssertTrue(r.asksMove(now: day * 4))
+        XCTAssertEqual(AccountRecord(json: try JSON.parse(r.json.serialized)), r)
+        r.cloud = true
+        XCTAssertFalse(r.asksMove(now: day * 9))
+    }
+
     // MARK: Drive (sahte Google)
     private final class FakeGoogle {
         struct File { var id: String, body: Data, created: Int }

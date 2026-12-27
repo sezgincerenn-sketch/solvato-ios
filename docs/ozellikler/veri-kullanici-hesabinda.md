@@ -122,8 +122,7 @@ bölümü, "Çıkış yap", "Hesabı sil", profildeki ad, bütün ders, oyun ve 
 
 - Yeni sürüm ilk açılışta, oturum varsa: sunucudan belgeyi **bir kez** okur (`GET /sync`), Drive'a/iCloud'a yazar
   (oradaki varsa `Sync.merge`), sonra sunucudaki hesabı siler (`DELETE /account/moved`; `DELETE /account` Apple iznini de kaldırırdı). Google kullanıcısı Drive iznini
-  vermek için bir kez Google penceresini görür: "Solfado artık ilerlemeni kendi Google hesabında saklıyor. Devam etmek
-  için izin ver."; Apple kullanıcısı bir şey görmez. İzin verilmezse ilerleme cihazda kalır, kullanıcı Misafir olur.
+  vermek için önce şu pencereyi görür (Ceren, 27 Aralık): "İlerlemen artık senin hesabında" / "İlerlemen bundan sonra bizim sunucumuzda değil, kendi Google hesabında saklanacak; biz göremeyeceğiz. Şimdi Google senden ek izin isteyecek. Bu izin yalnız Solfado'nun kendi kaydı için: Drive'ındaki dosyalarını, fotoğraflarını ve e-postalarını göremeyiz." + "Devam et" / "Şimdi değil". "Şimdi değil" diyen ya da Google penceresinde iptal eden **Misafir olmaz**: hesabı açık, ilerlemesi telefonda kalır; 3 gün sonra yeniden sorulur, Ayarlar › Hesap'taki "Google izni ver" satırından da açılır. Pencere açılış animasyonundan sonra çıkar. Apple kullanıcısı bir şey görmez.
 - **Önce yaz, sonra sil:** sunucudaki hesap ancak Drive'a yazılan belge geri okunup doğrulanınca silinir. iCloud'da
   yükleme doğrulanamaz: iCloud kapalıysa sunucudaki hesap silinmez, 60 günün sonunda silinir. Yarıda kalan geçiş
   sonraki açılışta yeniden denenir.

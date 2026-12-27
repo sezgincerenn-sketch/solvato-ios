@@ -342,7 +342,11 @@ struct SettingsAccountGroup: View {
                 if let r = account.record {
                     InfoRow(
                         title: AccountText.statusLine(r.provider, account.status),
-                        sub: [AccountText.storage(r.provider), account.problem].compactMap { $0 }.joined(separator: "\n"))
+                        sub: [AccountText.storage(r.provider, account.status), account.problem].compactMap { $0 }.joined(separator: "\n"))
+                    if account.status == .needsMove {
+                        SettingsDivider()
+                        LinkRow(title: AccountText.moveRow) { account.askMove = true }
+                    }
                     SettingsDivider()
                     LinkRow(title: AccountText.signOut) { confirmSignOut = true }
                     SettingsDivider()

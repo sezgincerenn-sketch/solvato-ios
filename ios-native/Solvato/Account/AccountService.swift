@@ -35,7 +35,7 @@ final class AccountService {
     private(set) var status = SyncStatus.synced
     /// Giriş sırasında Apple / Google penceresi ya da bulut bekleniyor
     private(set) var busy = false
-    /// Eski sürümden gelen Google hesabı: "Devam etmek için izin ver" sorulacak (AppRoot gösterir)
+    /// Eski sürümden gelen Google hesabı: ilerlemenin taşınması için izin sorulacak (AppRoot gösterir)
     var askMove = false
     /// Kısa bildirim ("İlerlemen hesabına eklendi.")
     let toast = ToastModel()
@@ -348,9 +348,9 @@ final class AccountService {
             return
         }
         guard let store = store() else {
-            // Google: Drive izni için bir kez sorulur (turun ortasında değil)
-            status = .offline
-            if !model.nav.current.isFullScreen { askMove = true }
+            // Google: Drive izni sorulur (turun ortasında ve "Şimdi değil"den sonraki günlerde değil)
+            status = .needsMove
+            if !model.nav.current.isFullScreen, r.asksMove(now: Self.nowMs) { askMove = true }
             return
         }
         let copy = try await serverCopy()
@@ -371,7 +371,7 @@ final class AccountService {
         try? await deleteServerCopy(AccountAPI.Path.moved)
     }
 
-    /// "Devam etmek için izin ver" → Google penceresi. İzin verilmezse ilerleme telefonda kalır, kullanıcı Misafir olur.
+    /// "Devam et" → Google penceresi. İzin verilmezse "Şimdi değil" gibi: hesap açık, ilerleme telefonda kalır.
     func allowMove() async {
         askMove = false
         guard !busy, record?.cloud == false else { return }
@@ -383,17 +383,21 @@ final class AccountService {
             keep(t)
             await sync()
         } catch AccountError.cancelled {
-            refuseMove()
+            postponeMove()
         } catch CloudError.denied {
-            refuseMove()
+            postponeMove()
         } catch {
             // Bağlantı sorunu: sonraki açılışta yeniden sorulur
         }
     }
 
-    func refuseMove() {
-        guard record?.cloud == false else { return }
-        endSession(wipe: false, keepSync: true)
+    /// "Şimdi değil": hesap açık kalır, ilerleme telefonda durur, birkaç gün sonra yeniden sorulur (AccountRecord.asksMove)
+    func postponeMove() {
+        askMove = false
+        guard var r = record, !r.cloud else { return }
+        r.moveAskedAt = Self.nowMs
+        record = r
+        persistence?.save(r)
     }
 
     private func serverCopy() async throws -> ServerCopy {

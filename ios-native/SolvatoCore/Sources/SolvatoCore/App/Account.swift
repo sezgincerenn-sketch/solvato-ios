@@ -63,26 +63,37 @@ public struct AccountRecord: Equatable, Sendable {
     public var cloud: Bool
     /// Geçişin ilk denendiği an (ms; 0 = denenmedi)
     public var movingSince: Int
+    /// Google izni sorusuna "Şimdi değil" denen an (ms; 0 = denmedi)
+    public var moveAskedAt: Int
 
-    public init(provider: AccountProvider, appleUser: String = "", cloud: Bool = true, movingSince: Int = 0) {
+    /// "Şimdi değil" diyene kaç gün sonra yeniden sorulur (Ceren, 27 Aralık)
+    public static let askAgainDays = 3
+    /// Eski sürümün hesabı: Google izni şimdi sorulsun mu
+    public func asksMove(now: Int) -> Bool {
+        !cloud && (moveAskedAt == 0 || now - moveAskedAt >= Self.askAgainDays * 24 * 3600 * 1000)
+    }
+
+    public init(provider: AccountProvider, appleUser: String = "", cloud: Bool = true, movingSince: Int = 0, moveAskedAt: Int = 0) {
         self.provider = provider
         self.appleUser = appleUser
         self.cloud = cloud
         self.movingSince = movingSince
+        self.moveAskedAt = moveAskedAt
     }
 
     public var json: JSON {
         .object(
             OrderedMap([
                 ("provider", .string(provider.rawValue)), ("appleUser", .string(appleUser)), ("cloud", .bool(cloud)),
-                ("movingSince", .number(Double(movingSince))),
+                ("movingSince", .number(Double(movingSince))), ("moveAskedAt", .number(Double(moveAskedAt))),
             ]))
     }
 
     public init?(json: JSON) {
         guard let p = json["provider"]?.string.flatMap(AccountProvider.init(rawValue:)) else { return nil }
         self.init(
-            provider: p, appleUser: json["appleUser"]?.string ?? "", cloud: json["cloud"]?.bool ?? false, movingSince: json["movingSince"]?.int ?? 0)
+            provider: p, appleUser: json["appleUser"]?.string ?? "", cloud: json["cloud"]?.bool ?? false,
+            movingSince: json["movingSince"]?.int ?? 0, moveAskedAt: json["moveAskedAt"]?.int ?? 0)
     }
 }
 
@@ -150,6 +161,8 @@ public enum SyncStatus: Equatable, Sendable {
     case full
     /// Cihazda (ya da Solfado için) iCloud kapalı
     case iCloudOff
+    /// Eski sürümün hesabı: ilerlemenin Google hesabına taşınması için izin bekleniyor
+    case needsMove
 }
 
 /// Hesap ekranlarının yazıları
@@ -193,18 +206,21 @@ public enum AccountText {
     public static func status(_ s: SyncStatus) -> String {
         s == .synced ? "Az önce eşitlendi" : "Çevrimdışı · bağlanınca eşitlenecek"
     }
-    /// Giriş türü ve eşitleme durumu tek satır: "Apple ile giriş yapıldı · Az önce eşitlendi". Yer yokken ve iCloud
-    /// kapalıyken yalnız giriş türü (nedeni `problem` yazar).
+    /// Giriş türü ve eşitleme durumu tek satır: "Apple ile giriş yapıldı · Az önce eşitlendi". Yer yokken, iCloud
+    /// kapalıyken ve izin beklerken yalnız giriş türü (nedeni `problem` yazar).
     public static func statusLine(_ p: AccountProvider, _ s: SyncStatus) -> String {
         s == .synced || s == .offline ? signedIn(p) + " · " + status(s) : signedIn(p)
     }
-    public static func storage(_ p: AccountProvider) -> String {
-        p == .apple ? "İlerlemen iCloud'unda saklanır." : "İlerlemen Google hesabında saklanır."
+    /// İlerlemenin yeri; Google izni verilene kadar yazılmaz (nedeni `problem` yazar)
+    public static func storage(_ p: AccountProvider, _ s: SyncStatus = .synced) -> String? {
+        if s == .needsMove { return nil }
+        return p == .apple ? "İlerlemen iCloud'unda saklanır." : "İlerlemen Google hesabında saklanır."
     }
     /// Eşitleme sürmüyorsa küçük not. `lastSyncAt` ms, 0 = hiç eşitlenmedi.
     public static func problem(_ s: SyncStatus, lastSyncAt: Int, clock: DayClock) -> String? {
         switch s {
         case .synced: return nil
+        case .needsMove: return "İlerlemen şimdilik yalnız bu cihazda. Google hesabında saklanması için izin ver."
         case .full: return "Google Drive'ında yer yok, ilerlemen yalnız bu cihazda."
         case .iCloudOff:
             return "iCloud kapalı: ilerlemen yalnız bu cihazda. Diğer cihazlarına taşımak için Ayarlar › [adın] › iCloud'dan Solfado'yu aç."
@@ -220,9 +236,13 @@ public enum AccountText {
         "Solfado ilerlemeni Google hesabına kaydedemedi. Giriş için Drive iznini vermen gerekiyor."
     public static let retry = "Tekrar dene"
     // Eski sürümden geçiş (Google)
-    public static let movePrompt =
-        "Solfado artık ilerlemeni kendi Google hesabında saklıyor. Devam etmek için izin ver."
-    public static let moveAllow = "İzin ver"
+    public static let moveTitle = "İlerlemen artık senin hesabında"
+    public static let moveBody =
+        "İlerlemen bundan sonra bizim sunucumuzda değil, kendi Google hesabında saklanacak; biz göremeyeceğiz.\n\nŞimdi Google senden ek izin isteyecek. Bu izin yalnız Solfado'nun kendi kaydı için: Drive'ındaki dosyalarını, fotoğraflarını ve e-postalarını göremeyiz."
+    public static let moveContinue = "Devam et"
+    public static let moveLater = "Şimdi değil"
+    /// "Şimdi değil" diyenin Ayarlar › Hesap'taki satırı: pencereyi yeniden açar
+    public static let moveRow = "Google izni ver"
     public static let signOut = "Çıkış yap"
     public static let signOutConfirm = "Çıkış yapılsın mı? Bu telefondaki ilerleme silinir; hesabındaki ilerleme korunur."
     public static let delete = "Hesabı sil"
@@ -236,6 +256,7 @@ public enum AccountText {
     /// Gönderilmemiş ilerleme varken çıkış yapılmaz: cihazdaki silinir, buluttaki eksik kalırdı
     public static func signOutBlocked(_ s: SyncStatus) -> String {
         switch s {
+        case .needsMove: "Çıkış yapılamadı: ilerlemen yalnız bu telefonda. Önce Google hesabında saklanması için izin ver."
         case .full: "Çıkış yapılamadı: Google Drive'ında yer yok, ilerlemen yalnız bu telefonda. Yer açıp yeniden dene."
         case .iCloudOff: "Çıkış yapılamadı: iCloud kapalı, ilerlemen yalnız bu telefonda. iCloud'dan Solfado'yu açıp yeniden dene."
         case .synced, .offline:

@@ -424,6 +424,11 @@ final class SyncTests: XCTestCase {
         let t = epochMs(clock.date(year: 2026, month: 12, day: 26).addingTimeInterval(9 * 3600 + 300))
         XCTAssertEqual(AccountText.problem(.offline, lastSyncAt: t, clock: clock), "Son eşitleme: 26 Aralık 09.05")
         XCTAssertNil(AccountText.problem(.offline, lastSyncAt: 0, clock: clock))
+        // Google izni bekleyen eski hesap: "saklanır" ve "Çevrimdışı" denmez
+        XCTAssertNil(AccountText.storage(.google, .needsMove))
+        XCTAssertEqual(AccountText.statusLine(.google, .needsMove), "Google ile giriş yapıldı")
+        XCTAssertTrue(AccountText.problem(.needsMove, lastSyncAt: t, clock: clock)!.contains("izin ver"))
+        XCTAssertTrue(AccountText.signOutBlocked(.needsMove).contains("izin ver"))
         XCTAssertNil(AccountText.problem(.synced, lastSyncAt: t, clock: clock))
         XCTAssertEqual(
             AccountText.problem(.full, lastSyncAt: t, clock: clock), "Google Drive'ında yer yok, ilerlemen yalnız bu cihazda.")
