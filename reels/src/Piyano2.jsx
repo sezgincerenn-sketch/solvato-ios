@@ -1,6 +1,6 @@
 // "Neden piyano? #2" (kaydırmalı gönderi, 1080×1350, 27 Aralık): günde birkaç dakika neden yeter? Ceren'in isteğiyle
 // derin anlatım: unutma eğrisi (Ebbinghaus, 1885), aralıklı tekrar, hareketlerin uykuda pekişmesi, yorgunken hatalı
-// tekrar, örnek 10 dakika ve öğretmenle haftalık rapor; 7 kare, kaydet/gönder çağrısı son karede. Eğriler şemadır, sayı ve ölçek yok. Kapak iki
+// tekrar, örnek 10 dakika ve öğretmenle haftalık rapor; 7 kare. Kaydet/gönder çağrısı yalnız açıklamada. Eğriler şemadır, sayı ve ölçek yok. Kapak iki
 // satırlık hafta çizimi (#1'in numaralı listesine ve Diyez'in klavyesine benzemesin).
 import React from "react"
 import { M, yaz, mono, govde, Kabuk, Logo, Ad } from "./Lansman.jsx"
@@ -182,12 +182,9 @@ const KARELER = [
         <span style={{ color: M.mor400 }}>sen seç.</span>
       </div>
       <div style={{ position: "absolute", left: 72, right: 90, top: 560, ...govde(46) }}>Solfado'da günlük hedefin 10, 20, 30 ya da 50 soru olabilir. Hedefini tamamladığın her gün serin bir artar.</div>
-      <div style={{ position: "absolute", left: 66, right: 66, top: 760, padding: "30px 36px", borderRadius: 32, background: "rgba(251,191,36,.16)", ...yaz(40, M.amberYazi), lineHeight: 1.3 }}>
-        Bu gönderiyi kaydet, çalışmaya otururken aç. Haftada bir çalışan bir arkadaşına da gönder.
-      </div>
-      <Logo x={70} y={990} boy={100} />
-      <Ad x={186} y={996} size={84} />
-      <Magaza y={1125} takip={false} />
+      <Logo x={70} y={880} boy={110} />
+      <Ad x={196} y={888} size={92} />
+      <Magaza y={1060} takip={false} />
     </>
   ),
 ]
