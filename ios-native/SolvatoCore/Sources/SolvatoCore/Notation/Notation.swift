@@ -284,7 +284,7 @@ public enum NotationLayout {
             sizing: .init(maxWidth: maxW ?? min(360, width * 2.4), maxHeight: 220))
     }
 
-    /// Porte çizgisi olmadan tek vuruşluk nota grubu ("Şehirlerle ritim" satırları): aynı çizim, yalnız notalar;
+    /// Porte çizgisi olmadan tek vuruşluk nota grubu ("Kelimelerle ritim" satırları): aynı çizim, yalnız notalar;
     /// her satırda aynı yükseklik (y 24–76), genişlik notalar kadar
     public static func rhythmFigure(_ score: String) -> Drawing {
         let full = notation(score)

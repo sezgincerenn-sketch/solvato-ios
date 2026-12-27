@@ -1,4 +1,4 @@
-// Metronom sayma ışıkları (1–4): o anki vuruş renkli ve biraz büyük. Ritmi Tut (RhythmTapScreen) ve Şehirlerle ritim
+// Metronom sayma ışıkları (1–4): o anki vuruş renkli ve biraz büyük. Ritmi Tut (RhythmTapScreen) ve Kelimelerle ritim
 // dersindeki "Birlikte vur" (CityRhythmLesson) kullanır. VoiceOver'da okunmaz (tıklar zaten duyuluyor).
 import SolvatoCore
 import SwiftUI

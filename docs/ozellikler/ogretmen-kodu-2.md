@@ -42,7 +42,7 @@ geçerli.
 - **Depolama:** bugünkü `notes` anahtarı yeniden adlandırılmaz, **sol anahtarı listesi** olarak kalır. Yeni anahtar
   `solvato_notesBass` fa anahtarı listesidir. O anahtar yoksa (eski kurulum) fa listesi = sol listesi. Hesap
   eşitlemesine (`Sync`) yeni anahtar eklenir.
-- Konu listesi (7 konu) değişmez. Şehirlerle ritim ve beşliler çemberi yalnız Öğren'de; öğretmen kodunda konu olarak
+- Konu listesi (7 konu) değişmez. Kelimelerle ritim ve beşliler çemberi yalnız Öğren'de; öğretmen kodunda konu olarak
   yer almaz (`ogren-ritim-besliler.md`).
 - Kod biçimi: 7 karakter = 35 bit. Ayırt edici işaret, nota maskeleri (7 + 7), anahtar, seviye, hedef, harf etiketi,
   konular ve sağlama (5 bit) sığar. Biçim kodda yorum satırıyla belgelenir ve altın tabloya örnekler eklenir.

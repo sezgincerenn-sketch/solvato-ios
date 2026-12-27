@@ -71,7 +71,7 @@ taşı. Son güncelleme: 21 Aralık 2026.
   parmak izi sunucuda (`ANDROID_CERT_SHA256`; Google'ın Digital Asset Links servisi doğruladı). Kalan: Android 2012 ilk
   yayından sonra yüklenecek (Ceren, 21 Aralık; o zamana dek Android'de bağlantı Google Play'i açar) ve spec'teki kabul
   ölçütlerinin cihazda denenmesi.
-- `docs/ozellikler/ogren-ritim-besliler.md`: Öğren'e Şehirlerle ritim ve Beşliler çemberi. **Uygulandı** (21 Aralık,
+- `docs/ozellikler/ogren-ritim-besliler.md`: Öğren'e Kelimelerle ritim ve Beşliler çemberi. **Uygulandı** (21 Aralık,
   iOS + Android); TestFlight'ta ses ve hece zamanlaması elle denenecek.
 - Yapıldı: puan ver penceresi (`puan-ver.md`, iOS + Android, 21 Aralık).
 - Yapıldı: meydan okuma kodu tur sonrası kutuda kalıyordu, düzeltildi (17 Aralık).

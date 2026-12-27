@@ -173,8 +173,8 @@ ios-native/
 - **Öğren'de çalış (`kullanici-testi-revize-2.md` §1):** soru ya da akor turu %60'ın altında bitince sonuçta ikincil
   düğme; konu → ders tablosu `LessonTopic.lessonId`, kural `StudySuggestion` (`ResultContent.swift`); düğme
   `AppModel.studyFromResult` (Öğren sekmesinin üstünde ders).
-- **Şehirlerle ritim ve Beşliler çemberi (Öğren dersleri, `docs/ozellikler/ogren-ritim-besliler.md`):** yalnız Öğren'de
-  (soru, oyun ya da öğretmen kodu konusu değil). Şehirlerle ritim: yedi şehrin hecesi ve tek vuruşluk kalıbı
+- **Kelimelerle ritim ve Beşliler çemberi (Öğren dersleri, `docs/ozellikler/ogren-ritim-besliler.md`):** yalnız Öğren'de
+  (soru, oyun ya da öğretmen kodu konusu değil). Kelimelerle ritim: yedi şehrin hecesi ve tek vuruşluk kalıbı
   `SolvatoCore/Logic/CityRhythm.swift`; dinleme ve "Birlikte vur" akışı `App/CityRhythmSession.swift` (60 BPM, bir ölçü
   tık + kalıp dört kez, puan Ritmi Tut kuralıyla; XP ve istatistik vermez); nota grubu porte çizgisiz
   (`NotationLayout.rhythmFigure`); ekran `Screens/Lessons/CityRhythmLesson.swift`. Beşliler çemberi: 12 dilim, donanımlar

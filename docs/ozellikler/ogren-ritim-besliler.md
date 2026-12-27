@@ -1,4 +1,4 @@
-# Öğren: Şehirlerle ritim ve Beşliler çemberi
+# Öğren: Kelimelerle ritim ve Beşliler çemberi
 
 Ocak güncellemesi. Ceren, 17 Aralık. Android'e de aynısı. İki yeni ders; **yalnız Öğren sekmesinde**. Pratik soru
 kategorisi, oyun ya da öğretmen kodu konusu değiller.
@@ -7,16 +7,16 @@ Not: `URUN.md`'deki "Ritim heceleri eklenmeyecek" kararı bu dersle kalkar (Cere
 
 ## Amaç
 
-- **Şehirlerle ritim:** öğrenci ritim kalıplarını şehir adlarının heceleriyle hatırlasın, dinlesin ve dokunarak
+- **Kelimelerle ritim:** öğrenci ritim kalıplarını şehir adlarının heceleriyle hatırlasın, dinlesin ve dokunarak
   denesin.
 - **Beşliler çemberi:** tonların sırasını, donanımlarını (diyez/bemol sayısı) ve majör–minör eşlerini görerek
   öğrensin.
 
 ## Kullanıcı ne görür
 
-### Öğren > Ritim > "Şehirlerle ritim"
+### Öğren > Ritim > "Kelimelerle ritim"
 
-Listede yeni satır: başlık "Şehirlerle ritim", alt yazı "Van, Tatvan, Ankara… heceyle ritim", ritim rengi.
+Listede yeni satır: başlık "Kelimelerle ritim", alt yazı "Van, Tatvan, Ankara… heceyle ritim", ritim rengi.
 
 Ders ekranı, üstte kısa açıklama: "Her kelime bir vuruşa sığar. Heceleri söyleyerek çal."
 
@@ -36,7 +36,7 @@ hece kalın):
 | Terazi   | Te·ra·zi    | onaltılık + sekizlik + onaltılık | çeyrek + yarım + çeyrek |
 
 Terazi şehir değil (Ceren, 27 Aralık): öğretmenlerin bilinen dizisi "Ankara, Karaman, Gelibolu, Terazi"nin son kelimesi;
-senkobu (ortadaki hece uzun) öğretir. Bu yüzden açıklama "Her kelime…" der; dersin adı "Şehirlerle ritim" kalır.
+senkobu (ortadaki hece uzun) öğretir. Bu yüzden açıklama "Her kelime…" der; dersin adı "Kelimelerle ritim" kalır.
 
 - **Satıra dokununca** o kalıp metronom tıkıyla (60 BPM, 4 vuruş: önce bir ölçü tık, sonra kalıp dört kez) çalar; çalan
   hece sırayla renklenir, daire dilimleri yanar.
@@ -78,9 +78,9 @@ Ders ekranı:
 
 ## Kabul ölçütleri
 
-- [x] Öğren > Ritim'de "Şehirlerle ritim", Öğren > Akorlar'da "Beşliler çemberi" satırı var; Pratik soru
+- [x] Öğren > Ritim'de "Kelimelerle ritim", Öğren > Akorlar'da "Beşliler çemberi" satırı var; Pratik soru
       kategorilerinde, oyunlarda ve öğretmen kodu konularında yoklar.
-- [x] Şehirlerle ritim: sekiz satır tablodaki sırayla; ikinci satır "Tatvan".
+- [x] Kelimelerle ritim: sekiz satır tablodaki sırayla; ikinci satır "Tatvan".
 - [ ] Satıra dokununca tık + kalıp çalıyor, heceler sırayla renkleniyor (TestFlight'ta elle; zamanlama testi çekirdekte).
 - [x] "Birlikte vur" Ritmi Tut kuralıyla puanlıyor; XP ve istatistik değişmiyor (çekirdek testi).
 - [ ] Ses kapalıyken uyarı ve "Sesi aç" görünüyor.

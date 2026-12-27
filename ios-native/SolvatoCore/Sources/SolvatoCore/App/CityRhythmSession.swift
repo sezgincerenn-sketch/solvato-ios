@@ -1,4 +1,4 @@
-// "Şehirlerle ritim" dersinin akışı: satıra dokununca dinleme (bir ölçü tık, sonra kalıp dört kez, tıklar sürer);
+// "Kelimelerle ritim" dersinin akışı: satıra dokununca dinleme (bir ölçü tık, sonra kalıp dört kez, tıklar sürer);
 // "Birlikte vur" ile aynı sayma ve dokunma, sonuçta "8/12 vuruş yerinde" (Ritmi Tut kuralı, RhythmTap.grade).
 // Ders ekranıdır: XP, yıldız, günlük hedef ve istatistik vermez (cevap üretmez). Zaman dışarıdan verilir (uygulamada
 // ses saati), böylece akış testlenir. Ekran Solvato/Screens/Lessons/CityRhythmLesson.swift.

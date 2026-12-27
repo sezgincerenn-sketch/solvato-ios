@@ -1,4 +1,4 @@
-// Öğren › Ritim › "Şehirlerle ritim" dersinin verisi: yedi şehir ve Terazi (Ceren, 27 Aralık), heceleri ve tek vuruşluk ritim kalıpları
+// Öğren › Ritim › "Kelimelerle ritim" dersinin verisi: yedi şehir ve Terazi (Ceren, 27 Aralık), heceleri ve tek vuruşluk ritim kalıpları
 // (docs/ozellikler/ogren-ritim-besliler.md). Kalıplar Notation/RhythmTap dilinde; ders ekranı
 // Solvato/Screens/Lessons/CityRhythmLesson.swift, akış App/CityRhythmSession.swift.
 import Foundation
