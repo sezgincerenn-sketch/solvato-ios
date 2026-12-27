@@ -4,13 +4,14 @@
 
 `27-aralik-post-neden-piyano-2-1..9.png`, sırayla yükle. Önerilen saat 19:00–21:00.
 
-> Uzun değil, her gün.
+> Haftada bir uzun çalışmak neden yetmiyor?
 >
 > Yeni öğrendiğimiz şeylerin çoğunu ilk bir iki günde unuturuz; bunu 1885'te Hermann Ebbinghaus gösterdi. Ertesi gün
 > kısa bir tekrar unutmayı yavaşlatır. Yeni çalışılan parmak hareketleri de uykuda pekişir: her gün biraz çalışan, her
 > gece bu fırsatı yakalar. Kısa çalışmada dikkat taze kalır, yorgunken yapılan hatalar parmaklara yerleşmez.
 >
-> Kaydır: örnek bir 10 dakika, alışkanlık kurmanın yolları ve öğretmeninle haftayı birlikte görmek.
+> Kaydır: örnek bir 10 dakika, alışkanlık kurmanın yolları ve öğretmeninle haftayı birlikte görmek. 10 dakikalık
+> planı kaydet, çalışmaya otururken aç. Haftada bir uzun çalışan bir arkadaşın varsa ona da gönder.
 >
 > Senin günlük hedefin kaç soru? Yoruma yaz. Solfado'da günlük hedefini 10, 20, 30 ya da 50 soru olarak seçersin;
 > Solfado App Store'da. Çok yakında Google Play'de.

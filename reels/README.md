@@ -23,6 +23,23 @@ kaydedilir, kurgu burada (Linux) yapılır.
   - Ekranda aynı anda tek mesaj, en fazla 1–2 emoji, gereksiz efekt ve geçiş yok.
   - Solfie yalnız açılışta ya da kapanışta görünür.
 
+## İçerik derinliği (Ceren, 27 Aralık)
+
+Yüzeysel içerik yok. Her Reels, gönderi ve Story şunları taşır:
+
+- **Kuvvetli kanca:** ilk kare ya da ilk 1–2 saniye bir soru, şaşırtan bir bilgi ya da yaygın bir yanlışla açılır
+  ("Haftada bir uzun çalışmak neden işe yaramaz?"). "Bugün … öğreneceğiz" gibi düz girişler yok.
+- **Yeni bir şey öğret:** her içerikte izleyenin bilmediği en az bir somut bilgi, kural ya da yöntem olur (neden ve
+  nasıl birlikte). Kaynağı belli bilgi kaynağıyla anılır (ör. Ebbinghaus, 1885); uydurma sayı ve araştırma yok, emin
+  olunmayan bilgi yumuşak yazılır.
+- **Merak ettir, geçtirme:** gönderide her kare bir sonrakine bağlanır (numaralı adımlar, "kaydır", cevabı sonraki
+  karede); Reels'te cevap hemen verilmez, geri sayım ya da tahmin anı olur. Kare ve sahne sayısı konunun gerektirdiği
+  kadar; dolgu kare yok.
+- **Kaydettir ve gönderttir:** içerikte saklanmaya değer bir parça olur (tablo, tek karede özet, örnek çalışma planı)
+  ve bunu söyleyen tam bir cümle bulunur ("Bu tabloyu kaydet, derste işine yarar.", "Piyano çalışan bir arkadaşına
+  gönder."). Açıklama metni de kancayla başlar, öğrettiğini kısaca özetler ve kaydetme ya da gönderme çağrısıyla biter.
+- **Sıkmadan:** kısa cümleler, karede tek fikir, gerçek uygulama ekranı gerektiği yerde.
+
 ## Video dilleri
 
 İkisi de Ceren'in onayladığı diller; yeni içerik bunlardan biriyle yapılır (istenirse karıştırılır).

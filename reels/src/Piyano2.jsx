@@ -152,7 +152,7 @@ const KARELER = [
           ["3 dk", "Nota ve ritim", "Solfado'da bir tur çöz: nota okuma, ritim, kulak."],
           ["5 dk", "Parça", "Ödevindeki parçanın en zor iki ölçüsünü çalış."],
         ].map(([sure, ad, alt], i) => (
-          <div key={ad} style={{ display: "flex", gap: 34, alignItems: "flex-start", padding: "34px 10px", borderTop: i ? "2px solid rgba(124,58,237,.14)" : "none" }}>
+          <div key={ad} style={{ display: "flex", gap: 34, alignItems: "flex-start", padding: "24px 10px", borderTop: i ? "2px solid rgba(124,58,237,.14)" : "none" }}>
             <div style={{ width: 150, ...yaz(60, M.mor600) }}>{sure}</div>
             <div style={{ flex: 1 }}>
               <div style={{ ...yaz(50) }}>{ad}</div>
@@ -160,6 +160,7 @@ const KARELER = [
             </div>
           </div>
         ))}
+        <div style={{ marginTop: 28, padding: "24px 34px", borderRadius: 28, background: "rgba(251,191,36,.16)", ...yaz(36, M.amberYazi) }}>Bu planı kaydet, çalışmaya otururken aç.</div>
       </div>
     </Kazanim>
   ),
