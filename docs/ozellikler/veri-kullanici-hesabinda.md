@@ -46,7 +46,7 @@ bölümü, "Çıkış yap", "Hesabı sil", profildeki ad, bütün ders, oyun ve 
 
 - Apple penceresi bugünkü gibi. Giriş cihazda biter; sunucuya bir şey gitmez.
 - Cihazda iCloud kapalıysa (ya da Solfado için iCloud kapalıysa) giriş yine olur, Hesap bölümünde not: "iCloud kapalı:
-  ilerlemen yalnız bu cihazda. Diğer cihazlarına taşımak için Ayarlar › [adın] › iCloud'dan Solfado'yu aç."
+  ilerlemen yalnız bu cihazda. Diğer cihazlarına taşımak istersen cihazının Ayarlar uygulamasında en üstteki adına dokun, "iCloud"dan Solfado'yu aç."
 
 ### Ayarlar › Hesap
 

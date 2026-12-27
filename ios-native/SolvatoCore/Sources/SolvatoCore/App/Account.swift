@@ -223,7 +223,7 @@ public enum AccountText {
         case .needsMove: return "İlerlemen şimdilik yalnız bu cihazda. Google hesabında saklanması için izin ver."
         case .full: return "Google Drive'ında yer yok, ilerlemen yalnız bu cihazda."
         case .iCloudOff:
-            return "iCloud kapalı: ilerlemen yalnız bu cihazda. Diğer cihazlarına taşımak için Ayarlar › [adın] › iCloud'dan Solfado'yu aç."
+            return "iCloud kapalı: ilerlemen yalnız bu cihazda. Diğer cihazlarına taşımak istersen cihazının Ayarlar uygulamasında en üstteki adına dokun, \"iCloud\"dan Solfado'yu aç."
         case .offline:
             guard lastSyncAt > 0 else { return nil }
             let c = clock.calendar.dateComponents([.month, .day, .hour, .minute], from: dateFromMs(lastSyncAt))
