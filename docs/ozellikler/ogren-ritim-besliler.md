@@ -18,21 +18,25 @@ Not: `URUN.md`'deki "Ritim heceleri eklenmeyecek" kararı bu dersle kalkar (Cere
 
 Listede yeni satır: başlık "Şehirlerle ritim", alt yazı "Van, Tatvan, Ankara… heceyle ritim", ritim rengi.
 
-Ders ekranı, üstte kısa açıklama: "Her şehrin adı bir vuruşa sığar. Heceleri söyleyerek çal."
+Ders ekranı, üstte kısa açıklama: "Her kelime bir vuruşa sığar. Heceleri söyleyerek çal."
 
-Yedi satır (bizim kart tasarımımız, resim yok). Her satırda soldan: notası (porte çizimiyle değil, `smufl` nota
+Sekiz satır (bizim kart tasarımımız, resim yok). Her satırda soldan: notası (porte çizimiyle değil, `smufl` nota
 simgeleriyle, tek vuruşluk grup), vuruşun nasıl bölündüğünü gösteren küçük daire, şehir adı (hecelere ayrılmış, vurgulu
 hece kalın):
 
-| Şehir    | Hece        | Ritim (bir vuruş = dörtlük)  | Daire                  |
-| -------- | ----------- | ---------------------------- | ---------------------- |
-| Van      | Van         | dörtlük                      | tam                    |
-| Tatvan   | Tat·van     | iki sekizlik                 | ikiye bölünmüş         |
-| Ankara   | An·ka·ra    | sekizlik + iki onaltılık     | yarım + iki çeyrek     |
-| Karaman  | Ka·ra·man   | iki onaltılık + sekizlik     | iki çeyrek + yarım     |
-| Gelibolu | Ge·li·bo·lu | dört onaltılık               | dörde bölünmüş         |
-| Bursa    | Bur·sa      | noktalı sekizlik + onaltılık | üç çeyrek + bir çeyrek |
-| Sinop    | Si·nop      | onaltılık + noktalı sekizlik | bir çeyrek + üç çeyrek |
+| Şehir    | Hece        | Ritim (bir vuruş = dörtlük)      | Daire                   |
+| -------- | ----------- | -------------------------------- | ----------------------- |
+| Van      | Van         | dörtlük                          | tam                     |
+| Tatvan   | Tat·van     | iki sekizlik                     | ikiye bölünmüş          |
+| Ankara   | An·ka·ra    | sekizlik + iki onaltılık         | yarım + iki çeyrek      |
+| Karaman  | Ka·ra·man   | iki onaltılık + sekizlik         | iki çeyrek + yarım      |
+| Gelibolu | Ge·li·bo·lu | dört onaltılık                   | dörde bölünmüş          |
+| Bursa    | Bur·sa      | noktalı sekizlik + onaltılık     | üç çeyrek + bir çeyrek  |
+| Sinop    | Si·nop      | onaltılık + noktalı sekizlik     | bir çeyrek + üç çeyrek  |
+| Terazi   | Te·ra·zi    | onaltılık + sekizlik + onaltılık | çeyrek + yarım + çeyrek |
+
+Terazi şehir değil (Ceren, 27 Aralık): öğretmenlerin bilinen dizisi "Ankara, Karaman, Gelibolu, Terazi"nin son kelimesi;
+senkobu (ortadaki hece uzun) öğretir. Bu yüzden açıklama "Her kelime…" der; dersin adı "Şehirlerle ritim" kalır.
 
 - **Satıra dokununca** o kalıp metronom tıkıyla (60 BPM, 4 vuruş: önce bir ölçü tık, sonra kalıp dört kez) çalar; çalan
   hece sırayla renklenir, daire dilimleri yanar.
@@ -76,7 +80,7 @@ Ders ekranı:
 
 - [x] Öğren > Ritim'de "Şehirlerle ritim", Öğren > Akorlar'da "Beşliler çemberi" satırı var; Pratik soru
       kategorilerinde, oyunlarda ve öğretmen kodu konularında yoklar.
-- [x] Şehirlerle ritim: yedi satır tablodaki sırayla; ikinci satır "Tatvan".
+- [x] Şehirlerle ritim: sekiz satır tablodaki sırayla; ikinci satır "Tatvan".
 - [ ] Satıra dokununca tık + kalıp çalıyor, heceler sırayla renkleniyor (TestFlight'ta elle; zamanlama testi çekirdekte).
 - [x] "Birlikte vur" Ritmi Tut kuralıyla puanlıyor; XP ve istatistik değişmiyor (çekirdek testi).
 - [ ] Ses kapalıyken uyarı ve "Sesi aç" görünüyor.

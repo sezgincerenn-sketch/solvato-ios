@@ -1,4 +1,4 @@
-// Öğren › Ritim › "Şehirlerle ritim": yedi satır (nota grubu, vuruş dairesi, heceli şehir adı). Satıra dokununca bir
+// Öğren › Ritim › "Şehirlerle ritim": sekiz satır (nota grubu, vuruş dairesi, heceli şehir adı). Satıra dokununca bir
 // ölçü tık, sonra kalıp dört kez çalar; çalan hece ve dairenin dilimi yanar. "Birlikte vur" Ritmi Tut'taki gibi dokunma
 // alanı açar, sonuçta "8/12 vuruş yerinde". XP ve istatistik vermez. Veri ve akış SolvatoCore CityRhythm /
 // CityRhythmSession (testli); zaman ses saatiyle (RhythmTapScreen gibi).

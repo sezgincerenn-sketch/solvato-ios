@@ -7,14 +7,16 @@ import XCTest
 final class CityRhythmTests: XCTestCase {
     func testPatternsInOrder() {
         let p = CityRhythm.patterns
-        XCTAssertEqual(p.map(\.city), ["Van", "Tatvan", "Ankara", "Karaman", "Gelibolu", "Bursa", "Sinop"])
+        XCTAssertEqual(p.map(\.city), ["Van", "Tatvan", "Ankara", "Karaman", "Gelibolu", "Bursa", "Sinop", "Terazi"])
         XCTAssertEqual(p[1].city, "Tatvan")
-        XCTAssertEqual(p.map(\.hyphenated), ["Van", "Tat·van", "An·ka·ra", "Ka·ra·man", "Ge·li·bo·lu", "Bur·sa", "Si·nop"])
+        XCTAssertEqual(p.map(\.hyphenated), ["Van", "Tat·van", "An·ka·ra", "Ka·ra·man", "Ge·li·bo·lu", "Bur·sa", "Si·nop", "Te·ra·zi"])
         XCTAssertEqual(p[2].durations, [0.5, 0.25, 0.25])
         XCTAssertEqual(p[3].durations, [0.25, 0.25, 0.5])
         XCTAssertEqual(p[5].durations, [0.75, 0.25])
         XCTAssertEqual(p[6].durations, [0.25, 0.75])
         XCTAssertEqual(p[6].starts, [0, 0.25])
+        XCTAssertEqual(p[7].durations, [0.25, 0.5, 0.25])
+        XCTAssertEqual(p[7].starts, [0, 0.25, 0.75])
         for c in p {
             // Her hece bir nota, toplam bir vuruş
             XCTAssertEqual(c.durations.count, c.syllables.count, c.city)
@@ -22,7 +24,7 @@ final class CityRhythmTests: XCTestCase {
             XCTAssertEqual(RhythmTap.onsets(CityRhythm.score(c)).count, c.syllables.count * 4, c.city)
         }
         XCTAssertEqual(CityRhythm.score(p[2]), "ess ess ess ess")
-        XCTAssertEqual(CityRhythm.intro, "Her şehrin adı bir vuruşa sığar. Heceleri söyleyerek çal.")
+        XCTAssertEqual(CityRhythm.intro, "Her kelime bir vuruşa sığar. Heceleri söyleyerek çal.")
     }
 
     func testAccessibility() {
