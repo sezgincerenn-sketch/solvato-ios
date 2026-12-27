@@ -83,7 +83,7 @@ Yüzeysel içerik yok. Her Reels, gönderi ve Story şunları taşır:
 - **Ekran kayıtlarında ad "Deniz" (21 Aralık, Ceren):** uygulama görüntülerindeki örnek kullanıcı gibi. Ceren'in kaydında Ana sayfadaki "Merhaba, Ceren" satırı `ekran-ad.py` ile "Merhaba, Deniz" yapılır.
 - **Etiketler (11 Aralık):** en fazla 5, #solfado yok. Hep aynı 5'i kullanma; içeriğin serisine göre aşağıdaki
   gruptan seç (1 geniş, 3 konuya özel, 1 kitleye yönelik). Açıklama cümlesinde de konu kelimeleri geçsin ("nota
-  okuma", "solfej"…); Instagram aramada açıklamaya da bakıyor.
+  okuma", "solfej"…); Instagram aramada açıklamaya da bakıyor. "Çocuk" geçen etiket kullanılmaz (Ceren, 27 Aralık).
 
 | Seri                                | Etiketler                                                                  |
 | ----------------------------------- | -------------------------------------------------------------------------- |
@@ -92,7 +92,7 @@ Yüzeysel içerik yok. Her Reels, gönderi ve Story şunları taşır:
 | Ritimle oku                         | #ritim #ritimeğitimi #notaokuma #müzikeğitimi #müzikoğretmeni              |
 | Birlikte deneyelim (uygulama kaydı) | #müzikuygulaması #notaokuma #müzikeğitimi #solfej #piyanoçalışmak          |
 | Bunu biliyor muydun?                | #müzikbilgisi #müziktarihi #müzikteorisi #piyano #müzik                    |
-| Neden piyano?                       | #piyano #piyanodersi #müzikeğitimi #çocuklarvemüzik #müzik                 |
+| Neden piyano?                       | #piyano #piyanodersi #müzikeğitimi #piyanoçalışmak #müzik                  |
 | Öğretmen içerikleri                 | #müzikoğretmeni #piyanoöğretmeni #müzikeğitimi #solfej #konservatuvar      |
 | Konservatuvar hazırlık              | #konservatuvar #konservatuvarahazırlık #solfej #müzikteorisi #kulakeğitimi |
 | Kaydet                              | #ritim #notaokuma #solfej #müzikeğitimi #müzikoğretmeni                    |

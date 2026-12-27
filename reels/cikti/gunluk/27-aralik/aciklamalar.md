@@ -16,7 +16,7 @@
 > Senin günlük hedefin kaç soru? Yoruma yaz. Solfado'da günlük hedefini 10, 20, 30 ya da 50 soru olarak seçersin;
 > Solfado App Store'da. Çok yakında Google Play'de.
 >
-> #piyano #piyanodersi #müzikeğitimi #çocuklarvemüzik #müzik
+> #piyano #piyanodersi #müzikeğitimi #piyanoçalışmak #müzik
 
 Kaynak notu: unutma eğrisi Hermann Ebbinghaus'un 1885 tarihli bellek çalışmasından; hareket öğrenmenin uykuda
 pekişmesi uyku ve motor öğrenme araştırmalarından (ör. parmak dizisi çalışmaları). Karelerdeki eğriler şemadır, ölçek
