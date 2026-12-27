@@ -34,7 +34,7 @@ hece kalın):
 | Bursa    | Bur·sa      | noktalı sekizlik + onaltılık | üç çeyrek + bir çeyrek |
 | Sinop    | Si·nop      | onaltılık + noktalı sekizlik | bir çeyrek + üç çeyrek |
 
-- **Satıra dokununca** o kalıp metronom tıkıyla (60 BPM, 4 vuruş: önce bir ölçü tık, sonra kalıp dört kez) çalar; çalan
+- **Satıra dokununca** o kalıp metronom tıkıyla (60 BPM, 4 vuruş: kalıp dört kez) **hemen** çalar, önce sayım yok (Ceren, 27 Aralık); çalan
   hece sırayla renklenir, daire dilimleri yanar.
 - Altta **"Birlikte vur"** düğmesi: seçili satırın kalıbı için Ritmi Tut'taki gibi dokunma alanı açılır (bir ölçü tık
   sayımı, sonra kalıp dört kez). Sonuçta "8/12 vuruş yerinde" ve "Tekrar" / "Bitti". Değerlendirme Ritmi Tut'un

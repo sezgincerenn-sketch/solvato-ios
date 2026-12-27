@@ -1,5 +1,5 @@
-// "Şehirlerle ritim" dersinin akışı: satıra dokununca dinleme (bir ölçü tık, sonra kalıp dört kez, tıklar sürer);
-// "Birlikte vur" ile aynı sayma ve dokunma, sonuçta "8/12 vuruş yerinde" (Ritmi Tut kuralı, RhythmTap.grade).
+// "Şehirlerle ritim" dersinin akışı: satıra dokununca dinleme (kalıp hemen, tıkla birlikte dört kez);
+// "Birlikte vur" ile bir ölçü sayma, sonra dokunma, sonuçta "8/12 vuruş yerinde" (Ritmi Tut kuralı, RhythmTap.grade).
 // Ders ekranıdır: XP, yıldız, günlük hedef ve istatistik vermez (cevap üretmez). Zaman dışarıdan verilir (uygulamada
 // ses saati), böylece akış testlenir. Ekran Solvato/Screens/Lessons/CityRhythmLesson.swift.
 import Foundation
@@ -33,7 +33,8 @@ public struct CityRhythmSession: Sendable {
     /// "Birlikte vur" açık mı (dokunma alanı ya da sonucu görünür)
     public var tapping: Bool { mode == .tap && phase != .idle }
 
-    /// Satıra dokunma (dinle) ya da "Birlikte vur"/"Tekrar". `now` ses saati (sn); sayma `now + 0.15`te başlar.
+    /// Satıra dokunma (dinle) ya da "Birlikte vur"/"Tekrar". `now` ses saati (sn); ses `now + 0.15`te başlar; önce sayma
+    /// yalnız "Birlikte vur"da (dinlerken kalıp hemen çalar; Ceren, 27 Aralık).
     /// Dönen değer: tıkların ve (dinlerken) kalıbın notalarının çalınacağı anlar
     public mutating func start(_ m: Mode, index: Int? = nil, now: Double) -> (clicks: [(at: Double, accent: Bool)], beats: [Double]) {
         if let index, CityRhythm.patterns.indices.contains(index) { selected = index }
@@ -43,10 +44,10 @@ public struct CityRhythmSession: Sendable {
         activeNote = nil
         count = nil
         t0 = now + 0.15
-        m0 = t0 + 4 * beat
-        phase = .countin
+        m0 = m == .tap ? t0 + 4 * beat : t0
+        phase = m == .tap ? .countin : .playing
         var clicks: [(at: Double, accent: Bool)] = []
-        for start in [t0, m0] {
+        for start in m == .tap ? [t0, m0] : [m0] {
             for i in 0..<4 { clicks.append((at: start + Double(i) * beat, accent: i == 0)) }
         }
         let beats = m == .listen ? RhythmTap.onsets(score).map { m0 + $0 * beat } : []

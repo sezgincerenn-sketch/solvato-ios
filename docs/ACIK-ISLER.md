@@ -103,9 +103,11 @@ sayıları bu denemede görülemez; yayın gününden sonra bakılır.
 
 **Telefonda denenecekler:**
 
-**2056'da geçti (Ceren, 27 Aralık):** Google hesabının taşınması (XP aynı), Ayarlar › Hesap satırı, iki cihazda eşitleme.
-Bize yaz Mail'i açtı ama gönderim "smtp.gmail.com" hatasıyla durdu; öteki maillerin gidip gitmediğine bakılacak. **Sonraki
-derlemede bakılacak (2056'da yok):** açıklayıcı taşıma penceresi, "Google izni ver" satırı, karşılamadaki düğmenin gölgesi.
+**2056'da geçti (Ceren, 27 Aralık):** Google hesabının taşınması (XP aynı), Ayarlar › Hesap satırı, iki cihazda eşitleme,
+Bize yaz (Mail'deki hata telefondaki gönderen hesabındandı), öğretmen kodu, Beşliler çemberi, Şehirlerle ritim. **Sonraki
+derlemede bakılacak (2056'da yok):** açıklayıcı taşıma penceresi, "Google izni ver" satırı, karşılamadaki düğmenin gölgesi,
+Şehirlerle ritim'de satıra dokununca hemen çalma. **Açık:** WhatsApp'a giden meydan okuma mesajında uygulamayı açan
+adres dokunulabilir değil (`https://` siliniyor, WhatsApp `.dev` adresini bağlantı yapmıyor); yalnız App Store satırı açılıyor.
 
 - Google: iPhone'da gir, tur çöz; Android'de aynı hesapla gir, ilerleme gelmeli; ters yönde de. (İki uygulamanın aynı
   Drive klasörünü görmesi bekleniyor ama Google bunu açıkça yazmıyor.)
