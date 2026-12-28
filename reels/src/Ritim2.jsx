@@ -9,10 +9,10 @@ import { Magaza } from "./Ozet.jsx"
 import { Glif, yay } from "./Hafta.jsx"
 
 const V = 18
-const GIRIS = 90
+const GIRIS = 0 // ayrı açılış yok: soru ilk karede (Ceren, 28 Aralık; ortalama izlenme 8 sn)
 const TAHMIN = 90
-const CEVAP = 150
-const KAPANIS = 120
+const CEVAP = 120
+const KAPANIS = 90
 
 /** Vuruş içi kalıplar: hecelerin vuruştaki yeri ve ikinci kiriş (onaltılık) aralıkları */
 const KALIP = {
@@ -134,13 +134,17 @@ const Tahmin = () => {
   const p = (f % 30) / 30
   return (
     <AbsoluteFill>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 560, display: "flex", justifyContent: "center", alignItems: "center", gap: 40 }}>
-        <Hap>Ankara</Hap>
-        <div style={{ ...yaz(90, M.mor400) }}>?</div>
-        <Hap>Karaman</Hap>
+      <div style={{ position: "absolute", left: 64, right: 64, top: 360, ...yaz(112) }}>
+        Ankara ile Karaman'ın
+        <br />
+        <span style={{ color: M.mor400 }}>ritmi aynı mı?</span>
       </div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 820, textAlign: "center", ...govde(56) }}>Aynı mı, farklı mı?</div>
-      <div style={{ position: "absolute", left: 0, right: 0, top: 1000, textAlign: "center", ...yaz(260, M.mor600), transform: `scale(${1 + 0.25 * Math.exp(-p * 5)})` }}>{Math.max(1, n)}</div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 780, display: "flex", justifyContent: "center", alignItems: "center", gap: 40 }}>
+        <Hap style={{ fontSize: 66, padding: "26px 38px" }}>An-ka-ra</Hap>
+        <div style={{ ...yaz(90, M.mor400) }}>?</div>
+        <Hap style={{ fontSize: 66, padding: "26px 38px" }}>Ka-ra-man</Hap>
+      </div>
+      <div style={{ position: "absolute", left: 0, right: 0, top: 1010, textAlign: "center", ...yaz(260, M.mor600), transform: `scale(${1 + 0.25 * Math.exp(-p * 5)})` }}>{Math.max(1, n)}</div>
       <div style={{ position: "absolute", left: 0, right: 0, top: 1380, textAlign: "center", ...govde(46, M.ikincil) }}>Cevabı yoruma yaz, sonra dinle.</div>
     </AbsoluteFill>
   )
@@ -247,9 +251,6 @@ export const Ritim2Reels = ({ ses = true }) => {
   let t = GIRIS + TAHMIN
   return (
     <Kabuk>
-      <Sequence durationInFrames={GIRIS}>
-        <Giris />
-      </Sequence>
       <Sequence from={GIRIS} durationInFrames={TAHMIN}>
         <Tahmin />
       </Sequence>

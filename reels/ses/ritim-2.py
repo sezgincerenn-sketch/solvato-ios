@@ -1,12 +1,12 @@
 # "Ritimle oku #2" (Ankara, Karaman, Gelibolu) sesi: 100 BPM metronom (vuruş 18 kare), her hecede kısa piyano notası
-# (Van Do5, Tatvan Mi5, Ankara Sol4, Karaman La4, Gelibolu Re5). Zamanlar src/Ritim2.jsx ile aynı: açılış 90, tahmin 90
-# (3-2-1 tıkları), Ankara ve Karaman 6'şar vuruş, cevap 150 (iki ritim bir kez daha), Gelibolu 6, karışık 10, kapanış 120.
+# (Van Do5, Tatvan Mi5, Ankara Sol4, Karaman La4, Gelibolu Re5). Zamanlar src/Ritim2.jsx ile aynı: açılış yok, tahmin 90
+# (soru ve 3-2-1 tıkları), Ankara ve Karaman 6'şar vuruş, cevap 120 (iki ritim bir kez daha), Gelibolu 6, karışık 10, kapanış 90.
 # Kullanım: python3 ritim-2.py <çıktı.wav>
 import sys
 from calgi import Karisim, piyano, ding, pop
 
 FPS, V = 30, 18
-GIRIS, TAHMIN, CEVAP, KAPANIS = 90, 90, 150, 120
+GIRIS, TAHMIN, CEVAP, KAPANIS = 0, 90, 120, 90
 KALIP = {"d": [0], "s": [0, 0.5], "a": [0, 0.5, 0.75], "k": [0, 0.25, 0.5], "g": [0, 0.25, 0.5, 0.75]}
 NOTA = {"d": "C5", "s": "E5", "a": "G4", "k": "A4", "g": "D5"}
 SAHNELER = [  # ölçüler, tekrar; None = cevap kartı

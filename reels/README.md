@@ -49,6 +49,10 @@ değişir**, aynısı üst üste gelmez: Kaç tane bildin?, 3 saniyen var (hızl
 minör, sesli), Hangisi yanlış?, Seviyeni bul, Ritim merdiveni. Ders anlatan Reels de "önce tahmin et, sonra öğren"
 kalıbıyla yapılır.
 
+**Reels süresi ve açılış** (Ceren, 28 Aralık): "Kaç tane bildin? #2 Kulak" 1.216 kişiye ulaştı ama ortalama izlenme
+8 sn (36 sn'lik videonun ilk sorusu bittiğinde). Bu yüzden ayrı açılış kartı yok: **soru ilk karede**, kanca cümlesi
+sorunun üstünde. Hedef 15–25 sn; quizlerde **5 soru**, bekleme 2 sn; en zor soru sonda ("Son soru en zoru.").
+
 İkisi de Ceren'in onayladığı diller; yeni içerik bunlardan biriyle yapılır (istenirse karıştırılır).
 
 | Dil                             | Örnek (kod · çıktı)                                        | Nasıl                                                                                                                                                                                                              |
