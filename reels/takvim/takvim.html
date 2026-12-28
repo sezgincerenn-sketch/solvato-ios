@@ -133,7 +133,7 @@ const OGRETICI = [
   [2,"Kaldığın yer ve arama","Aradığın konuyu bul, kaldığın yerden devam et."],
   [3,"İlerleme ekranı nasıl okunur?","Bu hafta, Bu ay, Tümü; doğruluk, Serin, Konular, Zorlandığın notalar ve Son turlar (6 kare)."],
   [3,"XP ve ünvanlar nedir?","Çırak, Porte Gezgini, Ritim Tutan… Efsane."],
-  [4,"Öğretmen kodu nedir, nasıl girilir?","6 haneli kodu gir, öğretmeninin seçtiği konularla pratik yap."],
+  [4,"Öğretmen kodu nedir, nasıl girilir?","Profil › Öğretmen kodu: öğretmeninin gönderdiği kodu yapıştır, Uygula; öğretmeninin seçtiği konular ana sayfada en üstte çıkar."],
   [4,"Öğretmenler kodu nasıl hazırlar?","Konu, anahtar ve seviye seçimi."],
   [4,"Haftalık rapor nasıl gönderilir?","Profil'de tek dokunuşla, paylaşım menüsünden."],
   [5,"Ritmi Tut nasıl oynanır?","Ana sayfada Ritim kartının altında."],
@@ -236,6 +236,9 @@ for (let i = 0; i < 63; i++) {
   if (REELS[k]) { const [id,sr,a,t,kc,y] = REELS[k]; o.push({id:"r-"+id, tur:"reels", seri:sr, ad:a.startsWith("#")?sr+" "+a:a, det:t, kanca:kc, yon:y}) }
   if (i < ILK.length) o.push(ILK[i])
   else if (k === "2027-01-01") o.push(YENI_YIL)
+  // 31 Aralık'taki Story bir gün öne, 30 Aralık'a (Ceren, 28 Aralık): Çarşamba boş kalmasın, yılbaşında yalnız Reels
+  else if (k === "2026-12-30") o.push(KUYRUK.shift())
+  else if (k === "2026-12-31") {}
   else if (STORY_GUN.includes(w) && KUYRUK.length) o.push(KUYRUK.shift())
   GUNLER.push({k, d, w, o})
 }

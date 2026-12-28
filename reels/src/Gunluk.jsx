@@ -900,6 +900,58 @@ const SERI = {
       </>
     ),
   ],
+  /** 30 Aralık, öğretici (öne çıkan: Öğretmen): Öğretmen kodu nedir, nasıl girilir? Metinler uygulamadan (Profil kartı,
+   *  "Öğretmeninden kod mu geldi?", "Kodu yapıştır", "Öğretmeninin seçtiği konular", "Kodu kaldır"). Kod uzunluğu
+   *  yazılmaz: App Store'daki 2045'te 6, sonraki derlemelerde 7 karakter */
+  kod: [
+    () => (
+      <>
+        <Ust etiket="ÖĞRETMEN · 1" />
+        <Baslik top={380} size={104}>
+          Öğretmenin sana
+          <br />
+          <span style={{ color: M.mor400 }}>bir kod gönderir.</span>
+        </Baslik>
+        <Satir top={640} size={44}>
+          Kodda hangi konuları, hangi anahtarı ve hangi seviyede çalışacağın yazar. Kodu girince uygulaman o ayarlarla kurulur.
+        </Satir>
+        <Satir top={920} size={40}>
+          Profil sekmesinde bu karta dokun:
+        </Satir>
+        <Kesit ekran="ogretmen-profil" top={1010} />
+      </>
+    ),
+    () => (
+      <>
+        <Ust etiket="ÖĞRETMEN · 1" />
+        <Baslik top={380} size={104}>
+          Kodu yapıştır,
+          <br />
+          <span style={{ color: M.mor400 }}>Uygula'ya dokun.</span>
+        </Baslik>
+        <Satir top={640} size={44}>
+          Mesajdaki kodu kopyaladıysan Kodu yapıştır düğmesi onu kutuya yazar. Elle de yazabilirsin; tire kendiliğinden gelir.
+        </Satir>
+        <Kesit ekran="ogretmen-gir" top={960} />
+      </>
+    ),
+    ({ yer }) => (
+      <>
+        <Ust etiket="ÖĞRETMEN · 1" />
+        <Baslik top={380} size={104}>
+          Konuların
+          <br />
+          <span style={{ color: M.mor400 }}>ana sayfanda.</span>
+        </Baslik>
+        <Satir top={640} size={44}>
+          Öğretmeninin seçtiği konular ana sayfanın en üstünde çıkar. Kodu istediğin zaman Profil'den kaldırabilirsin.
+        </Satir>
+        <Kesit ekran="ogretmen-uygulandi" top={900} />
+        <Magaza y={1380} takip={false} />
+        <Yer top={1520} h={140} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
+      </>
+    ),
+  ],
   /** 26 Aralık, öğretici (öne çıkan: İlerleme): İlerleme ekranı nasıl okunur? Başlıklar ProgressContent'ten (Bu hafta /
    *  Bu ay / Tümü, Doğruluk, Süre · Tur · Soru, Serin, Konular ve "Çalış"). Kesitler uygulamanın ekran görüntüsünden;
    *  Ceren'in isteğiyle (26 Aralık) konular, zorlandığın notalar ve son turlar da burada (ogr-10 bununla birleşti) */
