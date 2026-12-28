@@ -41,7 +41,13 @@ Yüzeysel içerik yok. Her Reels, gönderi ve Story şunları taşır:
   çalışmaya otururken aç.", "Piyano çalışan bir arkadaşına gönder.").
 - **Sıkmadan:** kısa cümleler, karede tek fikir, gerçek uygulama ekranı gerektiği yerde.
 
-## Video dilleri
+## Oyun Reels'leri (Ceren, 28 Aralık)
+
+Grid'de en çok izlenen içerikler "Kaç tane bildin?" Reels'leri (1.200–1.450); kaydırmalı gönderiler 55–300'de kaldı.
+Bu yüzden haftada 2 oyun Reels'i (Çar, Cum) ve 1 kaydırmalı gönderi. Oyun Reels'lerinde **başlık ve kalıp her hafta
+değişir**, aynısı üst üste gelmez: Kaç tane bildin?, 3 saniyen var (hızlanan sorular), Mutlu mu hüzünlü mü? (majör ve
+minör, sesli), Hangisi yanlış?, Seviyeni bul, Ritim merdiveni. Ders anlatan Reels de "önce tahmin et, sonra öğren"
+kalıbıyla yapılır.
 
 İkisi de Ceren'in onayladığı diller; yeni içerik bunlardan biriyle yapılır (istenirse karıştırılır).
 
