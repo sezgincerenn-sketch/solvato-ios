@@ -1,0 +1,42 @@
+objc[6874]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108f08310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x108298398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+── son satırlar ──
+    t =   151.91s     Synthesize event
+    t =   152.34s     Wait for com.solvato.app to idle
+    t =   153.15s Swipe up Target Application 'com.solvato.app'
+    t =   153.15s     Wait for com.solvato.app to idle
+    t =   153.16s     Find the Target Application 'com.solvato.app'
+    t =   153.37s     Check for interrupting elements affecting "Solfado" Application
+    t =   153.46s     Synthesize event
+    t =   153.89s     Wait for com.solvato.app to idle
+    t =   154.56s Swipe up Target Application 'com.solvato.app'
+    t =   154.56s     Wait for com.solvato.app to idle
+    t =   154.56s     Find the Target Application 'com.solvato.app'
+    t =   154.62s     Check for interrupting elements affecting "Solfado" Application
+    t =   154.72s     Synthesize event
+    t =   155.15s     Wait for com.solvato.app to idle
+    t =   155.64s Swipe up Target Application 'com.solvato.app'
+    t =   155.64s     Wait for com.solvato.app to idle
+    t =   155.65s     Find the Target Application 'com.solvato.app'
+    t =   155.74s     Check for interrupting elements affecting "Solfado" Application
+    t =   155.95s     Synthesize event
+    t =   156.41s     Wait for com.solvato.app to idle
+    t =   157.41s Added attachment named 'ayarlar-alt-acik'
+    t =   157.41s Terminate com.solvato.app:30562
+    t =   158.44s Tear Down
+Test Case '-[SolvatoUITests.ScreenshotTests testProfilAyarlar]' passed (158.895 seconds).
+Test Suite 'ScreenshotTests' passed at 2026-12-28 19:32:03.122.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 745.876 (745.891) seconds
+Test Suite 'SolvatoUITests.xctest' passed at 2026-12-28 19:32:03.124.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 745.876 (745.893) seconds
+Test Suite 'Selected tests' passed at 2026-12-28 19:32:03.124.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 745.876 (745.894) seconds
+2026-12-28 19:32:04.801 xcodebuild[4493:17207] [MT] IDETestOperationsObserverDebug: 847.955 elapsed -- Testing started completed.
+2026-12-28 19:32:04.801 xcodebuild[4493:17207] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-28 19:32:04.801 xcodebuild[4493:17207] [MT] IDETestOperationsObserverDebug: 847.955 sec, +847.955 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/solvato-ios/solvato-ios/build/ui-iphone.xcresult
+
+** TEST EXECUTE SUCCEEDED **
+
+Testing started
