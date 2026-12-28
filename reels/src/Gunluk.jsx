@@ -944,11 +944,11 @@ const SERI = {
           <span style={{ color: M.mor400 }}>ana sayfanda.</span>
         </Baslik>
         <Satir top={640} size={44}>
-          Öğretmeninin seçtiği konular ana sayfanın en üstünde çıkar. Kodu istediğin zaman Profil'den kaldırabilirsin.
+          Öğretmeninin seçtiği konular ana sayfada ayrı bir başlıkla çıkar; günlük karışık tur da bu konulardan gelir. Kodu istediğin zaman Profil'den kaldırabilirsin.
         </Satir>
         <Kesit ekran="ogretmen-uygulandi" top={900} />
-        <Magaza y={1380} takip={false} />
-        <Yer top={1520} h={140} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
+        <Magaza y={1460} takip={false} />
+        <Yer top={1600} h={130} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
       </>
     ),
   ],
