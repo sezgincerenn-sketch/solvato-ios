@@ -935,6 +935,32 @@ const SERI = {
         <Kesit ekran="ogretmen-gir" top={960} />
       </>
     ),
+    () => (
+      <>
+        <Ust etiket="ÖĞRETMEN · 1" />
+        <Baslik top={380} size={104}>
+          Kod altı ayarı
+          <br />
+          <span style={{ color: M.mor400 }}>birlikte kurar.</span>
+        </Baslik>
+        <div style={{ position: "absolute", left: 72, right: 72, top: 640 }}>
+          {[
+            ["Konular", "Hangi konulardan soru geleceği."],
+            ["Anahtar", "Sol, Fa ya da ikisi de."],
+            ["Seviye", "Değişirse seviye ilerlemen baştan başlar."],
+            ["Notalar", "Çalışacağın notalar."],
+            ["Günlük hedef", "Günde kaç soru çözeceğin."],
+            ["Nota adları", "Klavye tuşlarında görünür ya da gizli."],
+          ].map(([b, t], i) => (
+            <div key={i} style={{ display: "flex", gap: 24, alignItems: "baseline", marginBottom: 16 }}>
+              <div style={{ width: 300, flexShrink: 0, ...yaz(44, M.mor600, { letterSpacing: "-0.01em" }) }}>{b}</div>
+              <div style={{ ...govde(40) }}>{t}</div>
+            </div>
+          ))}
+        </div>
+        <Kesit ekran="ogretmen-ozet" top={1150} x={170} w={740} />
+      </>
+    ),
     ({ yer }) => (
       <>
         <Ust etiket="ÖĞRETMEN · 1" />
