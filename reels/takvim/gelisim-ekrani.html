@@ -1,100 +1,85 @@
-<title>Solfado paylaşım takvimi</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solfado gelişim ekranı</title>
+<meta name="claude:search" content="Solfado uygulamasının genel gelişim ekranı: aylık büyüme hedefleri ve gerçekleşen rakamlar, tiklenen strateji adımları, yıllık hedef grafiği ve tiklenen paylaşım takvimi tek sayfada. Mor tonlarda, Türkçe takip panosu; büyüme panosu, yol haritası ve içerik takvimi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday: Ceren'in haftalık iş listesi, telefondan tiklenir
-   IDEA Instagram profilinin öne çıkanlar halkaları + uygulamadaki seri haftası
-   PICTURE öne çıkan hikâye halkaları (paylaştıkça dolar) ve günlük seri şeridi
-   COLOUR açık zemin, koyu lacivert yazı, mor (#7C3AED) ana renk, amber tek vurgu (bugün)
-   TYPE Outfit 800 başlık + Outfit metin, tarihler JetBrains Mono
-   LAYOUT üstte mor bant: başlık, sayaç, halkalar, şerit; altında haftalar, gün başına asılı tarih */
-:root{color-scheme:light dark;--bg:light-dark(#F8FAFC,#0C0717);--ink:light-dark(#0F172A,#F5F3FF);--ink2:light-dark(#334155,#C4B5FD);--mor:light-dark(#7C3AED,#A78BFA);--mor-d:light-dark(#6D28D9,#C4B5FD);--isik:light-dark(#EDE9FE,#1E1038);--kart:light-dark(#FFFFFF,#150C26);--cizgi:light-dark(#E2E8F0,#2A1C45);--amber:#FBBF24;--amber-y:light-dark(#B45309,#FBBF24);--bos:light-dark(#E9E5F5,#24173D)}
+/* Renkler ve yazı "Solfado paylaşım takvimi" ile aynı. Veri: db olcum/{ay}, is/{id}, not/{ay}, durum/{paylaşım} (paylasildi, hazir). */
+:root{color-scheme:light dark;--bg:light-dark(#F8FAFC,#0C0717);--ink:light-dark(#0F172A,#F5F3FF);--ink2:light-dark(#334155,#C4B5FD);--mor:light-dark(#7C3AED,#A78BFA);--isik:light-dark(#EDE9FE,#1E1038);--kart:light-dark(#FFFFFF,#150C26);--cizgi:light-dark(#D9D3EA,#35245A);--amber:#FBBF24;--uyari:light-dark(#B45309,#FBBF24);--bos:light-dark(#DAD2F0,#33245A)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1080px;margin:0 auto}
-.ust{background:var(--isik);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(24px,4vw,48px))}
-.bas{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px}
-h1{font-weight:800;font-size:clamp(34px,6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0}
-.alt{color:var(--ink2);font-weight:500;margin:6px 0 0}
-.sayac{text-align:right}
-.sayac b{font-size:clamp(40px,7vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--mor)}
-.sayac span{display:block;color:var(--ink2);font-weight:600}
-.halkalar{display:flex;gap:clamp(10px,2.4vw,26px);overflow-x:auto;padding:24px 2px 6px;scrollbar-width:none}
-.halka{flex:none;width:clamp(72px,11vw,96px);text-align:center;font-weight:600;font-size:14px}
-.halka .h{aspect-ratio:1;border-radius:50%;padding:4px;background:conic-gradient(var(--mor) calc(var(--p)*1turn),var(--bos) 0)}
-.halka .i{width:100%;height:100%;border-radius:50%;background:var(--kart);border:3px solid var(--isik);display:grid;place-items:center;font-weight:800;font-size:clamp(17px,2.6vw,22px);color:var(--mor-d)}
-.halka small{display:block;color:var(--ink2);font-weight:500;font-family:"JetBrains Mono",monospace;font-size:13px}
-.serit{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;margin-top:20px}
-.serit i{height:28px;border-radius:6px;background:var(--bos);position:relative}
-.serit i.y{background:color-mix(in srgb,var(--mor) 45%,var(--bos))}
-.serit i.t{background:var(--mor)}
-.serit i.b{outline:3px solid var(--amber);outline-offset:1px}
-.serit-alt{display:flex;justify-content:space-between;font:500 13px "JetBrains Mono",monospace;color:var(--ink2);margin-top:6px}
-.filtre{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
-.filtre button{font:600 15px Outfit,sans-serif;color:var(--ink);background:var(--kart);border:1px solid var(--cizgi);border-radius:99px;padding:9px 16px;min-height:44px;cursor:pointer}
-.filtre button[aria-pressed=true]{background:var(--mor);border-color:var(--mor);color:#fff}
-.durum{font-size:14px;color:var(--ink2);margin:4px 0 0}
-h2{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:36px 0 4px}
-h2 small{font-weight:500;font-size:16px;color:var(--ink2);margin-left:8px}
-.gun{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--cizgi)}
-.tarih{font-family:"JetBrains Mono",monospace;font-weight:500;color:var(--ink2);font-size:13px;line-height:1.2}
-.tarih b{display:block;font:800 34px/1 Outfit,sans-serif;color:var(--ink);letter-spacing:-.02em}
-.gun.bugun .tarih b{color:var(--amber-y)}
-.bugun-et{display:inline-block;margin-top:6px;background:var(--amber);color:#3B2400;font:700 12px Outfit,sans-serif;border-radius:99px;padding:2px 8px}
-.ogeler{display:grid;gap:8px}
-.oge{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:start;background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:10px 14px 10px 8px}
-.oge.ok{opacity:.55}
-.oge.ok .ad{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--mor)}
-.tik{width:44px;height:44px;border:0;background:none;padding:8px;cursor:pointer}
-.tik span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2.5px solid var(--mor);color:#fff;font-weight:800;font-size:16px}
-.ok .tik span{background:var(--mor)}
-.tik:focus-visible{outline:3px solid var(--amber);border-radius:12px}
-.ust-s{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:9px}
-.tur{font:700 12px Outfit,sans-serif;border-radius:99px;padding:2px 9px;color:#fff}
-.tur.story{background:#7C3AED}.tur.post{background:#0F766E}.tur.reels{background:#BE185D}
-.etk{font:600 12px Outfit,sans-serif;color:var(--mor-d);border:1px solid var(--cizgi);border-radius:99px;padding:1px 8px}
-.hazir{font:700 12px Outfit,sans-serif;color:var(--amber-y)}
-.ad{font-weight:700;font-size:17px;line-height:1.3;margin-top:4px}
-.det{color:var(--ink2);font-size:15px;line-height:1.45;margin-top:2px}
-.kc,.yon{font-size:15px;line-height:1.45;margin-top:4px}
-.kc b,.yon b{font-weight:700;color:var(--mor-d);margin-right:4px}
-.yon b{color:var(--amber-y)}
-.havuz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin-top:12px}
-.havuz div{background:var(--kart);border:1px solid var(--cizgi);border-radius:16px;padding:14px 16px}
-.havuz .zaman{color:var(--mor-d);font-weight:600;margin-top:2px}
-.etk.seri{background:var(--isik);border-color:transparent;font-weight:700}
-.havuz b{display:block;font-size:17px}
-.havuz p{margin:4px 0 0;color:var(--ink2);font-size:15px}
-.kural{margin-top:12px;padding-left:20px;color:var(--ink2)}
-.kural li{margin:4px 0}
-.son{border-top:1px solid var(--cizgi);color:var(--ink2);font-size:14px}
-@media(max-width:600px){.gun{grid-template-columns:48px minmax(0,1fr);gap:10px}.tarih b{font-size:28px}.serit{gap:2px}.serit i{height:22px;border-radius:4px}.sayac{text-align:left}}
-@media(prefers-reduced-motion:no-preference){.halka .h{transition:background .4s}}
-</style>
-
+.band{padding:clamp(28px,4vw,52px) max(5vw,16px)}.wrap{max-width:1080px;margin:0 auto}
+.ust{background:var(--isik)}
+h1{font-weight:800;font-size:clamp(32px,5.4vw,50px);line-height:1.06;letter-spacing:-.02em;margin:0;max-width:19em;text-wrap:balance}
+h2{font-weight:800;font-size:28px;line-height:1.15;letter-spacing:-.02em;margin:0 0 6px}
+h3{font-weight:700;font-size:19px;margin:0}
+p{margin:0}.alt{color:var(--ink2);max-width:66ch}
+nav{display:flex;gap:6px 20px;overflow-x:auto;margin:14px 0 26px}nav a{flex:none;color:var(--mor);font-weight:600;padding:10px 0}
+.olcu{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 9.5em;gap:4px 20px;align-items:center;padding:13px 0;border-top:1px solid var(--cizgi)}
+.olcu .ad{font-weight:600}.olcu .deger{text-align:right;color:var(--ink2);white-space:nowrap}.olcu .deger b{font-size:30px;line-height:1;font-weight:800;color:var(--ink);margin-right:5px}
+.cubuk{height:16px;border-radius:8px;background:var(--bos);overflow:hidden}.cubuk i{display:block;height:100%;background:var(--mor);border-radius:8px}
+.geri .cubuk i{background:var(--amber)}.geri .ad span{color:var(--uyari)}.ad span{display:block;font-weight:500;font-size:14px;color:var(--ink2)}
+.iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px}
+ul{list-style:none;margin:0;padding:0}
+.is{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:start;border-top:1px solid var(--cizgi)}
+.is .m{padding:10px 0 12px}.is small{display:block;font-size:14px;color:var(--ink2)}.is .t{color:var(--uyari);font-weight:600}
+.is.ok .m>span{color:var(--ink2);text-decoration:line-through;text-decoration-color:var(--mor)}
+button,input,select{font:inherit;color:inherit}
+.tik,.sil{width:44px;height:46px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.tik span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:2.5px solid var(--mor);font-weight:800;font-size:15px;line-height:1;color:var(--bg)}.ok .tik span{background:var(--mor)}
+.sil{color:var(--ink2);font-size:14px}
+.asama{padding:22px 0}.asama header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;margin-bottom:10px}
+.kapi{margin-top:12px;background:var(--isik);border-radius:12px;padding:12px 16px}
+form{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;margin-top:10px}
+input,select{height:46px;border:1px solid var(--cizgi);border-radius:12px;background:var(--kart);padding:0 12px;font-size:16px}
+.dug{height:46px;border:1px solid var(--cizgi);border-radius:23px;background:var(--kart);padding:0 18px;font-weight:600;cursor:pointer}
+.dug[aria-pressed=true],form .dug{background:var(--mor);border-color:var(--mor);color:var(--bg)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.sec{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+svg{display:block;width:100%;height:290px}svg text{font:500 13px Outfit,sans-serif;fill:var(--ink2)}
+#ay-bilgi{min-height:3em;margin-top:8px}
+.son{border-top:1px solid var(--cizgi);color:var(--ink2);font-size:15px}a{color:var(--mor)}
+.notlar p{margin-top:8px;max-width:68ch}
+@media(max-width:700px){.olcu{grid-template-columns:minmax(0,1fr) auto}.olcu .cubuk{grid-column:1/-1;order:3}.iki{grid-template-columns:minmax(0,1fr)}form{grid-template-columns:repeat(2,minmax(0,1fr))}form input:first-child,form .dug{grid-column:1/-1}}
+.halkalar{display:flex;gap:14px;overflow-x:auto;padding:18px 0 8px}.halka{flex:none;width:82px;text-align:center;font-weight:600;font-size:14px;line-height:1.25}
+.halka .h{aspect-ratio:1;border-radius:50%;padding:5px;margin-bottom:6px;background:conic-gradient(var(--mor) calc(var(--p)*1turn),var(--bos) 0)}.halka .i{height:100%;border-radius:50%;background:var(--kart);display:grid;place-items:center;font-weight:800;font-size:18px}
+.hafta{border-top:1px solid var(--cizgi)}summary{cursor:pointer;padding:14px 0;font-weight:700;font-size:19px}summary small{font-weight:500;font-size:15px;color:var(--ink2);margin-left:8px}
+.gun{display:grid;grid-template-columns:60px minmax(0,1fr);gap:12px;padding:0 0 14px}.gun>b{font-size:28px;line-height:1.1;font-weight:800;padding-top:8px}.gun>b small{display:block;font-size:14px;font-weight:500;color:var(--ink2)}.gun.bugun>b{color:var(--uyari)}
+.tur{font-weight:700;color:var(--mor)}.oge{border-top:0}.oge+.oge{border-top:1px solid var(--cizgi)}.oge details summary{padding:4px 0;font-size:15px;font-weight:600;color:var(--mor)}.oge details p{font-size:15px;color:var(--ink2);margin-bottom:6px}
+.havuz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 32px;padding-bottom:18px}.havuz p{color:var(--ink2);font-size:15px}.kural{list-style:disc;padding:0 0 18px 20px;color:var(--ink2)}.kural li{margin:5px 0}
+</style></head><body>
 <header class="band ust"><div class="wrap">
-  <div class="bas">
-    <div><h1>Paylaşım takvimi</h1><p class="alt">7 Aralık – 7 Şubat · haftada 4 Story (Sal, Per, Cmt, Paz; yalnız öne çıkanlara girenler); her Cuma "Kaç tane bildin?", Pazartesileri ritim ya da ekran kaydı Reels'i, haftada iki post.</p></div>
-    <div class="sayac"><b id="sayi">0/0</b><span>paylaşıldı</span></div>
-  </div>
-  <div class="halkalar" id="halkalar" aria-label="Öne çıkan hikâyeler"></div>
-  <div class="serit" id="serit" aria-label="Günlük ilerleme"></div>
-  <div class="serit-alt"><span>7 ARALIK</span><span>7 OCAK</span><span>7 ŞUBAT</span></div>
+<h1 id="baslik">Solfado gelişim ekranı</h1>
+<nav class="scroll"><a href="#sirada">Sırada</a><a href="#yil">Yıl hedefi</a><a href="#plan">Strateji planı</a><a href="#paylasim">Paylaşımlar</a></nav>
+<div id="olculer"><p class="alt">Rakamlar yükleniyor…</p></div>
+<p class="alt" id="tarih" style="margin-top:12px"></p>
 </div></header>
-
-<main class="band"><div class="wrap">
-  <h2 style="margin-top:0">Seriler</h2>
-  <div class="havuz" id="seriler"></div>
-  <h2>Takvim</h2>
-  <div class="filtre" id="filtre"></div>
-  <p class="durum" id="durum">Tikler yükleniyor…</p>
-  <div id="haftalar"></div>
-
-  <h2>Fikir havuzu <small>takvime henüz alınmadı</small></h2>
-  <div class="havuz">
+<main>
+<section class="band"><div class="wrap iki">
+<div id="sirada"><h2>Sırada</h2><ul id="sira"></ul><h3 style="margin:22px 0 8px">Sıradaki paylaşımlar</h3><ul id="p-sira"></ul></div>
+<div class="notlar"><h2>Ayın notu</h2><div id="notlar"></div></div>
+</div></section>
+<section class="band ust" id="yil"><div class="wrap">
+<h2>Aralık 2027'ye giden yol</h2><p class="alt">Dolu sütun gerçekleşen, çizgi hedef. Bir aya dokununca kilometre taşı görünür.</p>
+<div class="sec" id="secim"><button class="dug" data-k="haftalik" aria-pressed="true">Haftalık aktif</button><button class="dug" data-k="kurulum" aria-pressed="false">Toplam kurulum</button></div>
+<svg id="grafik" role="img" aria-label="Ay ay hedef ve gerçekleşen"></svg><p id="ay-bilgi"></p>
+</div></section>
+<section class="band" id="plan"><div class="wrap">
+<h2>Strateji planı</h2><p class="alt">Sonraki aşamaya takvim dolunca değil, kapıdaki ölçüt tutunca geçilir.</p>
+<p class="alt" id="durum" role="status"></p>
+<div id="asamalar"></div>
+<h3>Yeni iş ekle</h3>
+<form id="ekle"><input id="yeni-ad" placeholder="Ne yapılacak?" aria-label="Ne yapılacak?" maxlength="160" required><select id="yeni-asama" aria-label="Aşama"><option value="1">1. aşama</option><option value="2">2. aşama</option><option value="3">3. aşama</option></select><input id="yeni-tarih" type="date" aria-label="Tarih (isteğe bağlı)"><button class="dug">Ekle</button></form>
+</div></section>
+<section class="band ust" id="paylasim"><div class="wrap">
+<h2 id="p-baslik">Paylaşım takvimi</h2><p class="alt">7 Aralık – 7 Şubat. Paylaştıkça tikle; halkalar öne çıkan hikâyelerin doluluğu.</p>
+<p class="alt" id="p-durum" role="status"></p>
+<div class="halkalar" id="halkalar"></div>
+<div class="sec" id="filtre"></div>
+<div id="haftalar"></div>
+<details class="hafta"><summary>Seriler</summary><div class="havuz" id="seriler"></div></details>
+<details class="hafta"><summary>Fikir havuzu <small>takvime henüz alınmadı</small></summary><div class="havuz">
     <div><b>Reels · Seri meydan okuması</b><p>Aynı kategoriden 10 soru, hızlanan tempo. "10/10 yapan yorumda 🔥 bıraksın." Gerçek tur ekranı kaydı.</p></div>
     <div><b>Post · Seviye testi</b><p>Başlangıç, Orta, İleri; her seviyeden 2 soru, cevaplar hemen sonraki karede.</p></div>
     <div><b>Post · En çok karıştırılanlar</b><p>Ek çizgiler, Fa anahtarı, diyez ve bemol; her karede bir ikili ve Kolay hatırla cümlesi.</p></div>
@@ -102,10 +87,8 @@ h2 small{font-weight:500;font-size:16px;color:var(--ink2);margin-left:8px}
     <div><b>Reels · Android çıkınca: tanıtım videosu</b><p>Google Play'e çıkınca uygulamayı baştan sona ama sıkmadan anlatan, reklamda da kullanılabilecek 45–60 sn video: gerçek ekran kayıtlarıyla kurgu, sesli anlatım, iki rozet.</p></div>
     <div><b>Reels · Ritimle oku: senin şehrin</b><p>Yorumlardan gelen şehir adları ritme dökülür.</p></div>
     <div><b>Story · Sizden gelenler</b><p>Soru kutusundan gelen notalar ("Fa4'te takılıyorum") mini derse dönüşür.</p></div>
-  </div>
-
-  <h2>Her içerikte</h2>
-  <ul class="kural">
+</div></details>
+<details class="hafta"><summary>Her içerikte</summary><ul class="kural">
     <li>Önce storyboard, onaydan sonra üretim.</li>
     <li>Soru metni ve şıklar uygulamanın soru bankasından birebir; kategori adı üstte küçük etikette.</li>
     <li>Kapanış: "Daha fazlası Solfado'da: her gün yeni sorular." ("Bağlantı profilde" denmez.) Story'lerde App Store bağlantı çıkartması.</li>
@@ -115,12 +98,62 @@ h2 small{font-weight:500;font-size:16px;color:var(--ink2);margin-left:8px}
     <li>İlk kare dikkat çeker (kanca), son kare indirmeye yönlendirir; ikisi her öğede yazılı.</li>
     <li>Mini derslerin adı ve cümlesi uygulamadaki Öğren kartlarından birebir.</li>
     <li>Öğretici Story'ler bitince ilgili öne çıkan hikâyeye eklenir.</li>
-  </ul>
-</div></main>
-<footer class="band son"><div class="wrap">"Hazır" etiketi içerik üretilip sana gönderildiğinde görünür. Tik attığın her şey kaydedilir; başka cihazdan açınca da görünür.</div></footer>
-
+  </ul></details>
+</div></section>
+</main>
+<footer class="band son"><div class="wrap">
+<p>Rakamlar kullanım verisi gönderen cihazlardan gelir; Android'de Google'ın test robotları ve testçiler de sayılır. Haftalık aktif: son 7 günde uygulamayı açan cihaz. Geri gelme: kurulumdan tam 7 ya da 30 gün sonra açanların oranı.</p>
+<p style="margin-top:8px">Kaynaklar: <a href="https://claude.ai/artifact/2KkHHK55mSzcJcAycn7f7d">Strateji ve büyüme planı</a> · <a href="https://claude.ai/artifact/5VDme394bioUTS9dZWKwnM">Büyüme hedefleri panosu</a></p>
+</div></footer>
 <script>
 {
+// Hedefler: Ceren onaylı (13 Aralık 2026). ay, kilometre taşı, toplam kurulum, haftalık aktif, 7. gün %, 30. gün %, öğretmen kodu
+const HEDEF=[["2026-12","iOS yayında (9 Aralık); Android kapalı test başladı",60,25,10,5,3],["2027-01","Android: 12 testçi × 14 gün ve üretim başvurusu",150,40,10,5,8],["2027-02","Android Google Play'de yayında",300,70,10,5,15],["2027-03","Öğretmenlere tanıtım; Reels düzenli",500,100,12,6,25],["2027-04","İlk öğretmen grupları düzenli kullanıyor",700,130,12,6,35],["2027-05","Sınav dönemi: konservatuvar hazırlığı",900,160,12,6,45],["2027-06","Yaz başı: düşüş beklenir",1050,140,12,6,40],["2027-07","Yaz: Plus ve öğretmen paneli hazırlığı",1200,120,12,6,35],["2027-08","Okula dönüş hazırlığı",1400,150,12,6,45],["2027-09","Okullar açılıyor: öğretmen kampanyası",1900,250,15,8,80],["2027-10","Solfado Plus (aday)",2400,320,15,8,110],["2027-11","Öğretmen paneli (aday)",2900,380,15,8,130],["2027-12","İlk yıl değerlendirmesi",3300,400,15,8,150]].map(([ay,tas,kurulum,haftalik,g7,g30,kod])=>({ay,tas,kurulum,haftalik,g7,g30,kod}))
+const ASAMA=[["Güven ve kullanım","Aralık 2026 – Şubat 2027","Kapı 1, büyümeye geç: 7. gün geri gelme %20 ve 100 öğretmen."],["Büyüme","Mart – Mayıs 2027","Kapı 2, paneli aç: 50 kurucu öğretmen ve Android yayında."],["Gelir","Haziran – Kasım 2027","Hedef: Plus'a geçiş %5."]]
+const AY=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"]
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";")
+const ayAd=a=>AY[a.slice(5,7)-1]+" "+a.slice(0,4),gunAd=t=>+t.slice(8,10)+" "+AY[t.slice(5,7)-1]
+const say=v=>v==null?"—":Number(v).toLocaleString("tr-TR"),yuz=v=>v==null?"—":"%"+say(v)
+const d0=new Date(),bugun=d0.getFullYear()+"-"+String(d0.getMonth()+1).padStart(2,"0")+"-"+String(d0.getDate()).padStart(2,"0")
+let olcum={},isler=null,db=null,secili="haftalik",seciliAy=null
+
+function olcuCiz(){
+  const son=Object.keys(olcum).sort().pop();if(!son)return
+  const o=olcum[son],h=HEDEF.find(x=>x.ay===son);if(!h)return
+  const S=[["Haftalık aktif cihaz","haftalik","Ana ölçü",say],["Toplam kurulum","kurulum",`${say(o.ios)} iPhone/iPad, ${say(o.android)} Android`,say],["7. gün geri gelme","g7","Bu ay kuranlardan",yuz],["30. gün geri gelme","g30","İlk ölçüm Ocak'ta",yuz],["Öğretmen kodu giren cihaz","kod","Bu ay",say]]
+  $("olculer").innerHTML=S.map(([ad,k,alt,f])=>{const v=o[k],p=v==null?0:Math.min(100,100*v/h[k])
+    return `<div class="olcu${v!=null&&v<h[k]?" geri":""}"><div class="ad">${ad}<span>${v==null?"Henüz ölçülemiyor":v>=h[k]?alt+" · hedefte":alt+" · hedefin altında"}</span></div><div class="cubuk"><i style="width:${p}%"></i></div><div class="deger"><b>${f(v)}</b>/ ${f(h[k])}</div></div>`}).join("")
+  const iyi=o.kurulum>=h.kurulum,akt=o.haftalik>=h.haftalik
+  $("baslik").textContent=iyi&&akt?"Kurulum da kullanım da hedefte":iyi?"Kurulum hedefi geçti, haftalık kullanım geride":akt?"Haftalık kullanım hedefte, kurulum geride":"Kurulum ve haftalık kullanım hedefin altında"
+  $("tarih").textContent=`${ayAd(son)} hedefine göre. Son güncelleme: ${gunAd(o.tarih)}.`
+}
+const svg=$("grafik")
+function grafik(){
+  const W=svg.clientWidth,H=290;if(!W)return
+  const k=secili,mx=k==="haftalik"?400:3300,ust=26,alt=262,ad=W/HEDEF.length,y=v=>alt-(alt-ust)*Math.min(v,mx)/mx,x=i=>ad*(i+.5)
+  const aktif=seciliAy||Object.keys(olcum).sort().pop()||HEDEF[0].ay
+  let s=`<line x1="0" x2="${W}" y1="${alt}" y2="${alt}" stroke="var(--cizgi)"/>`
+  HEDEF.forEach((h,i)=>{const v=olcum[h.ay]?.[k],sec=h.ay===aktif
+    if(sec)s+=`<rect x="${ad*i+1}" y="4" width="${ad-2}" height="${H-6}" rx="8" fill="var(--mor)" opacity=".13"/>`
+    if(v!=null)s+=`<rect x="${x(i)-ad*.3}" y="${y(v)}" width="${ad*.6}" height="${alt-y(v)}" rx="3" fill="var(--mor)"/>`
+    if(W>560||i%2===0)s+=`<text x="${x(i)}" y="282" text-anchor="middle">${AY[h.ay.slice(5)-1].slice(0,3)}</text>`
+    if(W>560||i%3===0)s+=`<text x="${i===12?W:x(i)}" y="${y(h[k])-11}" text-anchor="${i===12?"end":"middle"}">${say(h[k])}</text>`})
+  s+=`<polyline points="${HEDEF.map((h,i)=>x(i)+","+y(h[k])).join(" ")}" fill="none" stroke="var(--uyari)" stroke-width="2.5"/>`
+  HEDEF.forEach((h,i)=>{s+=`<circle cx="${x(i)}" cy="${y(h[k])}" r="4" fill="var(--uyari)"/><rect data-ay="${h.ay}" x="${ad*i}" y="0" width="${ad}" height="${H}" fill="transparent" style="cursor:pointer"/>`})
+  svg.innerHTML=s
+  const h=HEDEF.find(x=>x.ay===aktif),v=olcum[aktif]?.[k]
+  $("ay-bilgi").innerHTML=`<b>${ayAd(aktif)}:</b> ${esc(h.tas)}. Hedef ${say(h[k])}${v!=null?", gerçekleşen "+say(v):""}.`
+}
+const satir=(o,sil)=>`<li class="is${o.bitti?" ok":""}"><button class="tik" data-id="${esc(o.id)}" aria-pressed="${!!o.bitti}" aria-label="Bitti: ${esc(o.ad)}"><span>${o.bitti?"✓":""}</span></button><div class="m"><span>${esc(o.ad)}</span>${o.tarih&&!o.bitti?`<small class="t">${o.tarih<bugun?"Günü geçti: ":""}${esc(gunAd(o.tarih))}</small>`:""}${o.aciklama?`<small>${esc(o.aciklama)}</small>`:""}</div>${sil&&o.ekleyen==="ceren"?`<button class="sil" data-sil="${esc(o.id)}" aria-label="Sil: ${esc(o.ad)}">Sil</button>`:""}</li>`
+function isCiz(){
+  if(!isler)return
+  const L=[...isler].sort((a,b)=>(a.sira??999)-(b.sira??999)),acik=L.filter(o=>!o.bitti)
+  const ilk=[...acik.filter(o=>o.tarih).sort((a,b)=>a.tarih<b.tarih?-1:1),...acik.filter(o=>!o.tarih).sort((a,b)=>a.asama-b.asama)].slice(0,5)
+  $("sira").innerHTML=ilk.map(o=>satir(o)).join("")||"<li>Açık iş kalmadı.</li>"
+  $("asamalar").innerHTML=ASAMA.map(([ad,z,kapi],i)=>{const b=L.filter(o=>o.asama===i+1),n=b.filter(o=>o.bitti).length
+    return `<div class="asama"><header><h3>${i+1}. ${ad}</h3><span class="alt">${z} · ${n}/${b.length} bitti</span></header><div class="cubuk"><i style="width:${b.length?100*n/b.length:0}%"></i></div><ul style="margin-top:12px">${b.map(o=>satir(o,1)).join("")}</ul><p class="kapi">${kapi}</p></div>`}).join("")
+}
+// ---- Paylaşım takvimi (29 Aralık'ta "Solfado paylaşım takvimi"nden taşındı; içerik ve kimlikler aynı) ----
 const GRUP = ["Başla","Pratik","Öğren","İlerleme","Öğretmen","Oyunlar","SSS","Kolay hatırla"]
 const OGRETICI = [
   [0,"Solfado nedir? Kimin için?","Piyano öğrencileri için günlük pratik aracı; öğretmenle birlikte kullanılır."],
@@ -205,7 +238,6 @@ const REELS = {
   "2027-02-01":["ekran-5","Birlikte deneyelim","#5 Öğretmen kodu","İki parça ekran kaydı: öğretmen konuları, anahtarı ve seviyeyi seçip kodu hazırlar; öğrenci 6 karakterlik kodu girer ve öğretmeninin seçtiği konularla pratik yapar.","\"Öğretmenin konuyu seçer, sen pratik yaparsın.\"","\"Öğretmen kodu Solfado'da. Öğretmenine gönder.\""]
 }
 const GUNAD = ["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"]
-const AY = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"]
 const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")
 // Günde tek Story: uygulamayı anlatan Story'lerle (öne çıkanlar) mini ders, anket, soru, Ritmi Tut ve soru kutusu sırayla
 const MI = i => { const [a,alt,kc,s] = MINI[i]; return {etk:"Kolay hatırla", grup:7, ad:a+": "+alt, det:"Testsiz: 1. karede bilgi kartı, bütün cevaplarıyla; 2. karede dersin uygulamadaki gerçek ekranı ve App Store bağlantısı.", kanca:kc, yon:"\"Bu kart Solfado'da Öğren bölümünde.\""} }
@@ -242,75 +274,61 @@ for (let i = 0; i < 63; i++) {
   else if (STORY_GUN.includes(w) && KUYRUK.length) o.push(KUYRUK.shift())
   GUNLER.push({k, d, w, o})
 }
-const SON = GUNLER[GUNLER.length-1].d
-const tarihAd = d => d.getDate()+" "+AY[d.getMonth()]
-const TUM = GUNLER.flatMap(g => g.o)
-let durum = {}, filtre = "tum", db = null
-const ETIKET = {story:"Story", post:"Post", reels:"Reels"}
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]))
-const bugun = iso(new Date())
-const $ = id => document.getElementById(id)
 
-$("seriler").innerHTML = SERILER.map(([a,z,t]) => `<div><b>${esc(a)}</b><p class="zaman">${esc(z)}</p><p>${esc(t)}</p></div>`).join("")
-function filtreCiz() {
-  const F = [["tum","Tümü"],["kalan","Kalanlar"],["story","Story"],["post","Post"],["reels","Reels"]]
-  $("filtre").innerHTML = F.map(([k,a]) => `<button data-f="${k}" aria-pressed="${filtre===k}">${a}</button>`).join("")
+const TUM=GUNLER.flatMap(g=>g.o.map(o=>({...o,k:g.k})))
+const ETIKET={story:"Story",post:"Post",reels:"Reels"},FILTRE=[["tum","Tümü"],["kalan","Kalanlar"],["story","Story"],["post","Post"],["reels","Reels"]]
+let durum=null,filtre="tum",acikHafta=new Set(),acikOge=new Set()
+const oldu=o=>!!durum?.[o.id]?.paylasildi
+const pSatir=(x,tam)=>`<li class="is oge${oldu(x)?" ok":""}"><button class="tik" data-p="${esc(x.id)}" aria-pressed="${oldu(x)}" aria-label="Paylaşıldı: ${esc(x.ad)}"><span>${oldu(x)?"✓":""}</span></button><div class="m"><span>${esc(x.ad)}</span><small>${tam?"":gunAd(x.k)+" · "}<b class="tur">${ETIKET[x.tur]}</b>${x.seri||x.etk?" · "+esc(x.seri||x.etk):""}${x.grup!=null?" · Öne çıkan: "+esc(GRUP[x.grup]):""}${durum?.[x.id]?.hazir&&!oldu(x)?' · <b class="t">Hazır</b>':""}</small>${tam?`<details data-o="${esc(x.id)}"${acikOge.has(x.id)?" open":""}><summary>Ayrıntı</summary>${x.kanca?`<p><b>Kanca:</b> ${esc(x.kanca)}</p>`:""}<p>${esc(x.det)}</p>${x.yon?`<p><b>İndir'e yönlendirme:</b> ${esc(x.yon)}</p>`:""}</details>`:""}</div></li>`
+function takvimCiz(){
+  if(durum)$("p-baslik").textContent=`Paylaşım takvimi: ${TUM.filter(oldu).length}/${TUM.length} paylaşıldı`
+  $("p-sira").innerHTML=durum?TUM.filter(o=>!oldu(o)&&o.k>=bugun).slice(0,3).map(o=>pSatir(o)).join("")||"<li>Takvim bitti.</li>":"<li>Yükleniyor…</li>"
+  $("halkalar").innerHTML=GRUP.map((g,i)=>{const s=TUM.filter(o=>o.grup===i),p=s.filter(oldu).length;return `<div class="halka"><div class="h" style="--p:${s.length?p/s.length:0}"><div class="i">${p}/${s.length}</div></div>${g}</div>`}).join("")
+  $("filtre").innerHTML=FILTRE.map(([k,a])=>`<button class="dug" data-f="${k}" aria-pressed="${filtre===k}">${a}</button>`).join("")
+  let s="";for(let n=0;n*7<GUNLER.length;n++){const g=GUNLER.slice(n*7,n*7+7),t=g.flatMap(x=>x.o),ic=g.map(x=>{const o=x.o.filter(y=>filtre==="tum"||(filtre==="kalan"?!oldu(y):y.tur===filtre));return o.length?`<div class="gun${x.k===bugun?" bugun":""}"><b>${x.d.getDate()}<small>${x.k===bugun?"Bugün":GUNAD[x.w]}</small></b><ul>${o.map(y=>pSatir(y,1)).join("")}</ul></div>`:""}).join("")
+    s+=`<details class="hafta" data-h="${n}"${acikHafta.has(n)?" open":""}><summary>${gunAd(g[0].k)} – ${gunAd(g[6].k)} <small>${t.filter(oldu).length}/${t.length}</small></summary>${ic||'<p class="alt" style="padding-bottom:14px">Bu filtrede bir şey yok.</p>'}</details>`}
+  $("haftalar").innerHTML=s
 }
-function ciz() {
-  const ok = o => !!durum[o.id]?.paylasildi
-  $("sayi").textContent = TUM.filter(ok).length + "/" + TUM.length
-  $("halkalar").innerHTML = GRUP.map((g, i) => {
-    const s = TUM.filter(o => o.grup === i), p = s.filter(ok).length
-    return `<div class="halka"><div class="h" style="--p:${s.length ? p/s.length : 0}"><div class="i">${p}/${s.length}</div></div>${g}<small>öne çıkan</small></div>`
-  }).join("")
-  $("serit").style.setProperty("--n", GUNLER.length)
-  $("serit").innerHTML = GUNLER.map(g => {
-    const p = g.o.filter(ok).length, c = !g.o.length ? "" : p === g.o.length ? "t" : p ? "y" : ""
-    return `<i class="${c}${g.k===bugun?" b":""}" title="${tarihAd(g.d)}: ${p}/${g.o.length}"></i>`
-  }).join("")
-  let html = ""
-  for (let h = 0; h*7 < GUNLER.length; h++) {
-    const hg = GUNLER.slice(h*7, h*7+7)
-    const gs = hg.map(g => {
-      const o = g.o.filter(x => filtre==="tum" || (filtre==="kalan" ? !ok(x) : x.tur===filtre))
-      if (!o.length) return ""
-      return `<div class="gun${g.k===bugun?" bugun":""}"><div class="tarih"><b>${g.d.getDate()}</b>${GUNAD[g.w]}${g.k===bugun?'<span class="bugun-et">Bugün</span>':""}</div><div class="ogeler">${o.map(x => `
-        <div class="oge${ok(x)?" ok":""}"><button class="tik" data-id="${x.id}" aria-pressed="${ok(x)}" aria-label="Paylaşıldı: ${esc(x.ad)}"><span>${ok(x)?"✓":""}</span></button>
-        <div><div class="ust-s"><span class="tur ${x.tur}">${ETIKET[x.tur]}</span>${x.grup!=null?`<span class="etk">Öne çıkan: ${GRUP[x.grup]}</span>`:""}${x.seri?`<span class="etk seri">${esc(x.seri)}</span>`:""}${x.etk?`<span class="etk">${x.etk}</span>`:""}${durum[x.id]?.hazir?'<span class="hazir">● Hazır</span>':""}</div>
-        <div class="ad">${esc(x.ad)}</div>${x.kanca?`<div class="kc"><b>Kanca</b> ${esc(x.kanca)}</div>`:""}<div class="det">${esc(x.det)}</div>${x.yon?`<div class="yon"><b>İndir'e yönlendirme</b> ${esc(x.yon)}</div>`:""}</div></div>`).join("")}</div></div>`
-    }).join("")
-    html += `<h2>${h+1}. hafta <small>${tarihAd(hg[0].d)} – ${tarihAd(hg[hg.length-1].d)}</small></h2>` + (gs || `<p class="durum">Bu filtrede bu hafta bir şey kalmadı.</p>`)
+{const n=GUNLER.findIndex(g=>g.k===bugun);acikHafta.add(n<0?0:Math.floor(n/7))}
+$("seriler").innerHTML=SERILER.map(([a,z,t])=>`<div><b>${esc(a)}</b><p>${esc(z)}</p><p>${esc(t)}</p></div>`).join("")
+$("haftalar").addEventListener("toggle",e=>{const d=e.target,S=d.dataset.h!=null?acikHafta:acikOge,v=d.dataset.h!=null?+d.dataset.h:d.dataset.o;d.open?S.add(v):S.delete(v)},true)
+takvimCiz()
+const hata=()=>$("durum").textContent="Kaydedilemedi; sayfayı yenileyip yeniden dene."
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("[data-id]"),s=e.target.closest("[data-sil]"),a=e.target.closest("[data-ay]"),k=e.target.closest("[data-k]")
+  if(a){seciliAy=a.dataset.ay;grafik()}
+  if(k){secili=k.dataset.k;document.querySelectorAll("[data-k]").forEach(b=>b.setAttribute("aria-pressed",b===k));grafik()}
+  const f=e.target.closest("[data-f]"),p=e.target.closest("[data-p]")
+  if(f){filtre=f.dataset.f;takvimCiz()}
+  if(p){
+    if(!db||!durum){$("p-durum").textContent="Kayıtlar henüz açılmadı; biraz sonra yeniden dene.";return}
+    try{await db.doc("durum/"+p.dataset.p).set({...durum[p.dataset.p],paylasildi:!durum[p.dataset.p]?.paylasildi,t:Date.now()});$("p-durum").textContent=""}catch(_){$("p-durum").textContent="Tik kaydedilemedi; sayfayı yenileyip yeniden dene."}
+    return
   }
-  $("haftalar").innerHTML = html
-}
-function yerelYukle() { try { durum = JSON.parse(localStorage.getItem("solfado_takvim") || "{}") } catch (e) { durum = {} } }
-function yerelYaz() { try { localStorage.setItem("solfado_takvim", JSON.stringify(durum)) } catch (e) {} }
-
-$("filtre").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; filtre = b.dataset.f; filtreCiz(); ciz() })
-$("haftalar").addEventListener("click", async e => {
-  const b = e.target.closest(".tik"); if (!b) return
-  const id = b.dataset.id, onceki = durum[id] || {}
-  const yeni = {...onceki, paylasildi: !onceki.paylasildi, t: Date.now()}
-  durum = {...durum, [id]: yeni}; ciz()
-  if (db) {
-    try { await db.collection("durum").doc(id).set(yeni); $("durum").textContent = "Kaydedildi." }
-    catch (err) { durum = {...durum, [id]: onceki}; ciz(); $("durum").textContent = "Kaydedilemedi; bu sayfada değişiklik yapma iznin olmayabilir." }
-  } else yerelYaz()
+  if(!db)return
+  try{
+    if(t){const o=isler.find(x=>x.id===t.dataset.id);if(o)await db.doc("is/"+o.id).update({bitti:!o.bitti,bittiTarih:o.bitti?null:bugun})}
+    if(s)await db.doc("is/"+s.dataset.sil).delete()
+  }catch(_){hata()}
 })
-
-filtreCiz(); yerelYukle(); ciz()
-const sure = setTimeout(() => { if (!db) $("durum").textContent = "Paylaşılan kayda ulaşılamadı; tikler yalnız bu cihazda tutuluyor." }, 10000)
-;(async () => {
-  const d = await window.claude?.use?.("db").catch(() => null)
-  if (!d) { clearTimeout(sure); $("durum").textContent = "Tikler yalnız bu cihazda tutuluyor."; return }
-  db = d
-  db.collection("durum").onSnapshot(s => {
-    clearTimeout(sure)
-    const yeni = {}
-    s.docs.forEach(x => { yeni[x.id] = x.data() || {} })
-    durum = yeni; ciz()
-    $("durum").textContent = "Tik attığın her şey kaydediliyor."
-  }, () => { clearTimeout(sure); $("durum").textContent = "Kayıtlar okunamadı; sayfayı yeniden aç." })
+$("ekle").addEventListener("submit",async e=>{
+  e.preventDefault();const ad=$("yeni-ad").value.trim();if(!ad)return
+  if(!db){hata();return}
+  try{await db.doc("is/c"+Date.now()).set({ad,asama:+$("yeni-asama").value,tarih:$("yeni-tarih").value||null,bitti:false,sira:Math.floor(Date.now()/1000),ekleyen:"ceren"});$("yeni-ad").value="";$("yeni-tarih").value="";$("durum").textContent="Eklendi."}catch(_){hata()}
+})
+const hot=window.claude?.hot,ALAN=["yeni-ad","yeni-asama","yeni-tarih"]
+hot?.snapshot?.(()=>ALAN.map(i=>$(i).value))
+hot?.ready?.(v=>{if(Array.isArray(v))ALAN.forEach((i,n)=>{if(v[n])$(i).value=v[n]})})
+const ro=new ResizeObserver(grafik);ro.observe(svg)
+const gec=()=>{if(!isler){$("sira").innerHTML="<li>Kayıtlar açılamadı; sayfayı yenile.</li>";$("durum").textContent="Kayıtlar açılamadı; sayfayı yenile."}}
+;(async()=>{
+  const sure=setTimeout(gec,10000)
+  db=await window.claude?.use?.("db").catch(()=>null)
+  if(!db){clearTimeout(sure);gec();return}
+  db.collection("olcum").onSnapshot(s=>{olcum={};s.docs.forEach(d=>olcum[d.id]=d.data());olcuCiz();grafik()},gec)
+  db.collection("is").onSnapshot(s=>{clearTimeout(sure);isler=s.docs.map(d=>({...d.data(),id:d.id}));if(/açılamadı/.test($("durum").textContent))$("durum").textContent="";isCiz()},gec)
+  db.collection("durum").onSnapshot(s=>{durum={};s.docs.forEach(d=>durum[d.id]=d.data());takvimCiz()},()=>{$("p-durum").textContent="Tikler açılamadı; sayfayı yenile."})
+  db.collection("not").onSnapshot(s=>{$("notlar").innerHTML=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.id<b.id?1:-1).map(n=>`<h3 style="margin-top:14px">${esc(ayAd(n.id))}</h3>${(n.satirlar||[]).map(p=>`<p>${esc(p)}</p>`).join("")}`).join("")},()=>{})
 })()
 }
-</script>
+</script></body></html>

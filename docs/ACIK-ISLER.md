@@ -54,7 +54,13 @@ taşı. Son güncelleme: 29 Aralık 2026.
   - `not/{ay}`: `satirlar`, o ayın notu (kısa cümleler listesi).
   - `is/{id}`: strateji işleri; tikleri Ceren atar, sormadan değiştirme.
   - Aylık hedefler sayfanın içinde (`HEDEF` listesi); Ceren onaylı (13 Aralık), sormadan değişmez.
-  - Paylaşım takvimi sayfaya canlı gömülü; tikler takvimin kendi yapıtında (`79949c30-c7f5-42fc-a29a-5e9eb6a0ee69`).
+  - `durum/{paylaşım}`: paylaşım takviminin tikleri (`paylasildi`, Ceren atar) ve `hazir` (içerik üretilip gönderilince
+    Claude yazar; belgenin öteki alanlarını koru).
+- **Paylaşım takvimi de bu ekranda** (Ceren, 29 Aralık: "Ana dosyam burası olsun"). Eski "Solfado paylaşım takvimi"
+  yapıtı (`79949c30-c7f5-42fc-a29a-5e9eb6a0ee69`) kullanılmaz: ona "hazır" yazılmaz, yeni içerik eklenmez. İçerik
+  listeleri sayfanın kodunda (`OGRETICI`, `MINI`, `POST`, `REELS`…).
+- **Sayfanın kaynağı** `reels/takvim/gelisim-ekrani.html`; değişince önce yayındakiyle karşılaştır, sonra yapıta da
+  yükle. Paylaşım kimliklerini değiştirme, tikler onlara bağlı.
 - **Adımlar:**
   1. `python3 scripts/aylik-durum.py > aylik-durum.json` (D1'den ay ay kurulum, haftalık aktif, 7/30. gün geri gelme,
      öğretmen kodu). Betik `onceki.json` isterse `cikti/son`dan alınır; yeni çıktı sonra
