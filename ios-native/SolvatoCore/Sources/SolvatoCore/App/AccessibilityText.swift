@@ -53,7 +53,7 @@ public enum AccessibilityText {
         parts.compactMap { $0?.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }.joined(separator: ", ")
     }
 
-    /// "Şehirlerle ritim" satırı: "Ankara, An ka ra, sekizlik ve iki onaltılık"
+    /// "Kelimelerle ritim" satırı: "Ankara, An ka ra, sekizlik ve iki onaltılık"
     public static func cityRhythm(_ p: CityPattern) -> String {
         "\(p.city), \(p.syllables.joined(separator: " ")), \(p.reading)"
     }

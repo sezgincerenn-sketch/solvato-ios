@@ -824,6 +824,160 @@ const SERI = {
       </>
     ),
   ],
+  /** 29 Aralık, Kolay hatırla (Öğren › Kolay hatırla: Sol anahtarı, aralıklar), testsiz. Cümle uygulamadan birebir
+   *  ("Fare Lahanayı Dolapta Mideledi"); 11 Aralık'taki çizgi cümlesiyle birlikte dokuz notanın sırası */
+  aralik: [
+    () => {
+      const sp = 40, y0 = 40, w = 880
+      const ara = (w - 230 - 60) / 3
+      const dizi = ["Mi", "Fa", "Sol", "La", "Si", "Do", "Re", "Mi", "Fa"]
+      const dx = (w - 200 - 50) / 8
+      return (
+        <>
+          <Ust etiket="KOLAY HATIRLA" />
+          <Baslik top={360} size={92}>
+            Aralıktaki notalar da
+            <br />
+            <span style={{ color: M.mor400 }}>tek cümleyle</span> ezberlenir.
+          </Baslik>
+          <Kart top={600} h={530}>
+            <KartAd>Sol anahtarı · aralıklar</KartAd>
+            <div style={{ position: "absolute", left: 52, right: 40, top: 116, ...yaz(56, M.text, { letterSpacing: "-0.01em" }) }}>
+              {[["Fa", "re"], ["La", "hanayı"], ["Do", "lapta"], ["Mi", "deledi"]].map(([a, b], i) => (
+                <span key={i}>
+                  <span style={{ color: M.mor600 }}>{a}</span>
+                  <span style={{ fontWeight: 600, color: M.ikincil }}>{b}</span>{" "}
+                </span>
+              ))}
+            </div>
+            <svg width={w} height={330} style={{ position: "absolute", left: 50, top: 200, overflow: "visible" }}>
+              {[...Array(5)].map((_, i) => <rect key={i} x="0" y={y0 + i * sp - 2.5} width={w} height="5" rx="2.5" fill={M.text} opacity=".8" />)}
+              <Glif ad="gClef" x={24} y={y0 + 3 * sp} sp={sp} fill={M.text} />
+              {["Fa", "La", "Do", "Mi"].map((n, i) => {
+                const nx = 230 + i * ara, ny = y0 + (3.5 - i) * sp
+                return (
+                  <g key={i}>
+                    <Glif ad="noteheadWhole" x={nx} y={ny} sp={sp} fill={M.mor600} />
+                    <text x={nx + sp * 0.84} y={y0 + 4 * sp + 80} textAnchor="middle" fill={M.mor600} style={{ ...yaz(46, M.mor600), letterSpacing: 0 }}>{n}</text>
+                  </g>
+                )
+              })}
+            </svg>
+          </Kart>
+          <Satir top={1180} size={42}>
+            Misafir cümlesi çizgileri, Fare cümlesi aralıkları verir. Sırayla dizince alttan yukarı dokuz nota çıkar: <span style={{ color: M.mor600 }}>mor</span> olanlar çizgide, <span style={{ color: M.amberYazi }}>turuncular</span> aralıkta.
+          </Satir>
+          <svg width={w} height={300} style={{ position: "absolute", left: 100, top: 1410, overflow: "visible" }}>
+            {[...Array(5)].map((_, i) => <rect key={i} x="0" y={y0 + i * sp - 2.5} width={w} height="5" rx="2.5" fill={M.text} opacity=".8" />)}
+            <Glif ad="gClef" x={14} y={y0 + 3 * sp} sp={sp} fill={M.text} />
+            {dizi.map((n, i) => {
+              const nx = 170 + i * dx, ny = y0 + (4 - i / 2) * sp, c = i % 2 ? M.amberYazi : M.mor600
+              return (
+                <g key={i}>
+                  <Glif ad="noteheadWhole" x={nx} y={ny} sp={sp} fill={c} />
+                  <text x={nx + sp * 0.84} y={y0 + 4 * sp + 76} textAnchor="middle" fill={c} style={{ ...yaz(34, c), letterSpacing: 0 }}>{n}</text>
+                </g>
+              )
+            })}
+          </svg>
+        </>
+      )
+    },
+    ({ yer }) => (
+      <>
+        <Ust etiket="KOLAY HATIRLA" />
+        <Baslik top={380} size={104}>
+          İki cümle,
+          <br />
+          <span style={{ color: M.mor400 }}>dokuz nota.</span>
+        </Baslik>
+        <Satir top={640} size={44}>
+          İki cümle de Öğren bölümündeki Kolay hatırla kartında. Dinle düğmesine dokunursan notaları sırayla duyarsın, klavyedeki yerleri de renkli görünür.
+        </Satir>
+        <Telefon ekran="kolay-hatirla" w={430} x={50} y={940} don={-3} />
+        <Magaza x={555} y={1140} takip={false} />
+        {yer && <div style={{ position: "absolute", left: 555, right: 60, top: 1340, height: 220, borderRadius: 32, border: `5px dashed ${M.mor400}`, display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center", padding: 20, ...mono(26) }}>BAĞLANTI ÇIKARTMASI</div>}
+      </>
+    ),
+  ],
+  /** 30 Aralık, öğretici (öne çıkan: Öğretmen): Öğretmen kodu nedir, nasıl girilir? Metinler uygulamadan (Profil kartı,
+   *  "Öğretmeninden kod mu geldi?", "Kodu yapıştır", "Öğretmeninin seçtiği konular", "Kodu kaldır"). Kod uzunluğu
+   *  yazılmaz: App Store'daki 2045'te 6, sonraki derlemelerde 7 karakter */
+  kod: [
+    () => (
+      <>
+        <Ust etiket="ÖĞRETMEN · 1" />
+        <Baslik top={380} size={104}>
+          Öğretmenin sana
+          <br />
+          <span style={{ color: M.mor400 }}>bir kod gönderir.</span>
+        </Baslik>
+        <Satir top={640} size={44}>
+          Kodda hangi konuları, hangi anahtarı ve hangi seviyede çalışacağın yazar. Kodu girince uygulaman o ayarlarla kurulur.
+        </Satir>
+        <Satir top={920} size={40}>
+          Profil sekmesinde bu karta dokun:
+        </Satir>
+        <Kesit ekran="ogretmen-profil" top={1010} />
+      </>
+    ),
+    () => (
+      <>
+        <Ust etiket="ÖĞRETMEN · 1" />
+        <Baslik top={380} size={104}>
+          Kodu yapıştır,
+          <br />
+          <span style={{ color: M.mor400 }}>Uygula'ya dokun.</span>
+        </Baslik>
+        <Satir top={640} size={44}>
+          Mesajdaki kodu kopyaladıysan Kodu yapıştır düğmesi onu kutuya yazar. Elle de yazabilirsin; tire kendiliğinden gelir.
+        </Satir>
+        <Kesit ekran="ogretmen-gir" top={960} />
+      </>
+    ),
+    () => (
+      <>
+        <Ust etiket="ÖĞRETMEN · 1" />
+        <Baslik top={380} size={104}>
+          Kod altı ayarı
+          <br />
+          <span style={{ color: M.mor400 }}>birlikte kurar.</span>
+        </Baslik>
+        <div style={{ position: "absolute", left: 72, right: 72, top: 640 }}>
+          {[
+            ["Konular", "Hangi konulardan soru geleceği."],
+            ["Anahtar", "Sol, Fa ya da ikisi de."],
+            ["Seviye", "Değişirse seviye ilerlemen baştan başlar."],
+            ["Notalar", "Çalışacağın notalar."],
+            ["Günlük hedef", "Günde kaç soru çözeceğin."],
+            ["Nota adları", "Klavye tuşlarında görünür ya da gizli."],
+          ].map(([b, t], i) => (
+            <div key={i} style={{ display: "flex", gap: 24, alignItems: "baseline", marginBottom: 16 }}>
+              <div style={{ width: 300, flexShrink: 0, ...yaz(44, M.mor600, { letterSpacing: "-0.01em" }) }}>{b}</div>
+              <div style={{ ...govde(40) }}>{t}</div>
+            </div>
+          ))}
+        </div>
+        <Kesit ekran="ogretmen-ozet" top={1150} x={170} w={740} />
+      </>
+    ),
+    ({ yer }) => (
+      <>
+        <Ust etiket="ÖĞRETMEN · 1" />
+        <Baslik top={380} size={104}>
+          Konuların
+          <br />
+          <span style={{ color: M.mor400 }}>ana sayfanda.</span>
+        </Baslik>
+        <Satir top={640} size={44}>
+          Öğretmeninin seçtiği konular ana sayfada ayrı bir başlıkla çıkar; günlük karışık tur da bu konulardan gelir. Kodu istediğin zaman Profil'den kaldırabilirsin.
+        </Satir>
+        <Kesit ekran="ogretmen-uygulandi" top={900} />
+        <Magaza y={1460} takip={false} />
+        <Yer top={1600} h={130} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
+      </>
+    ),
+  ],
   /** 26 Aralık, öğretici (öne çıkan: İlerleme): İlerleme ekranı nasıl okunur? Başlıklar ProgressContent'ten (Bu hafta /
    *  Bu ay / Tümü, Doğruluk, Süre · Tur · Soru, Serin, Konular ve "Çalış"). Kesitler uygulamanın ekran görüntüsünden;
    *  Ceren'in isteğiyle (26 Aralık) konular, zorlandığın notalar ve son turlar da burada (ogr-10 bununla birleşti) */

@@ -94,14 +94,16 @@ const KARELER = [
   () => (
     <>
       <Ust sayfa="#2" />
-      <div style={{ position: "absolute", left: 66, right: 66, top: 220, ...yaz(130) }}>
-        Uzun değil,
+      <div style={{ position: "absolute", left: 66, right: 66, top: 200, ...yaz(108) }}>
+        Her gün biraz
         <br />
-        <span style={{ color: M.mor400 }}>her gün.</span>
+        çalışmak seni
+        <br />
+        <span style={{ color: M.mor400 }}>hızlı ilerletir.</span>
       </div>
-      <div style={{ position: "absolute", left: 72, right: 90, top: 560, ...govde(48) }}>Günde birkaç dakika neden yeter?</div>
-      <Hafta top={760} etiket="HAFTADA BİR, UZUN" boy={[0, 0, 0, 0, 0, 0, 1]} renk="#C4B5FD" h={130} />
-      <Hafta top={1060} etiket="HER GÜN, BİRAZ" boy={[0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3]} renk={M.amber} h={130} />
+      <div style={{ position: "absolute", left: 72, right: 90, top: 590, ...govde(44) }}>Beş nedenini kaydırarak gör.</div>
+      <Hafta top={770} etiket="HAFTADA BİR, UZUN" boy={[0, 0, 0, 0, 0, 0, 1]} renk="#C4B5FD" h={110} />
+      <Hafta top={1070} etiket="HER GÜN, BİRAZ" boy={[0.3, 0.3, 0.3, 0.3, 0.3, 0.3, 0.3]} renk={M.amber} h={110} />
       <div style={{ position: "absolute", right: 72, top: 1286, ...mono(28) }}>KAYDIR →</div>
     </>
   ),

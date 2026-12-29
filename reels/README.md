@@ -41,7 +41,17 @@ Yüzeysel içerik yok. Her Reels, gönderi ve Story şunları taşır:
   çalışmaya otururken aç.", "Piyano çalışan bir arkadaşına gönder.").
 - **Sıkmadan:** kısa cümleler, karede tek fikir, gerçek uygulama ekranı gerektiği yerde.
 
-## Video dilleri
+## Oyun Reels'leri (Ceren, 28 Aralık)
+
+Grid'de en çok izlenen içerikler "Kaç tane bildin?" Reels'leri (1.200–1.450); kaydırmalı gönderiler 55–300'de kaldı.
+Bu yüzden haftada 2 oyun Reels'i (Çar, Cum) ve 1 kaydırmalı gönderi. Oyun Reels'lerinde **başlık ve kalıp her hafta
+değişir**, aynısı üst üste gelmez: Kaç tane bildin?, 3 saniyen var (hızlanan sorular), Mutlu mu hüzünlü mü? (majör ve
+minör, sesli), Hangisi yanlış?, Seviyeni bul, Ritim merdiveni. Ders anlatan Reels de "önce tahmin et, sonra öğren"
+kalıbıyla yapılır.
+
+**Reels süresi ve açılış** (Ceren, 28 Aralık): "Kaç tane bildin? #2 Kulak" 1.216 kişiye ulaştı ama ortalama izlenme
+8 sn (36 sn'lik videonun ilk sorusu bittiğinde). Bu yüzden ayrı açılış kartı yok: **soru ilk karede**, kanca cümlesi
+sorunun üstünde. Hedef 15–25 sn; quizlerde **5 soru**, bekleme 2 sn; en zor soru sonda ("Son soru en zoru.").
 
 İkisi de Ceren'in onayladığı diller; yeni içerik bunlardan biriyle yapılır (istenirse karıştırılır).
 
@@ -83,7 +93,7 @@ Yüzeysel içerik yok. Her Reels, gönderi ve Story şunları taşır:
 - **Ekran kayıtlarında ad "Deniz" (21 Aralık, Ceren):** uygulama görüntülerindeki örnek kullanıcı gibi. Ceren'in kaydında Ana sayfadaki "Merhaba, Ceren" satırı `ekran-ad.py` ile "Merhaba, Deniz" yapılır.
 - **Etiketler (11 Aralık):** en fazla 5, #solfado yok. Hep aynı 5'i kullanma; içeriğin serisine göre aşağıdaki
   gruptan seç (1 geniş, 3 konuya özel, 1 kitleye yönelik). Açıklama cümlesinde de konu kelimeleri geçsin ("nota
-  okuma", "solfej"…); Instagram aramada açıklamaya da bakıyor.
+  okuma", "solfej"…); Instagram aramada açıklamaya da bakıyor. "Çocuk" geçen etiket kullanılmaz (Ceren, 27 Aralık).
 
 | Seri                                | Etiketler                                                                  |
 | ----------------------------------- | -------------------------------------------------------------------------- |
@@ -92,7 +102,7 @@ Yüzeysel içerik yok. Her Reels, gönderi ve Story şunları taşır:
 | Ritimle oku                         | #ritim #ritimeğitimi #notaokuma #müzikeğitimi #müzikoğretmeni              |
 | Birlikte deneyelim (uygulama kaydı) | #müzikuygulaması #notaokuma #müzikeğitimi #solfej #piyanoçalışmak          |
 | Bunu biliyor muydun?                | #müzikbilgisi #müziktarihi #müzikteorisi #piyano #müzik                    |
-| Neden piyano?                       | #piyano #piyanodersi #müzikeğitimi #çocuklarvemüzik #müzik                 |
+| Neden piyano?                       | #piyano #piyanodersi #müzikeğitimi #piyanoçalışmak #müzik                  |
 | Öğretmen içerikleri                 | #müzikoğretmeni #piyanoöğretmeni #müzikeğitimi #solfej #konservatuvar      |
 | Konservatuvar hazırlık              | #konservatuvar #konservatuvarahazırlık #solfej #müzikteorisi #kulakeğitimi |
 | Kaydet                              | #ritim #notaokuma #solfej #müzikeğitimi #müzikoğretmeni                    |
@@ -160,6 +170,9 @@ profil bağlantısı App Store'a gidiyor. 2–3 gün sonra 8 karelik kaydırmal�
 
 ## Ritimle oku (Ceren'in eşleşmesi, 9 Aralık)
 
+Uygulamadaki "Kelimelerle ritim" dersiyle aynı (`SolvatoCore` `CityRhythm.swift`; eski adı "Şehirlerle ritim"). 27
+Aralık'ta Bursa, Sinop ve Terazi eklendi; Terazi şehir değil, öğretmenlerin bilinen dizisinden (senkop).
+
 | Kelime   | Nota değerleri                   | Okunuş                                  |
 | -------- | -------------------------------- | --------------------------------------- |
 | Van      | 1 dörtlük                        | Tek vuruş (Van)                         |
@@ -167,6 +180,8 @@ profil bağlantısı App Store'a gidiyor. 2–3 gün sonra 8 karelik kaydırmal�
 | Ankara   | 1 sekizlik + 2 onaltılık         | İlk hece uzun (An-ka-ra)                |
 | Karaman  | 2 onaltılık + 1 sekizlik         | Son hece uzun (Ka-ra-man)               |
 | Gelibolu | 4 onaltılık                      | Dört eşit, hızlı (Ge-li-bo-lu)          |
+| Bursa    | noktalı sekizlik + onaltılık     | İlk hece çok uzun (Bur-sa)              |
+| Sinop    | onaltılık + noktalı sekizlik     | Son hece uzun (Si-nop)                  |
 | Terazi   | onaltılık + sekizlik + onaltılık | Ortadaki hece uzun, senkoplu (Te-ra-zi) |
 
 ## Araçlar

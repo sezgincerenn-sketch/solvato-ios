@@ -415,7 +415,7 @@ final class ScreenshotTests: XCTestCase {
         try lessonShots(Self.lessons.filter { ($0.0.hasPrefix("terms-") || $0.0.hasPrefix("rhythm-")) && !Self.januaryLessons.contains($0.0) })
     }
 
-    /// Şehirlerle ritim ve Beşliler çemberi (ogren-ritim-besliler.md); Beşliler çemberinde Mi♭ dilimi de seçilir
+    /// Kelimelerle ritim ve Beşliler çemberi (ogren-ritim-besliler.md); Beşliler çemberinde Mi♭ dilimi de seçilir
     @MainActor
     func testDerslerOcak() throws {
         try lessonShots(Self.lessons.filter { Self.januaryLessons.contains($0.0) })
@@ -448,7 +448,7 @@ final class ScreenshotTests: XCTestCase {
         ("chords-2", "Akor kartları: Orta"), ("chords-3", "Akor kartları: İleri"), ("chords-4", "Akor kartları: Uzman"),
         ("chords-fifths", "Beşliler çemberi"),
         ("rhythm-values", "Nota değerleri"), ("rhythm-rests", "Sus işaretleri"), ("rhythm-dotted", "Noktalı notalar"),
-        ("rhythm-cities", "Şehirlerle ritim"),
+        ("rhythm-cities", "Kelimelerle ritim"),
         ("terms-Dinamikler", "Dinamikler"), ("terms-Tempo", "Tempo"), ("terms-Değişim işaretleri", "Değişim işaretleri"),
         ("terms-Artikülasyon", "Artikülasyon"), ("terms-İfade", "İfade"), ("terms-Yapısal İşaretler", "Yapısal İşaretler"),
     ]

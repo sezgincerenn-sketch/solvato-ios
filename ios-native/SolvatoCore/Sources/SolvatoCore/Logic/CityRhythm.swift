@@ -1,4 +1,4 @@
-// Öğren › Ritim › "Şehirlerle ritim" dersinin verisi: yedi şehir, heceleri ve tek vuruşluk ritim kalıpları
+// Öğren › Ritim › "Kelimelerle ritim" dersinin verisi: yedi şehir ve Terazi (Ceren, 27 Aralık), heceleri ve tek vuruşluk ritim kalıpları
 // (docs/ozellikler/ogren-ritim-besliler.md). Kalıplar Notation/RhythmTap dilinde; ders ekranı
 // Solvato/Screens/Lessons/CityRhythmLesson.swift, akış App/CityRhythmSession.swift.
 import Foundation
@@ -7,7 +7,7 @@ public struct CityPattern: Equatable, Sendable {
     public let city: String
     /// Hecelere ayrılmış ad; vuruşa düşen (ilk) hece kalın yazılır
     public let syllables: [String]
-    /// Tek vuruşluk ritim (Notation dili): q, ee, ess, sse, ssss, e.s, se.
+    /// Tek vuruşluk ritim (Notation dili): q, ee, ess, sse, ssss, e.s, se., ses
     public let beat: String
     /// Ritmin okunuşu (VoiceOver): "sekizlik ve iki onaltılık"
     public let reading: String
@@ -27,7 +27,7 @@ public enum CityRhythm {
     public static let bpm = 60
     public static let repeats = 4
 
-    public static let intro = "Her şehrin adı bir vuruşa sığar. Heceleri söyleyerek çal."
+    public static let intro = "Her kelime bir vuruşa sığar. Heceleri söyleyerek çal."
 
     public static let patterns: [CityPattern] = [
         CityPattern(city: "Van", syllables: ["Van"], beat: "q", reading: "dörtlük"),
@@ -37,6 +37,8 @@ public enum CityRhythm {
         CityPattern(city: "Gelibolu", syllables: ["Ge", "li", "bo", "lu"], beat: "ssss", reading: "dört onaltılık"),
         CityPattern(city: "Bursa", syllables: ["Bur", "sa"], beat: "e.s", reading: "noktalı sekizlik ve onaltılık"),
         CityPattern(city: "Sinop", syllables: ["Si", "nop"], beat: "se.", reading: "onaltılık ve noktalı sekizlik"),
+        // Şehir değil; öğretmenlerin bilinen dizisi (Ankara, Karaman, Gelibolu, Terazi). Senkop: ortadaki hece uzun
+        CityPattern(city: "Terazi", syllables: ["Te", "ra", "zi"], beat: "ses", reading: "onaltılık, sekizlik ve onaltılık"),
     ]
 
     /// Kalıbın dört kez arka arkaya yazımı (bir ölçü): "ess ess ess ess"

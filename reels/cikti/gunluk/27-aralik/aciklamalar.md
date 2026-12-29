@@ -1,10 +1,10 @@
 # 27 Aralık (Pazar)
 
-## Post: Neden piyano? #2, Günde birkaç dakika neden yeter? (7 kare, kaydırmalı)
+## Post: Neden piyano? #2, Her gün biraz çalışmak seni hızlı ilerletir. (7 kare, kaydırmalı)
 
 `27-aralik-post-neden-piyano-2-1..7.png`, sırayla yükle. Önerilen saat 19:00–21:00.
 
-> Haftada bir uzun çalışmak neden yetmiyor?
+> Her gün biraz çalışmak seni hızlı ilerletir.
 >
 > Yeni öğrendiğimiz şeylerin çoğunu ilk bir iki günde unuturuz; bunu 1885'te Hermann Ebbinghaus gösterdi. Ertesi gün
 > kısa bir tekrar unutmayı yavaşlatır. Yeni çalışılan parmak hareketleri de uykuda pekişir: her gün biraz çalışan, her
@@ -16,7 +16,7 @@
 > Senin günlük hedefin kaç soru? Yoruma yaz. Solfado'da günlük hedefini 10, 20, 30 ya da 50 soru olarak seçersin;
 > Solfado App Store'da. Çok yakında Google Play'de.
 >
-> #piyano #piyanodersi #müzikeğitimi #çocuklarvemüzik #müzik
+> #piyano #piyanodersi #müzikeğitimi #piyanoçalışmak #müzik
 
 Kaynak notu: unutma eğrisi Hermann Ebbinghaus'un 1885 tarihli bellek çalışmasından; hareket öğrenmenin uykuda
 pekişmesi uyku ve motor öğrenme araştırmalarından (ör. parmak dizisi çalışmaları). Karelerdeki eğriler şemadır, ölçek

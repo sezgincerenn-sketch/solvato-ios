@@ -1,5 +1,5 @@
-// "Şehirlerle ritim" dersinin akışı: satıra dokununca dinleme (kalıp hemen, tıkla birlikte dört kez);
-// "Birlikte vur" ile bir ölçü sayma, sonra dokunma, sonuçta "8/12 vuruş yerinde" (Ritmi Tut kuralı, RhythmTap.grade).
+// "Kelimelerle ritim" dersinin akışı: satıra dokununca dinleme (kalıp hemen, tıklarla dört kez; sayma yok, Ceren 27 Aralık);
+// "Birlikte vur" ile aynı sayma ve dokunma, sonuçta "8/12 vuruş yerinde" (Ritmi Tut kuralı, RhythmTap.grade).
 // Ders ekranıdır: XP, yıldız, günlük hedef ve istatistik vermez (cevap üretmez). Zaman dışarıdan verilir (uygulamada
 // ses saati), böylece akış testlenir. Ekran Solvato/Screens/Lessons/CityRhythmLesson.swift.
 import Foundation
@@ -44,10 +44,11 @@ public struct CityRhythmSession: Sendable {
         activeNote = nil
         count = nil
         t0 = now + 0.15
-        m0 = m == .tap ? t0 + 4 * beat : t0
-        phase = m == .tap ? .countin : .playing
+        // Dinlerken sayma ölçüsü yok: kalıp dokunur dokunmaz başlar. "Birlikte vur"da bir ölçü sayılır
+        m0 = m == .listen ? t0 : t0 + 4 * beat
+        phase = m == .listen ? .playing : .countin
         var clicks: [(at: Double, accent: Bool)] = []
-        for start in m == .tap ? [t0, m0] : [m0] {
+        for start in m == .listen ? [m0] : [t0, m0] {
             for i in 0..<4 { clicks.append((at: start + Double(i) * beat, accent: i == 0)) }
         }
         let beats = m == .listen ? RhythmTap.onsets(score).map { m0 + $0 * beat } : []

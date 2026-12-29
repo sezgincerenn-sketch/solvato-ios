@@ -73,7 +73,7 @@ taşı. Son güncelleme: 26 Aralık 2026.
   parmak izi sunucuda (`ANDROID_CERT_SHA256`; Google'ın Digital Asset Links servisi doğruladı). Kalan: Android 2012 ilk
   yayından sonra yüklenecek (Ceren, 21 Aralık; o zamana dek Android'de bağlantı Google Play'i açar) ve spec'teki kabul
   ölçütlerinin cihazda denenmesi.
-- `docs/ozellikler/ogren-ritim-besliler.md`: Öğren'e Şehirlerle ritim ve Beşliler çemberi. **Uygulandı** (21 Aralık,
+- `docs/ozellikler/ogren-ritim-besliler.md`: Öğren'e Kelimelerle ritim ve Beşliler çemberi. **Uygulandı** (21 Aralık,
   iOS + Android); TestFlight'ta ses ve hece zamanlaması elle denenecek.
 - Yapıldı: puan ver penceresi (`puan-ver.md`, iOS + Android, 21 Aralık).
 - Yapıldı: meydan okuma kodu tur sonrası kutuda kalıyordu, düzeltildi (17 Aralık).
@@ -104,10 +104,10 @@ sayıları bu denemede görülemez; yayın gününden sonra bakılır.
 **Telefonda denenecekler:**
 
 **2056'da geçti (Ceren, 27 Aralık):** Google hesabının taşınması (XP aynı), Ayarlar › Hesap satırı, iki cihazda eşitleme,
-Bize yaz (Mail'deki hata telefondaki gönderen hesabındandı), öğretmen kodu, Beşliler çemberi, Şehirlerle ritim. **2057'de geçti
+Bize yaz (Mail'deki hata telefondaki gönderen hesabındandı), öğretmen kodu, Beşliler çemberi, Kelimelerle ritim. **2057'de geçti
 (Ceren, 27 Aralık: "Her şey doğru"; WhatsApp mesajları, oynanmış kod uyarısı, Hesabı sil penceresi ve karşılama ekranı görüntüyle):**
 kod, sonuç ve günün mesajları WhatsApp'a yazı, kareler ve bağlantıyla gidiyor (Kasım'daki sorun geri gelmedi). **2057'de olmayan:**
-"iCloud kapalı" notunun yeni cümlesi (`a10d4b0`). **2059'da bakılacak:** "Google ile devam et"e basınca çıkan "Google senden izin isteyecek" penceresi (2058'de yok). **Denenemeyen:** açıklayıcı taşıma penceresi ve "Google izni ver" satırı; 1.0'da
+"iCloud kapalı" notunun yeni cümlesi (`a10d4b0`). **2061 ve 2064 `main`den gönderildi** (27 Aralık, Kelimelerle ritim ve Terazi); bu daldaki hiçbir değişiklik onlarda yok (29 Aralık'ta Ceren eski meydan okuma mesajını gördü). `main` 29 Aralık'ta bu dala birleştirildi; ikisini birden taşıyan derleme 2065. **2059 ve 2065'te bakılacak:** "Google ile devam et"e basınca çıkan "Google senden izin isteyecek" penceresi (2058'de yok). **Denenemeyen:** açıklayıcı taşıma penceresi ve "Google izni ver" satırı; 1.0'da
 Google ile girilmiş, güncellenmemiş bir telefon ister.
 
 Aşağıdakilerden iPhone/iPad'le ilgili olanlar yukarıdakilerle denendi; Android'dekiler Android paketini bekler.

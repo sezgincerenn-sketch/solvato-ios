@@ -1,4 +1,4 @@
-// "Şehirlerle ritim" dersi: yedi şehir tablodaki sırayla, kalıpların süreleri, dinleme ve "Birlikte vur" akışı,
+// "Kelimelerle ritim" dersi: yedi şehir tablodaki sırayla, kalıpların süreleri, dinleme ve "Birlikte vur" akışı,
 // Ritmi Tut kuralıyla puanlama ve dersin cevap (XP, istatistik) üretmemesi.
 import XCTest
 
@@ -7,14 +7,16 @@ import XCTest
 final class CityRhythmTests: XCTestCase {
     func testPatternsInOrder() {
         let p = CityRhythm.patterns
-        XCTAssertEqual(p.map(\.city), ["Van", "Tatvan", "Ankara", "Karaman", "Gelibolu", "Bursa", "Sinop"])
+        XCTAssertEqual(p.map(\.city), ["Van", "Tatvan", "Ankara", "Karaman", "Gelibolu", "Bursa", "Sinop", "Terazi"])
         XCTAssertEqual(p[1].city, "Tatvan")
-        XCTAssertEqual(p.map(\.hyphenated), ["Van", "Tat·van", "An·ka·ra", "Ka·ra·man", "Ge·li·bo·lu", "Bur·sa", "Si·nop"])
+        XCTAssertEqual(p.map(\.hyphenated), ["Van", "Tat·van", "An·ka·ra", "Ka·ra·man", "Ge·li·bo·lu", "Bur·sa", "Si·nop", "Te·ra·zi"])
         XCTAssertEqual(p[2].durations, [0.5, 0.25, 0.25])
         XCTAssertEqual(p[3].durations, [0.25, 0.25, 0.5])
         XCTAssertEqual(p[5].durations, [0.75, 0.25])
         XCTAssertEqual(p[6].durations, [0.25, 0.75])
         XCTAssertEqual(p[6].starts, [0, 0.25])
+        XCTAssertEqual(p[7].durations, [0.25, 0.5, 0.25])
+        XCTAssertEqual(p[7].starts, [0, 0.25, 0.75])
         for c in p {
             // Her hece bir nota, toplam bir vuruş
             XCTAssertEqual(c.durations.count, c.syllables.count, c.city)
@@ -22,7 +24,7 @@ final class CityRhythmTests: XCTestCase {
             XCTAssertEqual(RhythmTap.onsets(CityRhythm.score(c)).count, c.syllables.count * 4, c.city)
         }
         XCTAssertEqual(CityRhythm.score(p[2]), "ess ess ess ess")
-        XCTAssertEqual(CityRhythm.intro, "Her şehrin adı bir vuruşa sığar. Heceleri söyleyerek çal.")
+        XCTAssertEqual(CityRhythm.intro, "Her kelime bir vuruşa sığar. Heceleri söyleyerek çal.")
     }
 
     func testAccessibility() {
@@ -46,18 +48,20 @@ final class CityRhythmTests: XCTestCase {
         var s = CityRhythmSession()
         let plan = s.start(.listen, index: 2, now: 10)
         XCTAssertEqual(s.selected, 2)
+        // Sayma yok: kalıp hemen başlar, yalnız kalıp boyunca tık (60 BPM)
         XCTAssertEqual(s.phase, .playing)
-        // Sayım yok: kalıp tıkla birlikte hemen başlar (60 BPM)
         XCTAssertEqual(plan.clicks.count, 4)
         XCTAssertEqual(plan.clicks[0].at, 10.15, accuracy: 1e-9)
         XCTAssertTrue(plan.clicks[0].accent)
+        XCTAssertEqual(plan.clicks[3].at, 13.15, accuracy: 1e-9)
         // Ankara dört kez: 12 nota, ilk vuruşta 0 / 0,5 / 0,75
         XCTAssertEqual(plan.beats.count, 12)
         XCTAssertEqual(plan.beats[0], 10.15, accuracy: 1e-9)
         XCTAssertEqual(plan.beats[1], 10.65, accuracy: 1e-9)
-        XCTAssertEqual(plan.beats[2], 10.9, accuracy: 1e-9)
+        XCTAssertEqual(plan.beats[2], 10.90, accuracy: 1e-9)
         s.tick(now: 10.2)
         XCTAssertEqual(s.phase, .playing)
+        XCTAssertEqual(s.count, 1)
         XCTAssertEqual(s.activeNote, 0)
         s.tick(now: 11.7)  // ikinci vuruşun ortası: "ka"
         XCTAssertEqual(s.count, 2)
