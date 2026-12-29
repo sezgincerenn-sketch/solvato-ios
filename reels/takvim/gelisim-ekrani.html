@@ -7,7 +7,7 @@
 /* Renkler ve yazı "Solfado paylaşım takvimi" ile aynı. Veri: db olcum/{ay}, is/{id}, not/{ay}, durum/{paylaşım} (paylasildi, hazir). */
 :root{color-scheme:light dark;--bg:light-dark(#F8FAFC,#0C0717);--ink:light-dark(#0F172A,#F5F3FF);--ink2:light-dark(#334155,#C4B5FD);--mor:light-dark(#7C3AED,#A78BFA);--isik:light-dark(#EDE9FE,#1E1038);--kart:light-dark(#FFFFFF,#150C26);--cizgi:light-dark(#D9D3EA,#35245A);--amber:#FBBF24;--uyari:light-dark(#B45309,#FBBF24);--bos:light-dark(#DAD2F0,#33245A)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(28px,4vw,52px) max(5vw,16px)}.wrap{max-width:1080px;margin:0 auto}
 .ust{background:var(--isik)}
@@ -15,7 +15,8 @@ h1{font-weight:800;font-size:clamp(32px,5.4vw,50px);line-height:1.06;letter-spac
 h2{font-weight:800;font-size:28px;line-height:1.15;letter-spacing:-.02em;margin:0 0 6px}
 h3{font-weight:700;font-size:19px;margin:0}
 p{margin:0}.alt{color:var(--ink2);max-width:66ch}
-nav{display:flex;gap:6px 20px;overflow-x:auto;margin:14px 0 26px}nav a{flex:none;color:var(--mor);font-weight:600;padding:10px 0}
+#menu{position:sticky;top:0;z-index:5;background:var(--isik);border-bottom:1px solid var(--cizgi);padding:6px max(5vw,16px)}#menu div{display:flex;justify-content:space-between;gap:2px;max-width:1080px;margin:0 auto}
+#menu a{flex:1 1 auto;text-align:center;padding:10px 6px;border-radius:22px;font-weight:600;font-size:15px;line-height:24px;color:var(--ink);text-decoration:none;white-space:nowrap}#menu a[aria-current]{background:var(--mor);color:var(--bg)}
 .olcu{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 9.5em;gap:4px 20px;align-items:center;padding:13px 0;border-top:1px solid var(--cizgi)}
 .olcu .ad{font-weight:600}.olcu .deger{text-align:right;color:var(--ink2);white-space:nowrap}.olcu .deger b{font-size:30px;line-height:1;font-weight:800;color:var(--ink);margin-right:5px}
 .cubuk{height:16px;border-radius:8px;background:var(--bos);overflow:hidden}.cubuk i{display:block;height:100%;background:var(--mor);border-radius:8px}
@@ -51,8 +52,8 @@ svg{display:block;width:100%;height:290px}svg text{font:500 13px Outfit,sans-ser
 </style></head><body>
 <header class="band ust" style="padding-bottom:0"><div class="wrap">
 <h1>Solfado gelişim ekranı</h1>
-<nav class="scroll" style="margin-bottom:0"><a href="#paylasim">Paylaşımlar</a><a href="#buyume">Büyüme</a><a href="#sirada">Sırada</a><a href="#yil">Yıl hedefi</a><a href="#plan">Strateji planı</a></nav>
 </div></header>
+<nav id="menu" aria-label="Bölümler"><div><a href="#paylasim">Paylaşım</a><a href="#buyume">Büyüme</a><a href="#sirada">Sırada</a><a href="#yil">Yıl</a><a href="#plan">Plan</a></div></nav>
 <main>
 <section class="band ust" id="paylasim" style="padding-top:18px"><div class="wrap">
 <h2 id="p-baslik">Paylaşım takvimi</h2><p class="alt">7 Aralık – 7 Şubat. Paylaştıkça tikle; halkalar öne çıkan hikâyelerin doluluğu.</p>
@@ -323,6 +324,15 @@ const hot=window.claude?.hot,ALAN=["yeni-ad","yeni-asama","yeni-tarih"]
 hot?.snapshot?.(()=>ALAN.map(i=>$(i).value))
 hot?.ready?.(v=>{if(Array.isArray(v))ALAN.forEach((i,n)=>{if(v[n])$(i).value=v[n]})})
 const ro=new ResizeObserver(grafik);ro.observe(svg)
+// Üstte sabit duran menü: bulunulan bölüm işaretlenir. Telefonda Sırada ve Ayın notu alt alta, bölümler sayfa sırasında
+const BAG=[...document.querySelectorAll("#menu a")]
+function menuCiz(){
+  const son=innerHeight+scrollY>=document.documentElement.scrollHeight-4
+  let a=BAG[0];for(const b of BAG)if($(b.hash.slice(1)).getBoundingClientRect().top<=90)a=b
+  if(son)a=BAG[BAG.length-1]
+  BAG.forEach(b=>b===a?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"))
+}
+addEventListener("scroll",menuCiz,{passive:true});addEventListener("resize",menuCiz);menuCiz()
 const gec=()=>{if(!isler){$("sira").innerHTML="<li>Kayıtlar açılamadı; sayfayı yenile.</li>";$("durum").textContent="Kayıtlar açılamadı; sayfayı yenile."}}
 ;(async()=>{
   const sure=setTimeout(gec,10000)
