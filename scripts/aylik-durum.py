@@ -1,5 +1,5 @@
 # Aylık durum: sunucudaki kullanım verisinden (D1 "solvato") her ay için kurulum, aktif cihaz, geri gelme ve öğretmen
-# kodu sayılarını çıkarır; "Solfado büyüme hedefleri ve aylık durum" panelinin "Gerçekleşen" dosyası bu çıktıdır.
+# kodu sayılarını çıkarır; "Solfado gelişim ekranı"ndaki rakamlar bu çıktıdan yazılır (ACIK-ISLER madde 3).
 # Kullanım: python3 scripts/aylik-durum.py > aylik-durum.json  (Cloudflare kimliği ortamdan; ayda bir çalıştırılır)
 import datetime as dt
 import json

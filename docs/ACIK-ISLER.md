@@ -1,7 +1,7 @@
 # Açık işler
 
 Yarım kalan ve tarihi gelince yapılacak işler; yeni oturum buradan devam eder. Biten maddeyi silip ilgili dokümana
-taşı. Son güncelleme: 21 Aralık 2026.
+taşı. Son güncelleme: 29 Aralık 2026.
 
 ## 1. Android üretim başvurusu (31 Aralık civarı)
 
@@ -42,21 +42,29 @@ taşı. Son güncelleme: 21 Aralık 2026.
 
 ## 3. Aylık değerlendirme (her ayın başı; ilki Ocak başında "Aralık")
 
-- **Pano:** "Solfado büyüme hedefleri ve aylık durum", Claude yapıtı (Data türü), slug
-  `24553ff0-8e35-4e20-91c7-c5541b32937e`, https://claude.ai/artifact/5VDme394bioUTS9dZWKwnM. Hedefler Ceren onaylı (13
-  Aralık; `docs/URUN.md` büyüme hedefleri paragrafı).
-- **Pano içindeki dosyalar:**
-  - `datasets/gerceklesen`: kaynak, yüklenmiş bir JSON dosyası (`source.url` = `/_blob/…`).
-  - `datasets/hedefler`: aylık hedefler, CSV. Değişmez.
-  - `files/index.html`: sayfa. `#degerlendirme` bölümünde her ay için kısa bir not var.
+- **Ekran:** "Solfado gelişim ekranı", Claude yapıtı (düz sayfa, veritabanlı), slug
+  `16229d2f-1e5b-465d-b45c-77d0968cb4a1`, https://claude.ai/artifact/3jXzRmN9xzSCHMxnFvZad6. **Ceren'in kararı (29
+  Aralık):** aylık değerlendirme yalnız burada yapılır. Eski pano ("Solfado büyüme hedefleri ve aylık durum",
+  `24553ff0-8e35-4e20-91c7-c5541b32937e`) artık güncellenmez, silinmez.
+- **Ekrandaki veriler** (yapıtın veritabanı; sayfa kendiliğinden çizer):
+  - `olcum/{ay}` (ör. `olcum/2027-01`): `haftalik`, `kurulum`, `ios`, `android` (üçü de baştan beri toplam), `g7`, `g30`,
+    `kod`, `tarih` (güncelleme günü, `2027-01-02` biçiminde).
+  - `cikti/son`: betiğin son çıktısının tamamı (`json` alanında metin olarak). Yeni sunucu düzenindeki betiğin istediği
+    `onceki.json` budur; `olcum` belgelerinden kurulmaz, yoksa kurulumlar iki kez sayılır.
+  - `not/{ay}`: `satirlar`, o ayın notu (kısa cümleler listesi).
+  - `is/{id}`: strateji işleri; tikleri Ceren atar, sormadan değiştirme.
+  - Aylık hedefler sayfanın içinde (`HEDEF` listesi); Ceren onaylı (13 Aralık), sormadan değişmez.
+  - Paylaşım takvimi sayfaya canlı gömülü; tikler takvimin kendi yapıtında (`79949c30-c7f5-42fc-a29a-5e9eb6a0ee69`).
 - **Adımlar:**
   1. `python3 scripts/aylik-durum.py > aylik-durum.json` (D1'den ay ay kurulum, haftalık aktif, 7/30. gün geri gelme,
-     öğretmen kodu).
-  2. JSON'u pano yapıtına `upload_asset` ile yükle.
-  3. `datasets/gerceklesen` belgesinde `source.url`'i yeni adrese ve `updated.at`'i bugüne çevir.
-  4. `files/index.html`'deki `#degerlendirme` bölümüne biten ayın notunu ekle (hedefe göre durum, öne çıkan şey).
-     Önce panodaki dosyayı oku, sonra yaz.
-- Panel tanımları: haftalık aktif = ay sonundaki (ay sürüyorsa bugünkü) son 7 gün; geri gelme panelle aynı (tam o gün).
+     öğretmen kodu). Betik `onceki.json` isterse `cikti/son`dan alınır; yeni çıktı sonra
+     `cikti/son`a yazılır.
+  2. Biten ayın ve başlayan ayın `olcum` belgesini `db_write` ile yaz (`haftalik` = `haftalik_aktif`, `kurulum` =
+     `toplam_kurulum`, `g7` = `gun7_yuzde`, `g30` = `gun30_yuzde`, `kod` = `ogretmen_kodu`; `ios` ve `android` =
+     `yeni_ios` ve `yeni_android`in o aya kadar toplamı).
+  3. `not/{ay}`'a biten ayın notunu yaz (hedefe göre durum, öne çıkan şey). Önce var olanı oku.
+  4. Ceren'le birlikte hedefleri ve sıradaki işleri gözden geçir.
+- Tanımlar: haftalık aktif = ay sonundaki (ay sürüyorsa bugünkü) son 7 gün; geri gelme panelle aynı (tam o gün).
 
 ## 5. Ocak güncellemesi (Ceren, 17 Aralık)
 
