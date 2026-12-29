@@ -49,30 +49,12 @@ svg{display:block;width:100%;height:290px}svg text{font:500 13px Outfit,sans-ser
 .tur{font-weight:700;color:var(--mor)}.oge{border-top:0}.oge+.oge{border-top:1px solid var(--cizgi)}.oge details summary{padding:4px 0;font-size:15px;font-weight:600;color:var(--mor)}.oge details p{font-size:15px;color:var(--ink2);margin-bottom:6px}
 .havuz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 32px;padding-bottom:18px}.havuz p{color:var(--ink2);font-size:15px}.kural{list-style:disc;padding:0 0 18px 20px;color:var(--ink2)}.kural li{margin:5px 0}
 </style></head><body>
-<header class="band ust"><div class="wrap">
-<h1 id="baslik">Solfado gelişim ekranı</h1>
-<nav class="scroll"><a href="#sirada">Sırada</a><a href="#yil">Yıl hedefi</a><a href="#plan">Strateji planı</a><a href="#paylasim">Paylaşımlar</a></nav>
-<div id="olculer"><p class="alt">Rakamlar yükleniyor…</p></div>
-<p class="alt" id="tarih" style="margin-top:12px"></p>
+<header class="band ust" style="padding-bottom:0"><div class="wrap">
+<h1>Solfado gelişim ekranı</h1>
+<nav class="scroll" style="margin-bottom:0"><a href="#paylasim">Paylaşımlar</a><a href="#buyume">Büyüme</a><a href="#sirada">Sırada</a><a href="#yil">Yıl hedefi</a><a href="#plan">Strateji planı</a></nav>
 </div></header>
 <main>
-<section class="band"><div class="wrap iki">
-<div id="sirada"><h2>Sırada</h2><ul id="sira"></ul><h3 style="margin:22px 0 8px">Sıradaki paylaşımlar</h3><ul id="p-sira"></ul></div>
-<div class="notlar"><h2>Ayın notu</h2><div id="notlar"></div></div>
-</div></section>
-<section class="band ust" id="yil"><div class="wrap">
-<h2>Aralık 2027'ye giden yol</h2><p class="alt">Dolu sütun gerçekleşen, çizgi hedef. Bir aya dokununca kilometre taşı görünür.</p>
-<div class="sec" id="secim"><button class="dug" data-k="haftalik" aria-pressed="true">Haftalık aktif</button><button class="dug" data-k="kurulum" aria-pressed="false">Toplam kurulum</button></div>
-<svg id="grafik" role="img" aria-label="Ay ay hedef ve gerçekleşen"></svg><p id="ay-bilgi"></p>
-</div></section>
-<section class="band" id="plan"><div class="wrap">
-<h2>Strateji planı</h2><p class="alt">Sonraki aşamaya takvim dolunca değil, kapıdaki ölçüt tutunca geçilir.</p>
-<p class="alt" id="durum" role="status"></p>
-<div id="asamalar"></div>
-<h3>Yeni iş ekle</h3>
-<form id="ekle"><input id="yeni-ad" placeholder="Ne yapılacak?" aria-label="Ne yapılacak?" maxlength="160" required><select id="yeni-asama" aria-label="Aşama"><option value="1">1. aşama</option><option value="2">2. aşama</option><option value="3">3. aşama</option></select><input id="yeni-tarih" type="date" aria-label="Tarih (isteğe bağlı)"><button class="dug">Ekle</button></form>
-</div></section>
-<section class="band ust" id="paylasim"><div class="wrap">
+<section class="band ust" id="paylasim" style="padding-top:18px"><div class="wrap">
 <h2 id="p-baslik">Paylaşım takvimi</h2><p class="alt">7 Aralık – 7 Şubat. Paylaştıkça tikle; halkalar öne çıkan hikâyelerin doluluğu.</p>
 <p class="alt" id="p-durum" role="status"></p>
 <div class="halkalar" id="halkalar"></div>
@@ -99,6 +81,27 @@ svg{display:block;width:100%;height:290px}svg text{font:500 13px Outfit,sans-ser
     <li>Mini derslerin adı ve cümlesi uygulamadaki Öğren kartlarından birebir.</li>
     <li>Öğretici Story'ler bitince ilgili öne çıkan hikâyeye eklenir.</li>
   </ul></details>
+</div></section>
+<section class="band" id="buyume"><div class="wrap">
+<h2 id="baslik" style="margin-bottom:16px">Büyüme</h2>
+<div id="olculer"><p class="alt">Rakamlar yükleniyor…</p></div>
+<p class="alt" id="tarih" style="margin-top:12px"></p>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap iki">
+<div id="sirada"><h2>Sırada</h2><ul id="sira"></ul></div>
+<div class="notlar"><h2>Ayın notu</h2><div id="notlar"></div></div>
+</div></section>
+<section class="band ust" id="yil"><div class="wrap">
+<h2>Aralık 2027'ye giden yol</h2><p class="alt">Dolu sütun gerçekleşen, çizgi hedef. Bir aya dokununca kilometre taşı görünür.</p>
+<div class="sec" id="secim"><button class="dug" data-k="haftalik" aria-pressed="true">Haftalık aktif</button><button class="dug" data-k="kurulum" aria-pressed="false">Toplam kurulum</button></div>
+<svg id="grafik" role="img" aria-label="Ay ay hedef ve gerçekleşen"></svg><p id="ay-bilgi"></p>
+</div></section>
+<section class="band" id="plan"><div class="wrap">
+<h2>Strateji planı</h2><p class="alt">Sonraki aşamaya takvim dolunca değil, kapıdaki ölçüt tutunca geçilir.</p>
+<p class="alt" id="durum" role="status"></p>
+<div id="asamalar"></div>
+<h3>Yeni iş ekle</h3>
+<form id="ekle"><input id="yeni-ad" placeholder="Ne yapılacak?" aria-label="Ne yapılacak?" maxlength="160" required><select id="yeni-asama" aria-label="Aşama"><option value="1">1. aşama</option><option value="2">2. aşama</option><option value="3">3. aşama</option></select><input id="yeni-tarih" type="date" aria-label="Tarih (isteğe bağlı)"><button class="dug">Ekle</button></form>
 </div></section>
 </main>
 <footer class="band son"><div class="wrap">
@@ -279,14 +282,14 @@ const TUM=GUNLER.flatMap(g=>g.o.map(o=>({...o,k:g.k})))
 const ETIKET={story:"Story",post:"Post",reels:"Reels"},FILTRE=[["tum","Tümü"],["kalan","Kalanlar"],["story","Story"],["post","Post"],["reels","Reels"]]
 let durum=null,filtre="tum",acikHafta=new Set(),acikOge=new Set()
 const oldu=o=>!!durum?.[o.id]?.paylasildi
-const pSatir=(x,tam)=>`<li class="is oge${oldu(x)?" ok":""}"><button class="tik" data-p="${esc(x.id)}" aria-pressed="${oldu(x)}" aria-label="Paylaşıldı: ${esc(x.ad)}"><span>${oldu(x)?"✓":""}</span></button><div class="m"><span>${esc(x.ad)}</span><small>${tam?"":gunAd(x.k)+" · "}<b class="tur">${ETIKET[x.tur]}</b>${x.seri||x.etk?" · "+esc(x.seri||x.etk):""}${x.grup!=null?" · Öne çıkan: "+esc(GRUP[x.grup]):""}${durum?.[x.id]?.hazir&&!oldu(x)?' · <b class="t">Hazır</b>':""}</small>${tam?`<details data-o="${esc(x.id)}"${acikOge.has(x.id)?" open":""}><summary>Ayrıntı</summary>${x.kanca?`<p><b>Kanca:</b> ${esc(x.kanca)}</p>`:""}<p>${esc(x.det)}</p>${x.yon?`<p><b>İndir'e yönlendirme:</b> ${esc(x.yon)}</p>`:""}</details>`:""}</div></li>`
+const pSatir=x=>`<li class="is oge${oldu(x)?" ok":""}"><button class="tik" data-p="${esc(x.id)}" aria-pressed="${oldu(x)}" aria-label="Paylaşıldı: ${esc(x.ad)}"><span>${oldu(x)?"✓":""}</span></button><div class="m"><span>${esc(x.ad)}</span><small><b class="tur">${ETIKET[x.tur]}</b>${x.seri||x.etk?" · "+esc(x.seri||x.etk):""}${x.grup!=null?" · Öne çıkan: "+esc(GRUP[x.grup]):""}${durum?.[x.id]?.hazir&&!oldu(x)?' · <b class="t">Hazır</b>':""}</small><details data-o="${esc(x.id)}"${acikOge.has(x.id)?" open":""}><summary>Ayrıntı</summary>${x.kanca?`<p><b>Kanca:</b> ${esc(x.kanca)}</p>`:""}<p>${esc(x.det)}</p>${x.yon?`<p><b>İndir'e yönlendirme:</b> ${esc(x.yon)}</p>`:""}</details></div></li>`
 function takvimCiz(){
   if(durum)$("p-baslik").textContent=`Paylaşım takvimi: ${TUM.filter(oldu).length}/${TUM.length} paylaşıldı`
-  $("p-sira").innerHTML=durum?TUM.filter(o=>!oldu(o)&&o.k>=bugun).slice(0,3).map(o=>pSatir(o)).join("")||"<li>Takvim bitti.</li>":"<li>Yükleniyor…</li>"
   $("halkalar").innerHTML=GRUP.map((g,i)=>{const s=TUM.filter(o=>o.grup===i),p=s.filter(oldu).length;return `<div class="halka"><div class="h" style="--p:${s.length?p/s.length:0}"><div class="i">${p}/${s.length}</div></div>${g}</div>`}).join("")
   $("filtre").innerHTML=FILTRE.map(([k,a])=>`<button class="dug" data-f="${k}" aria-pressed="${filtre===k}">${a}</button>`).join("")
-  let s="";for(let n=0;n*7<GUNLER.length;n++){const g=GUNLER.slice(n*7,n*7+7),t=g.flatMap(x=>x.o),ic=g.map(x=>{const o=x.o.filter(y=>filtre==="tum"||(filtre==="kalan"?!oldu(y):y.tur===filtre));return o.length?`<div class="gun${x.k===bugun?" bugun":""}"><b>${x.d.getDate()}<small>${x.k===bugun?"Bugün":GUNAD[x.w]}</small></b><ul>${o.map(y=>pSatir(y,1)).join("")}</ul></div>`:""}).join("")
-    s+=`<details class="hafta" data-h="${n}"${acikHafta.has(n)?" open":""}><summary>${gunAd(g[0].k)} – ${gunAd(g[6].k)} <small>${t.filter(oldu).length}/${t.length}</small></summary>${ic||'<p class="alt" style="padding-bottom:14px">Bu filtrede bir şey yok.</p>'}</details>`}
+  const hb=GUNLER.findIndex(g=>g.k===bugun),bu=hb<0?(bugun>GUNLER[0].k?99:0):Math.floor(hb/7);let s="",eski="";for(let n=0;n*7<GUNLER.length;n++){const g=GUNLER.slice(n*7,n*7+7),t=g.flatMap(x=>x.o),ic=g.map(x=>{const o=x.o.filter(y=>filtre==="tum"||(filtre==="kalan"?!oldu(y):y.tur===filtre));return o.length?`<div class="gun${x.k===bugun?" bugun":""}"><b>${x.d.getDate()}<small>${x.k===bugun?"Bugün":GUNAD[x.w]}</small></b><ul>${o.map(y=>pSatir(y)).join("")}</ul></div>`:""}).join("")
+    const w=`<details class="hafta" data-h="${n}"${acikHafta.has(n)?" open":""}><summary>${gunAd(g[0].k)} – ${gunAd(g[6].k)} <small>${t.filter(oldu).length}/${t.length}</small></summary>${ic||'<p class="alt" style="padding-bottom:14px">Bu filtrede bir şey yok.</p>'}</details>`;if(n<bu)eski+=w;else s+=w}
+  if(eski)s+=`<details class="hafta" data-h="-1"${acikHafta.has(-1)?" open":""}><summary>Geçen haftalar</summary><div style="padding-left:16px">${eski}</div></details>`
   $("haftalar").innerHTML=s
 }
 {const n=GUNLER.findIndex(g=>g.k===bugun);acikHafta.add(n<0?0:Math.floor(n/7))}
