@@ -907,18 +907,34 @@ const SERI = {
     () => (
       <>
         <Ust etiket="ÖĞRETMEN · 1" />
-        <Baslik top={380} size={104}>
-          Öğretmenin sana
+        <Baslik top={380} size={112}>
+          Öğretmenin varsa
           <br />
-          <span style={{ color: M.mor400 }}>bir kod gönderir.</span>
+          <span style={{ color: M.mor400 }}>onunla birlikte</span>
+          <br />
+          çalışabilirsin.
+        </Baslik>
+        <Satir top={790} size={46}>
+          Öğretmenin ne çalışacağını seçer ve sana bir kod gönderir. Kodu girince Solfado onun seçtikleriyle kurulur.
+        </Satir>
+        <Solfie x={330} y={1080} boy={420} poz="wave" />
+        <Satir top={1560} size={40}>
+          Nasıl girileceği sonraki karelerde, adım adım.
+        </Satir>
+      </>
+    ),
+    () => (
+      <>
+        <Ust etiket="ÖĞRETMEN · 1" />
+        <Baslik top={380} size={104}>
+          Önce
+          <br />
+          <span style={{ color: M.mor400 }}>Profil'e git.</span>
         </Baslik>
         <Satir top={640} size={44}>
-          Kodda hangi konuları, hangi anahtarı ve hangi seviyede çalışacağın yazar. Kodu girince uygulaman o ayarlarla kurulur.
+          Alttaki Profil sekmesine, sonra Öğretmen kodu kartına dokun.
         </Satir>
-        <Satir top={920} size={40}>
-          Profil sekmesinde bu karta dokun:
-        </Satir>
-        <Kesit ekran="ogretmen-profil" top={1010} />
+        <Kesit ekran="ogretmen-profil" top={880} />
       </>
     ),
     () => (
