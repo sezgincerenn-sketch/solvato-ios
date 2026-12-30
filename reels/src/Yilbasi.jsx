@@ -201,7 +201,7 @@ const Neden = () => {
     return (
       <div key={bas} style={{ position: "absolute", left: x, top: y, width: w, height: 190, borderRadius: 95, overflow: "hidden", border: `6px solid ${on ? M.amber : M.mor600}`, background: "rgba(46,16,101,.6)", boxShadow: on ? `0 0 ${50 + 70 * n}px rgba(251,191,36,.6)` : "none", transform: `scale(${1 + 0.08 * n})` }}>
         <div style={{ position: "absolute", inset: 0, width: d === 1 ? "100%" : `${dol * 100}%`, background: M.amber, opacity: on ? 1 : 0 }} />
-        <div style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", ...yaz(56, on ? "#0F172A" : M.mor400, { letterSpacing: "-0.01em" }) }}>{yazi}</div>
+        <div style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", ...yaz(56, !on ? M.mor400 : d === 1 || dol > 0.6 ? "#0F172A" : M.text, { letterSpacing: "-0.01em" }) }}>{yazi}</div>
       </div>
     )
   }
