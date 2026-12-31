@@ -1,6 +1,7 @@
-// "Bu hangi yılbaşı şarkısı?" (Reels, 1080×1920, 31 Aralık, 19,4 sn). Jingle Bells nakaratının ilk dört ölçüsü (J. Pierpont,
+// "Bu hangi yılbaşı şarkısı?" (Reels, 1080×1920, 31 Aralık, 23,3 sn). Jingle Bells nakaratı (J. Pierpont,
 // 1857; telifsiz), Do majör. v2 (Ceren: ilk hali yılbaşı için sıkıcıydı): gece, kar, ışık zinciri; notalar ampul, çaldıkça
-// yanıp yanık kalır. Akış: soru ve yılbaşı geri sayımı (sessiz okuma), melodi, cevap, "kısa kısa uzun" dev ışıklarla,
+// yanıp yanık kalır. Akış: soru ve yılbaşı geri sayımı (sessiz okuma), ilk dört ölçü, cevapla birlikte nakaratın sonu
+// (Ceren, 31 Aralık: şarkı yarıda kesilmesin), "kısa kısa uzun" dev ışıklarla,
 // havai fişekli kapanış. 150 BPM, vuruş 12 kare; ses ses/yilbasi.py, zamanlar aynı. Logo yalnız kapanışta.
 import React from "react"
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion"
@@ -12,7 +13,7 @@ const M = TEMA.koyu
 const V = 12
 const OKU = 90
 const CAL = 16 * V
-const CEVAP = 75
+const CEVAP = 16 * V // nakaratın son dört ölçüsü
 const NEDEN = 135
 const KAPANIS = 90
 export const YILBASI_SURE = OKU + CAL + CEVAP + NEDEN + KAPANIS
@@ -24,6 +25,10 @@ const NOTALAR = [
   ["Mi", 0, 4, 1], ["Mi", 0, 5, 1], ["Mi", 0, 6, 2],
   ["Mi", 0, 8, 1], ["Sol", 2, 9, 1], ["Do", -2, 10, 1.5], ["Re", -1, 11.5, 0.5],
   ["Mi", 0, 12, 4],
+  ["Fa", 1, 16, 1], ["Fa", 1, 17, 1], ["Fa", 1, 18, 1.5], ["Fa", 1, 19.5, 0.5],
+  ["Fa", 1, 20, 1], ["Mi", 0, 21, 1], ["Mi", 0, 22, 1], ["Mi", 0, 23, 0.5], ["Mi", 0, 23.5, 0.5],
+  ["Sol", 2, 24, 1], ["Sol", 2, 25, 1], ["Fa", 1, 26, 1], ["Re", -1, 27, 1],
+  ["Do", -2, 28, 4],
 ]
 
 /** Kar: üç derinlik; yazının arkasında kalır */
@@ -66,25 +71,27 @@ const Zincir = () => {
 }
 
 /** Gece porte satırı (iki ölçü). `yanik`: yanan nota sayısı, `aktif`: çalan nota */
-const Satir = ({ y, ilk, aktif = -1, yanik = 0, alt }) => {
+const Satir = ({ y, bas, aktif = -1, yanik = 0, alt }) => {
   const f = useCurrentFrame()
   const sp = 44, w = 1080, y0 = 90
-  const bas = ilk ? 0 : 8
-  const sol = ilk ? 290 : 210
-  const orta = ilk ? 665 : 850
+  const ilk = bas === 0
+  const sol = ilk ? 290 : bas === 16 ? 190 : 210
+  const orta = { 0: 665, 8: 850, 16: 645, 24: 850 }[bas]
   const son = 1040
   const kal = 0.13 * sp
   const notalar = NOTALAR.map((n, i) => [...n, i]).filter(([, , v]) => v >= bas && v < bas + 8)
-  const pay = (d) => (d >= 2 ? 1.25 : d === 1.5 ? 1.3 : d === 0.5 ? 1.05 : 1)
+  // Yan yana iki sekizlik kirişle bağlanır
+  const cift = (v) => [0, 0.5].every((k) => notalar.some((n) => n[2] === Math.floor(v) + k && n[3] === 0.5))
+  const pay = ([, , v, d]) => cift(v) ? 1 : (d >= 2 ? 1.25 : d === 1.5 ? 1.3 : d === 0.5 ? (bas === 16 ? 1.5 : 1.05) : 1)
   const yerX = (v) => {
     const o = Math.floor((v - bas) / 4)
     const [x0, x1] = o ? [orta, son] : [sol, orta]
     const ol = notalar.filter((n) => Math.floor((n[2] - bas) / 4) === o)
     if (ol.length === 1) return x0 + 70
-    const top = ol.reduce((a, n) => a + pay(n[3]), 0)
+    const top = ol.reduce((a, n) => a + pay(n), 0)
     let x = x0
     for (const n of ol) {
-      const g = (pay(n[3]) / top) * (x1 - x0)
+      const g = (pay(n) / top) * (x1 - x0)
       if (n[2] === v) return x + g / 2 - 0.59 * sp
       x += g
     }
@@ -109,8 +116,9 @@ const Satir = ({ y, ilk, aktif = -1, yanik = 0, alt }) => {
               {b <= -2 && <rect x={x - 0.4 * sp} y={y0 + 5 * sp - 2} width={2 * sp} height={4} fill={M.mor400} />}
               <Glif ad={d >= 4 ? "noteheadWhole" : d >= 2 ? "noteheadHalf" : "noteheadBlack"} x={x} y={ny} sp={sp} fill={renk} />
               {d < 4 && <rect x={x + 1.18 * sp - kal} y={ustu} width={kal} height={ny - ustu - 0.17 * sp} fill={renk} />}
-              {d === 0.5 && <Glif ad="flag8thUp" x={x + 1.18 * sp - kal} y={ustu} sp={sp} fill={renk} />}
-              {d === 1.5 && <Glif ad="augmentationDot" x={x + 1.6 * sp} y={y0 + 4.5 * sp} sp={sp} fill={renk} />}
+              {d === 0.5 && !cift(v) && <Glif ad="flag8thUp" x={x + 1.18 * sp - kal} y={ustu} sp={sp} fill={renk} />}
+              {cift(v) && v % 1 === 0 && <rect x={x + 1.18 * sp - kal} y={ustu} width={yerX(v + 0.5) - x + kal} height={0.5 * sp} fill={renk} />}
+              {d === 1.5 && <Glif ad="augmentationDot" x={x + 1.6 * sp} y={b % 2 ? ny : ny - sp / 2} sp={sp} fill={renk} />}
             </g>
           )
         })}
@@ -123,7 +131,7 @@ const Satir = ({ y, ilk, aktif = -1, yanik = 0, alt }) => {
       </svg>
       {alt &&
         notalar.map(([ad, , v, , i]) => (
-          <div key={i} style={{ position: "absolute", left: yerX(v) + 0.59 * sp, top: y0 + 6.1 * sp, transform: "translateX(-50%)", ...yaz(50, i < 7 ? M.amber : M.ikincil, { letterSpacing: "-0.01em" }) }}>
+          <div key={i} style={{ position: "absolute", left: yerX(v) + 0.59 * sp, top: y0 + 6.1 * sp, transform: "translateX(-50%)", ...yaz(50, i < yanik ? M.amber : M.ikincil, { letterSpacing: "-0.01em" }) }}>
             {ad}
           </div>
         ))}
@@ -138,10 +146,10 @@ const Baslik = () => (
     <span style={{ color: M.amber }}>yılbaşı şarkısı?</span>
   </div>
 )
-const Melodi = ({ aktif, yanik, alt }) => (
+const Melodi = ({ aktif, yanik, alt, bas = 0 }) => (
   <>
-    <Satir y={730} ilk aktif={aktif} yanik={yanik} alt={alt} />
-    <Satir y={1100} aktif={aktif} yanik={yanik} alt={alt} />
+    <Satir y={730} bas={bas} aktif={aktif} yanik={yanik} alt={alt} />
+    <Satir y={1100} bas={bas + 8} aktif={aktif} yanik={yanik} alt={alt} />
   </>
 )
 const AltYazi = ({ children, o = 1, top = 1500 }) => <div style={{ position: "absolute", left: 70, right: 70, top, textAlign: "center", ...yaz(76, M.text), opacity: o }}>{children}</div>
@@ -168,7 +176,7 @@ const Oku = () => {
 const Cal = () => {
   const f = useCurrentFrame()
   const vurus = f / V
-  const yanik = NOTALAR.filter(([, , v]) => vurus >= v).length
+  const yanik = NOTALAR.filter(([, , v]) => v < 16 && vurus >= v).length
   return (
     <AbsoluteFill>
       <Baslik />
@@ -180,11 +188,13 @@ const Cal = () => {
 
 const Cevap = () => {
   const f = useCurrentFrame()
+  const vurus = 16 + f / V
+  const yanik = NOTALAR.filter(([, , v]) => vurus >= v).length
   return (
     <AbsoluteFill>
       <div style={{ position: "absolute", left: 0, right: 0, top: 400, textAlign: "center", ...yaz(190, M.amber), textShadow: "0 0 70px rgba(251,191,36,.55)", transform: `scale(${0.6 + 0.4 * yay(f, 0, 8)}) rotate(${-4 * Math.sin(f / 5) * Math.exp(-f / 25)}deg)` }}>Jingle Bells!</div>
-      <Melodi yanik={11} alt />
-      <AltYazi o={Math.min(1, yay(f, 14))} top={1590}>İlk 7 nota hep Mi.</AltYazi>
+      <Melodi bas={16} aktif={calan(vurus)} yanik={yanik} alt />
+      <AltYazi o={Math.min(1, yay(f, 14))} top={1590}>Nakaratın sonunu da oku.</AltYazi>
       <AbsoluteFill style={{ background: "#F8FAFC", opacity: interpolate(f, [0, 9], [0.7, 0], cl) }} />
     </AbsoluteFill>
   )
@@ -212,7 +222,7 @@ const Neden = () => {
         <br />
         <span style={{ color: M.amber }}>nasıl tanıdın?</span>
       </div>
-      <div style={{ position: "absolute", left: 70, top: 640, ...govde(52, M.ikincil) }}>Yalnız ritmini dinle.</div>
+      <div style={{ position: "absolute", left: 70, top: 640, ...govde(52, M.ikincil) }}>İlk 7 nota hep Mi. Yalnız ritmini dinle.</div>
       {[0, 4].flatMap((b, k) => [isik(70, 800 + k * 250, 200, b, 1, "kısa"), isik(300, 800 + k * 250, 200, b + 1, 1, "kısa"), isik(530, 800 + k * 250, 480, b + 2, 2, "uzuuun")])}
       <div style={{ position: "absolute", left: 50, right: 50, top: 1370, textAlign: "center", ...yaz(80, M.text, { lineHeight: 1.1 }), opacity: Math.min(1, yay(f, 6 * V)) }}>
         Şarkıyı notaların
