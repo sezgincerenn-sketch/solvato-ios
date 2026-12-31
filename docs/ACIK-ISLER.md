@@ -1,19 +1,19 @@
 # Açık işler
 
 Yarım kalan ve tarihi gelince yapılacak işler; yeni oturum buradan devam eder. Biten maddeyi silip ilgili dokümana
-taşı. Son güncelleme: 26 Aralık 2026.
+taşı. Son güncelleme: 31 Aralık 2026.
 
-## 1. Android üretim başvurusu (31 Aralık civarı)
+## 1. Android üretim başvurusu (31 Aralık'ta yapıldı, cevap bekleniyor)
 
+- **Başvuruldu: 31 Aralık 2026, 14:19.** Google genelde 7 gün içinde hesap sahibine e-postayla cevap verir, uzayabilir.
+  Cevaplarda yazılanlar: testçiler Ceren'in arkadaşları (ücretli sağlayıcı yok, 15 kişiye bağlantı), 100'den fazla tur,
+  Google girişi / yan çevirme ipucu / çalışma süresi düzeltmeleri, 13 yaş ve üzeri; "herkese açmadan önce son sürümü aynı
+  test kullanıcılarıyla bir kez daha deneyeceğim".
 - **Durum:** kapalı test (Alpha, Türkiye, liste "Android test") 17 Aralık'tan beri 12 testçide. 15 kişiye kapalı testin
   bağlantısı gönderildi: `https://play.google.com/apps/testing/com.solvato.app`. Dahili testin bağlantısı sayılmıyor
   (sayı 11 → 9 düştü); testçilere yalnız bu bağlantı gönderilir.
 - **Kural:** en az 12 testçinin her biri kesintisiz 14 gün kayıtlı olmalı. Sayı düşerse yeni katılanın 14 günü
   katıldığı günden sayılır; tarih kayar.
-- **31 Aralık'ta:** Play Console › Kontrol paneli › Üretime erişim'de üçüncü madde işaretlenince **Üretime başvur**.
-  Google kapalı testle ilgili sorular sorar (kaç kişi, ne geri bildirim, ne düzeldi). Claude cevap taslağı hazırlar;
-  örnekler: Google girişi (imza anahtarı kaydı eksikti, 16 Aralık), telefonu yan çevirince kesilen ipucu, Android'de
-  sayılmayan çalışma süresi (15 Aralık).
 - **Ceren'in kararı (22 Aralık; 21 Aralık'taki "önce şu anki sürümle yayın" kararının yerine):** üretime 31 Aralık
   civarında başvurulur, ama onay gelince Android **hemen herkese açılmaz**. Herkese açılış, kişisel veri değişikliği
   (madde 6, `veri-kullanici-hesabinda.md`) bitene kadar bekler; böylece Android kullanıcılarının kişisel verisi
