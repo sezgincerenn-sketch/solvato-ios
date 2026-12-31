@@ -1,6 +1,6 @@
 # 31 Aralık (Perşembe)
 
-## Reels: Bu hangi yılbaşı şarkısı? (19,4 sn, sesli)
+## Reels: Bu hangi yılbaşı şarkısı? (23,3 sn, sesli)
 
 `31-aralik-reels-yilbasi-sarkisi.mp4`, kapak `31-aralik-reels-kapak.jpg` (Reels yüklerken "Kapağı düzenle" > "Film
 rulosundan ekle"). Önerilen saat 12:00–17:00: akşam herkes kutlamada olur.
@@ -17,5 +17,5 @@ rulosundan ekle"). Önerilen saat 12:00–17:00: akşam herkes kutlamada olur.
 > #notaokuma #solfej #ritim #müzikeğitimi #piyano
 
 - İlk açık renkli hâli Ceren'e yılbaşı için sıkıcı geldi; bu ikinci hâli gece, ışık zinciri ve havai fişekle (30 Aralık).
-- Şarkı: Jingle Bells nakaratının ilk dört ölçüsü (J. Pierpont, 1857; telifsiz). Ses bizim ürettiğimiz piyano ve çanlar; Instagram'dan
+- Şarkı: Jingle Bells nakaratının ilk dört ve son dört ölçüsü (tekrarı atlanmış; J. Pierpont, 1857; telifsiz). Ses bizim ürettiğimiz piyano ve çanlar; Instagram'dan
   müzik ekleme, videonun kendi sesi kalsın.

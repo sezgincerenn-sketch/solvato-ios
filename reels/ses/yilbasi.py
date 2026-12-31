@@ -1,4 +1,5 @@
 # "Bu hangi yılbaşı şarkısı?" Reels'inin sesi (v2): geri sayımda çan vuruşu, sonra Jingle Bells nakaratının ilk dört ölçüsü
+# ve cevapla birlikte son dört ölçüsü
 # (piyano + çan) her vuruşta kızak çanıyla, üçüncü ölçüden sonra davul ve basla; cevapta parıltı, ritim sahnesinde ilk iki
 # ölçü yalnız perdesiz vuruşla, kapanışta akor ve havai fişek. Zamanlar src/Yilbasi.jsx ile aynı (30 kare/sn, vuruş 12
 # kare). Kullanım: python3 yilbasi.py <çıktı.wav>
@@ -9,8 +10,10 @@ from calgi import Karisim, kick, clap, bas, piyano, ding, zarf, gurultu, yuksek
 
 FPS = 30
 B = 12 / FPS
-OKU, CAL, CEVAP, NEDEN, KAPANIS = 90, 192, 75, 135, 90
-MELODI = [("E", 0, 1), ("E", 1, 1), ("E", 2, 2), ("E", 4, 1), ("E", 5, 1), ("E", 6, 2), ("E", 8, 1), ("G", 9, 1), ("C", 10, 1.5), ("D", 11.5, 0.5), ("E", 12, 4)]
+OKU, CAL, CEVAP, NEDEN, KAPANIS = 90, 192, 192, 135, 90
+MELODI = [("E", 0, 1), ("E", 1, 1), ("E", 2, 2), ("E", 4, 1), ("E", 5, 1), ("E", 6, 2), ("E", 8, 1), ("G", 9, 1), ("C", 10, 1.5), ("D", 11.5, 0.5), ("E", 12, 4),
+          ("F", 16, 1), ("F", 17, 1), ("F", 18, 1.5), ("F", 19.5, 0.5), ("F", 20, 1), ("E", 21, 1), ("E", 22, 1), ("E", 23, 0.5), ("E", 23.5, 0.5),
+          ("G", 24, 1), ("G", 25, 1), ("F", 26, 1), ("D", 27, 1), ("C", 28, 4)]
 K = Karisim((OKU + CAL + CEVAP + NEDEN + KAPANIS) / FPS)
 ekle = K.ekle
 
@@ -51,21 +54,20 @@ for ad, v, d in MELODI:
     ekle(t0 + v * B, piyano([ad + "5"], d * B * 1.6 + 0.2), 0.8)
     ekle(t0 + v * B, piyano([ad + "4"], d * B * 1.6 + 0.2), 0.35)
     ekle(t0 + v * B, ding(ad + "6", 0.13))
-for v in range(16):
+# Eşlik: Do, (soru) Do; devamında Fa, Do, Sol, Do akorları
+AKOR = [("C2", "G2", ["C3", "G3"])] * 4 + [("F2", "C2", ["F3", "A3"]), ("C2", "G2", ["C3", "G3"]), ("G2", "D2", ["G3", "B3"]), ("C2", "G2", ["C3", "E3", "G3"])]
+for v in range(32):
     t = t0 + v * B
     ekle(t, kizak(), 0.32 if v % 2 else 0.22)
     if v % 2 == 0:
-        ekle(t, bas("C2" if v % 4 == 0 else "G2", 0.35), 0.22)
-        ekle(t, piyano(["C3", "G3"], 0.7), 0.2)
-    if v >= 8:
+        ekle(t, bas(AKOR[v // 4][0 if v % 4 == 0 else 1], 0.35), 0.22)
+        ekle(t, piyano(AKOR[v // 4][2], 0.7), 0.2)
+    if 8 <= v <= 28:
         ekle(t, clap() if v % 2 else kick(), 0.25 if v % 2 else 0.5)
 
 t0 += CAL / FPS
 for k, n in enumerate(["C6", "E6", "G6", "C7"]):
-    ekle(t0 + k * 0.07, ding(n, 0.35))
-ekle(t0, piyano(["C3", "C4", "E4", "G4"], 1.8), 0.5)
-for v in range(6):
-    ekle(t0 + v * B, kizak(), 0.22)
+    ekle(t0 + (28 - 16) * B + k * 0.07, ding(n, 0.3))  # son nota Do ile parıltı
 
 t0 += CEVAP / FPS
 for ad, v, d in MELODI[:6]:
