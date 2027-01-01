@@ -994,6 +994,104 @@ const SERI = {
       </>
     ),
   ],
+  /** 2 Ocak, öğretici (öne çıkan: Öğretmen): Öğretmenler kodu nasıl hazırlar? Metinler uygulamadan (TeacherScreen:
+   *  "Öğretmensen: öğrencine kod hazırla", "Kodu gönder"). 1. karedeki kod ekran görüntüsündeki seçimlerin gerçek kodu.
+   *  Nota listeleri gösterilmez: App Store'daki 2045'te tek liste, sonraki derlemelerde anahtara göre ayrı */
+  hazirla: [
+    () => (
+      <>
+        <Ust etiket="ÖĞRETMEN · 2" />
+        <Baslik top={380} size={118}>
+          Öğretmensen
+          <br />
+          ödevi <span style={{ color: M.mor400 }}>tek kodla</span>
+          <br />
+          gönder.
+        </Baslik>
+        <Satir top={800} size={46}>
+          Öğrencinin ne çalışacağını sen seçersin. Öğrencin kodu girince Solfado senin seçtiklerinle kurulur.
+        </Satir>
+        <div style={{ position: "absolute", left: 72, right: 60, top: 1050, display: "flex", flexWrap: "wrap", gap: 20 }}>
+          {["Tüm konular", "Orta seviye", "20 soru"].map((t) => (
+            <div key={t} style={{ padding: "20px 38px", borderRadius: 40, background: M.mor600, ...yaz(46, "#FFFFFF", { letterSpacing: "-0.01em" }) }}>{t}</div>
+          ))}
+        </div>
+        <div style={{ position: "absolute", left: 0, right: 0, top: 1165, textAlign: "center", ...yaz(84, M.mor400) }}>↓</div>
+        <div style={{ position: "absolute", left: 60, right: 60, top: 1290, height: 230, borderRadius: 52, background: M.hap, border: "5px dashed rgba(124,58,237,.45)", boxSizing: "border-box", display: "grid", placeItems: "center", ...mono(112, M.text), fontWeight: 800, letterSpacing: "0.08em" }}>XP9-UM5G</div>
+      </>
+    ),
+    () => (
+      <>
+        <Ust etiket="ÖĞRETMEN · 2" />
+        <Baslik top={380} size={104}>
+          Profil'de
+          <br />
+          <span style={{ color: M.mor400 }}>bu karta dokun.</span>
+        </Baslik>
+        <Kesit ekran="ogretmen-profil" top={660} />
+        <Satir top={950} size={44}>
+          Açılan sayfada şu bölüme in:
+        </Satir>
+        <Kesit ekran="ogretmen-hazirla" top={1040} />
+        <Satir top={1370} size={40}>
+          Bu bölümü görmüyorsan sayfanın altındaki "Öğretmen misin? Öğrencin için kod hazırla" yazısına dokun.
+        </Satir>
+      </>
+    ),
+    () => (
+      <>
+        <Ust etiket="ÖĞRETMEN · 2" />
+        <Baslik top={380} size={104}>
+          Ne çalışacağını
+          <br />
+          <span style={{ color: M.mor400 }}>sen seç.</span>
+        </Baslik>
+        <Satir top={630} size={42}>
+          Seçtiğin konular öğrencinin ana sayfasında en üstte çıkar. Aşağı inince notaları da seçersin.
+        </Satir>
+        <Kesit ekran="ogretmen-secim" top={800} x={110} w={860} />
+      </>
+    ),
+    () => (
+      <>
+        <Ust etiket="ÖĞRETMEN · 2" />
+        <Baslik top={380} size={104}>
+          Kod hazır,
+          <br />
+          <span style={{ color: M.mor400 }}>göndermen yeterli.</span>
+        </Baslik>
+        <Satir top={630} size={42}>
+          Kodu gönder'e dokun, WhatsApp ya da mesajı seç. Mesajda kodun altında seçimlerin de yazar; öğrencin neyi çalışacağını görür.
+        </Satir>
+        <Kesit ekran="ogretmen-gonder" top={850} x={110} w={860} />
+      </>
+    ),
+    ({ yer }) => (
+      <>
+        <Ust etiket="ÖĞRETMEN · 2" />
+        <Baslik top={380} size={104}>
+          Her öğrenciye
+          <br />
+          <span style={{ color: M.mor400 }}>ayrı kod.</span>
+        </Baslik>
+        <Satir top={630} size={44}>Başlamak için üç örnek:</Satir>
+        <div style={{ position: "absolute", left: 60, right: 60, top: 720, display: "flex", flexDirection: "column", gap: 24 }}>
+          {[
+            ["Yeni başlayan", "Başlangıç, Sol anahtarı, Do Re Mi, 10 soru, nota adları görünür."],
+            ["Fa anahtarına geçen", "Konu Fa anahtarı, Do – Sol arası notalar, 20 soru."],
+            ["Ritimde zorlanan", "Konu Ritim, bulunduğu seviye, 10 soru."],
+          ].map(([b, t]) => (
+            <div key={b} style={{ padding: "30px 44px", borderRadius: 44, background: M.hap, boxShadow: "0 20px 50px rgba(46,16,101,.08), 0 0 0 2px rgba(124,58,237,.14)" }}>
+              <div style={yaz(50, M.mor600, { letterSpacing: "-0.02em" })}>{b}</div>
+              <div style={{ marginTop: 8, ...govde(38) }}>{t}</div>
+            </div>
+          ))}
+        </div>
+        <Magaza y={1420} takip={false} />
+        <Yer top={1595} h={130} yazi="BAĞLANTI ÇIKARTMASI (App Store)" goster={yer} />
+      </>
+    ),
+  ],
   /** 26 Aralık, öğretici (öne çıkan: İlerleme): İlerleme ekranı nasıl okunur? Başlıklar ProgressContent'ten (Bu hafta /
    *  Bu ay / Tümü, Doğruluk, Süre · Tur · Soru, Serin, Konular ve "Çalış"). Kesitler uygulamanın ekran görüntüsünden;
    *  Ceren'in isteğiyle (26 Aralık) konular, zorlandığın notalar ve son turlar da burada (ogr-10 bununla birleşti) */
