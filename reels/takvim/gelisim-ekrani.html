@@ -56,20 +56,14 @@ svg{display:block;width:100%;height:290px}svg text{font:500 13px Outfit,sans-ser
 <nav id="menu" aria-label="Bölümler"><div><a href="#paylasim">Paylaşım</a><a href="#buyume">Büyüme</a><a href="#sirada">Sırada</a><a href="#yil">Yıl</a><a href="#plan">Plan</a></div></nav>
 <main>
 <section class="band ust" id="paylasim" style="padding-top:18px"><div class="wrap">
-<h2 id="p-baslik">Paylaşım takvimi</h2><p class="alt">7 Aralık – 7 Şubat. Paylaştıkça tikle; halkalar öne çıkan hikâyelerin doluluğu.</p>
+<h2 id="p-baslik">Paylaşım takvimi</h2><p class="alt">7 Aralık – 14 Şubat. Paylaştıkça tikle; halkalar öne çıkan hikâyelerin doluluğu.</p>
 <p class="alt" id="p-durum" role="status"></p>
 <div class="halkalar" id="halkalar"></div>
 <div class="sec" id="filtre"></div>
 <div id="haftalar"></div>
 <details class="hafta"><summary>Seriler</summary><div class="havuz" id="seriler"></div></details>
-<details class="hafta"><summary>Fikir havuzu <small>takvime henüz alınmadı</small></summary><div class="havuz">
-    <div><b>Reels · Seri meydan okuması</b><p>Aynı kategoriden 10 soru, hızlanan tempo. "10/10 yapan yorumda 🔥 bıraksın." Gerçek tur ekranı kaydı.</p></div>
-    <div><b>Post · Seviye testi</b><p>Başlangıç, Orta, İleri; her seviyeden 2 soru, cevaplar hemen sonraki karede.</p></div>
-    <div><b>Post · En çok karıştırılanlar</b><p>Ek çizgiler, Fa anahtarı, diyez ve bemol; her karede bir ikili ve Kolay hatırla cümlesi.</p></div>
-    <div><b>Reels · Birlikte deneyelim: yan çevir</b><p>Telefon yan çevrilince klavye 1 oktavdan 3 oktava çıkar; çok oktavlı klavyede notanın oktavı da doğru olmalı ("Sol4"). Yatay ekran kaydı, Reels'te yatay telefon çerçevesiyle.</p></div>
-    <div><b>Reels · Android çıkınca: tanıtım videosu</b><p>Google Play'e çıkınca uygulamayı baştan sona ama sıkmadan anlatan, reklamda da kullanılabilecek 45–60 sn video: gerçek ekran kayıtlarıyla kurgu, sesli anlatım, iki rozet.</p></div>
-    <div><b>Reels · Ritimle oku: senin şehrin</b><p>Yorumlardan gelen şehir adları ritme dökülür.</p></div>
-    <div><b>Story · Sizden gelenler</b><p>Soru kutusundan gelen notalar ("Fa4'te takılıyorum") mini derse dönüşür.</p></div>
+<details class="hafta"><summary>Fikir havuzu <small>günü Google Play onayına bağlı</small></summary><div class="havuz">
+    <div><b>Reels · Android çıkınca: tanıtım videosu</b><p>Google Play'e çıktığı gün paylaşılır; onay gelince takvime girer. Uygulamayı baştan sona ama sıkmadan anlatan, reklamda da kullanılabilecek 45–60 sn video: gerçek ekran kayıtlarıyla kurgu, sesli anlatım, iki rozet.</p></div>
 </div></details>
 <details class="hafta"><summary>Her içerikte</summary><ul class="kural">
     <li>Önce storyboard, onaydan sonra üretim.</li>
@@ -158,7 +152,7 @@ function isCiz(){
     return `<div class="asama"><header><h3>${i+1}. ${ad}</h3><span class="alt">${z} · ${n}/${b.length} bitti</span></header><div class="cubuk"><i style="width:${b.length?100*n/b.length:0}%"></i></div><ul style="margin-top:12px">${b.map(o=>satir(o,1)).join("")}</ul><p class="kapi">${kapi}</p></div>`}).join("")
 }
 // ---- Paylaşım takvimi (29 Aralık'ta "Solfado paylaşım takvimi"nden taşındı; içerik ve kimlikler aynı) ----
-const GRUP = ["Başla","Pratik","Öğren","İlerleme","Öğretmen","Oyunlar","SSS","Kolay hatırla"]
+const GRUP = ["Başla","Pratik","Öğren","İlerleme","Öğretmen","Oyunlar","SSS","Kolay hatırla","Karıştırma"]
 const OGRETICI = [
   [0,"Solfado nedir? Kimin için?","Piyano öğrencileri için günlük pratik aracı; öğretmenle birlikte kullanılır."],
   [0,"Hesap açmam gerekiyor mu?","Misafir olarak hemen başla ya da Apple veya Google ile hesap aç."],
@@ -203,7 +197,9 @@ const SERILER = [
     ["Bunu biliyor muydun?", "Post · haftada 1 gönderi sırasında", "Merak uyandıran, doğruluğu kontrol edilmiş müzik bilgisi; kaydırmalı, son kare uygulamaya bağlanır."],
     ["Neden piyano?", "Post · haftada 1 gönderi sırasında", "Piyano çalmanın ve müzik öğrenmenin kazandırdıkları; bilinen bulgularla, en çok 7 kare."],
     ["Kaydet", "Post · haftada 1 gönderi sırasında", "Derste işe yarayan tek bakışta kartlar; aynı haftanın oyun Reels'iyle eşleşir (Cuma terim sorusu, Pazar terim tablosu)."],
-  ["Kolay hatırla","Story · mini ders","Uygulamadaki Öğren kartları: 1–2 karede konu, \"Şimdi sen dene\" sorusu, cevap sonraki karede."]
+  ["Kolay hatırla","Story · mini ders","Uygulamadaki Öğren kartları: 1–2 karede konu, \"Şimdi sen dene\" sorusu, cevap sonraki karede."],
+  ["Karıştırma (yeni)","Post ve Story · 17 Ocak'tan başlar","Sık karıştırılan iki şey yan yana, farkı tek cümlede. 17 Ocak gönderisi seriyi açar; Story'leri 2 kare: ikili ve farkı, uygulamadaki ekranı. Karıştırma öne çıkanına eklenir."],
+  ["Sizden gelenler (yeni)","Story · iki haftada bir Perşembe","Yorumlarda yazılan takıldığın nota ya da konu mini derse dönüşür. Gerçek yorumdan yapılır, izinsiz kullanıcı adı yazılmaz; yorum gelmezse yerine Karıştırma konur."]
 ]
 const POST = {
   "2026-12-08":["lansman","","Şimdi App Store'da: 8 kareli tanıtım","Lansman seti: kapak, altı özellik, kapanış.","","İndir: bağlantı profilde."],
@@ -215,6 +211,8 @@ const POST = {
   "2027-01-01":["yeni-yil","Yılbaşı","2027'nin ilk notası","Yeni yıl kartı: porte üzerinde 2027 hedefi \"her gün bir tur\"; kaydırınca 4 haftalık boş seri takvimi, \"Ekran görüntüsü al, her gün işaretle.\"","Kapak: \"Bu yıl her gün bir tur.\"","Serini bugün Solfado'da başlat."],
   
   "2027-01-10":["ogretmen","Öğretmenlere","Öğrencine bu soruyu sor","Bir soru ve öğretmen kodunun kısa tanıtımı: konuyu sen seç, raporu öğrencin göndersin.","Kapak: \"Öğretmenler, ödevi bir kodla verin.\"","Öğretmen kodu Solfado'da, ücretsiz."],
+  "2027-01-17":["karistirma-1","Karıştırma","En çok karıştırılanlar","Her karede bir ikili ve farkı: ek çizgili Do ile La, Sol ve Fa anahtarında aynı çizgi, Fa♯ ile Sol♭; yanında Kolay hatırla cümlesi. En çok 7 kare.","Kapak: \"Bu ikisini herkes karıştırır.\"","\"Sen neyi karıştırıyorsun? Yoruma yaz.\" Gelen yorumlar 28 Ocak'taki Sizden gelenler Story'si olur."],
+  "2027-02-07":["seviye-testi","Seviye testi","Seviyen hangisi?","Başlangıç, Orta, İleri; her seviyeden 2 soru, cevap hemen sonraki karede, en çok 7 kare. 20 Ocak'taki Seviyeni bul Reels'inden farklı sorular.","Kapak: \"6 soru, 3 seviye. Nerede duracaksın?\"","\"Hangi soruda takıldın? Yoruma yaz.\" Gelen yorumlar 11 Şubat'taki Sizden gelenler Story'si olur."],
   "2027-01-24":["kaydet-2", "Kaydet", "Müzik terimleri, tek bakışta", "Tempo ve dinamik terimleri, anlamları ve kısaltmaları; Cuma'nın terim sorusuyla eşleşir.", "Kapak: \"Allegro mu, Andante mı? Tek tabloda.\"", "Terim kartları Solfado'da."],
   "2027-01-31":["piyano-3", "Neden piyano?", "Çalarken beyninde ne olur?", "İki elin ayrı işler yapması, okuma, dinleme ve hareketin aynı anda çalışması; bilinen bulgularla, kaynakları anarak, en çok 7 kare.", "Kapak: \"Piyano çalarken beynin aynı anda dört iş yapar.\"", "Pratik Solfado'da."],
   "2027-01-14":["biliyor-3","Bunu biliyor muydun?","Do neden Do?","Nota adları 11. yüzyılda bir ilahinin hece başlarından gelir; Guido d'Arezzo, Ut Re Mi Fa Sol La, sonra Ut yerine Do.","Kapak: \"Do'nun eski adı Ut'tu.\"","Notaları Solfado'da her gün birkaç soruyla oku."]
@@ -236,10 +234,15 @@ const REELS = {
     "2027-01-15":["oyun-yanlis", "Oyun Reels'leri", "Hangisi yanlış? Ritim", "4/4 ölçüler; dördünden biri eksik ya da fazla vuruşlu. 3 sn tahmin, sonra yanlış ölçü kırmızı yanar ve vuruşlar sayılır; 3 tur.", "\"Bu dört ölçüden biri yanlış. Hangisi?\"", "\"Kaçını ilk seferde buldun? Ritim & Ölçü pratiği Solfado'da.\""],
   "2027-01-20":["oyun-seviye", "Oyun Reels'leri", "Seviyeni bul", "Başlangıç, Orta, İleri; her seviyeden 2 soru, gittikçe zorlaşır. Takıldığın yer seviyendir; uygulamada seviye nasıl açılır, son karede.", "\"6 soru. Kaçıncıda takıldın?\"", "\"Seviyeni yoruma yaz. Seviyeler Solfado'da kendiliğinden açılır.\""],
   "2027-01-22":["bildin-4", "Kaç tane bildin?", "#4 Müzik terimleri", "Allegro, Rallentando, Forte… 5 terim, 3 şık; 3 sn bekleme, cevap arkasından.", "\"Bu terimlerin hepsini bilen müzisyendir.\"", "\"Kaç tane bildin? Müzik Terimleri kartları Solfado'da.\""],
-  "2027-01-25":["ritim-4", "Ritimle oku", "#4 Ritim merdiveni", "Altı satır ritim alt alta; metronomla her satır bir ölçü, çalan satır öne çıkar, altta hece ve \"1 e & a\" sayımı. Kendi açık temamız.", "\"Kaçıncı satırda takıldın? Yoruma yaz.\"", "\"Kelimelerle ritim Solfado'da.\""],
+  "2027-01-25":["ritim-sehir","Ritimle oku","#4 Senin şehrin","11 Ocak'taki Reels'in yorumlarında yazılan şehirler ritme dökülür: hece hece söylenir, porteye yazılır, metronomla okunur. Yeterli yorum gelmezse 5 Şubat'taki Ritim merdiveni öne alınır.","\"Şehrini yazdın, ritmini çıkardık.\"","\"Şehrin yoksa yoruma yaz. Ritim pratiği Solfado'da.\""],
   "2027-01-27":["oyun-yanlis-2", "Oyun Reels'leri", "Hangisi yanlış? Akor", "Dört akor kartı, biri yanlış yazılmış (ör. Re majör = Re – Fa – La). 3 sn tahmin, sonra yanlış kart kırmızı ve doğrusu; 3 tur.", "\"Bu akorlardan biri yanlış yazılmış.\"", "\"Kaçını buldun? Akor kartları Solfado'da.\""],
   "2027-01-29":["oyun-3sn-2", "Oyun Reels'leri", "3 saniyen var: ek çizgiler", "Sol anahtarında ek çizgili 5 nota, hızlanarak. Sonda ek çizgileri saymanın kolay yolu.", "\"Ek çizgiler: 3 saniyen var.\"", "\"Nerede yetişemedin? Yoruma yaz. Nota pratiği Solfado'da.\""],
-  "2027-02-01":["ekran-5","Birlikte deneyelim","#5 Öğretmen kodu","İki parça ekran kaydı: öğretmen konuları, anahtarı ve seviyeyi seçip kodu hazırlar; öğrenci 6 karakterlik kodu girer ve öğretmeninin seçtiği konularla pratik yapar.","\"Öğretmenin konuyu seçer, sen pratik yaparsın.\"","\"Öğretmen kodu Solfado'da. Öğretmenine gönder.\""]
+  "2027-02-03":["oyun-seri","Oyun Reels'leri","10'da 10 yapabilir misin?","Seri meydan okuması: aynı kategoriden 10 soru, gittikçe hızlanır; gerçek tur ekranının kaydı, soru ilk karede. 15–25 sn'ye sığması için ilk sorular da kısa tutulur.","\"10 soru. Hepsini bilen var mı?\"","\"10'da 10 yapan yoruma 🔥 bıraksın. Tur Solfado'da.\""],
+  "2027-02-05":["ritim-4", "Ritimle oku", "#5 Ritim merdiveni", "Altı satır ritim alt alta; metronomla her satır bir ölçü, çalan satır öne çıkar, altta hece ve \"1 e & a\" sayımı. Kendi açık temamız.", "\"Kaçıncı satırda takıldın? Yoruma yaz.\"", "\"Kelimelerle ritim Solfado'da.\""],
+  "2027-02-08":["ekran-6","Birlikte deneyelim","#6 Telefonu yan çevir","Yatay ekran kaydı, yatay telefon çerçevesiyle: telefon yan çevrilince klavye 1 oktavdan 3 oktava çıkar; çok oktavlı klavyede notanın oktavı da doğru olmalı (Sol4).","\"Telefonu yan çevir, klavye büyüsün.\"","\"Bir turda dene: Solfado App Store'da.\""],
+  "2027-02-10":["oyun-3sn-3","Oyun Reels'leri","3 saniyen var: diyez ve bemol","Diyezli ve bemollü 5 nota, hızlanarak; cevap klavyede yanar. Sonda Fa♯ ile Sol♭'in aynı tuş olduğu.","\"Siyah tuşlar: 3 saniyen var.\"","\"Nerede yetişemedin? Yoruma yaz. Diyez ve bemol pratiği Solfado'da.\""],
+  "2027-02-12":["bildin-5","Kaç tane bildin?","#5 Kaç vuruş?","Notalar ve suslar, 5 soru: bu işaret kaç vuruş sürer? 2 sn bekleme, cevap arkasından; en zor soru (noktalı nota) sonda.","\"5 işaret. Kaç vuruş sürdüklerini biliyor musun?\"","\"Kaç tane bildin? Ritim & Ölçü pratiği Solfado'da.\""],
+  "2027-02-01":["ekran-5","Birlikte deneyelim","#5 Öğretmen kodu","İki parça ekran kaydı: öğretmen konuları, anahtarı ve seviyeyi seçip kodu hazırlar; öğrenci kodu girer ve öğretmeninin seçtiği konularla pratik yapar.","\"Öğretmenin konuyu seçer, sen pratik yaparsın.\"","\"Öğretmen kodu Solfado'da. Öğretmenine gönder.\""]
 }
 const GUNAD = ["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"]
 const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")
@@ -264,9 +267,24 @@ for (let i = 4, m = 0; i < OGR.length || m < MIN.length; ) {
   if (MIN[m]) KUYRUK.push(MIN[m++])
 }
 const YENI_YIL = {id:"yeni-yil", tur:"story", etk:"Kaydırma çubuğu", ad:"Yeni yıl: ilk serin bugün başlasın", det:"\"2027'de kaç günlük seri yapacaksın?\" kaydırma çubuğu; ikinci karede günlük hedef ekranı.", yon:"\"Bugünün turu Solfado'da.\""}
+// Ocak sonundan itibaren boş kalan Story günleri: yeni seriler (Ceren, 1 Ocak: fikir havuzu takvime, gerekirse yeni seri)
+const KAR = ([a,t]) => ({tur:"story", etk:"Karıştırma", grup:8, ad:a, det:"Testsiz, 2 kare. 1. kare ikiliyi yan yana gösterir: "+t+" 2. kare uygulamadaki ekranı ve App Store bağlantısı.", yon:"\"Solfado'da bir turda dene.\""})
+const SIZDEN = t => ({tur:"story", etk:"Sizden gelenler", grup:7, ad:"Sizden gelenler: takıldığın nota mini ders oldu", det:t+" Yeterli yorum gelmezse o gün yeni bir Karıştırma konur.", yon:"\"Bu konu Solfado'da Öğren bölümünde.\""})
+const YENI_STORY = {
+  "2027-01-23":["kar-1",KAR(["Birlik sus mu, ikilik sus mu?","birlik sus çizgiden aşağı sarkar, ikilik sus çizginin üstüne oturur."])],
+  "2027-01-26":["kar-2",KAR(["Uzatma bağı mı, legato bağı mı?","uzatma bağı aynı iki notayı birleştirir, legato bağı farklı notaları bağlı çaldırır."])],
+  "2027-01-28":["sizden-1",SIZDEN("17 Ocak'taki \"En çok karıştırılanlar\" gönderisine gelen yorumlardan bir konu.")],
+  "2027-01-30":["kar-3",KAR(["Staccato noktası mı, uzatma noktası mı?","notanın üstündeki ya da altındaki nokta kısaltır, yanındaki nokta uzatır."])],
+  "2027-02-02":["kar-4",KAR(["Fa♯ mi, Sol♭ mü?","ikisi aynı siyah tuştur, yazılışları farklıdır."])],
+  "2027-02-04":["kar-5",KAR(["Crescendo mu, diminuendo mu?","crescendo açılır ve giderek kuvvetlenir, diminuendo kapanır ve giderek hafifler."])],
+  "2027-02-06":["kar-6",KAR(["3/4 mü, 6/8 mi?","ikisinde de altı sekizlik vardır; 3/4'te üç ikili grup, 6/8'de iki üçlü grup."])],
+  "2027-02-09":["kar-7",KAR(["Aynı çizgi, iki anahtar","ikinci çizgi Sol anahtarında Sol, Fa anahtarında Si'dir."])],
+  "2027-02-11":["sizden-2",SIZDEN("7 Şubat'taki Seviye testi gönderisine gelen yorumlardan bir konu.")],
+  "2027-02-13":["kar-8",KAR(["Majör mü, minör mü?","Do majörde Mi vardır, Do minörde Mi♭; fark tek tuştur."])]
+}
 const STORY_GUN = [2, 4, 6, 0]
 const GUNLER = []
-for (let i = 0; i < 63; i++) {
+for (let i = 0; i < 70; i++) {
   const d = new Date(2026, 11, 7 + i), k = iso(d), w = d.getDay(), o = []
   if (POST[k]) { const [id,sr,a,t,kc,y] = POST[k]; o.push({id:"p-"+id, tur:"post", seri:sr, ad:a, det:t, kanca:kc, yon:y}) }
   if (REELS[k]) { const [id,sr,a,t,kc,y] = REELS[k]; o.push({id:"r-"+id, tur:"reels", seri:sr, ad:a.startsWith("#")?sr+" "+a:a, det:t, kanca:kc, yon:y}) }
@@ -275,6 +293,7 @@ for (let i = 0; i < 63; i++) {
   // 31 Aralık'taki Story bir gün öne, 30 Aralık'a (Ceren, 28 Aralık): Çarşamba boş kalmasın, yılbaşında yalnız Reels
   else if (k === "2026-12-30") o.push(KUYRUK.shift())
   else if (k === "2026-12-31") {}
+  else if (YENI_STORY[k]) o.push({id:YENI_STORY[k][0], ...YENI_STORY[k][1]})
   else if (STORY_GUN.includes(w) && KUYRUK.length) o.push(KUYRUK.shift())
   GUNLER.push({k, d, w, o})
 }
