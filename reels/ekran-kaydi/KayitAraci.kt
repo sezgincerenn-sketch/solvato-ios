@@ -146,8 +146,11 @@ class KayitAraci {
         ac("ilerleme", scenarioModel("ilerleme"))
         gizli(30)
         dokun(labeled("İlerleme"), true); ilerle(60)
-        rule.onRoot().performTouchInput { swipeUp(startY = height * 0.7f, endY = height * 0.35f) }
-        ilerle(50)
+        // Parmakla kare kare kaydırma: kayıtta akıcı görünür
+        rule.onRoot().performTouchInput { down(Offset(width / 2f, height * 0.84f)) }
+        repeat(36) { rule.onRoot().performTouchInput { moveBy(Offset(0f, -height * 0.0205f)) }; ilerle(1) }
+        rule.onRoot().performTouchInput { up() }
+        ilerle(70)
     }
     /** Hepsi doğru bitmiş tur: kutlama ve sonuç */
     @Test fun sonuc() = bitmis("sonuc")

@@ -1,4 +1,4 @@
-// Google Play tanıtım videosu (1080×1920, açık zemin, 90 BPM, 29 sn): her sahne bir özelliği anlatır. Üstte başlık ve ne işe
+// Google Play tanıtım videosu (1080×1920, açık zemin, 90 BPM, 33 sn): her sahne bir özelliği anlatır. Üstte başlık ve ne işe
 // yaradığını söyleyen cümle, altta yeri hiç değişmeyen telefon; önemli yazı `Buyutec` ile büyür. Görüntüler gerçek Android
 // ekranlarından hareketli kayıt (public/android/*.mp4; ekran-kaydi/kayit.sh), dokunuşlar da gerçek. Vuruş 20 kare;
 // müzik (ses/android.py) SAHNELER, SESLER ve RITIM_VURUS'u buradan okur.
@@ -44,12 +44,12 @@ const Dokunus = ({ f, t }) =>
   })
 
 /** Ekrandaki önemli yazı, kendi yerinden öne çıkıp büyür. `b`: kayıttaki kutu [x, y, en, boy] */
-const Buyutec = ({ ad, kare, an, b: [x, y, w, h], en = 920, zemin = "#F8FAFC", kenar = 0 }) => {
+const Buyutec = ({ ad, kare, an, b: [x, y, w, h], en = 920, zemin = "#F8FAFC", kenar = 0, kay = 0 }) => {
   const f = useCurrentFrame()
   if (f < an) return null
   const s = interpolate(f, [an, an + 11], [0, 1], yumusak)
   const o = en / w
-  const merkez = TEL.y + PAY + (y + h / 2 + DOLGU) * OR
+  const merkez = TEL.y + PAY + (y + h / 2 + DOLGU) * OR + kay
   return (
     <div style={{ position: "absolute", left: 540 - en / 2 - kenar, top: merkez - (h * o) / 2 - kenar, padding: kenar, background: zemin, borderRadius: 36, boxShadow: "0 26px 60px rgba(46,16,101,.28), 0 0 0 3px rgba(124,58,237,.25)", transform: `scale(${0.6 + 0.4 * s})`, opacity: Math.min(1, s * 1.6) }}>
       <div style={{ position: "relative", width: en, height: h * o, overflow: "hidden", borderRadius: kenar ? 0 : 36 }}>
@@ -180,6 +180,15 @@ const Duello = () => {
     />
   )
 }
+const Ilerleme = () => {
+  const f = useCurrentFrame()
+  const kare = esle(f, [0, 26, 62], [14, 28, 66])
+  return (
+    <Sahne baslik="İlerlemeni gör," mor="zorlandığını çalış." satir="Zorlandığın notaları senin için ayırır." ad="ilerleme" kare={kare}>
+      <Buyutec ad="ilerleme" kare={82} an={64} b={[37, 640, 811, 745]} en={840} zemin="#fff" kay={-50} />
+    </Sahne>
+  )
+}
 const Seri = () => {
   const f = useCurrentFrame()
   const kare = esle(f, [0, 50], [10, 50])
@@ -225,12 +234,13 @@ export const SAHNELER = [
   ["ezber", 5, Ezber],
   ["ritim", 7, Ritim],
   ["duello", 4, Duello],
+  ["ilerleme", 6, Ilerleme],
   ["seri", 3, Seri],
   ["kod", 5, Kod],
-  ["kapanis", 5, Kapanis],
+  ["kapanis", 4, Kapanis],
 ]
 // Ekrandaki olayların sesi: [sahne, kare, nota] (müzik okur)
-export const SESLER = [["tur", 40, "B5"], ["tur", 70, "G4"], ["yanlis", 28, "A5"], ["duello", 22, "D5"], ["duello", 52, "A5"], ["seri", 18, "G5"], ["kod", 56, "E5"]]
+export const SESLER = [["tur", 40, "B5"], ["tur", 70, "G4"], ["yanlis", 28, "A5"], ["duello", 22, "D5"], ["duello", 52, "A5"], ["ilerleme", 64, "C6"], ["seri", 18, "G5"], ["kod", 56, "E5"]]
 const bas = SAHNELER.map((_, i) => V * SAHNELER.slice(0, i).reduce((t, s) => t + s[1], 0))
 export const ANDROID_SURE = V * SAHNELER.reduce((t, s) => t + s[1], 0)
 
