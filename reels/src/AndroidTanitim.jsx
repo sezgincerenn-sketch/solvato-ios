@@ -1,15 +1,15 @@
-// Google Play tanıtım videosu (1080×1920, 46 sn, açık tema): uygulamayı baştan sona gösterir, reklamda da kullanılabilir.
+// Google Play tanıtım videosu (1080×1920, 45 sn, açık tema): uygulamayı baştan sona gösterir, reklamda da kullanılabilir.
 // Ekranlar solvato-android'in gerçek telefon görüntüleri (public/lansman/android-*.jpg, `ekranlar` dalı). `SAHNELER`:
-// süre (sn), seslendirme cümlesi ve çizim; süreler seslendirmeye göre ayarlanır. Storyboard: 2 Ocak.
+// süre (sn) ve çizim. Seslendirme yok, yalnız müzik (Ceren, 2 Ocak): ses/android.py, bir ölçü 2,5 sn.
 import React from "react"
-import { AbsoluteFill, Img, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion"
+import { AbsoluteFill, Audio, Img, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion"
 import { M, yaz, mono, govde, Kabuk, Imza, Logo, Ad, Solfie, Telefon, Konfeti } from "./Lansman.jsx"
 import { yay } from "./Hafta.jsx"
 
 const cl = { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
 
 /** Özellik sahnesi: üstte büyük cümle ve satır, altta kadrajdan taşan telefon */
-const Sahne = ({ baslik, mor, satir, ekran, don = 4, kay = 0 }) => {
+const Sahne = ({ baslik, mor, satir, ekran, don = 4, kay = 0, sayac = false }) => {
   const f = useCurrentFrame()
   const k = yay(f, 0, 13), t = yay(f, 4, 14)
   return (
@@ -21,8 +21,9 @@ const Sahne = ({ baslik, mor, satir, ekran, don = 4, kay = 0 }) => {
           <span style={{ color: M.mor400 }}>{mor}</span>
         </div>
         <div style={{ ...govde(46), opacity: interpolate(f, [6, 12], [0, 1], cl) }}>{satir}</div>
+        {sayac && <div style={{ height: 16, borderRadius: 8, background: "rgba(124,58,237,.14)", marginRight: 20 }}><div style={{ height: 16, borderRadius: 8, background: M.amber, width: `${interpolate(f, [20, 145], [100, 0], cl)}%` }} /></div>}
       </div>
-      <Telefon ekran={`android-${ekran}`} w={580} x={250} y={760 + (1 - t) * 1100} don={don} kay={kay} />
+      <Telefon ekran={`android-${ekran}`} w={580} x={250} y={760 + (1 - t) * 1100} don={don} kay={interpolate(f, [30, 130], [0, kay], cl)} yakin={interpolate(f, [10, 150], [0, 0.04], cl)} />
     </AbsoluteFill>
   )
 }
@@ -62,26 +63,27 @@ const Kapanis = () => {
 }
 
 export const SAHNELER = [
-  [4, "Solfado artık Android'de!", Acilis],
-  [5, "Bir soruyla başlayalım. Bu nota hangisi?", () => <Sahne baslik="Bu nota" mor="hangisi?" satir="Portedeki notayı klavyede bul." ekran="soru" />],
-  [5, "Yanlış yaparsan sorun değil. Solfado doğrusunu hemen gösterir.", () => <Sahne baslik="Yanılırsan" mor="doğrusunu gör." satir="Cevap Si'ydi: üstteki ilk ek çizginin üstünde." ekran="yanlis" don={-4} />],
-  [5, "Takıldığın konuyu Öğren bölümünde kısa derslerle çalışırsın.", () => <Sahne baslik="Takıldığın konuyu" mor="öğren." satir="Notalar, ritim, akorlar ve terimler kısa derslerde." ekran="ogren" />],
-  [5, "Notaları tek cümleyle ezberlersin: Misafir Sola Silgiyi Reçele Fırlattı.", () => <Sahne baslik="Tek cümleyle" mor="ezberle." satir="Misafir Sola Silgiyi Reçele Fırlattı: Mi, Sol, Si, Re, Fa." ekran="hatirla" don={-4} />],
-  [5, "Ritmi tutar, arkadaşına meydan okursun.", () => <Sahne baslik="Ritmi tut," mor="oyun oyna." satir="Arkadaşına kod gönder, aynı soruları o da çözsün." ekran="ritim" />],
-  [5, "Her gün birkaç dakika çalış, serin büyüsün.", () => <Sahne baslik="Her gün çalış," mor="serin büyüsün." satir="Haftanı ve her konudaki doğruluğunu görürsün." ekran="ilerleme" don={-4} />],
-  [5, "Öğretmenin varsa sana bir kod gönderir; ne çalışacağını o seçer.", () => <Sahne baslik="Öğretmeninle" mor="birlikte çalış." satir="Ne çalışacağını o seçer, sen kodu girersin." ekran="kod" />],
-  [7, "Solfado ücretsiz ve reklamsız. Google Play'den indir, ilk soruyu çöz.", Kapanis],
+  [2.5, Acilis],
+  [5, () => <Sahne baslik="Bu nota" mor="hangisi?" satir="Portedeki notayı klavyede bul." ekran="soru" sayac />],
+  [5, () => <Sahne baslik="Yanılırsan" mor="doğrusunu gör." satir="Cevap Si'ydi: üstteki ilk ek çizginin üstünde." ekran="yanlis" don={-4} />],
+  [5, () => <Sahne baslik="Takıldığın konuyu" mor="öğren." satir="Notalar, ritim, akorlar ve terimler kısa derslerde." ekran="ogren" kay={120} />],
+  [5, () => <Sahne baslik="Tek cümleyle" mor="ezberle." satir="Misafir Sola Silgiyi Reçele Fırlattı: Mi, Sol, Si, Re, Fa." ekran="hatirla" don={-4} />],
+  [5, () => <Sahne baslik="Ritmi tut," mor="oyun oyna." satir="Arkadaşına kod gönder, aynı soruları o da çözsün." ekran="ritim" />],
+  [5, () => <Sahne baslik="Her gün çalış," mor="serin büyüsün." satir="Haftanı ve her konudaki doğruluğunu görürsün." ekran="ilerleme" don={-4} />],
+  [5, () => <Sahne baslik="Öğretmeninle" mor="birlikte çalış." satir="Ne çalışacağını o seçer, sen kodu girersin." ekran="kod" kay={120} />],
+  [7.5, Kapanis],
 ]
 const bas = SAHNELER.map((_, i) => 30 * SAHNELER.slice(0, i).reduce((t, s) => t + s[0], 0))
 export const ANDROID_SURE = 30 * SAHNELER.reduce((t, s) => t + s[0], 0)
 
-export const AndroidTanitim = () => (
+export const AndroidTanitim = ({ ses = true }) => (
   <Kabuk>
-    {SAHNELER.map(([sn, , S], i) => (
+    {SAHNELER.map(([sn, S], i) => (
       <Sequence key={i} from={bas[i]} durationInFrames={sn * 30}>
         <S />
       </Sequence>
     ))}
     <Imza />
+    {ses && <Audio src={staticFile("android/muzik.wav")} />}
   </Kabuk>
 )
