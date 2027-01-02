@@ -38,7 +38,12 @@ taşı. Son güncelleme: 2 Ocak 2027.
   `solvato-admin` `main`inde hâlâ tek anahtar var: dal birleşmeden `main`den `deploy` yapılırsa sorun geri gelir.
 
 - **App Store 1.0.1 (derleme 2067) incelemeye gönderildi (2 Ocak):** "Manually release" seçili. Onay gelince **Release'e
-  basılmaz**; yayın günü (madde 6) Android ve sunucuyla birlikte yapılır. Android 2015 üretime henüz gönderilmedi.
+  basılmaz**; yayın günü (madde 6) Android ve sunucuyla birlikte yapılır.
+- **Android 2015 üretim incelemesine gönderildi (2 Ocak):** yalnız Türkiye, "Yönetilen yayınlama" açık; onaylanınca Yayın
+  özeti › "Yayınlanmaya hazır olan değişiklikler"de bekler, yayın gününe kadar **yayınlanmaz**. Yanlışlıkla oluşan
+  "Açık test 2015" sürümü gönderilmedi, gönderilmeyecek. Yönetilen yayınlama açıkken kapalı test güncellemeleri de elle
+  yayınlanır. Bağlantı iki Android telefonda uygulamayı açtı; üçüncüsünde mağaza açılmıştı (sunucu düzeltmesinden
+  hemen sonra, Google'ın ön belleği eskiyken; yeniden denenmedi).
 
 ## 2. Panelden Google test robotlarını silmek (Android yayın günü)
 
