@@ -1,61 +1,85 @@
-# Android tanıtım videosunun müziği (src/AndroidTanitim.jsx): 96 BPM, 18 ölçü = 45 sn; bir ölçü 2,5 sn. Açılış 1 ölçü,
-# 7 özellik × 2 ölçü, kapanış 3 ölçü. Ekranla eşleşen sesler: soru sahnesinde porteki Si, cevapta yine Si, "Tek cümleyle
-# ezberle"de Mi Sol Si Re Fa. Kullanım: python3 android.py <çıktı.wav>
+# Android tanıtım videosunun müziği (src/AndroidTanitim.jsx): 150 BPM, bir ölçü 1,6 sn (48 kare); hızlı, zıplayan pop.
+# Ölçüler src/AndroidTanitim.jsx'teki SAHNELER'den okunur (ad, ölçü sayısı), iki dosya hep aynı kalır. Ritmi Tut
+# sahnesinde davul susar: yalnız klik ve ekrandaki dokunuşların alkışı duyulur. Kullanım: python3 android.py <çıktı.wav>
+import re
 import sys
+import json
 import numpy as np
-from calgi import Karisim, kick, clap, hat, bas, piyano, ding, pop
+from calgi import Karisim, kick, clap, hat, bas, piyano, ding, pop, gurultu, yuksek, SR
 
-B = 60 / 96
+jsx = open("src/AndroidTanitim.jsx").read()
+SAHNE = [(a, float(n)) for a, n in re.findall(r'^  \["(\w+)", ([\d.]+),', jsx, re.M)]
+RITIM = json.loads(re.search(r"RITIM_VURUS = (\[[^\]]*\])", jsx)[1])  # sahne içi kare: dokunuşlar
+TUR = json.loads(re.search(r"TUR_DOGRU = (\[[^\]]*\])", jsx)[1])  # sahne içi kare: doğru cevaplar
+B = 0.4
 OLCU = 4 * B
-K = Karisim(18 * OLCU)
+TOPLAM = sum(n for _, n in SAHNE) * OLCU
+K = Karisim(TOPLAM)
 e = K.ekle
-AKOR = {"C": ["C4", "E4", "G4"], "G": ["B3", "D4", "G4"], "Am": ["A3", "C4", "E4"], "F": ["A3", "C4", "F4"]}
+AKOR = {"C": ["E4", "G4", "C5"], "G": ["D4", "G4", "B4"], "Am": ["E4", "A4", "C5"], "F": ["F4", "A4", "C5"]}
 KOK = {"C": "C2", "G": "G1", "Am": "A1", "F": "F1"}
-SIRA = ["C"] + ["C", "G", "Am", "F"] * 3 + ["C", "G"]  # 15 ölçü; kapanış C'ye çözülür
+OKTAV = {"C": "C3", "G": "G2", "Am": "A2", "F": "F2"}
+EZGI = {"C": "G5 - E5 G5 - C6 - G5", "G": "D5 - G5 B5 - A5 - G5", "Am": "E5 - A5 C6 - B5 - A5", "F": "F5 - A5 C6 - A5 G5 F5"}
 
-for o, a in enumerate(SIRA):
-    t0 = o * OLCU
-    tam = o >= 1
-    soru = o in (1, 2)  # soru sahnesi sade: izleyen düşünsün
-    for v in range(4):
+
+def gecis(t, sure=0.35):
+    # Sahne geçişinde kısa rüzgâr
+    n = int(SR * sure)
+    e(t - sure * 0.7, yuksek(gurultu(n)) * np.sin(np.linspace(0, np.pi, n)) ** 2, 0.10)
+
+
+t0 = 0.0
+o = 0
+for ad, n in SAHNE:
+    if t0 > 0:
+        gecis(t0)
+        e(t0, hat(True), 1.6)
+    for v in range(int(round(n * 4))):
         t = t0 + v * B
-        if v % 2 == 0:
-            e(t, kick(), 0.8 if not soru else 0.45)
-        elif tam and not soru:
-            e(t, clap(), 0.55)
-        e(t, hat(), 0.5)
-        e(t + B / 2, hat(acik=tam and v == 3), 0.8)
-        e(t + B / 2, piyano(AKOR[a], 0.32), 0.5)
-        if tam:
-            e(t, bas(KOK[a]), 0.45)
-# açılış
-e(0, piyano(["C4", "E4", "G4", "C5"], 1.4, 0.9))
-for k, n in enumerate(["C6", "E6", "G6"]):
-    e(0.1 + k * 0.1, ding(n, 0.3))
-# sahne başları: yükselen çan
-for i, n in enumerate([None, None, "E5", None, "G5", "A5", "C6"]):
-    t = OLCU + i * 2 * OLCU
-    if n:
-        e(t, ding(n, 0.4))
-    e(t + 4 / 30, pop("G5", 0.2))
-# soru: Si; cevap: yine Si
-e(OLCU + 0.5, ding("B5", 0.7))
-e(3 * OLCU + 0.35, ding("B5", 0.7))
-# Misafir Sola Silgiyi Reçele Fırlattı
-for k, n in enumerate(["E4", "G4", "B4", "D5", "F5"]):
-    e(7 * OLCU + k * B, ding(n, 0.55))
-# kapanış: iki ölçü hafif devam, son ölçü çözülme
-t0 = 15 * OLCU
-e(t0, piyano(["C3", "G3", "C4", "E4", "G4", "C5"], 2.4, 1.0))
-e(t0, kick(), 0.8)
-for k, n in enumerate(["C6", "E6", "G6"]):
-    e(t0 + 0.4 + k * 0.12, ding(n, 0.35))
-for o, a in ((0, "C"), (1, "F")):
-    for v in range(4):
-        t = t0 + o * OLCU + v * B
-        e(t, bas(KOK[a]), 0.4)
-        e(t + B / 2, piyano(AKOR[a], 0.3), 0.45)
-        e(t + B / 2, hat(), 0.6)
-e(t0 + 2 * OLCU, piyano(["C3", "G3", "E4", "G4", "C5"], 2.4, 1.0))
-e(t0 + 2 * OLCU, ding("C6", 0.4))
-K.yaz(sys.argv[1])
+        a = ["C", "G", "Am", "F"][(o // 4) % 4]
+        o += 1
+        if ad == "ritim":
+            continue
+        sade = ad == "acilis" and v < 4
+        e(t, kick(), 0.85 if v % 2 == 0 else 0.5)
+        if v % 2 == 1:
+            e(t, clap(), 0.7)
+        e(t + B / 2, hat(acik=v % 4 == 3), 1.0)
+        e(t + B / 4, hat(), 0.35)
+        e(t + 3 * B / 4, hat(), 0.35)
+        if not sade:
+            e(t, bas(KOK[a], 0.16), 0.5)
+            e(t + B / 2, bas(OKTAV[a], 0.14), 0.42)
+            e(t + B / 2, piyano(AKOR[a], 0.2), 0.5)
+            s = EZGI[a].split()[(v % 4) * 2 : (v % 4) * 2 + 2]
+            for k, x in enumerate(s):
+                if x != "-" and ad not in ("ezber", "tur"):
+                    e(t + k * B / 2, ding(x, 0.16))
+    if ad == "acilis":
+        for k, x in enumerate(["C5", "E5", "G5"]):
+            e(k * B, piyano([x], 0.5), 0.9)
+        e(3 * B, piyano(["C4", "E4", "G4", "C5", "E5"], 1.4), 1.1)
+        for k, x in enumerate(["C6", "E6", "G6", "C7"]):
+            e(3 * B + k * 0.06, ding(x, 0.3))
+        for k in range(12):
+            e(3 * B + 0.05 + k * 0.04, pop(["C6", "D6", "E6", "G6", "A6"][k % 5], 0.16))
+    if ad == "tur":
+        for k, f in enumerate(TUR):
+            for j, x in enumerate([["C6", "E6"], ["D6", "G6"], ["E6", "C7"]][k % 3]):
+                e(t0 + f / 30 + j * 0.07, ding(x, 0.5))
+    if ad == "ezber":
+        for k, x in enumerate(["E5", "G5", "B5", "D6", "F6"]):
+            e(t0 + k * B, ding(x, 0.5))
+            e(t0 + k * B, pop("G5", 0.2))
+    if ad == "ritim":
+        for v in range(int(round(n * 2))):
+            e(t0 + v * 2 * B, pop("C6" if v % 4 == 0 else "G5", 0.45))
+        for f in RITIM:
+            e(t0 + f / 30, clap(), 1.5)
+            e(t0 + f / 30, kick(), 0.9)
+    if ad == "kapanis":
+        for k, x in enumerate(["C6", "E6", "G6"]):
+            e(t0 + k * 0.08, ding(x, 0.35))
+    t0 += n * OLCU
+e(TOPLAM - OLCU, piyano(["C3", "G3", "E4", "G4", "C5"], 1.5), 1.0)
+K.yaz(sys.argv[1], sonus=0.6)
