@@ -40,10 +40,9 @@ taşı. Son güncelleme: 2 Ocak 2027.
 - **App Store 1.0.1 (derleme 2067) incelemeye gönderildi (2 Ocak):** "Manually release" seçili. Onay gelince **Release'e
   basılmaz**; yayın günü (madde 6) Android ve sunucuyla birlikte yapılır.
 - **Android 2015 yayında (Ceren yayınladı, 2 Ocak; `e5e6fc0`), iPhone beklenmeden:** sürüm eski sunucuyla da çalışıyor;
-  kullanım sayıları sunucu yenilenene kadar telefonda bekler (en çok 1000 olay). İlk ülke Türkiye; tüm ülkeler ekleniyor
-  (Ceren'in isteği, App Store ile aynı). Kalan: Play **Veri güvenliği** yeni hâliyle (`PLAY-REHBERI.md`).
-  "Yönetilen yayınlama" açık: her değişiklik onaydan sonra Yayın özeti'nden elle yayınlanır. Yanlışlıkla oluşan
-  "Açık test 2015" gönderilmez. iPhone 1.0.1 çıkana kadar eski iPhone sürümünde meydan okuma bağlantısı App Store'u açar ve
+  kullanım sayıları sunucu yenilenene kadar telefonda bekler (en çok 1000 olay). İlk ülke Türkiye. **Tüm ülkeler ve yeni Veri
+  güvenliği cevapları 2 Ocak'ta incelemeye gönderildi;** "Yönetilen yayınlama" açık olduğu için onaydan sonra Ceren Yayın
+  özeti'nden "Yayınla"ya basar. Yanlışlıkla oluşan açık test sürümü silindi. iPhone 1.0.1 çıkana kadar eski iPhone sürümünde meydan okuma bağlantısı App Store'u açar ve
   Android ile eşitlenmez; "5 yenilik" postu iPhone sürümünü bekler.
 
 ## 2. Panelden Google test robotlarını silmek (Android yayın günü)
