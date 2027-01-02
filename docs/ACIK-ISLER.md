@@ -39,7 +39,8 @@ taşı. Son güncelleme: 2 Ocak 2027.
 
 - **App Store 1.0.1 (derleme 2067) incelemeye gönderildi (2 Ocak):** "Manually release" seçili. Onay gelince **Release'e
   basılmaz**; yayın günü (madde 6) Android ve sunucuyla birlikte yapılır.
-- **Android 2015 üretim incelemesine gönderildi (2 Ocak):** yalnız Türkiye, "Yönetilen yayınlama" açık; onaylanınca Yayın
+- **Android 2015 üretim için onaylandı (2 Ocak), yayınlanmadı:** iPhone 1.0.1 onayı bekleniyor. Yayından hemen sonra Android de
+  tüm ülkelere açılacak (App Store tüm dünyada açık; öneri, Ceren henüz "olur" demedi). Şimdilik yalnız Türkiye, "Yönetilen yayınlama" açık; Yayın
   özeti › "Yayınlanmaya hazır olan değişiklikler"de bekler, yayın gününe kadar **yayınlanmaz**. Yanlışlıkla oluşan
   "Açık test 2015" sürümü gönderilmedi, gönderilmeyecek. Yönetilen yayınlama açıkken kapalı test güncellemeleri de elle
   yayınlanır. Bağlantı iki Android telefonda uygulamayı açtı; üçüncüsünde mağaza açılmıştı (sunucu düzeltmesinden
