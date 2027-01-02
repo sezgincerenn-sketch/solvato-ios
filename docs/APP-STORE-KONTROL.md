@@ -302,6 +302,48 @@ Kural: uygulama "yeniden paketlenmiş bir web sitesinin" ötesine geçen özelli
 
     "Sign-in required" kutusunu **işaretleme**. İletişim bilgisi olarak adın, telefonun ve e-postan istenecek.
 
+## Açıklama (Description), 1.0.1
+
+Play'deki metnin iPhone uyarlaması (Ceren istedi, 2 Ocak); yeni sürümle girilir.
+
+```text
+Solfado, piyano öğrencileri için nota okuma, ritim, kulak ve akor pratiği. Her gün birkaç dakikalık, 10 soruluk turlarla porteyi okumayı alışkanlık hâline getir: öğretmeninle birlikte çalış, zorlandığın notaları tekrar et, serini koru. Dersin yerini almaz, derse hazırlanmanı kolaylaştırır.
+
+NE ÇALIŞIRSIN
+• Sol anahtarı ve fa anahtarı notaları: porteye bak, piyanoda tuşu bul
+• Diyez ve bemol, ek çizgiler
+• Ritim ve ölçü: nota değerleri, sus işaretleri, noktalı notalar
+• Kelimelerle ritim: ritimleri kelimelerin heceleriyle öğren
+• Ritmi Tut: metronomla dinle, ritmi dokunarak çal
+• Akorlar: majör ve minör akorları tanı, tuşlarını bas
+• Kulak: duyduğun notayı ve akoru bul
+• Müzik terimleri: dinamikler, tempo, artikülasyon
+• Nota yazımı
+
+ADIM ADIM ÖĞREN
+Öğren sekmesinde notalardan akorlara kısa dersler ve beşliler çemberi var. Başlangıç, Orta ve İleri seviyeler; seviyen yükseldikçe yeni sorular açılır.
+
+İLERLEMENİ GÖR
+Günlük hedef, seri, XP ve 15 ünvan. İlerleme sayfasında doğruluk oranın, zorlandığın notalar ve haftalık özetin var.
+
+OYUNLAR
+• Günün meydan okuması: herkese aynı 10 soru
+• Arkadaşına meydan oku: bağlantıyı gönder, aynı soruları o da çözsün
+• Akor düellosu: iki kişi tek telefonda, akoru ilk bulan kazanır
+
+ÖĞRETMENİNLE BİRLİKTE
+Öğretmenin hangi notaları ve hangi seviyede çalışacağını bir kodla gönderir; kodu girince uygulama o ayarlarla kurulur. Haftalık raporunu tek dokunuşla öğretmenine gönderebilirsin.
+
+VE DAHA FAZLASI
+• Günlük hatırlatıcı, ana ekran ve kilit ekranı widget'ları
+• iPhone ve iPad'de çalışır; koyu ve açık tema
+• İnternet olmadan çalışır
+• Hesap gerekmez; istersen Apple ya da Google ile giriş yapıp ilerlemeni cihazların arasında taşırsın
+• Reklam yok
+
+Solfado ile müzik teorisi ve solfej pratiği her gün birkaç dakika.
+```
+
 ## Karar bekleyenler
 
 1. **iPad:** koruyup 13 inç görüntü mü hazırlayalım, yoksa yalnız iPhone mu? (3e)
