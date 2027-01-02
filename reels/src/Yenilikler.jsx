@@ -1,9 +1,10 @@
-// "Solfado'da 5 yenilik" (1.0.1 yayın günü): 7 karelik kaydırmalı gönderi (1080×1350), açık tema. Yenilikler mağaza
+// "Solfado'da 5 yenilik" (1.0.1 yayın günü): 7 karelik kaydırmalı gönderi (1080×1350) ve
+// gönderiyi duyuran tek karelik Story (1080×1920), açık tema. Yenilikler mağaza
 // notuyla aynı (docs/ozellikler/yenilikler.md). Ekran parçaları gerçek görüntülerden (public/yenilik): dersler
 // solvato-android `ekranlar` dalından, öğretmen kodu ve ilerleme ekran-kaydi/ ile. 2 Ocak.
 import React from "react"
 import { Img, staticFile } from "remotion"
-import { M, yaz, mono, govde, Kabuk, Imza, Logo, Ad, Solfie } from "./Lansman.jsx"
+import { M, yaz, mono, govde, Kabuk, Imza, Logo, Ad, Solfie, Yer } from "./Lansman.jsx"
 
 const Parca = ({ ad, x, y, w, don = 0, r = 44, golge = true }) => (
   <div style={{ position: "absolute", left: x, top: y, width: w, borderRadius: r, overflow: "hidden", transform: `rotate(${don}deg)`, boxShadow: golge ? "0 34px 70px rgba(46,16,101,.20), 0 0 0 3px rgba(124,58,237,.22)" : "none" }}>
@@ -104,3 +105,23 @@ export const Yenilikler = ({ no = 1 }) => {
     </Kabuk>
   )
 }
+
+/** Story'de logo ve @ yok; alttaki alan gönderinin bağlantı çıkartmasına */
+const LISTE = ["Ritmi kelimelerle öğren", "Tonları çemberde gör", "Bağlantıyla meydan oku", "Her anahtara ayrı notalar", "İlerlemen kendi hesabında"]
+export const YenilikStory = ({ yer = true }) => (
+  <Kabuk>
+    <div style={{ position: "absolute", left: 72, top: 262, ...mono(28) }}>YENİ SÜRÜM</div>
+    <div style={{ position: "absolute", left: 66, top: 340, ...yaz(160) }}>
+      Solfado'da
+      <br />
+      <span style={{ color: "#7C3AED" }}>5 yenilik.</span>
+    </div>
+    {LISTE.map((t, i) => (
+      <div key={i} style={{ position: "absolute", left: 66, right: 66, top: 730 + i * 142, height: 122, borderRadius: 40, background: "#fff", boxShadow: "0 16px 40px rgba(46,16,101,.12)", display: "flex", alignItems: "center", gap: 32, paddingLeft: 26 }}>
+        <div style={{ width: 72, height: 72, borderRadius: 99, background: M.mor600, display: "grid", placeItems: "center", ...yaz(40, "#fff", { letterSpacing: 0 }) }}>{i + 1}</div>
+        <div style={yaz(54, M.text, { letterSpacing: "-0.02em" })}>{t}</div>
+      </div>
+    ))}
+    <Yer top={1490} h={140} yazi="BAĞLANTI ÇIKARTMASI (gönderi)" goster={yer} />
+  </Kabuk>
+)
