@@ -32,6 +32,11 @@ taşı. Son güncelleme: 2 Ocak 2027.
   2004 civarı; üretimde kapalı testteki sürüm şart değil.
 - Ayrıntılar: `docs/PLAY-REHBERI.md` 8–9.
 
+- **Android'de meydan okuma bağlantısı (2 Ocak):** iPhone'dan gönderilen bağlantı bazı Android telefonlarda uygulama yerine
+  mağazayı açıyordu. Play'in üç imza anahtarından yalnız birinin SHA-256'sı sunucudaydı; canlıda yalnız
+  `ANDROID_CERT_SHA256` ayarı değiştirildi (Ceren'in onayıyla; kod ve veri aynı). Çalışmayan telefonda yeniden denenecek.
+  `solvato-admin` `main`inde hâlâ tek anahtar var: dal birleşmeden `main`den `deploy` yapılırsa sorun geri gelir.
+
 ## 2. Panelden Google test robotlarını silmek (Android yayın günü)
 
 - **Ceren'in kararı (15 Aralık):** kapalı test boyunca silinmez; canlıya çıkarken bir kerede, **liste Ceren'e
