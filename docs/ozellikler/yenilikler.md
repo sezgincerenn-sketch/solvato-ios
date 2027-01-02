@@ -40,7 +40,8 @@ Düğmeler: solda "Sıradaki" (son sayfada "Kapat"), sağda mor "Dene". Dene'den
 - [x] Güncelleyene bir kez, yeni kurana hiç çıkmaz; hesap taşımayla aynı açılışta çıkmaz (`WhatsNewTests` /
       `WhatsNewTest`).
 - [x] "Dene" o sayfadaki özelliği açar, "Kapat" Ana sayfada bırakır; büyük yazıda içerik kayar.
-- [ ] Telefonda görüldü (TestFlight ve kapalı test).
+- [x] iPhone'da görüldü (TestFlight 2067; Ceren, 2 Ocak).
+- [ ] Android telefonda (kapalı test 2015) ve iPad'de görüldü.
 
 ## Uygulama notları
 
