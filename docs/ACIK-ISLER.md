@@ -1,7 +1,7 @@
 # Açık işler
 
 Yarım kalan ve tarihi gelince yapılacak işler; yeni oturum buradan devam eder. Biten maddeyi silip ilgili dokümana
-taşı. Son güncelleme: 31 Aralık 2026.
+taşı. Son güncelleme: 2 Ocak 2027.
 
 ## 1. Android yayını (üretim erişimi onaylandı, 2 Ocak 2027)
 
@@ -21,7 +21,7 @@ taşı. Son güncelleme: 31 Aralık 2026.
   civarında başvurulur, ama onay gelince Android **hemen herkese açılmaz**. Herkese açılış, kişisel veri değişikliği
   (madde 6, `veri-kullanici-hesabinda.md`) bitene kadar bekler; böylece Android kullanıcılarının kişisel verisi
   sunucumuza hiç girmez. Yayına Ocak güncellemesini ve bu değişikliği içeren sürüm çıkar.
-- Üretim onayı gelene kadar 2012 ve sonrası Play'e yüklenmez; kapalı test durdurulmaz.
+- Kapalı test durdurulmaz. Play'e yüklemeyi Ceren elle yapar.
 - **Onaydan sonra:** onayın bir süresi var mı Play Console'da bakılır (doğrulanmadı). Yeni sürüm önce aynı testçilere
   gider (giriş ve kayıt değişiyor), sonra **Üretim**'e "Kitaplıktan ekle" ile → yayın. Sonra `CLAUDE.md`'ye Android
   için "yayındaki derleme" satırı eklenir (iOS'taki 2045 satırı gibi).
@@ -78,6 +78,8 @@ taşı. Son güncelleme: 31 Aralık 2026.
   ölçütlerinin cihazda denenmesi.
 - `docs/ozellikler/ogren-ritim-besliler.md`: Öğren'e Kelimelerle ritim ve Beşliler çemberi. **Uygulandı** (21 Aralık,
   iOS + Android); TestFlight'ta ses ve hece zamanlaması elle denenecek.
+- **Uygulandı** (2 Ocak, iOS + Android): "Solfado'da yenilikler" penceresi (`yenilikler.md`; mağaza notu da orada).
+  TestFlight ve kapalı testte telefonda görülecek.
 - Yapıldı: puan ver penceresi (`puan-ver.md`, iOS + Android, 21 Aralık).
 - Yapıldı: meydan okuma kodu tur sonrası kutuda kalıyordu, düzeltildi (17 Aralık).
 - Alınmadı: metronom ("şimdilik koymayalım"). Seviye atlama bildirimi zaten tur sonucunda var.

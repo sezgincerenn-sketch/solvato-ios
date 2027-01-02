@@ -122,6 +122,11 @@ public final class AppModel {
         themeMode = persistence.loadTheme()
         showOnboarding = !s.onboarded
         sessionQuestions = Session.questions(.all, settings: s, random: random)
+        // Yenilikler yalnız güncelleyene: yeni kuran (tanıtımı bitmemiş) için bu baskı görülmüş sayılır
+        if !s.onboarded { persistence.markWhatsNewSeen() }
+        whatsNewPending = WhatsNew.pending(
+            seen: persistence.whatsNewSeen(), account: persistence.loadAccount(),
+            nowMs: Int(clock().date.timeIntervalSince1970 * 1000))
     }
 
     /// Kuralların "şimdi"si (testlerde ve UI test senaryolarında sabit)
@@ -507,6 +512,26 @@ public final class AppModel {
     /// Puan istendi: gün ve sürüm saklanır; rated: Android'de "Puan ver"e basıldı (bir daha sorulmaz)
     public func markReviewAsked(version: String, rated: Bool = false) {
         persistence.save(ReviewAskState(day: now.todayKey, version: version, rated: rated))
+    }
+
+    // MARK: Yenilikler (yenilikler.md)
+    /// Bu açılışta "Solfado'da yenilikler" gösterilecek (test senaryosunda yalnız istenirse)
+    public var whatsNewPending = false
+
+    /// Pencere şu an açık mı: Ana sayfada; açılış, tanıtım, kutlama ve ipuçları kapalıyken
+    public var whatsNewVisible: Bool { whatsNewPending && nav.current == .home && !overlayOpen && settings.coachDone }
+
+    /// "Kapat": bir daha çıkmaz
+    public func closeWhatsNew() {
+        whatsNewPending = false
+        persistence.markWhatsNewSeen()
+    }
+
+    /// "Dene": Kelimelerle ritim dersi açılır; geri dönülünce Öğren
+    public func tryWhatsNew() {
+        closeWhatsNew()
+        go(.study)
+        openLesson(WhatsNew.lessonId)
     }
 
     // MARK: Gizlilik onayı

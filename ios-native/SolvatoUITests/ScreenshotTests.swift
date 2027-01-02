@@ -437,6 +437,22 @@ final class ScreenshotTests: XCTestCase {
         }
     }
 
+    /// Güncellemeden sonraki "Solfado'da yenilikler" penceresi (yenilikler.md); "Dene" dersi açar
+    @MainActor
+    func testYenilikler() throws {
+        continueAfterFailure = false
+        for (theme, tr) in [("dark", "koyu"), ("light", "acik")] {
+            let app = try configuredApp(theme: theme, scenario: "pratik")
+            app.launchEnvironment["SOLVATO_SENARYO_YENILIK"] = "1"
+            app.launch()
+            try must(app, app.buttons["Dene"], "yenilikler penceresi yok", shot: "yenilikler-hata-\(theme)")
+            snap("yenilikler-\(tr)")
+            app.buttons["Dene"].tap()
+            XCTAssertTrue(app.navigationBars["Kelimelerle ritim"].waitForExistence(timeout: 5), "ders açılmadı")
+            app.terminate()
+        }
+    }
+
     static let januaryLessons: Set<String> = ["rhythm-cities", "chords-fifths"]
 
     /// Dersler: kimlik (senaryo ders-<id>) ve Öğren listesindeki başlık

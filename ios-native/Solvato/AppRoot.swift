@@ -60,6 +60,10 @@ struct AppRoot: View {
                 if let c = model.celebrate {
                     CelebrationView(data: c) { model.celebrate = nil }
                 }
+                // Güncellemeden sonra bir kez "Solfado'da yenilikler" (yenilikler.md)
+                if whatsNewOpen {
+                    WhatsNewDialog(onClose: { model.closeWhatsNew() }, onTry: { model.tryWhatsNew() })
+                }
                 if model.showOnboarding && !model.showSplash {
                     OnboardingScreen(model: model) { model.finishOnboarding($0) }.zIndex(5)
                 }
@@ -217,9 +221,12 @@ struct AppRoot: View {
         }
     }
 
-    /// Ana sayfa bildirimi gösterilebilir mi: Ana sayfada, açılış/tanıtım/kutlama ve ipuçları kapalıyken
+    /// Yenilikler penceresi açık mı; hesap taşıma penceresiyle üst üste gelmez
+    private var whatsNewOpen: Bool { model.whatsNewVisible && !account.askMove }
+
+    /// Ana sayfa bildirimi gösterilebilir mi: Ana sayfada, açılış/tanıtım/kutlama, yenilikler ve ipuçları kapalıyken
     private var noticeReady: Bool {
-        analytics.needsNotice && model.nav.current == .home && !model.overlayOpen && model.settings.coachDone
+        analytics.needsNotice && model.nav.current == .home && !model.overlayOpen && !whatsNewOpen && model.settings.coachDone
     }
 
     /// Ana sayfa ipuçları: Pratik'te, açılış/tanıtım/kutlama kapalıyken, bir kez (settings.coachDone)

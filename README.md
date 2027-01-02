@@ -76,7 +76,7 @@ ios-native/
   Solvato/             SwiftUI uygulaması: Design/ (renk → Color, yazı tipleri, CSS gradyanı), UI/ (web src/ui ile
                        aynı adlarla: AppButton, AppCard, Icon, Logo, Chip, Segmented, ChoiceCard, IconBadge, Stars,
                        StatTile, StatPill, ScoreRing; Shell.swift: Avatar, BackButton (tanıtım), Toast, PlayChip,
-                       TopicLink, ExitConfirm, RoundCloseButton, NavTab, TabletColumn; SystemTabs (Apple sekme çubuğu); NavigationBarStyle (Apple gezinme çubuğu: Outfit başlıklar, tema renkleri); PercentRing.swift: yüzde halkası, GoalBar; FlowLayout; CodeField (kod girişi); SVG yolları Vector.swift ile çizilir), Notation/ (DrawingView: çizim listesini
+                       TopicLink, ExitConfirm (çerçevesi DialogCard, düğmesi DialogButton), WhatsNewDialog ("Solfado'da yenilikler", `yenilikler.md`), RoundCloseButton, NavTab, TabletColumn; SystemTabs (Apple sekme çubuğu); NavigationBarStyle (Apple gezinme çubuğu: Outfit başlıklar, tema renkleri); PercentRing.swift: yüzde halkası, GoalBar; FlowLayout; CodeField (kod girişi); SVG yolları Vector.swift ile çizilir), Notation/ (DrawingView: çizim listesini
                        Canvas'a çizer; NotationView, MusicalStaffView, ChordStaffView, GoalStaffView, ClefIconView; PianoViews: QuizPianoView,
                        MultiPianoView), Screens/, Audio.swift (AVAudioEngine çıkışı `Sound`, ses saati, titreşim `Haptics`),
                        UI/Motion.swift (sallanma, nabız, kayarak/büyüyerek belirme, seri alevi, nota zıplaması, "yan çevir" ipucu),

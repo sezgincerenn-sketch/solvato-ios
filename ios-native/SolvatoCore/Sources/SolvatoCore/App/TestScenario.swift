@@ -23,11 +23,15 @@ public struct TestScenario: Sendable {
     /// "1": soru ekranında doğru tuş ve şık test kimliğiyle işaretlenir (mağaza görselleri; kullanıcıya görünmez)
     public static let answersKey = "SOLVATO_SENARYO_CEVAP"
 
+    /// "1": "Solfado'da yenilikler" penceresi açılsın (yenilikler.md); verilmezse testlerde çıkmaz
+    public static let whatsNewKey = "SOLVATO_SENARYO_YENILIK"
+
     public var store: [String: String]
     public var now: Date
     public var seed: UInt32
     public var splash: Bool
     public var revealAnswers: Bool
+    public var whatsNew: Bool
 
     /// Ortamda senaryo yoksa nil (normal açılış)
     public init?(environment env: [String: String]) {
@@ -38,6 +42,7 @@ public struct TestScenario: Sendable {
         seed = env[Self.seedKey].flatMap { UInt32($0) } ?? 20_261_118
         splash = env[Self.splashKey] == "1"
         revealAnswers = env[Self.answersKey] == "1"
+        whatsNew = env[Self.whatsNewKey] == "1"
     }
 
     /// Senaryonun uygulama durumu: bellekte depo, İstanbul saatiyle sabit an, tohumlu rastgelelik
@@ -51,6 +56,7 @@ public struct TestScenario: Sendable {
         m.revealAnswers = revealAnswers
         // Puan ver penceresi testlerde ve ekran görüntüsü alımında çıkmaz (puan-ver.md)
         m.reviewAskEnabled = false
+        m.whatsNewPending = whatsNew
         return m
     }
 }
