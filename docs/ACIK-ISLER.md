@@ -3,8 +3,11 @@
 Yarım kalan ve tarihi gelince yapılacak işler; yeni oturum buradan devam eder. Biten maddeyi silip ilgili dokümana
 taşı. Son güncelleme: 31 Aralık 2026.
 
-## 1. Android üretim başvurusu (31 Aralık'ta yapıldı, cevap bekleniyor)
+## 1. Android yayını (üretim erişimi onaylandı, 2 Ocak 2027)
 
+- **Onay geldi** (Ceren, 2 Ocak). Sürüm **2013** derlendi (dal `claude/confident-franklin-38fpln`, `d14aecb`): Ocak
+  yenilikleri ve ilerlemenin kullanıcının Drive'ında saklanması. Sıra: kapalı teste (Alpha) elle yükleme → arkadaşların
+  denemesi (Google girişi, geçiş, iPhone ile eşitleme) → yayın günü üretim. Üretimde henüz sürüm yok.
 - **Başvuruldu: 31 Aralık 2026, 14:19.** Google genelde 7 gün içinde hesap sahibine e-postayla cevap verir, uzayabilir.
   Cevaplarda yazılanlar: testçiler Ceren'in arkadaşları (ücretli sağlayıcı yok, 15 kişiye bağlantı), 100'den fazla tur,
   Google girişi / yan çevirme ipucu / çalışma süresi düzeltmeleri, 13 yaş ve üzeri; "herkese açmadan önce son sürümü aynı
