@@ -42,7 +42,7 @@ const Acilis = () => {
     </AbsoluteFill>
   )
 }
-const Kapanis = ({ yer }) => {
+const Kapanis = () => {
   const f = useCurrentFrame()
   const o = (a) => interpolate(f, [a, a + 8], [0, 1], cl)
   return (
@@ -54,7 +54,7 @@ const Kapanis = ({ yer }) => {
         Ücretsiz ve reklamsız.
       </div>
       <div style={{ position: "absolute", left: 74, top: 1250, display: "flex", gap: 30, opacity: o(20) }}>
-        {yer && <div style={{ width: 400, height: 112, boxSizing: "border-box", borderRadius: 18, border: `5px dashed ${M.mor400}`, display: "grid", placeItems: "center", textAlign: "center", ...mono(24), letterSpacing: "0.04em" }}>GOOGLE PLAY ROZETİ</div>}
+        <Img src={staticFile("rozet/google-play.png")} style={{ height: 112, width: 112 * (646 / 192) }} />
         <Img src={staticFile("rozet/app-store.svg")} style={{ height: 112, width: 112 * (151.29018 / 40) }} />
       </div>
     </AbsoluteFill>
@@ -75,11 +75,11 @@ export const SAHNELER = [
 const bas = SAHNELER.map((_, i) => 30 * SAHNELER.slice(0, i).reduce((t, s) => t + s[0], 0))
 export const ANDROID_SURE = 30 * SAHNELER.reduce((t, s) => t + s[0], 0)
 
-export const AndroidTanitim = ({ yer = true }) => (
+export const AndroidTanitim = () => (
   <Kabuk>
     {SAHNELER.map(([sn, , S], i) => (
       <Sequence key={i} from={bas[i]} durationInFrames={sn * 30}>
-        <S yer={yer} />
+        <S />
       </Sequence>
     ))}
     <Imza />
