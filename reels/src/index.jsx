@@ -16,6 +16,7 @@ import { Biliyor2, BILIYOR2_KARE } from "./Biliyor2.jsx"
 import { RitimReels, RitimKapak, RITIM_SURE } from "./Ritim.jsx"
 import { Ritim2Reels, Ritim2Kapak, RITIM2_SURE } from "./Ritim2.jsx"
 import { YilbasiReels, YilbasiKapak, YILBASI_SURE } from "./Yilbasi.jsx"
+import { AndroidTanitim, ANDROID_SURE } from "./AndroidTanitim.jsx"
 import { YeniYil, YeniYilStory, YENIYIL_KARE, YENIYIL_STORY } from "./YeniYil.jsx"
 import { Piyano, PIYANO_KARE } from "./Piyano.jsx"
 import { Piyano2, PIYANO2_KARE } from "./Piyano2.jsx"
@@ -36,6 +37,7 @@ const Root = () => (
     <Still id="Hikaye" component={Hikaye} width={1080} height={1920} />
     {[1, 2, 3, 4, 5, 6, 7, 8].map((no) => <Still key={no} id={`Kaydir${no}`} component={Kaydir} defaultProps={{ no }} width={1080} height={1350} />)}
     {["A", "B", "C", "D", "E", "F", "G", "H"].map((s) => <Still key={s} id={`Ozet${s}`} component={Ozet} defaultProps={{ s }} width={1080} height={1350} />)}
+    <Composition id="AndroidTanitim" component={AndroidTanitim} durationInFrames={ANDROID_SURE} fps={30} width={1080} height={1920} />
     <Composition id="SimdiReels" component={SimdiReels} durationInFrames={SIMDI_SURE} fps={30} width={1080} height={1920} />
     {Object.entries(GUNLUK).flatMap(([seri, n]) => [...Array(n)].map((_, i) => <Still key={seri + i} id={`Gunluk-${seri}-${i + 1}`} component={GunlukKare} defaultProps={{ seri, no: i + 1 }} width={1080} height={1920} />))}
     {KAPAKLAR.map((ad) => <Still key={ad} id={`Kapak-${ad}`} component={Kapak} defaultProps={{ ad }} width={1080} height={1920} />)}
