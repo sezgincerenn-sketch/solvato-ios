@@ -37,6 +37,9 @@ taşı. Son güncelleme: 2 Ocak 2027.
   `ANDROID_CERT_SHA256` ayarı değiştirildi (Ceren'in onayıyla; kod ve veri aynı). Çalışmayan telefonda yeniden denenecek.
   `solvato-admin` `main`inde hâlâ tek anahtar var: dal birleşmeden `main`den `deploy` yapılırsa sorun geri gelir.
 
+- **App Store 1.0.1 (derleme 2067) incelemeye gönderildi (2 Ocak):** "Manually release" seçili. Onay gelince **Release'e
+  basılmaz**; yayın günü (madde 6) Android ve sunucuyla birlikte yapılır. Android 2015 üretime henüz gönderilmedi.
+
 ## 2. Panelden Google test robotlarını silmek (Android yayın günü)
 
 - **Ceren'in kararı (15 Aralık):** kapalı test boyunca silinmez; canlıya çıkarken bir kerede, **liste Ceren'e
