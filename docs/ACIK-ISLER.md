@@ -5,7 +5,7 @@ taşı. Son güncelleme: 2 Ocak 2027.
 
 ## 1. Android yayını (üretim erişimi onaylandı, 2 Ocak 2027)
 
-- **Onay geldi** (Ceren, 2 Ocak). Sürüm **2013** derlendi (dal `claude/confident-franklin-38fpln`, `d14aecb`): Ocak
+- **Onay geldi** (Ceren, 2 Ocak). Sürüm **2015** derlendi (dal `claude/confident-franklin-38fpln`, `e5e6fc0`; iOS karşılığı TestFlight 2067): Ocak
   yenilikleri ve ilerlemenin kullanıcının Drive'ında saklanması. Sıra: kapalı teste (Alpha) elle yükleme → arkadaşların
   denemesi (Google girişi, geçiş, iPhone ile eşitleme) → yayın günü üretim. Üretimde henüz sürüm yok.
 - **Başvuruldu: 31 Aralık 2026, 14:19.** Google genelde 7 gün içinde hesap sahibine e-postayla cevap verir, uzayabilir.
