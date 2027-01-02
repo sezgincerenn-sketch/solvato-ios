@@ -177,4 +177,15 @@ class KayitAraci {
         ilerle(8)
         dokun(labeled("Uygula"), true); ilerle(90)
     }
+    /** Öğretmen kodu: fa anahtarında yalnız Do Re Mi (tek kare) */
+    @Test fun ikianahtar() {
+        ac("ikianahtar", scenarioModel("ogretmen-kodu-alt"))
+        gizli(30)
+        for (t in listOf("Profil", "Öğretmen kodu")) { rule.onAllNodes(labeled(t)).onFirst().performSemanticsAction(SemanticsActions.OnClick); gizli(40) }
+        rule.onAllNodes(labeled("Do Re Mi"))[1].performSemanticsAction(SemanticsActions.OnClick); gizli(30)
+        rule.onRoot().performTouchInput { down(Offset(width / 2f, height * 0.84f)) }
+        repeat(30) { rule.onRoot().performTouchInput { moveBy(Offset(0f, -height * 0.02f)) }; gizli(1) }
+        rule.onRoot().performTouchInput { up() }; gizli(40)
+        ilerle(2)
+    }
 }

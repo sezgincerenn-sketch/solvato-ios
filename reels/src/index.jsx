@@ -17,6 +17,7 @@ import { RitimReels, RitimKapak, RITIM_SURE } from "./Ritim.jsx"
 import { Ritim2Reels, Ritim2Kapak, RITIM2_SURE } from "./Ritim2.jsx"
 import { YilbasiReels, YilbasiKapak, YILBASI_SURE } from "./Yilbasi.jsx"
 import { AndroidTanitim, ANDROID_SURE } from "./AndroidTanitim.jsx"
+import { Yenilikler, YENILIK_KARE } from "./Yenilikler.jsx"
 import { YeniYil, YeniYilStory, YENIYIL_KARE, YENIYIL_STORY } from "./YeniYil.jsx"
 import { Piyano, PIYANO_KARE } from "./Piyano.jsx"
 import { Piyano2, PIYANO2_KARE } from "./Piyano2.jsx"
@@ -53,6 +54,7 @@ const Root = () => (
     {[...Array(KAYDET_KARE)].map((_, i) => <Still key={"k" + i} id={`Kaydet1-${i + 1}`} component={Kaydet} defaultProps={{ no: i + 1 }} width={1080} height={1350} />)}
     {[...Array(PIYANO_KARE)].map((_, i) => <Still key={"p" + i} id={`Piyano1-${i + 1}`} component={Piyano} defaultProps={{ no: i + 1 }} width={1080} height={1350} />)}
     {[...Array(PIYANO2_KARE)].map((_, i) => <Still key={"p2" + i} id={`Piyano2-${i + 1}`} component={Piyano2} defaultProps={{ no: i + 1 }} width={1080} height={1350} />)}
+    {[...Array(YENILIK_KARE)].map((_, i) => <Still key={"yn" + i} id={`Yenilikler-${i + 1}`} component={Yenilikler} defaultProps={{ no: i + 1 }} width={1080} height={1350} />)}
     {[...Array(YENIYIL_KARE)].map((_, i) => <Still key={"yy" + i} id={`YeniYil-${i + 1}`} component={YeniYil} defaultProps={{ no: i + 1 }} width={1080} height={1350} />)}
     {[...Array(YENIYIL_STORY)].map((_, i) => <Still key={"ys" + i} id={`YeniYilStory-${i + 1}`} component={YeniYilStory} defaultProps={{ no: i + 1 }} width={1080} height={1920} />)}
     <Still id="BildinKapak" component={BildinKapak} width={1080} height={1920} />
