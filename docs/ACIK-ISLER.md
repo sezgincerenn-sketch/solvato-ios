@@ -156,3 +156,9 @@ Avukat yok; gelir başlayınca (Solvato Plus'tan önce) KVKK avukatından tek se
   (`docs/PLAY-REHBERI.md` 5a).
 - Ceren'in daha önce sorduğu, cevabı bekleyen iki konu: "responsive" sorusu (büyük ihtimalle tablet düzeni) ve bir
   meydan okuma ekran görüntüsünde görünen "0 sn" satırı.
+
+## Depoların gizliye alınması (yayından sonra konuşulacak)
+
+Üç depo da (`solvato-ios`, `solvato-android`, `solvato-admin`) bilerek herkese açık: açık depoda GitHub'ın Mac sunucusu
+ücretsiz (`IOS-TEST-REHBERI.md`). Kod `LICENSE` ile korunuyor (tüm hakları saklı). Ceren'le "sonra bakarız" dendi (2 Ocak'ta
+hatırlattı); yayına kadar dokunulmaz. Gizliye almadan önce güncel dakika sınırı ve ücret GitHub'dan doğrulanır.
