@@ -7,7 +7,8 @@ taşı. Son güncelleme: 2 Ocak 2027.
 
 - **Onay geldi** (Ceren, 2 Ocak). Sürüm **2015** derlendi (dal `claude/confident-franklin-38fpln`, `e5e6fc0`; iOS karşılığı TestFlight 2067): Ocak
   yenilikleri ve ilerlemenin kullanıcının Drive'ında saklanması. Sıra: kapalı teste (Alpha) elle yükleme → arkadaşların
-  denemesi (Google girişi, geçiş, iPhone ile eşitleme) → yayın günü üretim. Üretimde henüz sürüm yok.
+  denemesi (Google girişi, geçiş, iPhone ile eşitleme) → yayın günü üretim. Üretimde henüz sürüm yok. **2015 kapalı teste yüklendi, Google incelemesinde**
+  (Ceren, 2 Ocak).
 - **Başvuruldu: 31 Aralık 2026, 14:19.** Google genelde 7 gün içinde hesap sahibine e-postayla cevap verir, uzayabilir.
   Cevaplarda yazılanlar: testçiler Ceren'in arkadaşları (ücretli sağlayıcı yok, 15 kişiye bağlantı), 100'den fazla tur,
   Google girişi / yan çevirme ipucu / çalışma süresi düzeltmeleri, 13 yaş ve üzeri; "herkese açmadan önce son sürümü aynı
