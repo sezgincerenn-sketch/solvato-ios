@@ -1,10 +1,20 @@
-// "Solfado'da yenilikler" penceresi (yenilikler.md): güncellemeden sonra Ana sayfada bir kez; içeriği, metinleri ve
-// "görüldü" kaydı (`solvato_whatsNew`). Ne zaman görüneceği AppModel.whatsNewVisible'da, çizim UI/WhatsNewDialog'da.
+// "Solfado'da yenilikler" (yenilikler.md): güncellemeden sonra Ana sayfada bir kez, alttan açılır; sayfaları, metinleri ve
+// "görüldü" kaydı (`solvato_whatsNew`). Ne zaman görüneceği AppModel.whatsNewVisible'da, çizim UI/WhatsNewSheet'da.
 // Kayıt cihaza özel: eşitlemeye girmez, çıkışta silinmez.
 import Foundation
 
+/// Yeniliğin açtığı yer; sayfadaki çizim de buna göre
+public enum WhatsNewTarget: Sendable {
+    /// Öğren › Kelimelerle ritim
+    case rhythm
+    /// Öğren › Beşliler çemberi
+    case fifths
+    /// Oyunlar › Arkadaşına meydan oku
+    case challenge
+}
+
 public struct WhatsNewItem: Equatable, Sendable {
-    public let emoji: String
+    public let target: WhatsNewTarget
     public let title: String
     public let text: String
 }
@@ -18,14 +28,27 @@ public enum WhatsNew {
     public static let title = "Solfado'da yenilikler"
     /// En fazla üç yenilik
     public static let items = [
-        WhatsNewItem(emoji: "🎵", title: "Kelimelerle ritim", text: "Ritimleri Ankara, Tatvan, Terazi diye heceleyerek öğren."),
-        WhatsNewItem(emoji: "⭕", title: "Beşliler çemberi", text: "Tonları çember üzerinde gör."),
-        WhatsNewItem(emoji: "🔗", title: "Bağlantıyla meydan oku", text: "Arkadaşın dokunsun, aynı soruları çözsün."),
+        WhatsNewItem(target: .rhythm, title: "Kelimelerle ritim", text: "Ritimleri Ankara, Tatvan, Terazi diye heceleyerek öğren."),
+        WhatsNewItem(target: .fifths, title: "Beşliler çemberi", text: "Tonları çember üzerinde gör."),
+        WhatsNewItem(target: .challenge, title: "Bağlantıyla meydan oku", text: "Arkadaşın dokunsun, aynı soruları çözsün."),
     ]
+    public static let next = "Sıradaki"
     public static let close = "Kapat"
     public static let tryIt = "Dene"
-    /// "Dene"nin açtığı ders (Öğren'deki kimliği)
-    public static let lessonId = "rhythm-cities"
+
+    public static func isLast(_ page: Int) -> Bool { page >= items.count - 1 }
+    /// Soldaki düğme: sonraki sayfa, son sayfada "Kapat"
+    public static func leftTitle(page: Int) -> String { isLast(page) ? close : next }
+    /// VoiceOver: noktalar ve "Dene"
+    public static func position(_ page: Int) -> String { "\(items.count) yenilikten \(page + 1)." }
+    public static func tryLabel(_ item: WhatsNewItem) -> String { "\(tryIt): \(item.title)" }
+
+    // Çizimlerin örnekleri
+    /// Kelimelerle ritim: cümlede geçen üç kelime
+    public static let samplePatterns = ["Ankara", "Tatvan", "Terazi"].compactMap { c in CityRhythm.patterns.first { $0.city == c } }
+    /// Meydan okuma: paylaşılan mesajın kalıbı (bağlantısız)
+    public static let sampleMessage = GameScreens.shareText(
+        title: "Meydan okuma", category: .all, correct: 8, sec: 42, marks: "🟩🟩🟥🟩🟩🟩🟩🟥🟩🟩")
 
     /// Açılışta pencere beklesin mi: bu baskı görülmemişse. Google hesabının taşınması bu açılışta sorulacaksa iki
     /// pencere üst üste gelmesin diye sonraki açılışa kalır.

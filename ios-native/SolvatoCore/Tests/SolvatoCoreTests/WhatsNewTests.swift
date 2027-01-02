@@ -57,15 +57,22 @@ final class WhatsNewTests: XCTestCase {
         XCTAssertFalse(m.whatsNewVisible)
     }
 
-    func testTryOpensLesson() async {
-        let p = updated()
-        let m = open(p)
-        m.tryWhatsNew()
-        XCTAssertEqual(m.nav.current, .lesson)
-        XCTAssertEqual(Lessons.byId(m.lessonId)?.title, "Kelimelerle ritim")
-        m.back()
-        XCTAssertEqual(m.nav.current, .study, "geri: Öğren")
-        XCTAssertFalse(open(p).whatsNewVisible)
+    func testTryOpensEachFeature() async {
+        for (i, back) in [AppView.study, .study, .games].enumerated() {
+            let p = updated()
+            let m = open(p)
+            let item = WhatsNew.items[i]
+            m.tryWhatsNew(item)
+            if i < 2 {
+                XCTAssertEqual(m.nav.current, .lesson)
+                XCTAssertEqual(Lessons.byId(m.lessonId)?.title, item.title)
+            } else {
+                XCTAssertEqual(m.nav.current, .gameChallenge)
+            }
+            m.back()
+            XCTAssertEqual(m.nav.current, back, "geri: Öğren ya da Oyunlar")
+            XCTAssertFalse(open(p).whatsNewVisible, "Dene de bitirir")
+        }
     }
 
     /// Önce hesap taşıma, yenilikler sonraki açılışta
@@ -96,11 +103,16 @@ final class WhatsNewTests: XCTestCase {
 
     func testTexts() async {
         XCTAssertEqual(WhatsNew.title, "Solfado'da yenilikler")
-        XCTAssertEqual(WhatsNew.items.map { "\($0.emoji) \($0.title): \($0.text)" }, [
-            "🎵 Kelimelerle ritim: Ritimleri Ankara, Tatvan, Terazi diye heceleyerek öğren.",
-            "⭕ Beşliler çemberi: Tonları çember üzerinde gör.",
-            "🔗 Bağlantıyla meydan oku: Arkadaşın dokunsun, aynı soruları çözsün.",
+        XCTAssertEqual(WhatsNew.items.map { "\($0.title): \($0.text)" }, [
+            "Kelimelerle ritim: Ritimleri Ankara, Tatvan, Terazi diye heceleyerek öğren.",
+            "Beşliler çemberi: Tonları çember üzerinde gör.",
+            "Bağlantıyla meydan oku: Arkadaşın dokunsun, aynı soruları çözsün.",
         ])
-        XCTAssertEqual([WhatsNew.close, WhatsNew.tryIt], ["Kapat", "Dene"])
+        XCTAssertEqual((0..<3).map(WhatsNew.leftTitle), ["Sıradaki", "Sıradaki", "Kapat"])
+        XCTAssertEqual(WhatsNew.tryIt, "Dene")
+        XCTAssertEqual(WhatsNew.position(0), "3 yenilikten 1.")
+        XCTAssertEqual(WhatsNew.tryLabel(WhatsNew.items[1]), "Dene: Beşliler çemberi")
+        XCTAssertEqual(WhatsNew.samplePatterns.map(\.city), ["Ankara", "Tatvan", "Terazi"])
+        XCTAssertEqual(WhatsNew.sampleMessage, "🎹 Solfado · Meydan okuma\nKarışık · 8/10 · 42 sn\n🟩🟩🟥🟩🟩🟩🟩🟥🟩🟩")
     }
 }

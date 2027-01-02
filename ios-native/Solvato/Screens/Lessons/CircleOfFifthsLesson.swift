@@ -35,73 +35,7 @@ struct CircleOfFifthsLesson: View {
     }
 
     // MARK: Çember
-    private var circle: some View {
-        GeometryReader { g in
-            let d = min(g.size.width, g.size.height)
-            ZStack {
-                ForEach(CircleOfFifths.slots, id: \.index) { slot in
-                    sliceButton(slot, diameter: d)
-                        .zIndex(slot.index == selected ? 1 : 0)
-                }
-            }
-            .frame(width: d, height: d)
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-        }
-        .aspectRatio(1, contentMode: .fit)
-        // Çember ekran genişliğine göre ölçeklenir; iPad'de çok büyümesin (ölçekten değil)
-        .frame(maxWidth: 440)
-    }
-
-    private func sliceButton(_ slot: FifthsSlot, diameter d: Double) -> some View {
-        let on = slot.index == selected
-        let outerShape = RingSector(center: slot.angle, inner: 0.62, outer: 1)
-        let innerShape = RingSector(center: slot.angle, inner: 0.30, outer: 0.62)
-        let small = d < 330
-        let outerFont: Font = .uiFixed(small ? FontSize.sm : FontSize.md, .bold)
-        // İç halka adları her boyda küçük: alttaki Re♯/Mi♭ m komşularına değmesin
-        let innerFont: Font = .uiFixed(FontSize.xs, .semibold)
-        // Yazı dilimin genişliğine sığar (30°'lik yay); sığmazsa küçülür
-        let outerW = 2 * Double.pi * 0.81 * d / 2 / 12
-        let innerW = 2 * Double.pi * 0.46 * d / 2 / 12
-        return Button { select(slot.index) } label: {
-            ZStack {
-                outerShape.fill(slot.color.opacity(on ? 0.55 : slot.fillOpacity + 0.08))
-                innerShape.fill(slot.color.opacity(on ? 0.35 : slot.fillOpacity))
-                outerShape.stroke(ThemeColor.bg.color, lineWidth: 2)
-                innerShape.stroke(ThemeColor.bg.color, lineWidth: 2)
-                if on {
-                    RingSector(center: slot.angle, inner: 0.30, outer: 1).stroke(slot.color.color, lineWidth: 2)
-                }
-                label(slot.keys.map(\.major.name), font: outerFont, width: outerW, on: on)
-                    .position(point(slot.angle, radius: 0.81 * d / 2, d: d))
-                label(slot.keys.map { $0.minor.name + " m" }, font: innerFont, width: innerW, on: on)
-                    .position(point(slot.angle, radius: 0.46 * d / 2, d: d))
-            }
-            .frame(width: d, height: d)
-            .contentShape(RingSector(center: slot.angle, inner: 0.30, outer: 1))
-        }
-        .buttonStyle(.plain)
-        .scaleEffect(on ? 1.05 : 1)
-        .animation(.easeOut(duration: 0.15), value: on)
-        .accessibilityLabel(AccessibilityText.fifthsSlot(slot))
-        .accessibilityAddTraits(on ? [.isButton, .isSelected] : .isButton)
-    }
-
-    /// Ton adı; Fa♯/Sol♭ diliminde iki ad alt alta
-    private func label(_ names: [String], font: Font, width: Double, on: Bool) -> some View {
-        VStack(spacing: 0) {
-            ForEach(names, id: \.self) { Text($0).lineLimit(1).minimumScaleFactor(0.6) }
-        }
-        .font(font)
-        .foregroundStyle(on ? ThemeColor.text.color : ThemeColor.textSecondary.color)
-        .frame(width: width)
-        .accessibilityHidden(true)
-    }
-
-    private func point(_ angle: Double, radius r: Double, d: Double) -> CGPoint {
-        let a = (angle - 90) * .pi / 180
-        return CGPoint(x: d / 2 + r * cos(a), y: d / 2 + r * sin(a))
-    }
+    private var circle: some View { FifthsCircle(selected: selected, onSelect: select) }
 
     // MARK: Kart
     private var card: some View {
@@ -165,6 +99,80 @@ struct CircleOfFifthsLesson: View {
             }
             if !Task.isCancelled { playing = nil }
         }
+    }
+}
+
+/// 12 dilimli çember: dışta majör, içte eş minör. Ders ve yenilikler sayfası (WhatsNewSheet, süs olarak)
+struct FifthsCircle: View {
+    let selected: Int
+    let onSelect: (Int) -> Void
+
+    var body: some View {
+        GeometryReader { g in
+            let d = min(g.size.width, g.size.height)
+            ZStack {
+                ForEach(CircleOfFifths.slots, id: \.index) { slot in
+                    sliceButton(slot, diameter: d)
+                        .zIndex(slot.index == selected ? 1 : 0)
+                }
+            }
+            .frame(width: d, height: d)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .aspectRatio(1, contentMode: .fit)
+        // Çember ekran genişliğine göre ölçeklenir; iPad'de çok büyümesin (ölçekten değil)
+        .frame(maxWidth: 440)
+    }
+
+    private func sliceButton(_ slot: FifthsSlot, diameter d: Double) -> some View {
+        let on = slot.index == selected
+        let outerShape = RingSector(center: slot.angle, inner: 0.62, outer: 1)
+        let innerShape = RingSector(center: slot.angle, inner: 0.30, outer: 0.62)
+        let small = d < 330
+        let outerFont: Font = .uiFixed(small ? FontSize.sm : FontSize.md, .bold)
+        // İç halka adları her boyda küçük: alttaki Re♯/Mi♭ m komşularına değmesin
+        let innerFont: Font = .uiFixed(FontSize.xs, .semibold)
+        // Yazı dilimin genişliğine sığar (30°'lik yay); sığmazsa küçülür
+        let outerW = 2 * Double.pi * 0.81 * d / 2 / 12
+        let innerW = 2 * Double.pi * 0.46 * d / 2 / 12
+        return Button { onSelect(slot.index) } label: {
+            ZStack {
+                outerShape.fill(slot.color.opacity(on ? 0.55 : slot.fillOpacity + 0.08))
+                innerShape.fill(slot.color.opacity(on ? 0.35 : slot.fillOpacity))
+                outerShape.stroke(ThemeColor.bg.color, lineWidth: 2)
+                innerShape.stroke(ThemeColor.bg.color, lineWidth: 2)
+                if on {
+                    RingSector(center: slot.angle, inner: 0.30, outer: 1).stroke(slot.color.color, lineWidth: 2)
+                }
+                label(slot.keys.map(\.major.name), font: outerFont, width: outerW, on: on)
+                    .position(point(slot.angle, radius: 0.81 * d / 2, d: d))
+                label(slot.keys.map { $0.minor.name + " m" }, font: innerFont, width: innerW, on: on)
+                    .position(point(slot.angle, radius: 0.46 * d / 2, d: d))
+            }
+            .frame(width: d, height: d)
+            .contentShape(RingSector(center: slot.angle, inner: 0.30, outer: 1))
+        }
+        .buttonStyle(.plain)
+        .scaleEffect(on ? 1.05 : 1)
+        .animation(.easeOut(duration: 0.15), value: on)
+        .accessibilityLabel(AccessibilityText.fifthsSlot(slot))
+        .accessibilityAddTraits(on ? [.isButton, .isSelected] : .isButton)
+    }
+
+    /// Ton adı; Fa♯/Sol♭ diliminde iki ad alt alta
+    private func label(_ names: [String], font: Font, width: Double, on: Bool) -> some View {
+        VStack(spacing: 0) {
+            ForEach(names, id: \.self) { Text($0).lineLimit(1).minimumScaleFactor(0.6) }
+        }
+        .font(font)
+        .foregroundStyle(on ? ThemeColor.text.color : ThemeColor.textSecondary.color)
+        .frame(width: width)
+        .accessibilityHidden(true)
+    }
+
+    private func point(_ angle: Double, radius r: Double, d: Double) -> CGPoint {
+        let a = (angle - 90) * .pi / 180
+        return CGPoint(x: d / 2 + r * cos(a), y: d / 2 + r * sin(a))
     }
 }
 

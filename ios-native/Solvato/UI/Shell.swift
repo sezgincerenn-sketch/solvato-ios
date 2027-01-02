@@ -230,64 +230,46 @@ struct ExitConfirm: View {
     let onExit: () -> Void
 
     var body: some View {
-        DialogCard(label: "Turdan çık") {
-            Text(title).font(.ui(FontSize.md, .bold)).foregroundStyle(ThemeColor.text.color).padding(.bottom, Space.s1_5)
-            Text(text)
-                .font(.ui(FontSize.sm))
-                .lineSpacing(FontSize.sm * 0.5 - 4)
-                .foregroundStyle(ThemeColor.textMuted.color)
-                .padding(.bottom, Space.s4)
-            HStack(spacing: Space.s2_5) {
-                DialogButton(title: "Devam et", primary: true, action: onStay)
-                DialogButton(title: "Çık", primary: false, action: onExit)
-            }
-        }
-    }
-}
-
-/// Ortadaki küçük pencerenin çerçevesi: karartma ve kart (ExitConfirm, WhatsNewDialog)
-struct DialogCard<Content: View>: View {
-    let label: String
-    @ViewBuilder let content: Content
-
-    var body: some View {
         ZStack {
             ThemeColor.scrim.color.ignoresSafeArea().onTapGesture {}
-            VStack(alignment: .leading, spacing: 0) { content }
-                .padding(Space.s5)
-                .frame(maxWidth: 320)
-                .background(RoundedRectangle(cornerRadius: Radius.lg).fill(ThemeColor.surface.color))
-                .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(ThemeColor.border.color, lineWidth: 1))
-                .padding(Space.s6)
+            VStack(alignment: .leading, spacing: 0) {
+                Text(title).font(.ui(FontSize.md, .bold)).foregroundStyle(ThemeColor.text.color).padding(.bottom, Space.s1_5)
+                Text(text)
+                    .font(.ui(FontSize.sm))
+                    .lineSpacing(FontSize.sm * 0.5 - 4)
+                    .foregroundStyle(ThemeColor.textMuted.color)
+                    .padding(.bottom, Space.s4)
+                HStack(spacing: Space.s2_5) {
+                    Button(action: onStay) {
+                        Text("Devam et")
+                            .font(.ui(FontSize.sm, .bold))
+                            .foregroundStyle(Brand.onPrimary.color)
+                            .frame(maxWidth: .infinity)
+                            .padding(Space.s3)
+                            .background(CSSLinearGradient(.primaryFlat).clipShape(RoundedRectangle(cornerRadius: Radius.md)))
+                    }
+                    Button(action: onExit) {
+                        Text("Çık")
+                            .font(.ui(FontSize.sm, .bold))
+                            .foregroundStyle(ThemeColor.textSecondary.color)
+                            .frame(maxWidth: .infinity)
+                            .padding(Space.s3)
+                            .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.fillStrong.color))
+                            .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(ThemeColor.border.color, lineWidth: 1))
+                    }
+                }
+                .buttonStyle(.plain)
+            }
+            .padding(Space.s5)
+            .frame(maxWidth: 320)
+            .background(RoundedRectangle(cornerRadius: Radius.lg).fill(ThemeColor.surface.color))
+            .overlay(RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(ThemeColor.border.color, lineWidth: 1))
+            .padding(Space.s6)
         }
         // Kap adlı bir grup; içindeki düğmeler ayrı ayrı erişilebilir kalır
         .accessibilityElement(children: .contain)
         .accessibilityAddTraits(.isModal)
-        .accessibilityLabel(label)
-    }
-}
-
-/// Küçük pencerenin düğmesi: ana düğme mor, ikincisi çerçeveli
-struct DialogButton: View {
-    let title: String
-    let primary: Bool
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            let label = Text(title).font(.ui(FontSize.sm, .bold)).frame(maxWidth: .infinity).padding(Space.s3)
-            if primary {
-                label
-                    .foregroundStyle(Brand.onPrimary.color)
-                    .background(CSSLinearGradient(.primaryFlat).clipShape(RoundedRectangle(cornerRadius: Radius.md)))
-            } else {
-                label
-                    .foregroundStyle(ThemeColor.textSecondary.color)
-                    .background(RoundedRectangle(cornerRadius: Radius.md).fill(ThemeColor.fillStrong.color))
-                    .overlay(RoundedRectangle(cornerRadius: Radius.md).strokeBorder(ThemeColor.border.color, lineWidth: 1))
-            }
-        }
-        .buttonStyle(.plain)
+        .accessibilityLabel("Turdan çık")
     }
 }
 

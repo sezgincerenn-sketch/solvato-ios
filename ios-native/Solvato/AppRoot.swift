@@ -60,10 +60,6 @@ struct AppRoot: View {
                 if let c = model.celebrate {
                     CelebrationView(data: c) { model.celebrate = nil }
                 }
-                // Güncellemeden sonra bir kez "Solfado'da yenilikler" (yenilikler.md)
-                if whatsNewOpen {
-                    WhatsNewDialog(onClose: { model.closeWhatsNew() }, onTry: { model.tryWhatsNew() })
-                }
                 if model.showOnboarding && !model.showSplash {
                     OnboardingScreen(model: model) { model.finishOnboarding($0) }.zIndex(5)
                 }
@@ -122,6 +118,11 @@ struct AppRoot: View {
             Text(AccountText.moveBody)
         }
         .overlay { ToastView(model: analytics.toast, multiline: true) }
+        // Güncellemeden sonra bir kez "Solfado'da yenilikler" (yenilikler.md); aşağı çekilirse de kapanmış sayılır
+        .sheet(isPresented: Binding { whatsNewOpen } set: { if !$0, whatsNewOpen { model.closeWhatsNew() } }) {
+            WhatsNewSheet(onClose: { model.closeWhatsNew() }, onTry: { model.tryWhatsNew($0) })
+                .dynamicTypeSize(AppTypeSize.app)
+        }
         .environment(account)
         .environment(analytics)
         // Gezinme yolu: ileri / geri / sekme değişince yığın eşitlenir. Tam ekran katmanın altında (tura girerken,
@@ -221,7 +222,7 @@ struct AppRoot: View {
         }
     }
 
-    /// Yenilikler penceresi açık mı; hesap taşıma penceresiyle üst üste gelmez
+    /// Yenilikler açık mı; hesap taşıma penceresiyle üst üste gelmez
     private var whatsNewOpen: Bool { model.whatsNewVisible && !account.askMove }
 
     /// Ana sayfa bildirimi gösterilebilir mi: Ana sayfada, açılış/tanıtım/kutlama, yenilikler ve ipuçları kapalıyken

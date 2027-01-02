@@ -437,19 +437,31 @@ final class ScreenshotTests: XCTestCase {
         }
     }
 
-    /// Güncellemeden sonraki "Solfado'da yenilikler" penceresi (yenilikler.md); "Dene" dersi açar
+    /// Güncellemeden sonra alttan açılan "Solfado'da yenilikler" (yenilikler.md): üç sayfa; "Dene" o özelliği açar
     @MainActor
     func testYenilikler() throws {
         continueAfterFailure = false
         for (theme, tr) in [("dark", "koyu"), ("light", "acik")] {
-            let app = try configuredApp(theme: theme, scenario: "pratik")
-            app.launchEnvironment["SOLVATO_SENARYO_YENILIK"] = "1"
-            app.launch()
-            try must(app, app.buttons["Dene"], "yenilikler penceresi yok", shot: "yenilikler-hata-\(theme)")
-            snap("yenilikler-\(tr)")
-            app.buttons["Dene"].tap()
-            XCTAssertTrue(app.navigationBars["Kelimelerle ritim"].waitForExistence(timeout: 5), "ders açılmadı")
-            app.terminate()
+            for (i, (feature, title)) in [
+                ("Kelimelerle ritim", "Kelimelerle ritim"), ("Beşliler çemberi", "Beşliler çemberi"),
+                ("Bağlantıyla meydan oku", "Arkadaşına meydan oku"),
+            ].enumerated() {
+                let app = try configuredApp(theme: theme, scenario: "pratik")
+                app.launchEnvironment["SOLVATO_SENARYO_YENILIK"] = "1"
+                app.launch()
+                for _ in 0..<i {
+                    try must(app, app.buttons["Sıradaki"], "yenilikler yok", shot: "yenilikler-hata-\(theme)")
+                    app.buttons["Sıradaki"].tap()
+                    Thread.sleep(forTimeInterval: 0.6)
+                }
+                let tryIt = app.buttons["Dene: \(feature)"]
+                try must(app, tryIt, "yenilikler sayfası yok: \(feature)", shot: "yenilikler-hata-\(theme)")
+                Thread.sleep(forTimeInterval: 0.6)
+                snap("yenilikler-\(i + 1)-\(tr)")
+                tryIt.tap()
+                XCTAssertTrue(app.navigationBars[title].waitForExistence(timeout: 5), "açılmadı: \(title)")
+                app.terminate()
+            }
         }
     }
 

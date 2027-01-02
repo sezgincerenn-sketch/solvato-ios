@@ -527,11 +527,16 @@ public final class AppModel {
         persistence.markWhatsNewSeen()
     }
 
-    /// "Dene": Kelimelerle ritim dersi açılır; geri dönülünce Öğren
-    public func tryWhatsNew() {
+    /// "Dene": o sayfadaki özellik açılır; geri dönülünce bulunduğu yer (Öğren ya da Oyunlar)
+    public func tryWhatsNew(_ item: WhatsNewItem) {
         closeWhatsNew()
-        go(.study)
-        openLesson(WhatsNew.lessonId)
+        switch item.target {
+        case .rhythm: studyFromResult("rhythm-cities")
+        case .fifths: studyFromResult("chords-fifths")
+        case .challenge:
+            go(.games)
+            go(.gameChallenge)
+        }
     }
 
     // MARK: Gizlilik onayı
